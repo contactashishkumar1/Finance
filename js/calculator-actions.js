@@ -147,7 +147,10 @@
             if (el.type === 'button' || el.type === 'submit' || el.type === 'reset') return;
             if (el.type === 'checkbox' || el.type === 'radio') {
                 el.checked = el.defaultChecked;
-            } else if (el.defaultValue !== undefined && el.defaultValue !== '') {
+            } else if (el.tagName === 'SELECT') {
+                const defaultOpt = Array.from(el.options).findIndex(o => o.defaultSelected);
+                el.selectedIndex = defaultOpt >= 0 ? defaultOpt : 0;
+            } else if (el.defaultValue !== undefined) {
                 el.value = el.defaultValue;
             }
             el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -159,16 +162,26 @@
 
     // Helper: Trigger recalculation safely
     function triggerRecalculation() {
-        if (typeof window.calculate === 'function') window.calculate();
-        else if (typeof window.updateCalculations === 'function') window.updateCalculations();
-        else if (typeof window.calculateEMI === 'function') window.calculateEMI();
-        else if (typeof window.runCalculations === 'function') window.runCalculations();
-        else if (typeof window.updateUI === 'function') window.updateUI();
-        else if (typeof window.calculateTax === 'function') window.calculateTax();
-        else if (typeof window.calculateZScore === 'function') window.calculateZScore();
-        else if (typeof window.calculate44AD === 'function') window.calculate44AD();
-        else {
-            const calcBtn = document.querySelector('#calcBtn, #calculateBtn, #btnCalculate, button[onclick*="calc"], button[onclick*="update"]');
+        const knownFns = [
+            'calculate', 'updateCalculations', 'calculateEMI', 'runCalculations',
+            'calculate80D', 'updateUI', 'calculateTax', 'calculateZScore', 'calculate44AD',
+            'calculateTaxes', 'calculateMargin', 'calculateRatio', 'calculateDupont',
+            'calculateAPY', 'calculateBalanceTransfer', 'calculateBusinessEmi',
+            'calculateCcc', 'simulateCibil', 'calculateRentalYield',
+            'calculateCorpVsBankFd', 'calculateCreditCardMad', 'calculateDdm',
+            'calculateComparison', 'calculateEps', 'calculateEsi',
+            'calc80g', 'calcPf', 'calcTerm', 'calc87'
+        ];
+        let triggered = false;
+        for (let i = 0; i < knownFns.length; i++) {
+            if (typeof window[knownFns[i]] === 'function') {
+                window[knownFns[i]]();
+                triggered = true;
+                break;
+            }
+        }
+        if (!triggered) {
+            const calcBtn = document.querySelector('#calcBtn, #calculateBtn, #btnCalculate, button[onclick*="calc"], button[onclick*="update"], button[id*="calc" i]');
             if (calcBtn && typeof calcBtn.click === 'function') {
                 calcBtn.click();
             }
@@ -191,6 +204,137 @@
             el.addEventListener('input', handleUpdate);
             el.addEventListener('change', handleUpdate);
         });
+    }
+
+    // 3B. DYNAMIC INPUT <-> RANGE SLIDER SCALING
+    function pickCleanStep(span, origStep) {
+        if (!isFinite(span) || span <= 0) return origStep || 1;
+        const baseOrig = (isFinite(origStep) && origStep > 0) ? origStep : 1;
+        const ideal = span / 150;
+        const scales = [
+            0.01, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 25, 50,
+            100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000,
+            100000, 250000, 500000, 1000000, 2500000, 5000000,
+            10000000, 25000000, 50000000, 100000000, 500000000
+        ];
+        for (let i = 0; i < scales.length; i++) {
+            if (scales[i] >= ideal && scales[i] >= baseOrig) {
+                return scales[i];
+            }
+        }
+        return scales[scales.length - 1];
+    }
+
+    function pickCleanCeiling(val, minVal, stepVal) {
+        const niceUnit = pickCleanStep(Math.max(val - minVal, stepVal * 10), stepVal);
+        const aligned = Math.ceil(val / niceUnit) * niceUnit;
+        return Math.max(val, aligned);
+    }
+
+    function findPairedRange(numEl, container) {
+        const id = numEl.id;
+        if (id) {
+            const candidates = [];
+            const suffixes = ['Input', 'Inp', 'In', 'Num', 'Field', 'Box', 'Val'];
+            const rangeSuffixes = ['Range', 'Slider', 'Rng', 'Ran'];
+            let matchedBase = null;
+            for (const s of suffixes) {
+                if (id.endsWith(s)) {
+                    matchedBase = id.slice(0, -s.length);
+                    break;
+                }
+            }
+            if (matchedBase !== null) {
+                for (const rs of rangeSuffixes) candidates.push(matchedBase + rs);
+            }
+            for (const rs of rangeSuffixes) candidates.push(id + rs);
+            if (id.startsWith('inp')) {
+                const stem = id.slice(3);
+                for (const rs of rangeSuffixes) {
+                    candidates.push('range' + stem, 'slider' + stem, 'rng' + stem);
+                }
+            }
+            for (const candId of candidates) {
+                const el = document.getElementById(candId);
+                if (el && el.tagName === 'INPUT' && el.type === 'range') return el;
+            }
+        }
+        // Fallback: tightly scoped parent wrapper containing exactly 1 number input and 1 range slider
+        let wrapper = numEl.parentElement;
+        for (let depth = 0; depth < 2 && wrapper && wrapper !== container; depth++) {
+            const nums = wrapper.querySelectorAll('input[type="number"]');
+            const ranges = wrapper.querySelectorAll('input[type="range"]');
+            if (nums.length === 1 && ranges.length === 1) {
+                return ranges[0];
+            }
+            wrapper = wrapper.parentElement;
+        }
+        return null;
+    }
+
+    function initDynamicInputRangeSync() {
+        const container = document.querySelector('#calculator, main') || document.body;
+        const pairs = [];
+
+        container.querySelectorAll('input[type="number"]').forEach(numEl => {
+            if (numEl._rangeSyncBound) return;
+            const rangeEl = findPairedRange(numEl, container);
+            if (!rangeEl) return;
+
+            numEl._rangeSyncBound = true;
+            if (!rangeEl.dataset.origMax) {
+                rangeEl.dataset.origMax = rangeEl.getAttribute('max') || '';
+                rangeEl.dataset.origStep = rangeEl.getAttribute('step') || '1';
+            }
+            pairs.push({ numEl, rangeEl });
+
+            numEl.addEventListener('input', () => {
+                const val = parseFloat(numEl.value);
+                if (!isFinite(val)) return;
+
+                const numMaxAttr = numEl.getAttribute('max');
+                const hardMax = (numMaxAttr !== null && numMaxAttr !== '') ? parseFloat(numMaxAttr) : NaN;
+                const origMax = parseFloat(rangeEl.dataset.origMax);
+                const origStep = parseFloat(rangeEl.dataset.origStep) || 1;
+                const minVal = parseFloat(rangeEl.getAttribute('min')) || 0;
+
+                if (!isFinite(origMax)) return;
+                if (isFinite(hardMax) && val > hardMax) return;
+
+                if (val > origMax) {
+                    const currentMax = parseFloat(rangeEl.max) || origMax;
+                    if (val > currentMax) {
+                        const preliminaryStep = pickCleanStep(val - minVal, origStep);
+                        const newMax = pickCleanCeiling(val, minVal, preliminaryStep);
+                        const newStep = pickCleanStep(newMax - minVal, origStep);
+                        rangeEl.max = String(newMax);
+                        rangeEl.step = String(newStep);
+                    }
+                    rangeEl.value = String(val);
+                } else if (parseFloat(rangeEl.max) > origMax && !isFinite(hardMax)) {
+                    rangeEl.max = String(origMax);
+                    rangeEl.step = String(origStep);
+                    rangeEl.value = String(Math.max(minVal, val));
+                }
+            }, true);
+        });
+
+        if (pairs.length > 0) {
+            const resetBtn = document.getElementById('resetBtn') || document.querySelector('[data-action="reset"]');
+            if (resetBtn && !resetBtn._rangeResetBound) {
+                resetBtn._rangeResetBound = true;
+                resetBtn.addEventListener('click', () => {
+                    setTimeout(() => {
+                        pairs.forEach(({ numEl, rangeEl }) => {
+                            if (!numEl.hasAttribute('max')) {
+                                if (rangeEl.dataset.origMax) rangeEl.max = rangeEl.dataset.origMax;
+                                if (rangeEl.dataset.origStep) rangeEl.step = rangeEl.dataset.origStep;
+                            }
+                        });
+                    }, 0);
+                });
+            }
+        }
     }
 
     // 4. DYNAMIC FINANCIAL INSIGHTS HELPER
@@ -259,11 +403,13 @@
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initLiveCalculation();
+            initDynamicInputRangeSync();
             initFaqAccordionStyles();
             setTimeout(updateDynamicInsights, 300);
         });
     } else {
         initLiveCalculation();
+        initDynamicInputRangeSync();
         initFaqAccordionStyles();
         setTimeout(updateDynamicInsights, 300);
     }

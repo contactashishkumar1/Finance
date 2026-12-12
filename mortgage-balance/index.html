@@ -195,6 +195,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/mortgage-balance/#webpage",
+      "url": "https://arthcalculator.in/mortgage-balance/",
+      "name": "Mortgage Balance Calculator 2026: Check Loan Outstanding",
+      "description": "Calculate outstanding loan principal, total interest paid, and remaining tenure. Plan prepayments with our Mortgage Balance Calculator.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Mortgage Balance Calculator",
+      "description": "Calculate outstanding loan principal, total interest paid, and remaining tenure. Plan prepayments with our Mortgage Balance Calculator.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Mortgage Balance Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -255,7 +315,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Initial Loan Amount (₹)</label>
-                            <input type="number" inputmode="numeric" id="principalInput" value="5000000" min="100000" step="100000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="principalInput" value="5000000" min="100000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="principalRange" min="100000" max="50000000" step="100000" value="5000000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -264,7 +324,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="0.05" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -275,7 +335,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Original Tenure (Years)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="tenureInput" value="20" min="1" max="30" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="numeric" id="tenureInput" value="20" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
                             </div>
                         </div>

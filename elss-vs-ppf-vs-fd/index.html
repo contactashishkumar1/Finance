@@ -170,6 +170,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/elss-vs-ppf-vs-fd/#webpage",
+      "url": "https://arthcalculator.in/elss-vs-ppf-vs-fd/",
+      "name": "ELSS vs PPF vs Tax-Saving FD Calculator 2026",
+      "description": "Compare the post-tax returns of the top Section 80C investments: ELSS Mutual Funds, PPF, and Tax-Saving Fixed Deposits over a 15-year horizon.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the ELSS vs PPF vs FD Comparison Calculator",
+      "description": "Compare the post-tax returns of the top Section 80C investments: ELSS Mutual Funds, PPF, and Tax-Saving Fixed Deposits over a 15-year horizon.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the ELSS vs PPF vs FD Comparison Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -231,7 +291,7 @@
                     <label class="font-semibold text-slate-700 block mb-2">Annual 80C Investment</label>
                     <div class="relative">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                        <input type="number" inputmode="numeric" id="annualInv" value="150000" min="10000" max="150000" step="10000" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
+                        <input type="number" inputmode="decimal" id="annualInv" value="150000" min="10000" max="150000" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
                     </div>
                     <p class="text-xs text-slate-500 mt-2">Max limit for Section 80C is ₹1.5 Lakhs per year.</p>
                 </div>
@@ -253,15 +313,15 @@
                 <div class="grid grid-cols-3 gap-4">
                     <div>
                         <label class="text-xs font-bold text-emerald-700 block mb-1">ELSS (Equity)</label>
-                        <input type="number" inputmode="decimal" id="elssRate" value="12" step="0.5" class="w-full text-center bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-lg p-2">
+                        <input type="number" inputmode="decimal" id="elssRate" value="12" step="any" class="w-full text-center bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-lg p-2">
                     </div>
                     <div>
                         <label class="text-xs font-bold text-blue-700 block mb-1">PPF (Fixed)</label>
-                        <input type="number" inputmode="decimal" id="ppfRate" value="7.1" step="0.1" class="w-full text-center bg-blue-50 border border-blue-200 text-blue-900 font-bold rounded-lg p-2">
+                        <input type="number" inputmode="decimal" id="ppfRate" value="7.1" step="any" class="w-full text-center bg-blue-50 border border-blue-200 text-blue-900 font-bold rounded-lg p-2">
                     </div>
                     <div>
                         <label class="text-xs font-bold text-rose-700 block mb-1">Tax-Saving FD</label>
-                        <input type="number" inputmode="decimal" id="fdRate" value="7.0" step="0.1" class="w-full text-center bg-rose-50 border border-rose-200 text-rose-900 font-bold rounded-lg p-2">
+                        <input type="number" inputmode="decimal" id="fdRate" value="7.0" step="any" class="w-full text-center bg-rose-50 border border-rose-200 text-rose-900 font-bold rounded-lg p-2">
                     </div>
                 </div>
             </div>
@@ -626,7 +686,9 @@
         // Formula for FV of annuity due (investing at start of year)
         // FV = P * (( (1 + r)^n - 1 ) / r ) * (1 + r)
         function calculateFV(P, r_percent, years) {
+            if (years <= 0 || P <= 0) return 0;
             const r = r_percent / 100;
+            if (r <= 0) return P * years;
             return P * ((Math.pow(1 + r, years) - 1) / r) * (1 + r);
         }
 

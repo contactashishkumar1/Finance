@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/subscription-leak-audit/#webpage",
+      "url": "https://arthcalculator.in/subscription-leak-audit/",
+      "name": "Subscription Leak Audit Tool | Find Hidden SaaS Costs",
+      "description": "Audit monthly subscriptions and eliminate recurring cash leaks. Calculate the 10-year opportunity cost of SaaS, apps, and streaming.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the SaaS & Subscription Leak Audit Tool Calculator",
+      "description": "Audit monthly subscriptions and eliminate recurring cash leaks. Calculate the 10-year opportunity cost of SaaS, apps, and streaming.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the SaaS & Subscription Leak Audit Tool Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -216,25 +276,25 @@
                     <div class="space-y-6">
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Entertainment (OTT, Music)</label>
-                            <input type="number" inputmode="numeric" id="subEnt" value="1200" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <input type="number" inputmode="decimal" id="subEnt" value="1200" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" step="any">
                             <p class="text-[9px] text-slate-400 mt-1">Netflix, Spotify, Hotstar, SonyLIV, etc.</p>
                         </div>
 
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Professional / SaaS Tools</label>
-                            <input type="number" inputmode="numeric" id="subPro" value="3500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <input type="number" inputmode="decimal" id="subPro" value="3500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" step="any">
                             <p class="text-[9px] text-slate-400 mt-1">ChatGPT Plus, Canva, LinkedIn, Adobe, Midjourney.</p>
                         </div>
 
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Health & Lifestyle</label>
-                            <input type="number" inputmode="numeric" id="subLife" value="2500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <input type="number" inputmode="decimal" id="subLife" value="2500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" step="any">
                             <p class="text-[9px] text-slate-400 mt-1">Gym, Zomato Gold, Swiggy One, News Apps.</p>
                         </div>
 
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Store Apps & Cloud</label>
-                            <input type="number" inputmode="numeric" id="subStore" value="800" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <input type="number" inputmode="decimal" id="subStore" value="800" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none" step="any">
                             <p class="text-[9px] text-slate-400 mt-1">iCloud, Google One, Mobile Games, Extra Storage.</p>
                         </div>
                     </div>

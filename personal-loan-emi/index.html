@@ -178,6 +178,66 @@
         .table-container::-webkit-scrollbar { height: 4px; }
         .table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
     </style>
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/personal-loan-emi/#webpage",
+      "url": "https://arthcalculator.in/personal-loan-emi/",
+      "name": "Personal Loan EMI Calculator India: Monthly Repayment",
+      "description": "Calculate personal loan EMI, interest payout, and total loan cost across top Indian banks. Compare tenure and reducing interest options easily.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Personal Loan EMI Calculator",
+      "description": "Calculate personal loan EMI, interest payout, and total loan cost across top Indian banks. Compare tenure and reducing interest options easily.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Personal Loan EMI Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -234,7 +294,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label for="loanInput" class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
-                            <input type="number" inputmode="numeric" id="loanInput" value="500000" step="1000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="loanInput" value="500000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all">
                         </div>
                         <input type="range" id="loanRange" min="10000" max="5000000" step="10000" value="500000" class="w-full">
                     </div>
@@ -242,7 +302,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (% p.a.)</label>
-                            <input type="number" inputmode="decimal" id="rateInput" value="12" step="0.1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="8" max="25" step="0.1" value="12" class="w-full">
                     </div>
@@ -292,7 +352,7 @@
 
                     <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-6"></div>
 
-                    <button id="copyBtn" onclick="copyResults()" class="w-full py-3 border border-blue-200 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
+                    <button id="copyBtn" onclick="copyCalculationSummary()" class="w-full py-3 border border-blue-200 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" loading="lazy"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                         Copy EMI Breakdown
                     </button>
@@ -599,10 +659,14 @@
 
         function resetCalculator() {
             elements.loanInp.value = 500000;
+            elements.loanRng.value = 500000;
             elements.rateInp.value = 12;
+            elements.rateRng.value = 12;
             elements.tenureInp.value = 5;
+            elements.tenureRng.value = 5;
             calculate();
         }
+        window.customResetCalculator = resetCalculator;
 
         function applyExample() {
             elements.loanInp.value = 500000;

@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/credit-card-rewards/#webpage",
+      "url": "https://arthcalculator.in/credit-card-rewards/",
+      "name": "Credit Card Rewards Calculator – Real Value & Cashback Tool",
+      "description": "Calculate the net annual rupee value of credit card reward points and cashback. Deduct annual fees and evaluate milestone reward benefits.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Credit Card Reward Calculator",
+      "description": "Calculate the net annual rupee value of credit card reward points and cashback. Deduct annual fees and evaluate milestone reward benefits.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Credit Card Reward Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -216,11 +276,11 @@
                     <div class="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                             <label class="text-sm font-medium text-slate-600">Annual Fee (₹)</label>
-                            <input type="number" inputmode="numeric" id="annualFeeInput" value="2999" min="0" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="annualFeeInput" value="2999" min="0" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500" step="any">
                         </div>
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                             <label class="text-sm font-medium text-slate-600">Spend for Fee Waiver (₹)</label>
-                            <input type="number" inputmode="numeric" id="feeWaiverTarget" value="300000" min="0" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="feeWaiverTarget" value="300000" min="0" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500" step="any">
                         </div>
                         <p class="text-[10px] text-slate-400 italic">Banks usually waive the next year's fee (and GST) if you hit this annual target.</p>
                     </div>
@@ -231,21 +291,21 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Travel (₹)</label>
-                                <input type="number" inputmode="decimal" id="spendTravel" value="10000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="spendTravel" value="10000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Dining/Online (₹)</label>
-                                <input type="number" inputmode="decimal" id="spendSpecial" value="15000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="spendSpecial" value="15000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Groceries (₹)</label>
-                                <input type="number" inputmode="decimal" id="spendGroceries" value="8000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty">
+                                <input type="number" inputmode="decimal" id="spendGroceries" value="8000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Fuel & Misc (₹)</label>
-                                <input type="number" inputmode="decimal" id="spendBase" value="7000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="spendBase" value="7000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                     </div>
@@ -256,16 +316,16 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Base Reward (%)</label>
-                                <input type="number" inputmode="decimal" id="rateBase" value="1.5" step="0.1" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="rateBase" value="1.5" step="any" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Special Rate (%)</label>
-                                <input type="number" inputmode="decimal" id="rateSpecial" value="5" step="0.1" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="rateSpecial" value="5" step="any" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                             </div>
                         </div>
                         <div class="mt-4">
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Value of 1 Reward Point (₹)</label>
-                            <input type="number" inputmode="decimal" id="pointValue" value="0.25" step="0.01" min="0" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-bold bg-blue-50">
+                            <input type="number" inputmode="decimal" id="pointValue" value="0.25" step="any" min="0" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-bold bg-blue-50">
                             <p class="text-[10px] text-slate-400 mt-1">Set to 1.0 for flat cashback cards.</p>
                         </div>
                     </div>
@@ -276,11 +336,11 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Annual Target (₹)</label>
-                                <input type="number" inputmode="numeric" id="milestoneTarget" value="400000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="milestoneTarget" value="400000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Target Reward (₹)</label>
-                                <input type="number" inputmode="numeric" id="milestoneValue" value="5000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="milestoneValue" value="5000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                     </div>

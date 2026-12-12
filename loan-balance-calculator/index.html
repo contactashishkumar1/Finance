@@ -179,6 +179,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/loan-balance-calculator/#webpage",
+      "url": "https://arthcalculator.in/loan-balance-calculator/",
+      "name": "Loan Balance Calculator – Outstanding Principal & Payoff",
+      "description": "Calculate remaining loan principal balance after partial prepayments. Check revised EMI, remaining tenure, and total interest savings.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Loan Balance Calculator",
+      "description": "Calculate remaining loan principal balance after partial prepayments. Check revised EMI, remaining tenure, and total interest savings.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Loan Balance Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -233,7 +293,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Total Loan Amount (₹)</label>
-                            <input type="number" inputmode="numeric" id="loanInput" value="5000000" step="50000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="loanInput" value="5000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="loanRange" min="100000" max="100000000" step="100000" value="5000000" class="w-full">
                     </div>
@@ -241,7 +301,7 @@
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
                             <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Interest Rate (%)</label>
-                            <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="0.1" class="w-full px-3 py-2 border rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-full px-3 py-2 border rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
                             <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Loan Tenure (Yrs)</label>
@@ -252,7 +312,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">EMIs Already Paid (Months)</label>
-                            <input type="number" inputmode="numeric" id="paidInput" value="36" step="1" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="paidInput" value="36" step="any" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="paidRange" min="0" max="360" step="1" value="36" class="w-full">
                     </div>
@@ -270,7 +330,7 @@
                         <div id="prepayFields" class="hidden mt-6 space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-100">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Prepayment Amount (₹)</label>
-                                <input type="number" inputmode="numeric" id="prepayAmt" value="200000" class="w-full px-3 py-2 border rounded-lg text-sm font-bold">
+                                <input type="number" inputmode="decimal" id="prepayAmt" value="200000" class="w-full px-3 py-2 border rounded-lg text-sm font-bold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Prepayment Month No.</label>
@@ -359,7 +419,7 @@
                     <button id="toggleTableBtn" onclick="toggleTable()" class="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-500 font-bold rounded-lg text-[10px] uppercase tracking-widest transition-all">Show All Rows ↓</button>
                 </div>
                 
-                <button id="copyBtn" onclick="copyResults()" class="w-full py-3 border border-blue-200 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
+                <button id="copyBtn" onclick="copyCalculationSummary()" class="w-full py-3 border border-blue-200 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                     Copy Balance Breakdown
                 </button>
@@ -576,13 +636,16 @@
 
         function resetCalculator() {
             elements.loanInp.value = 5000000;
+            elements.loanRng.value = 5000000;
             elements.rateInp.value = 8.5;
             elements.tenureInp.value = 20;
             elements.paidInp.value = 36;
+            elements.paidRng.value = 36;
             elements.prepayToggle.checked = false;
             document.getElementById('prepayFields').classList.add('hidden');
             calculate();
         }
+        window.customResetCalculator = resetCalculator;
 
         function applyExample() {
             elements.loanInp.value = 5000000;

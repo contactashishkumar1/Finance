@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/sec-80ttb-senior-citizen-tax/#webpage",
+      "url": "https://arthcalculator.in/sec-80ttb-senior-citizen-tax/",
+      "name": "Section 80TTB Calculator: Senior Citizen FD Tax",
+      "description": "Calculate Section 80TTB tax deduction up to ₹50,000 on FD, RD, and savings bank interest for senior citizens (aged 60+) in India.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Section 80TTB Senior Citizen Tax Calculator",
+      "description": "Calculate Section 80TTB tax deduction up to ₹50,000 on FD, RD, and savings bank interest for senior citizens (aged 60+) in India.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Section 80TTB Senior Citizen Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -239,22 +299,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Bank & Post Office FD Interest (₹)</label>
-                        <input type="number" inputmode="decimal" id="fdInterest" placeholder="65000" value="65000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="fdInterest" placeholder="65000" value="65000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Savings Account Interest (₹)</label>
-                        <input type="number" inputmode="decimal" id="savingsInterest" placeholder="15000" value="15000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="savingsInterest" placeholder="15000" value="15000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Recurring Deposit (RD) Interest (₹)</label>
-                        <input type="number" inputmode="decimal" id="rdInterest" placeholder="10000" value="10000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="rdInterest" placeholder="10000" value="10000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate (%)</label>
-                        <input type="number" inputmode="numeric" id="taxSlab" placeholder="20" value="20" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="taxSlab" placeholder="20" value="20" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -474,7 +534,7 @@
             const fd = parseFloat(fdInput.value) || 0;
             const savings = parseFloat(savingsInput.value) || 0;
             const rd = parseFloat(rdInput.value) || 0;
-            const slabRate = (parseFloat(slabInput.value) || 20) / 100;
+            const _sr = parseFloat(slabInput.value); const slabRate = (isNaN(_sr) ? 20 : _sr) / 100;
 
             let totalInterest = 0, allowedDeduction = 0;
 

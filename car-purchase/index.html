@@ -190,6 +190,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/car-purchase/#webpage",
+      "url": "https://arthcalculator.in/car-purchase/",
+      "name": "Car Purchase Planner India – Budget & Down Payment Tool",
+      "description": "Calculate how much car you can truly afford using the 20/4/10 rule. Factor in on-road price, down payment, insurance, and maintenance in India.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Car Purchase Planner",
+      "description": "Calculate how much car you can truly afford using the 20/4/10 rule. Factor in on-road price, down payment, insurance, and maintenance in India.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Car Purchase Planner input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -247,7 +307,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Current On-Road Price (₹)</label>
-                            <input type="number" inputmode="numeric" id="budgetInput" value="1500000" min="100000" step="50000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="budgetInput" value="1500000" min="100000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="budgetRange" min="100000" max="10000000" step="50000" value="1500000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -256,33 +316,33 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Years to Purchase</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="yearsInput" value="5" min="1" max="20" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="numeric" id="yearsInput" value="5" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
                             </div>
                         </div>
-                        <input type="range" id="yearsRange" min="1" max="15" step="1" value="5" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="yearsRange" min="1" max="20" step="1" value="5" class="w-full py-2 cursor-pointer">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Auto Price Inflation (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="inflationInput" value="8" min="0" max="50" step="0.5" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="inflationInput" value="8" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
-                        <input type="range" id="inflationRange" min="1" max="15" step="0.5" value="8" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="inflationRange" min="0" max="50" step="0.5" value="8" class="w-full py-2 cursor-pointer">
                     </div>
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="12" min="1" max="50" step="0.1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="rateInput" value="12" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
-                        <input type="range" id="rateRange" min="1" max="30" step="0.1" value="12" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="rateRange" min="1" max="50" step="0.1" value="12" class="w-full py-2 cursor-pointer">
                     </div>
 
                     <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-2 hover:-translate-y-1">

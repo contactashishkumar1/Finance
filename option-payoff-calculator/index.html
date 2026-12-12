@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/option-payoff-calculator/#webpage",
+      "url": "https://arthcalculator.in/option-payoff-calculator/",
+      "name": "Option Payoff Calculator: Call & Put Strategy P&L Chart",
+      "description": "Calculate multi-leg option strategy payoffs, break-even price points, and maximum risk for calls and puts. Visualize trade profit charts.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Option Payoff Calculator",
+      "description": "Calculate multi-leg option strategy payoffs, break-even price points, and maximum risk for calls and puts. Visualize trade profit charts.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Option Payoff Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -256,11 +316,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Strike Price (₹)</label>
-                        <input type="number" inputmode="numeric" id="strikePrice" placeholder="24000" value="24000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="strikePrice" placeholder="24000" value="24000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Option Premium Paid/Received (₹)</label>
-                        <input type="number" inputmode="numeric" id="premiumPrice" placeholder="150" value="150" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="premiumPrice" placeholder="150" value="150" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -268,19 +328,19 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Shares per Lot)</label>
-                        <input type="number" inputmode="numeric" id="lotSize" placeholder="25" value="25" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="lotSize" placeholder="25" value="25" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Nifty=25, BankNifty=15, FinNifty=25</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Number of Lots</label>
-                        <input type="number" inputmode="numeric" id="numLots" placeholder="1" value="1" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="numLots" placeholder="1" value="1" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <!-- Expected Expiry Target Price -->
                 <div class="mb-6">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Spot Price at Expiry (₹)</label>
-                    <input type="number" inputmode="numeric" id="targetSpot" placeholder="24300" value="24300" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="targetSpot" placeholder="24300" value="24300" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     <p class="text-xs text-slate-400 mt-1">Underlying index/stock price on expiry day</p>
                 </div>
 

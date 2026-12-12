@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/ev-vs-petrol/#webpage",
+      "url": "https://arthcalculator.in/ev-vs-petrol/",
+      "name": "EV vs Petrol Car Calculator India – Running Cost & Savings",
+      "description": "Compare electric vehicle vs petrol car running costs in India. Calculate monthly fuel savings, break-even period, and total ownership cost.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the EV vs Petrol Cost Calculator",
+      "description": "Compare electric vehicle vs petrol car running costs in India. Calculate monthly fuel savings, break-even period, and total ownership cost.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the EV vs Petrol Cost Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -216,7 +276,7 @@
                     <div class="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Monthly Driving (km)</label>
-                            <input type="number" inputmode="numeric" id="monthlyKmInput" value="1500" min="1" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="monthlyKmInput" value="1500" min="1" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500" step="any">
                         </div>
                         <input type="range" id="monthlyKmRange" min="500" max="5000" step="100" value="1500" class="w-full py-2 cursor-pointer">
                     </div>
@@ -227,21 +287,21 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">On-Road Price (₹)</label>
-                                <input type="number" inputmode="numeric" id="icePrice" value="1200000" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="icePrice" value="1200000" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Mileage (km/L)</label>
-                                <input type="number" inputmode="numeric" id="iceMileage" value="16" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="iceMileage" value="16" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mt-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Fuel Price (₹/L)</label>
-                                <input type="number" inputmode="numeric" id="fuelPrice" value="105" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="fuelPrice" value="105" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Annual Maint. (₹)</label>
-                                <input type="number" inputmode="numeric" id="iceAnnualMaint" value="7500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="iceAnnualMaint" value="7500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                     </div>
@@ -252,25 +312,25 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">On-Road Price (₹)</label>
-                                <input type="number" inputmode="numeric" id="evPrice" value="1500000" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="evPrice" value="1500000" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Real Range (km)</label>
-                                <input type="number" inputmode="numeric" id="evRange" value="280" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="evRange" value="280" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-4 mt-4">
                             <div>
                                 <label class="text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase block mb-1">Battery (kWh)</label>
-                                <input type="number" inputmode="numeric" id="evBattery" value="40" min="1" class="w-full px-2 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="evBattery" value="40" min="1" class="w-full px-2 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase block mb-1">Elect. (₹/Unit)</label>
-                                <input type="number" inputmode="decimal" id="elecRate" value="8" min="0" class="w-full px-2 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="elecRate" value="8" min="0" class="w-full px-2 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[8px] sm:text-[10px] font-bold text-slate-500 uppercase block mb-1">Maint. (₹/Yr)</label>
-                                <input type="number" inputmode="numeric" id="evAnnualMaint" value="2500" min="0" class="w-full px-2 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="evAnnualMaint" value="2500" min="0" class="w-full px-2 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                     </div>

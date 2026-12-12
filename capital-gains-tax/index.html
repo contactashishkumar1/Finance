@@ -180,6 +180,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/capital-gains-tax/#webpage",
+      "url": "https://arthcalculator.in/capital-gains-tax/",
+      "name": "Capital Gains Tax Calculator India 2026: STCG & LTCG",
+      "description": "Calculate short-term and long-term capital gains tax on stocks, mutual funds, and real estate in India. Incorporate latest Budget tax rates.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Capital Gains Tax Calculator",
+      "description": "Calculate short-term and long-term capital gains tax on stocks, mutual funds, and real estate in India. Incorporate latest Budget tax rates.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Capital Gains Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -250,17 +310,17 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label for="buyPrice" class="text-sm font-medium text-slate-600">Purchase Price (₹)</label>
-                            <input type="number" inputmode="numeric" id="buyPrice" value="500000" step="1000" class="w-32 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="buyPrice" value="500000" step="any" class="w-32 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
-                        <input type="range" id="buyRange" aria-label="Purchase Price Slider" min="1000" max="10000000" step="5000" value="500000" class="w-full">
+                        <input type="range" id="buyRange" aria-label="Purchase Price Slider" min="0" max="10000000" step="50000" value="500000" class="w-full">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label for="sellPrice" class="text-sm font-medium text-slate-600">Sale Price (₹)</label>
-                            <input type="number" inputmode="numeric" id="sellPrice" value="850000" step="1000" class="w-32 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="sellPrice" value="850000" step="any" class="w-32 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
-                        <input type="range" id="sellRange" aria-label="Sale Price Slider" min="1000" max="20000000" step="5000" value="850000" class="w-full">
+                        <input type="range" id="sellRange" aria-label="Sale Price Slider" min="0" max="20000000" step="50000" value="850000" class="w-full">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
@@ -277,7 +337,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label for="chargesInput" class="text-sm font-medium text-slate-600">Brokerage / Charges (₹)</label>
-                            <input type="number" inputmode="numeric" id="chargesInput" value="0" step="100" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="chargesInput" value="0" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400">Total commissions, STT and turnover charges.</p>
                     </div>
@@ -591,7 +651,7 @@
             const sellVal = parseFloat(elements.sellPrice.value) || 0;
             const charges = parseFloat(elements.charges.value) || 0;
             const useIndexation = elements.indexationToggle.checked;
-            const slabRate = parseFloat(elements.slabRate.value) || 30;
+            const _sr = parseFloat(elements.slabRate.value); const slabRate = isNaN(_sr) ? 30 : _sr;
 
             const bDate = new Date(elements.buyDate.value);
             const sDate = new Date(elements.sellDate.value);

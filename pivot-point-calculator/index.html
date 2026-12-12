@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/pivot-point-calculator/#webpage",
+      "url": "https://arthcalculator.in/pivot-point-calculator/",
+      "name": "Pivot Point Calculator: Standard, Fibonacci & Camarilla",
+      "description": "Calculate intraday support and resistance levels using Standard, Fibonacci, Camarilla, Woodie, and Classic pivot point formulas.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Stock Pivot Point Calculator",
+      "description": "Calculate intraday support and resistance levels using Standard, Fibonacci, Camarilla, Woodie, and Classic pivot point formulas.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Stock Pivot Point Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -249,22 +309,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Previous High (₹)</label>
-                        <input type="number" inputmode="numeric" id="prevHigh" placeholder="24250" value="24250" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="prevHigh" placeholder="24250" value="24250" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Previous Low (₹)</label>
-                        <input type="number" inputmode="numeric" id="prevLow" placeholder="23950" value="23950" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="prevLow" placeholder="23950" value="23950" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Previous Close (₹)</label>
-                        <input type="number" inputmode="numeric" id="prevClose" placeholder="24100" value="24100" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="prevClose" placeholder="24100" value="24100" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <!-- Optional Today's Open for Woodie -->
                 <div id="woodieOpenGroup" class="hidden mb-6">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Today's Open Price (₹) [For Woodie Formula]</label>
-                    <input type="number" inputmode="decimal" id="todayOpen" placeholder="24120" value="24120" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="todayOpen" placeholder="24120" value="24120" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm" step="any">
                 </div>
 
                 <div class="flex gap-3">

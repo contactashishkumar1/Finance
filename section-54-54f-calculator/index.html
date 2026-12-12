@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/section-54-54f-calculator/#webpage",
+      "url": "https://arthcalculator.in/section-54-54f-calculator/",
+      "name": "Section 54 & 54F Calculator: Real Estate LTCG Tax",
+      "description": "Calculate capital gains tax exemptions under Section 54 and Section 54F when selling property or assets and reinvesting in a residential home.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Section 54 & 54F Tax Exemption Calculator",
+      "description": "Calculate capital gains tax exemptions under Section 54 and Section 54F when selling property or assets and reinvesting in a residential home.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Section 54 & 54F Tax Exemption Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -234,7 +294,7 @@
                         <label class="font-semibold text-slate-700">Total Net Sale Price</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="salePriceInput" value="15000000" min="1000000" step="1000000" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                            <input type="number" inputmode="decimal" id="salePriceInput" value="15000000" min="1000000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
                     <input type="range" id="salePriceRange" min="1000000" max="200000000" step="1000000" value="15000000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
@@ -246,7 +306,7 @@
                         <label class="font-semibold text-slate-700">Long Term Capital Gain (LTCG)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="ltcgInput" value="8000000" min="500000" step="500000" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                            <input type="number" inputmode="decimal" id="ltcgInput" value="8000000" min="500000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
                     <input type="range" id="ltcgRange" min="500000" max="100000000" step="500000" value="8000000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
@@ -258,7 +318,7 @@
                         <label class="font-semibold text-slate-700">Amount Reinvested in New House / CGAS</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="reinvestInput" value="12000000" min="0" step="500000" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                            <input type="number" inputmode="decimal" id="reinvestInput" value="12000000" min="0" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
                     <input type="range" id="reinvestRange" min="0" max="200000000" step="500000" value="12000000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
@@ -514,15 +574,10 @@
 
         function calculateSec54() {
             const sec = elements.sectionSelect.value;
-            const salePrice = parseFloat(elements.salePriceInput.value) || 0;
-            let ltcg = parseFloat(elements.ltcgInput.value) || 0;
-            const reinvest = parseFloat(elements.reinvestInput.value) || 0;
-
-            if (ltcg > salePrice) {
-                ltcg = salePrice;
-                elements.ltcgInput.value = ltcg;
-                elements.ltcgRange.value = ltcg;
-            }
+            const salePrice = Math.max(0, parseFloat(elements.salePriceInput.value) || 0);
+            const rawLtcg = Math.max(0, parseFloat(elements.ltcgInput.value) || 0);
+            let ltcg = salePrice > 0 ? Math.min(rawLtcg, salePrice) : rawLtcg;
+            const reinvest = Math.max(0, parseFloat(elements.reinvestInput.value) || 0);
 
             const capLimit = 100000000; // ₹10 Crores cap (Finance Act 2026/2026)
             let exemptAmount = 0;

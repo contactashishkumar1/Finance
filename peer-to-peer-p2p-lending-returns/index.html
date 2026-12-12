@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/peer-to-peer-p2p-lending-returns/#webpage",
+      "url": "https://arthcalculator.in/peer-to-peer-p2p-lending-returns/",
+      "name": "P2P Lending Return Calculator: Post-Tax Net Yield",
+      "description": "Calculate net returns on P2P lending investments (Faircent, Lendbox, 12% Club). Factor in borrower default rates, platform fees, and income tax.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the P2P Lending Net Return Calculator",
+      "description": "Calculate net returns on P2P lending investments (Faircent, Lendbox, 12% Club). Factor in borrower default rates, platform fees, and income tax.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the P2P Lending Net Return Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -221,17 +281,17 @@
 
                 <div>
                     <label class="font-semibold text-slate-700 text-xs block mb-1">Total P2P Portfolio Amount (₹)</label>
-                    <input type="number" inputmode="numeric" id="portfolioInput" value="500000" min="25000" step="25000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                    <input type="number" inputmode="decimal" id="portfolioInput" value="500000" min="25000" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Stated Gross Interest Rate (% p.a.)</label>
-                        <input type="number" inputmode="decimal" id="grossRateInput" value="12.0" step="0.5" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="grossRateInput" value="12.0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Expected NPA Default Loss (%)</label>
-                        <input type="number" inputmode="decimal" id="npaRateInput" value="1.5" min="0" max="10" step="0.25" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="npaRateInput" value="1.5" min="0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 

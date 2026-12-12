@@ -168,6 +168,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/sip-cost-of-delay/#webpage",
+      "url": "https://arthcalculator.in/sip-cost-of-delay/",
+      "name": "SIP Cost of Delay Calculator: Wealth Loss of Delaying SIP",
+      "description": "Calculate the financial cost of delaying your mutual fund SIP by 1 to 5 years. Understand the massive compounding loss on final maturity corpus.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the SIP Cost of Delay Calculator",
+      "description": "Calculate the financial cost of delaying your mutual fund SIP by 1 to 5 years. Understand the massive compounding loss on final maturity corpus.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the SIP Cost of Delay Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -239,7 +299,7 @@
                             <label class="font-semibold text-slate-700">Monthly SIP Amount</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                                <input type="number" inputmode="numeric" id="sipInput" value="10000" min="500" step="500" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                                <input type="number" inputmode="decimal" id="sipInput" value="10000" min="500" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                             </div>
                         </div>
                         <input type="range" id="sipRange" min="500" max="100000" step="500" value="10000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
@@ -250,7 +310,7 @@
                         <div class="flex justify-between mb-2">
                             <label class="font-bold text-rose-800">I will delay starting by...</label>
                             <div class="relative">
-                                <input type="number" inputmode="numeric" id="delayInput" value="3" min="1" max="15" step="1" class="w-24 text-right bg-white border border-rose-300 text-rose-900 text-sm rounded-lg focus:ring-rose-500 focus:border-rose-500 block p-2 pr-8 font-bold">
+                                <input type="number" inputmode="numeric" id="delayInput" value="3" min="1" step="1" class="w-24 text-right bg-white border border-rose-300 text-rose-900 text-sm rounded-lg focus:ring-rose-500 focus:border-rose-500 block p-2 pr-8 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-rose-500 font-medium text-xs">Yrs</span>
                             </div>
                         </div>
@@ -264,7 +324,7 @@
                                 <label class="text-sm font-semibold text-slate-700">Total Goal Time</label>
                             </div>
                             <div class="relative">
-                                <input type="number" inputmode="numeric" id="yearsInput" value="20" min="5" max="40" step="1" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
+                                <input type="number" inputmode="numeric" id="yearsInput" value="20" min="5" step="1" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
                             </div>
                             <p class="text-[10px] text-slate-500 mt-1">E.g. "I want money in 20 yrs"</p>
@@ -276,7 +336,7 @@
                                 <label class="text-sm font-semibold text-slate-700">Expected Return</label>
                             </div>
                             <div class="relative">
-                                <input type="number" inputmode="decimal" id="rateInput" value="12" min="5" max="20" step="0.5" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
+                                <input type="number" inputmode="decimal" id="rateInput" value="12" min="5" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">%</span>
                             </div>
                             <p class="text-[10px] text-slate-500 mt-1">12% is standard for Equity</p>
@@ -554,16 +614,18 @@
 
         // FV of SIP formula: P * (((1 + r)^n - 1) / r) * (1 + r)
         function calculateSipFv(P, r_annual, years) {
-            if (years <= 0) return 0;
+            if (years <= 0 || P <= 0) return 0;
             const r_monthly = r_annual / 12 / 100;
             const n_months = years * 12;
+            if (r_monthly <= 0) return P * n_months;
             return P * (((Math.pow(1 + r_monthly, n_months) - 1) / r_monthly) * (1 + r_monthly));
         }
         
         function calculateRequiredSip(FV, r_annual, years) {
-            if (years <= 0) return 0;
+            if (years <= 0 || FV <= 0) return 0;
             const r_monthly = r_annual / 12 / 100;
             const n_months = years * 12;
+            if (r_monthly <= 0) return FV / n_months;
             // Solve for P
             return FV / (((Math.pow(1 + r_monthly, n_months) - 1) / r_monthly) * (1 + r_monthly));
         }
@@ -574,15 +636,18 @@
             let totalYears = parseInt(elements.yearsInput.value) || 0;
             let rate = parseFloat(elements.rateInput.value) || 0;
 
-            if (delay >= totalYears) {
+            if (totalYears <= 0) {
                 elements.timeError.style.display = "block";
-                delay = totalYears - 1; // Cap it
+                delay = 0;
+            } else if (delay >= totalYears) {
+                elements.timeError.style.display = "block";
+                delay = Math.max(0, totalYears - 1); // Cap it
             } else {
                 elements.timeError.style.display = "none";
             }
 
             const startNowFV = calculateSipFv(sip, rate, totalYears);
-            const remainingYears = totalYears - delay;
+            const remainingYears = Math.max(0, totalYears - delay);
             const startLaterFV = calculateSipFv(sip, rate, remainingYears);
             
             const costOfDelay = startNowFV - startLaterFV;
@@ -600,7 +665,7 @@
             elements.remainingYears.textContent = remainingYears;
             elements.newSipVal.textContent = formatIndian(requiredNewSip) + "/mo";
             
-            const mult = (requiredNewSip / sip).toFixed(1);
+            const mult = sip > 0 ? (requiredNewSip / sip).toFixed(1) : "0.0";
             elements.sipIncreaseMultiplier.textContent = mult + "x";
         }
 

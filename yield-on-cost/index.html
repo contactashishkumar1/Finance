@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/yield-on-cost/#webpage",
+      "url": "https://arthcalculator.in/yield-on-cost/",
+      "name": "Yield on Cost Calculator: True Dividend Return",
+      "description": "Calculate your true Yield on Cost (YOC) for dividend stocks. Discover your actual dividend return based on your original purchase price.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Dividend Yield on Cost Calculator",
+      "description": "Calculate your true Yield on Cost (YOC) for dividend stocks. Discover your actual dividend return based on your original purchase price.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Dividend Yield on Cost Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -226,7 +286,7 @@
                         <label class="font-semibold text-slate-700 block mb-2">Original Purchase Price (Per Share)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="buyPrice" value="150" min="1" step="1" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
+                            <input type="number" inputmode="decimal" id="buyPrice" value="150" min="1" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
                         </div>
                         <p class="text-xs text-slate-500 mt-2">The average price you bought the stock at.</p>
                     </div>
@@ -235,7 +295,7 @@
                         <label class="font-semibold text-slate-700 block mb-2">Current Market Price (Per Share)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="currentPrice" value="450" min="1" step="1" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
+                            <input type="number" inputmode="decimal" id="currentPrice" value="450" min="1" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
                         </div>
                         <p class="text-xs text-slate-500 mt-2">What the stock is trading for today.</p>
                     </div>
@@ -244,7 +304,7 @@
                         <label class="font-bold text-blue-800 block mb-2">Current Annual Dividend (Per Share)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-blue-600 font-medium">₹</span>
-                            <input type="number" inputmode="decimal" id="dividend" value="15" min="0" step="0.1" class="w-full text-right bg-white border border-blue-300 text-blue-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
+                            <input type="number" inputmode="decimal" id="dividend" value="15" min="0" step="any" class="w-full text-right bg-white border border-blue-300 text-blue-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
                         </div>
                         <p class="text-xs text-blue-700 mt-2">Total dividend declared in the last 12 months.</p>
                     </div>

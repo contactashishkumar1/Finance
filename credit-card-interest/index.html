@@ -182,6 +182,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/credit-card-interest/#webpage",
+      "url": "https://arthcalculator.in/credit-card-interest/",
+      "name": "Credit Card Interest Calculator India – Unpaid Balance Fees",
+      "description": "Calculate monthly interest charges, GST, and late fees on unpaid credit card balances in India. See true cost of minimum due payments.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Credit Card Interest Calculator",
+      "description": "Calculate monthly interest charges, GST, and late fees on unpaid credit card balances in India. See true cost of minimum due payments.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Credit Card Interest Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -230,7 +290,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-sm font-medium text-slate-600">Statement Balance (₹)</label>
-                            <input type="number" inputmode="numeric" id="balanceInput" value="50000" step="1000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="balanceInput" value="50000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">The total unpaid amount from your credit card bill.</p>
                         <input type="range" id="balanceRange" min="1000" max="1000000" step="1000" value="50000" class="w-full">
@@ -239,7 +299,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-1 text-pretty">
                             <label class="text-sm font-medium text-slate-600">Interest Rate (APR % p.a)</label>
-                            <input type="number" inputmode="decimal" id="rateInput" value="36" step="0.5" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="rateInput" value="36" step="any" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">Yearly interest charged by your bank (Typical: 36% to 42%).</p>
                         <input type="range" id="rateRange" min="12" max="48" step="0.5" value="36" class="w-full">
@@ -248,7 +308,7 @@
                     <div class="mb-8 text-pretty">
                         <div class="flex justify-between items-center mb-1">
                             <label class="text-sm font-medium text-slate-600 text-pretty">Minimum Due (%)</label>
-                            <input type="number" inputmode="decimal" id="minPercInput" value="5" step="0.5" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="minPercInput" value="5" step="any" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">Smallest % required to pay to avoid late fees (Standard: 5%).</p>
                         <input type="range" id="minPercRange" min="2" max="15" step="0.5" value="5" class="w-full">
@@ -257,7 +317,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-1 text-pretty">
                             <label class="text-sm font-medium text-slate-600">Fixed Monthly Payment (₹)</label>
-                            <input type="number" inputmode="numeric" id="monthlyInput" value="2500" step="100" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="monthlyInput" value="2500" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">The amount you plan to pay every month to clear this debt.</p>
                         <input type="range" id="monthlyRange" min="1000" max="100000" step="500" value="2500" class="w-full">

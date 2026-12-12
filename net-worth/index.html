@@ -179,6 +179,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/net-worth/#webpage",
+      "url": "https://arthcalculator.in/net-worth/",
+      "name": "Net Worth Calculator – Assets vs Liabilities Tracker",
+      "description": "Track your assets and liabilities to calculate total net worth. Measure financial health and plan long-term debt reduction strategies easily.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Net Worth Calculator",
+      "description": "Track your assets and liabilities to calculate total net worth. Measure financial health and plan long-term debt reduction strategies easily.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Net Worth Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -229,35 +289,35 @@
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Cash & Bank Balance (₹)</label>
-                                <input type="number" inputmode="numeric" id="cashInput" value="500000" step="10000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="cashInput" value="500000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="cashRange" min="0" max="5000000" step="10000" value="500000" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3 text-pretty">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Investments (Stocks, MF, PPF) (₹)</label>
-                                <input type="number" inputmode="numeric" id="investInput" value="1000000" step="50000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="investInput" value="1000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="investRange" min="0" max="50000000" step="50000" value="1000000" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3 text-pretty">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Real Estate Value (₹)</label>
-                                <input type="number" inputmode="numeric" id="estateInput" value="5000000" step="100000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="estateInput" value="5000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="estateRange" min="0" max="100000000" step="100000" value="5000000" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Vehicle Value (Current) (₹)</label>
-                                <input type="number" inputmode="numeric" id="vehicleInput" value="800000" step="25000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="vehicleInput" value="800000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="vehicleRange" min="0" max="10000000" step="25000" value="800000" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Other Assets (Gold, etc.) (₹)</label>
-                                <input type="number" inputmode="numeric" id="otherAssetInput" value="200000" step="10000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="otherAssetInput" value="200000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="otherAssetRange" min="0" max="10000000" step="10000" value="200000" class="w-full">
                         </div>
@@ -275,28 +335,28 @@
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Home Loan Balance (₹)</label>
-                                <input type="number" inputmode="numeric" id="homeLoanInput" value="3000000" step="50000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="homeLoanInput" value="3000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="homeLoanRange" min="0" max="80000000" step="100000" value="3000000" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Car Loan Balance (₹)</label>
-                                <input type="number" inputmode="numeric" id="carLoanInput" value="0" step="10000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="carLoanInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="carLoanRange" min="0" max="5000000" step="10000" value="0" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Credit Card Debt (₹)</label>
-                                <input type="number" inputmode="numeric" id="cardDebtInput" value="0" step="5000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="cardDebtInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="cardDebtRange" min="0" max="1000000" step="5000" value="0" class="w-full">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3 text-pretty">
                                 <label class="text-xs font-medium text-slate-600 uppercase tracking-tighter">Other Loans (Personal/Education) (₹)</label>
-                                <input type="number" inputmode="numeric" id="otherLoanInput" value="0" step="10000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="decimal" id="otherLoanInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all">
                             </div>
                             <input type="range" id="otherLoanRange" min="0" max="10000000" step="10000" value="0" class="w-full">
                         </div>

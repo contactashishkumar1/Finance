@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/freelance-rate-calculator/#webpage",
+      "url": "https://arthcalculator.in/freelance-rate-calculator/",
+      "name": "Freelance Rate Calculator: Hourly & Project Pricing",
+      "description": "Calculate your minimum hourly and project rate as a freelancer. Factor in business expenses, unbilled hours, taxes, and desired take-home salary.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Freelance Rate & Project Quote Calculator",
+      "description": "Calculate your minimum hourly and project rate as a freelancer. Factor in business expenses, unbilled hours, taxes, and desired take-home salary.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Freelance Rate & Project Quote Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -222,11 +282,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Annual Take-Home Income (₹)</label>
-                        <input type="number" inputmode="numeric" id="targetIncome" placeholder="1200000" value="1200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="targetIncome" placeholder="1200000" value="1200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Annual Business Expenses (₹)</label>
-                        <input type="number" inputmode="numeric" id="annualOverheads" placeholder="150000" value="150000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="annualOverheads" placeholder="150000" value="150000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Laptop, software, co-working, health insurance</p>
                     </div>
                 </div>
@@ -235,11 +295,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Weekly Working Hours Target</label>
-                        <input type="number" inputmode="numeric" id="weeklyHours" placeholder="40" value="40" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="weeklyHours" placeholder="40" value="40" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Billable Time % (Client Work)</label>
-                        <input type="number" inputmode="decimal" id="billablePct" placeholder="60" value="60" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="billablePct" placeholder="60" value="60" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Rest 40% is proposals, admin & breaks</p>
                     </div>
                 </div>
@@ -248,11 +308,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Vacation / Sick Weeks per Year</label>
-                        <input type="number" inputmode="numeric" id="vacationWeeks" placeholder="4" value="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="vacationWeeks" placeholder="4" value="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Estimated Tax Provision (% of Net)</label>
-                        <input type="number" inputmode="decimal" id="taxPct" placeholder="10" value="10" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="taxPct" placeholder="10" value="10" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Under Sec 44ADA presumptive tax</p>
                     </div>
                 </div>
@@ -477,8 +537,8 @@
             const overheads = parseFloat(overheadsInput.value) || 0;
             const weeklyHours = parseFloat(hoursInput.value) || 40;
             const billablePct = (parseFloat(billablePctInput.value) || 60) / 100;
-            const vacationWeeks = parseInt(vacationInput.value) || 4;
-            const taxPct = (parseFloat(taxPctInput.value) || 10) / 100;
+            const _vw = parseInt(vacationInput.value); const vacationWeeks = isNaN(_vw) ? 4 : Math.max(0, Math.min(51, _vw));
+            const _tp = parseFloat(taxPctInput.value); const taxPct = (isNaN(_tp) ? 10 : _tp) / 100;
 
             const workWeeks = Math.max(1, 52 - vacationWeeks);
             const totalWorkHours = workWeeks * weeklyHours;

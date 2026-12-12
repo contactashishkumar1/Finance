@@ -168,6 +168,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/remote-vs-office-calculator/#webpage",
+      "url": "https://arthcalculator.in/remote-vs-office-calculator/",
+      "name": "Remote vs Office Work Savings Calculator: WFH ROI Calculator",
+      "description": "Compare the total cost of working from an office vs. remote work in India (2026). Calculate commute costs, food expenses, and hidden time taxes instantly.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Remote vs. Office Work Savings Calculator",
+      "description": "Compare the total cost of working from an office vs. remote work in India (2026). Calculate commute costs, food expenses, and hidden time taxes instantly.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Remote vs. Office Work Savings Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -216,7 +276,7 @@
 
                     <div class="mb-8">
                         <label class="text-sm font-medium text-slate-600 block mb-2">Monthly In-Hand Salary (₹)</label>
-                        <input type="number" inputmode="numeric" id="salaryInput" value="150000" min="0" step="5000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold text-blue-600 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <input type="number" inputmode="decimal" id="salaryInput" value="150000" min="0" step="any" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold text-blue-600 focus:ring-2 focus:ring-blue-500 outline-none">
                         <p class="text-[10px] text-slate-400 mt-2 italic">Used to calculate the value of your commute time.</p>
                     </div>
 
@@ -224,7 +284,7 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Round Trip Distance (km)</label>
-                                <input type="number" inputmode="numeric" id="commuteDist" value="30" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="commuteDist" value="30" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Transport Mode</label>
@@ -240,17 +300,17 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Parking & Tolls (Mo ₹)</label>
-                                <input type="number" inputmode="numeric" id="parkingTolls" value="2500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="parkingTolls" value="2500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Daily Food/Coffee (₹)</label>
-                                <input type="number" inputmode="numeric" id="dailyFood" value="300" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="dailyFood" value="300" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
 
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Annual Wardrobe & Laundry (₹)</label>
-                            <input type="number" inputmode="numeric" id="annualWardrobe" value="25000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <input type="number" inputmode="decimal" id="annualWardrobe" value="25000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         </div>
                     </div>
 
@@ -263,16 +323,16 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Extra Electricity/AC (Mo ₹)</label>
-                                <input type="number" inputmode="numeric" id="remoteElec" value="1500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="remoteElec" value="1500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Internet Upgrade (Mo ₹)</label>
-                                <input type="number" inputmode="numeric" id="remoteInternet" value="500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="remoteInternet" value="500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Home Office Setup (One-time ₹)</label>
-                            <input type="number" inputmode="numeric" id="officeSetup" value="12000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <input type="number" inputmode="decimal" id="officeSetup" value="12000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             <p class="text-[9px] text-slate-400 mt-1 italic">Amortized over 12 months for calculation.</p>
                         </div>
                     </div>

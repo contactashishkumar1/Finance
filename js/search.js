@@ -29,9 +29,9 @@
     {
         "name": "Advanced Home Affordability Calculator",
         "url": "/home-affordability/",
-        "icon": "\ud83c\udfdb\ufe0f",
-        "category": "Govt Schemes",
-        "keys": "home affordability advanced home affordability calculator govt schemes govtschemes formula finance calculator post office govt scheme small savings tax free interest fixed deposit recurring sukanya samriddhi ssy girl child scheme"
+        "icon": "\ud83c\udfe0",
+        "category": "Loans",
+        "keys": "home affordability advanced home affordability calculator loans formula finance calculator home loan emi down payment eligibility"
     },
     {
         "name": "Agriculture Income Tax Calculator",
@@ -260,9 +260,9 @@
     {
         "name": "Corporate FD vs Bank FD Calculator",
         "url": "/corporate-fd-vs-bank-fd-calculator/",
-        "icon": "\ud83c\udfdb\ufe0f",
-        "category": "Govt Schemes",
-        "keys": "corporate fd vs bank fd calculator corporate fd vs bank fd calculator govt schemes govtschemes formula finance calculator post office govt scheme small savings tax free interest fixed deposit recurring sukanya samriddhi ssy girl child scheme"
+        "icon": "\ud83c\udfe6",
+        "category": "Personal",
+        "keys": "corporate fd vs bank fd calculator fixed deposit personal finance calculator bank fd interest post tax"
     },
     {
         "name": "Cost of Debt Calculator",
@@ -288,16 +288,16 @@
     {
         "name": "Credit Card Balance Transfer Calculator",
         "url": "/credit-card-balance-transfer-calculator/",
-        "icon": "\ud83c\udfdb\ufe0f",
-        "category": "Govt Schemes",
-        "keys": "credit card balance transfer calculator credit card balance transfer calculator govt schemes govtschemes formula finance calculator post office govt scheme small savings tax free interest fixed deposit recurring sukanya samriddhi ssy girl child scheme"
+        "icon": "\ud83d\udcb3",
+        "category": "Loans",
+        "keys": "credit card balance transfer calculator loans debt formula finance calculator emi interest apr"
     },
     {
         "name": "Credit Card Interest Calculator",
         "url": "/credit-card-interest/",
-        "icon": "\ud83c\udfdb\ufe0f",
-        "category": "Govt Schemes",
-        "keys": "credit card interest credit card interest calculator govt schemes govtschemes formula finance calculator post office govt scheme small savings tax free interest fixed deposit recurring sukanya samriddhi ssy girl child scheme"
+        "icon": "\ud83d\udcb3",
+        "category": "Loans",
+        "keys": "credit card interest calculator loans debt formula finance calculator apr minimum due"
     },
     {
         "name": "Credit Card Minimum Due Calculator",
@@ -2213,9 +2213,9 @@
     {
         "name": "Savings Bank Interest Calculator",
         "url": "/savings-bank-interest/",
-        "icon": "\ud83c\udfdb\ufe0f",
-        "category": "Govt Schemes",
-        "keys": "savings bank interest savings bank interest calculator govt schemes govtschemes formula finance calculator"
+        "icon": "\ud83c\udfe6",
+        "category": "Personal",
+        "keys": "savings bank interest calculator personal finance calculator bank interest 80tta"
     },
     {
         "name": "Savings Goal Calculator",
@@ -2710,9 +2710,9 @@
     {
         "name": "Treasury Bills (T-Bill) Yield Calculator",
         "url": "/tbill-yield-calculator/",
-        "icon": "\ud83c\udfdb\ufe0f",
-        "category": "Govt Schemes",
-        "keys": "tbill yield calculator treasury bills (t-bill) yield calculator govt schemes govtschemes formula finance calculator"
+        "icon": "\ud83d\udcc8",
+        "category": "Mutual Funds",
+        "keys": "tbill yield calculator treasury bills t-bill yield calculator mutual funds debt fixed income finance calculator"
     },
     {
         "name": "Treynor Ratio Calculator",

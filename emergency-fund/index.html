@@ -100,6 +100,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/emergency-fund/#webpage",
+      "url": "https://arthcalculator.in/emergency-fund/",
+      "name": "Emergency Fund Calculator India: Safety Net Reserve Plan",
+      "description": "Calculate your ideal emergency fund safety buffer based on monthly household expenses and job security in India. Protect your family savings.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Emergency Fund Planner",
+      "description": "Calculate your ideal emergency fund safety buffer based on monthly household expenses and job security in India. Protect your family savings.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Emergency Fund Planner input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -150,7 +210,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Monthly Expenses (₹)</label>
-                            <input type="number" inputmode="decimal" id="expenseInput" value="50000" step="5000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="expenseInput" value="50000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="expenseRange" min="5000" max="500000" step="5000" value="50000" class="w-full">
                     </div>
@@ -187,7 +247,7 @@
                     <div class="mb-6 text-pretty">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Existing Savings (₹)</label>
-                            <input type="number" inputmode="numeric" id="savingsInput" value="100000" step="10000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="savingsInput" value="100000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="savingsRange" min="0" max="5000000" step="10000" value="100000" class="w-full">
                     </div>
@@ -596,7 +656,10 @@
             setupSync(elements.expInp, elements.expRng);
             setupSync(elements.depInp, elements.depRng);
             setupSync(elements.savInp, elements.savRng);
-            elements.stability.addEventListener('change', calculate);
+            elements.stability.addEventListener('change', () => {
+                const map = { 'v-stable': 3, 'stable': 6, 'moderate': 9, 'uncertain': 12 };
+                setMonths(map[elements.stability.value] || 6);
+            });
             calculate();
         });
 

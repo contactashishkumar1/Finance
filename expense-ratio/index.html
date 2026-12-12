@@ -174,6 +174,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/expense-ratio/#webpage",
+      "url": "https://arthcalculator.in/expense-ratio/",
+      "name": "Expense Ratio Calculator – Direct vs Regular Plan Impact",
+      "description": "Calculate how mutual fund expense ratios reduce long-term returns. Compare Direct vs Regular plans and see wealth lost to management fees.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Expense Ratio Calculator",
+      "description": "Calculate how mutual fund expense ratios reduce long-term returns. Compare Direct vs Regular plans and see wealth lost to management fees.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Expense Ratio Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -229,7 +289,7 @@
                     <div class="mb-8 text-pretty">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600 text-pretty">Initial Investment (<a href="/lumpsum/" class="underline font-bold">Lumpsum</a> ₹)</label>
-                            <input type="number" inputmode="numeric" id="principalInput" value="100000" step="10000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="principalInput" value="100000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="principalRange" min="0" max="10000000" step="10000" value="100000" class="w-full">
                     </div>
@@ -237,7 +297,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
                             <label class="text-sm font-medium text-slate-600 text-pretty">Monthly <a href="/sip/" class="underline font-bold">SIP</a> (Optional ₹)</label>
-                            <input type="number" inputmode="numeric" id="sipInput" value="10000" step="500" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="sipInput" value="10000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="sipRange" min="0" max="500000" step="500" value="10000" class="w-full">
                     </div>
@@ -245,7 +305,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Expected Annual Return (%)</label>
-                            <input type="number" inputmode="decimal" id="rateInput" value="12" step="0.1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="1" max="30" step="0.1" value="12" class="w-full">
                     </div>
@@ -253,7 +313,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600 text-pretty">Expense Ratio (%)</label>
-                            <input type="number" inputmode="decimal" id="expenseInput" value="1" step="0.01" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="expenseInput" value="1" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="expenseRange" min="0.01" max="5" step="0.01" value="1" class="w-full">
                         <p class="text-[10px] text-slate-400 mt-2 italic text-pretty text-pretty">Standard: 0.1% to 2.5% for Indian Mutual Funds.</p>

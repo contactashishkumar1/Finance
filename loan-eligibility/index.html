@@ -184,6 +184,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/loan-eligibility/#webpage",
+      "url": "https://arthcalculator.in/loan-eligibility/",
+      "name": "Loan Eligibility Calculator India – Max Home Loan by Salary",
+      "description": "Calculate your maximum home loan and personal loan eligibility based on monthly net salary, FOIR ratio, and existing EMI obligations in India.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Loan Eligibility Calculator",
+      "description": "Calculate your maximum home loan and personal loan eligibility based on monthly net salary, FOIR ratio, and existing EMI obligations in India.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Loan Eligibility Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -241,7 +301,7 @@
                         <div class="flex justify-between items-center mb-3">
                             <!-- Label ID for dynamic text switching -->
                             <label id="incomeLabelText" class="text-sm font-medium text-slate-600">Net Monthly Salary (₹)</label>
-                            <input type="number" inputmode="numeric" id="salaryInput" value="75000" step="1000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="salaryInput" value="75000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="salaryRange" min="10000" max="1000000" step="1000" value="75000" class="w-full">
                     </div>
@@ -249,7 +309,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Existing EMIs (₹)</label>
-                            <input type="number" inputmode="numeric" id="existingInput" value="0" step="1000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="existingInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="existingRange" min="0" max="200000" step="1000" value="0" class="w-full">
                     </div>
@@ -257,7 +317,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
-                            <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="0.1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="5" max="20" step="0.1" value="8.5" class="w-full">
                     </div>
@@ -504,10 +564,22 @@
             const r = annualRate / 12 / 100;
             const n = years * 12;
 
-            const emiFactor = (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-            const maxLoan = availableNewEmi / emiFactor;
+            if (n <= 0) {
+                elements.eligibleAmountDisp.textContent = "₹0";
+                elements.maxEmiDisp.textContent = formatInr(availableNewEmi);
+                elements.totalInterestDisp.textContent = "₹0";
+                elements.investedLabel.textContent = "Principal: ₹0";
+                elements.returnsLabel.textContent = "Interest: ₹0";
+                elements.investedBar.style.width = "0%";
+                elements.returnsBar.style.width = "0%";
+                return;
+            }
+
+            const maxLoan = r <= 0
+                ? availableNewEmi * n
+                : availableNewEmi / ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
             const totalRepayment = availableNewEmi * n;
-            const totalInterest = totalRepayment - maxLoan;
+            const totalInterest = Math.max(0, totalRepayment - maxLoan);
 
             elements.eligibleAmountDisp.textContent = formatInr(maxLoan);
             elements.maxEmiDisp.textContent = formatInr(availableNewEmi);

@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/credit-card-balance-transfer-calculator/#webpage",
+      "url": "https://arthcalculator.in/credit-card-balance-transfer-calculator/",
+      "name": "Credit Card Balance Transfer Calculator 2026",
+      "description": "Calculate net interest savings when transferring high-APR credit card balances (36%-42%) to a low-interest balance transfer credit card.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Credit Card Balance Transfer Calculator",
+      "description": "Calculate net interest savings when transferring high-APR credit card balances (36%-42%) to a low-interest balance transfer credit card.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Credit Card Balance Transfer Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -221,18 +281,18 @@
                 <!-- Balance to Transfer -->
                 <div class="mb-5">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Credit Card Balance to Transfer (₹)</label>
-                    <input type="number" inputmode="numeric" id="transferBalance" placeholder="200000" value="200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="transferBalance" placeholder="200000" value="200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                 </div>
 
                 <!-- Current Card APR & Promo Card APR -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Current Card APR (% p.a.)</label>
-                        <input type="number" inputmode="numeric" id="currentApr" placeholder="42" value="42" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="currentApr" placeholder="42" value="42" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">New Card Promo APR (% p.a.)</label>
-                        <input type="number" inputmode="numeric" id="newApr" placeholder="0" value="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="newApr" placeholder="0" value="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -244,7 +304,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">One-Time Transfer Fee (%)</label>
-                        <input type="number" inputmode="decimal" id="transferFeePct" placeholder="2" value="2" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="transferFeePct" placeholder="2" value="2" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Usually 1% to 3% + GST</p>
                     </div>
                 </div>
@@ -466,7 +526,7 @@
             const cRate = (parseFloat(currAprInput.value) || 42) / 100 / 12;
             const nRate = (parseFloat(newAprInput.value) || 0) / 100 / 12;
             const months = parseInt(monthsInput.value) || 12;
-            const feePct = parseFloat(feePctInput.value) || 2;
+            const _fp = parseFloat(feePctInput.value); const feePct = isNaN(_fp) ? 2 : _fp;
 
             // Fee calculation (with 18% GST)
             const feeRaw = P * (feePct / 100);

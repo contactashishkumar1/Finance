@@ -171,6 +171,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/enterprise-value/#webpage",
+      "url": "https://arthcalculator.in/enterprise-value/",
+      "name": "Enterprise Value Calculator: EV, Debt & Market Cap Tool",
+      "description": "Calculate Enterprise Value (EV) to assess true business takeover valuation. Factor in market cap, total debt, cash reserves, and minority stakes.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Enterprise Value Calculator",
+      "description": "Calculate Enterprise Value (EV) to assess true business takeover valuation. Factor in market cap, total debt, cash reserves, and minority stakes.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Enterprise Value Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -234,15 +294,15 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Market Capitalization (₹)</label>
-                            <input type="number" inputmode="numeric" id="mcapInput" value="50000000" min="0" step="100000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="mcapInput" value="50000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
-                        <input type="range" id="mcapRange" min="100000" max="1000000000" step="1000000" value="50000000" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="mcapRange" min="0" max="1000000000" step="5000000" value="50000000" class="w-full py-2 cursor-pointer">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
                             <label class="text-sm font-medium text-slate-600">Total Debt (₹)</label>
-                            <input type="number" inputmode="numeric" id="debtInput" value="10000000" min="0" step="50000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="debtInput" value="10000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="debtRange" min="0" max="500000000" step="500000" value="10000000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -250,7 +310,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
                             <label class="text-sm font-medium text-slate-600">Cash & Equivalents (₹)</label>
-                            <input type="number" inputmode="numeric" id="cashInput" value="5000000" min="0" step="50000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="cashInput" value="5000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="cashRange" min="0" max="200000000" step="500000" value="5000000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -258,11 +318,11 @@
                     <div class="mb-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100 space-y-4">
                         <div class="flex justify-between items-center text-pretty">
                             <label class="text-xs font-bold text-blue-600 uppercase">Minority Interest (₹)</label>
-                            <input type="number" inputmode="numeric" id="minorityInput" value="0" step="10000" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
+                            <input type="number" inputmode="decimal" id="minorityInput" value="0" step="any" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
                         </div>
                         <div class="flex justify-between items-center border-t border-blue-100 pt-3 text-pretty">
                             <label class="text-xs font-bold text-blue-600 uppercase">Preferred Shares (₹)</label>
-                            <input type="number" inputmode="numeric" id="preferredInput" value="0" step="10000" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
+                            <input type="number" inputmode="decimal" id="preferredInput" value="0" step="any" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
                         </div>
                     </div>
 

@@ -12,7 +12,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advance Tax Calculator FY 2025-26 (AY 2026-27)</title>
+    <title>Advance Tax Calculator FY 2026-27 (AY 2027-28)</title>
     <meta name="description" content="Calculate quarterly advance tax installment dates, liability thresholds and Section 234B/234C interest penalties instantly and securely.">
     <meta name="author" content="ArthCalculator">
     <meta name="last-modified" content="2026-03-22">
@@ -179,6 +179,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/advance-tax/#webpage",
+      "url": "https://arthcalculator.in/advance-tax/",
+      "name": "Advance Tax Calculator FY 2026-27 (AY 2027-28)",
+      "description": "Calculate quarterly advance tax installment dates, liability thresholds and Section 234B/234C interest penalties instantly and securely.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Advance Tax Calculator",
+      "description": "Calculate quarterly advance tax installment dates, liability thresholds and Section 234B/234C interest penalties instantly and securely.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Advance Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -204,7 +264,7 @@
                 <div class="max-w-3xl">
                     <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Advance Tax Calculator India (2026)</h1>
                     <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed text-pretty">
-                        Calculate your quarterly income tax installments for FY 2025-26 and 2026-27. Compare liability using our <a href="/income-tax/" class="text-blue-600 underline">Income Tax Calculator</a>, avoid Section 234C interest penalties, and plan your business cash flows effectively.
+                        Calculate your quarterly income tax installments for FY 2026-27 (AY 2027-28). Compare liability using our <a href="/income-tax/" class="text-blue-600 underline">Income Tax Calculator</a>, avoid Section 234C interest penalties, and plan your business cash flows effectively.
                     </p>
                 </div>
                 <div class="hidden md:block mt-4 md:mt-0">
@@ -228,7 +288,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
                             <label class="text-sm font-medium text-slate-600">Annual Gross Salary/Business Income (₹)</label>
-                            <input type="number" inputmode="numeric" id="incomeInput" value="1500000" min="0" step="10000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="incomeInput" value="1500000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="incomeRange" min="0" max="10000000" step="10000" value="1500000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -236,7 +296,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Other Income (Rent/Interest/Gains) (₹)</label>
-                            <input type="number" inputmode="numeric" id="otherIncomeInput" value="50000" min="0" step="1000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="otherIncomeInput" value="50000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="otherIncomeRange" min="0" max="2000000" step="1000" value="50000" class="w-full py-2 cursor-pointer">
                         <p class="text-[9px] text-slate-400 mt-1">Include profits from <a href="/capital-gains-tax/" class="underline">Capital Gains</a> or <a href="/tax-loss-harvesting/" class="underline">Harvested Losses</a>.</p>
@@ -245,7 +305,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Total TDS/TCS Already Paid (₹)</label>
-                            <input type="number" inputmode="numeric" id="tdsInput" value="50000" min="0" step="1000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="tdsInput" value="50000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="tdsRange" min="0" max="1000000" step="1000" value="50000" class="w-full py-2 cursor-pointer">
                         <p class="text-[9px] text-slate-400 mt-1">You can <a href="/tds-calculator/" class="underline">Track TDS deductions</a> from your 26AS here.</p>
@@ -261,7 +321,7 @@
                         <!-- Dynamic Deductions Input -->
                         <div id="deductionsWrapper" class="hidden animate-in fade-in duration-300">
                             <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Total Deductions (80C, 80D, HRA etc.) (₹)</label>
-                            <input type="number" inputmode="numeric" id="deductionInput" value="200000" min="0" step="5000" class="w-full px-3 py-2 border border-blue-200 rounded-lg font-bold text-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="deductionInput" value="200000" min="0" step="any" class="w-full px-3 py-2 border border-blue-200 rounded-lg font-bold text-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <p class="text-[9px] text-blue-400 mt-1 italic text-pretty">Deductions are only applicable in the Old Regime. Use <a href="/sip/" class="underline">SIPs</a> to maximize 80C limits.</p>
                         </div>
                     </div>
@@ -363,7 +423,7 @@
                         Net Advance Tax = [Total Tax Liability] - [TDS/TCS Paid]
                     </div>
                     <div class="text-sm text-slate-600 space-y-2 mb-6 text-xs sm:text-sm text-pretty">
-                        <p><strong>Standard Deduction:</strong> A flat ₹75,000 deduction is applied for salaried individuals under the New Tax Regime for FY 2025-26.</p>
+                        <p><strong>Standard Deduction:</strong> A flat ₹75,000 deduction is applied for salaried individuals under the New Tax Regime for FY 2026-27.</p>
                         <p><strong>Cess:</strong> 4% Health & Education cess is added to the basic tax amount.</p>
                         <p><strong>Section 87A Rebate:</strong> In the New Regime, net taxable income up to ₹12 Lakh (Budget 2025) results in zero tax due to rebates.</p>
                     </div>

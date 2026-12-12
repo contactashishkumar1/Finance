@@ -104,7 +104,7 @@
       "name": "How is income tax calculated on salary?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For FY 2025-26, the New Tax Regime calculates tax based on slabs after a standard deduction of \u20b975,000. If your taxable income is up to \u20b912 Lakhs, you get a full rebate."
+        "text": "For FY 2026-27, the New Tax Regime calculates tax based on slabs after a standard deduction of \u20b975,000. If your taxable income is up to \u20b912 Lakhs, you get a full rebate."
       }
     },
     {
@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/ctc-to-in-hand/#webpage",
+      "url": "https://arthcalculator.in/ctc-to-in-hand/",
+      "name": "CTC to In-Hand Calculator India 2026: Monthly Net Pay",
+      "description": "Convert your annual CTC into exact monthly take-home pay in India. Factor in basic pay, EPF, professional tax, and new tax regime slabs.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the CTC to In-Hand Calculator",
+      "description": "Convert your annual CTC into exact monthly take-home pay in India. Factor in basic pay, EPF, professional tax, and new tax regime slabs.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the CTC to In-Hand Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -191,7 +251,7 @@
                 <div class="max-w-3xl">
                     <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">CTC to In-Hand Salary Calculator India (2026) – Calculate Take Home Pay</h1>
                     <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">
-                        Convert your annual CTC package into monthly in-hand salary instantly. This tool calculates <strong>Employer PF, Gross Salary, and Income Tax (FY 2025-26 New Regime)</strong> for a complete salary breakdown.
+                        Convert your annual CTC package into monthly in-hand salary instantly. This tool calculates <strong>Employer PF, Gross Salary, and Income Tax (FY 2026-27 New Regime)</strong> for a complete salary breakdown.
                     </p>
                     
                     <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
@@ -225,7 +285,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Annual CTC (₹)</label>
-                            <input type="number" inputmode="numeric" id="ctcInput" value="1200000" min="100000" step="50000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="ctcInput" value="1200000" min="100000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="ctcRange" min="100000" max="10000000" step="50000" value="1200000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -234,7 +294,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Basic Salary (% of CTC)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="basicInput" value="50" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="basicInput" value="50" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -245,7 +305,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">HRA (% of Basic)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="hraInput" value="40" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="hraInput" value="40" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -255,22 +315,22 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase mb-2 block text-pretty">Monthly Allowances (₹)</label>
-                            <input type="number" inputmode="numeric" id="otherInput" value="5000" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="otherInput" value="5000" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Annual Bonus (₹)</label>
-                            <input type="number" inputmode="numeric" id="bonusInput" value="100000" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="bonusInput" value="100000" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Employee PF (%)</label>
-                            <input type="number" inputmode="numeric" id="epfInput" value="12" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="epfInput" value="12" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Prof. Tax (Monthly)</label>
-                            <input type="number" inputmode="numeric" id="ptInput" value="200" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="ptInput" value="200" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                         </div>
                     </div>
 
@@ -285,7 +345,7 @@
                                 <input type="radio" name="taxMode" value="manual" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500">
                                 <span class="ml-2 text-sm text-slate-700">Manual (%)</span>
                             </label>
-                            <input type="number" inputmode="decimal" id="manualTaxRate" value="10" class="hidden w-20 px-2 py-1 border border-slate-200 rounded text-sm ml-auto" placeholder="%">
+                            <input type="number" inputmode="decimal" id="manualTaxRate" value="10" class="hidden w-20 px-2 py-1 border border-slate-200 rounded text-sm ml-auto" placeholder="%" step="any">
                         </div>
                     </div>
 
@@ -435,7 +495,7 @@
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is in-hand salary?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">In-hand salary is the actual amount credited to your bank account after all deductions like PF, Income Tax, and Professional Tax from your CTC.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Difference between CTC and net salary?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">CTC (Cost to Company) includes employer's contributions to your PF and other perks. Net salary is the cash component you receive after deducting taxes and your own PF contribution.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How is income tax calculated on salary?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">For FY 2025-26, the New Tax Regime calculates tax based on slabs after a standard deduction of ₹75,000. If your taxable income is up to ₹12 Lakhs, you get a full rebate.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How is income tax calculated on salary?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">For FY 2026-27, the New Tax Regime calculates tax based on slabs after a standard deduction of ₹75,000. If your taxable income is up to ₹12 Lakhs, you get a full rebate.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is PF deduction?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Provident Fund (PF) is a mandatory savings scheme. Usually, 12% of your Basic salary is deducted as your contribution, matched by an equal contribution from your employer.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How to increase take-home salary?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">You can increase take-home by negotiating for higher allowances that are tax-exempt (like HRA or LTA) or by choosing the New Tax Regime if you have few deductions.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the in-hand salary for ₹10 LPA CTC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Under the New Tax Regime (FY 25-26), a person with ₹10 LPA CTC (assuming 50% basic) would receive roughly ₹73,000 - ₹75,000 per month as there is zero tax.</div></details>
