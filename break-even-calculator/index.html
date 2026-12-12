@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/break-even-calculator/#webpage",
+      "url": "https://arthcalculator.in/break-even-calculator/",
+      "name": "Break Even Calculator: Calculate BEP Units & Revenue Tool",
+      "description": "Calculate break-even units and target sales revenue for your business. Factor in fixed operational costs, variable unit costs, and price.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Break Even Calculator",
+      "description": "Calculate break-even units and target sales revenue for your business. Factor in fixed operational costs, variable unit costs, and price.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Break Even Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -231,24 +291,24 @@
 
                     <div class="mb-6">
                         <label for="fixedCostInp" class="text-xs font-bold text-slate-500 uppercase block mb-2 tracking-tight">Fixed Cost (Total ₹)</label>
-                        <input type="number" inputmode="numeric" id="fixedCostInp" value="100000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="fixedCostInp" value="100000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all" step="any">
                         <p class="text-[9px] text-slate-400 mt-2">Rent, salaries, equipment, insurance, etc.</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div>
                             <label for="variableCostInp" class="text-xs font-bold text-slate-500 uppercase block mb-2 tracking-tight">Variable Cost / Unit</label>
-                            <input type="number" inputmode="decimal" id="variableCostInp" value="200" step="0.01" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all outline-none">
+                            <input type="number" inputmode="decimal" id="variableCostInp" value="200" step="any" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500 transition-all outline-none">
                         </div>
                         <div>
                             <label for="sellingPriceInp" class="text-xs font-bold text-slate-500 uppercase block mb-2 tracking-tight text-pretty">Selling Price / Unit</label>
-                            <input type="number" inputmode="decimal" id="sellingPriceInp" value="500" step="0.01" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-sm focus:ring-2 focus:ring-emerald-500 transition-all outline-none">
+                            <input type="number" inputmode="decimal" id="sellingPriceInp" value="500" step="any" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-bold text-sm focus:ring-2 focus:ring-emerald-500 transition-all outline-none">
                         </div>
                     </div>
 
                     <div class="mb-6">
                         <label for="unitsSoldInp" class="text-xs font-bold text-slate-500 uppercase block mb-2 tracking-tight">Estimated Units Sold (Optional)</label>
-                        <input type="number" inputmode="numeric" id="unitsSoldInp" value="0" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="unitsSoldInp" value="0" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all" step="any">
                     </div>
 
                     <button type="button" id="calcBtn" onclick="calculate()" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all text-pretty">Calculate Break Even</button>
@@ -466,7 +526,7 @@
             statusLabel: document.getElementById('statusLabel'),
             statusBadge: document.getElementById('statusBadge'),
             insightsBox: document.getElementById('insightsBox'),
-            copyBtn: document.getElementById('copyBtn')
+            copyBtn: document.getElementById('copySummaryBtn')
         };
 
         function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(val))); }
@@ -558,9 +618,11 @@
             const text = `Break Even Analysis:\nUnits Needed: ${elements.beUnitsDisp.innerText}\nRevenue Needed: ${elements.beRevenueDisp.innerText}\nContribution Margin: ${elements.marginPercDisp.innerText}\nVia ArthCalculator.in`;
             try {
                 await navigator.clipboard.writeText(text);
-                const originalText = elements.copyBtn.innerText;
-                elements.copyBtn.innerText = "✓ Copied!";
-                setTimeout(() => elements.copyBtn.innerText = originalText, 2000);
+                if (elements.copyBtn) {
+                    const originalText = elements.copyBtn.innerText;
+                    elements.copyBtn.innerText = "✓ Copied!";
+                    setTimeout(() => { if (elements.copyBtn) elements.copyBtn.innerText = originalText; }, 2000);
+                }
             } catch (err) {}
         }
 
@@ -576,7 +638,7 @@
             elements.fixedInp.value = 100000;
             elements.varInp.value = 200;
             elements.sellInp.value = 500;
-            elements.unitsSoldInp.value = 500;
+            elements.unitsInp.value = 500;
             calculate();
         }
 

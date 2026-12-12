@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/iron-condor-strategy-pnl/#webpage",
+      "url": "https://arthcalculator.in/iron-condor-strategy-pnl/",
+      "name": "Iron Condor Strategy Calculator: Option P&L",
+      "description": "Calculate profit and loss payoff for Iron Condor option strategy. Compute max profit, max risk, upper/lower breakeven points, and margin required.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Iron Condor 4-Leg Strategy PnL Visualizer Calculator",
+      "description": "Calculate profit and loss payoff for Iron Condor option strategy. Compute max profit, max risk, upper/lower breakeven points, and margin required.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Iron Condor 4-Leg Strategy PnL Visualizer Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -222,11 +282,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Qty)</label>
-                        <input type="number" inputmode="numeric" id="lotSize" placeholder="25" value="25" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="lotSize" placeholder="25" value="25" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Spread Width (Points)</label>
-                        <input type="number" inputmode="numeric" id="spreadWidth" placeholder="300" value="300" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="spreadWidth" placeholder="300" value="300" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -234,18 +294,18 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Sell Put Strike (Lower Inner) (₹)</label>
-                        <input type="number" inputmode="numeric" id="shortPut" placeholder="23500" value="23500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="shortPut" placeholder="23500" value="23500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Sell Call Strike (Upper Inner) (₹)</label>
-                        <input type="number" inputmode="numeric" id="shortCall" placeholder="24500" value="24500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="shortCall" placeholder="24500" value="24500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <!-- Total Net Credit Received per Share -->
                 <div class="mb-6">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Net Credit Collected per Unit (Put Credit + Call Credit) (₹)</label>
-                    <input type="number" inputmode="numeric" id="netCredit" placeholder="85" value="85" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="netCredit" placeholder="85" value="85" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                 </div>
 
                 <div class="flex gap-3">

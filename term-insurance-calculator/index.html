@@ -169,6 +169,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/term-insurance-calculator/#webpage",
+      "url": "https://arthcalculator.in/term-insurance-calculator/",
+      "name": "Term Insurance Calculator India: Life Cover Need",
+      "description": "Calculate the exact term insurance cover needed using Human Life Value (HLV). Plan income replacement, outstanding loans, and family financial goals.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Term Insurance Calculator",
+      "description": "Calculate the exact term insurance cover needed using Human Life Value (HLV). Plan income replacement, outstanding loans, and family financial goals.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Term Insurance Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -216,11 +276,11 @@
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-1.5">Annual Income (₹)</label>
-                        <input type="number" inputmode="numeric" id="annualIncome" placeholder="1200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="annualIncome" placeholder="1200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-400 outline-none transition-all" step="any">
                     </div>
                     <div>
                         <label class="block text-sm font-semibold text-slate-700 mb-1.5">Annual Personal Expenses (₹)</label>
-                        <input type="number" inputmode="decimal" id="personalExp" placeholder="300000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-400 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="personalExp" placeholder="300000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-400 outline-none transition-all" step="any">
                         <p class="text-xs text-slate-400 mt-1">Your own consumption share of income</p>
                     </div>
                 </div>
@@ -229,19 +289,19 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Home Loan Outstanding</label>
-                        <input type="number" inputmode="numeric" id="homeLoan" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="homeLoan" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Car / Personal Loan</label>
-                        <input type="number" inputmode="numeric" id="otherLoan" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="otherLoan" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Children's Education Fund Needed</label>
-                        <input type="number" inputmode="numeric" id="eduFund" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="eduFund" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Other Goals (Marriage, etc.) ₹</label>
-                        <input type="number" inputmode="numeric" id="otherGoals" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="otherGoals" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all" step="any">
                     </div>
                 </div>
 
@@ -249,11 +309,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Existing Term / Life Insurance</label>
-                        <input type="number" inputmode="numeric" id="existingCover" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="existingCover" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Group Life Insurance (Employer)</label>
-                        <input type="number" inputmode="numeric" id="groupCover" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="groupCover" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-blue-300 outline-none transition-all" step="any">
                     </div>
                 </div>
 
@@ -437,10 +497,23 @@
         let lastTerm = {};
 
         document.getElementById('calcTermBtn').addEventListener('click', calcTerm);
-        document.getElementById('resetTermBtn').addEventListener('click', () => {
-            ['currAge','retireAge','annualIncome','personalExp','homeLoan','otherLoan','eduFund','otherGoals','existingCover','groupCover'].forEach(id => { document.getElementById(id).value = ''; });
+        function resetTermUI() {
+            ['currAge','retireAge','annualIncome','personalExp','homeLoan','otherLoan','eduFund','otherGoals','existingCover','groupCover'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
             document.getElementById('coverResult').classList.add('hidden');
             document.getElementById('coverMeterSection').classList.add('hidden');
+        }
+        document.getElementById('resetTermBtn').addEventListener('click', resetTermUI);
+        window.customResetCalculator = resetTermUI;
+        window.calculate = calcTerm;
+        ['currAge','retireAge','annualIncome','personalExp','homeLoan','otherLoan','eduFund','otherGoals','existingCover','groupCover'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', () => { if (document.getElementById('annualIncome').value) calcTerm(); });
+                el.addEventListener('change', () => { if (document.getElementById('annualIncome').value) calcTerm(); });
+            }
         });
 
         function calcTerm() {

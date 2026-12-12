@@ -170,6 +170,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/80g-donation-calculator/#webpage",
+      "url": "https://arthcalculator.in/80g-donation-calculator/",
+      "name": "Section 80G Calculator: Donation Tax Deduction FY 26",
+      "description": "Calculate tax deductions under Section 80G for charitable donations. Check 50% & 100% eligibility limits for PM Relief Fund, NGOs, and temple trusts.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Section 80G Donation Tax Deduction Calculator",
+      "description": "Calculate tax deductions under Section 80G for charitable donations. Check 50% & 100% eligibility limits for PM Relief Fund, NGOs, and temple trusts.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Section 80G Donation Tax Deduction Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -262,14 +322,14 @@
                     <label class="block text-sm font-semibold text-slate-700 mb-1.5">Donation Amount (₹)</label>
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-600 font-bold">₹</span>
-                        <input type="number" inputmode="numeric" id="donationAmt" placeholder="e.g. 50000" class="w-full pl-8 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold text-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="donationAmt" placeholder="e.g. 50000" class="w-full pl-8 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold text-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition-all" step="any">
                     </div>
                     <div class="flex items-center gap-2 mt-2">
                         <input type="checkbox" id="cashDonation" class="w-4 h-4 accent-amber-500">
                         <label for="cashDonation" class="text-xs text-slate-500">Part of this is cash donation (>₹2,000 cash will be excluded)</label>
                     </div>
                     <div id="cashRow" class="hidden mt-2">
-                        <input type="number" inputmode="numeric" id="cashAmt" placeholder="Cash portion ₹" class="w-full px-4 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-amber-300 outline-none">
+                        <input type="number" inputmode="decimal" id="cashAmt" placeholder="Cash portion ₹" class="w-full px-4 py-2.5 bg-amber-50 border border-amber-200 rounded-xl text-sm font-semibold focus:ring-2 focus:ring-amber-300 outline-none" step="any">
                     </div>
                 </div>
 
@@ -278,7 +338,7 @@
                     <label class="block text-sm font-semibold text-slate-700 mb-1.5">Adjusted Gross Total Income (₹)</label>
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-600 font-bold">₹</span>
-                        <input type="number" inputmode="numeric" id="agti" placeholder="e.g. 1200000" class="w-full pl-8 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold text-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="agti" placeholder="e.g. 1200000" class="w-full pl-8 pr-4 py-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold text-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition-all" step="any">
                     </div>
                     <p class="text-xs text-slate-400 mt-1">Gross Total Income − LTCG − STCG − other Ch. VI-A deductions (except 80G). If unsure, use your gross salary minus standard deduction.</p>
                 </div>
@@ -406,7 +466,7 @@
 
             <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 mb-8">
                 <h3 class="font-bold text-amber-900 mb-3">⚠️ 80G is NOT available in New Tax Regime</h3>
-                <p class="text-sm text-amber-800 leading-relaxed">Section 80G deductions are exclusively available under the Old Tax Regime. If you have opted for the New Tax Regime (which is the default from FY 2025-26), you cannot claim 80G deductions. You must file Form 10-IEA to opt for the Old Regime before the ITR due date.</p>
+                <p class="text-sm text-amber-800 leading-relaxed">Section 80G deductions are exclusively available under the Old Tax Regime. If you have opted for the New Tax Regime (which is the default from FY 2026-27), you cannot claim 80G deductions. You must file Form 10-IEA to opt for the Old Regime before the ITR due date.</p>
             </div>
         </section>
 
@@ -464,21 +524,30 @@
                 document.getElementById('customSection').classList.remove('hidden');
             } else {
                 document.getElementById('customSection').classList.add('hidden');
-                selectedPct = parseInt(pct);
+                selectedPct = parseFloat(pct);
                 selectedLimit = limit;
             }
+            if (document.getElementById('donationAmt').value) calc80g();
         }
 
         function fmtG(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
 
-        document.getElementById('calc80gBtn').addEventListener('click', calc80g);
-        document.getElementById('reset80gBtn').addEventListener('click', () => {
+        function reset80gUI() {
             ['donationAmt','agti','cashAmt'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
             document.getElementById('cashDonation').checked = false;
             document.getElementById('cashRow').classList.add('hidden');
             document.getElementById('taxSavedAmt').textContent = '₹—';
             ['r80g_donation','r80g_cashExcl','r80g_eligible','r80g_rate','r80g_limit','r80g_deduction','r80g_taxSaved','r80g_taxSavedCess'].forEach(id => { document.getElementById(id).textContent='—'; });
             document.getElementById('limitWarning').classList.add('hidden');
+        }
+
+        document.getElementById('calc80gBtn').addEventListener('click', calc80g);
+        document.getElementById('reset80gBtn').addEventListener('click', reset80gUI);
+        window.customResetCalculator = reset80gUI;
+        window.calculate = () => { if (document.getElementById('donationAmt').value) calc80g(); };
+        ['customPct', 'customLimit'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('change', () => { if (document.getElementById('donationAmt').value) calc80g(); });
         });
 
         function calc80g() {
@@ -486,7 +555,7 @@
             let pct, limit;
             const customVisible = !document.getElementById('customSection').classList.contains('hidden');
             if (customVisible) {
-                pct = parseInt(document.getElementById('customPct').value);
+                pct = parseFloat(document.getElementById('customPct').value) || 50;
                 limit = document.getElementById('customLimit').value;
             } else {
                 pct = selectedPct;
@@ -499,7 +568,7 @@
             const hasCash = document.getElementById('cashDonation').checked;
             const cashAmt = hasCash ? (parseInt(document.getElementById('cashAmt').value) || 0) : 0;
             const ineligibleCash = Math.max(0, cashAmt - 2000);
-            const eligibleDonation = donation - ineligibleCash;
+            const eligibleDonation = Math.max(0, donation - ineligibleCash);
 
             const qualifyingLimit = limit === 'yes' ? agti * 0.10 : Infinity;
             const deductionBase = Math.min(eligibleDonation, qualifyingLimit);

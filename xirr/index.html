@@ -204,6 +204,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/xirr/#webpage",
+      "url": "https://arthcalculator.in/xirr/",
+      "name": "XIRR Calculator – Extended Internal Rate of Return Tool",
+      "description": "Calculate annualized XIRR returns for irregular cash flows, SIP investments, and mutual fund buy/sell dates. Fast online financial calculator.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the XIRR Calculator",
+      "description": "Calculate annualized XIRR returns for irregular cash flows, SIP investments, and mutual fund buy/sell dates. Fast online financial calculator.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the XIRR Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -261,7 +321,7 @@
                             </div>
                             <div class="flex-1">
                                 <label class="text-[10px] text-slate-400 font-bold uppercase mb-1 block">Amount (Out = -)</label>
-                                <input type="number" inputmode="numeric" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-amount" value="-5000">
+                                <input type="number" inputmode="decimal" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-amount" value="-5000" step="any">
                             </div>
                             <div class="w-8"></div>
                         </div>
@@ -272,7 +332,7 @@
                             </div>
                             <div class="flex-1">
                                 <label class="text-[10px] text-slate-400 font-bold uppercase mb-1 block">Current Value</label>
-                                <input type="number" inputmode="numeric" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-amount" value="150000">
+                                <input type="number" inputmode="decimal" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-amount" value="150000" step="any">
                             </div>
                             <div class="w-8"></div>
                         </div>
@@ -518,7 +578,7 @@
                     <input type="date" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-date">
                 </div>
                 <div class="flex-1">
-                    <input type="number" inputmode="numeric" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-amount" placeholder="Amount">
+                    <input type="number" inputmode="decimal" class="w-full text-xs font-bold border-none bg-transparent focus:ring-0 t-amount" placeholder="Amount" step="any">
                 </div>
                 <button onclick="this.parentElement.remove(); updateCalculations();" class="text-red-400 hover:text-red-600 p-1">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
@@ -532,40 +592,72 @@
 
         async function copyResults() {
             const text = document.getElementById('insightsBox').innerText;
-            const btn = document.getElementById('copyBtn');
+            const btn = document.getElementById('copySummaryBtn');
             try {
                 await navigator.clipboard.writeText(text);
-                const originalText = "Copy Calculation Result";
-                btn.innerText = "✓ Copied";
-                setTimeout(() => { btn.innerText = originalText; }, 2000);
+                if (btn) {
+                    const originalText = btn.innerText;
+                    btn.innerText = "✓ Copied";
+                    setTimeout(() => { btn.innerText = originalText; }, 2000);
+                }
             } catch (err) {}
         }
 
-        // --- XIRR MATH CORE (Newton-Raphson) ---
+        // --- XIRR MATH CORE (Newton-Raphson + Bisection Fallback) ---
+        function xnpv(rate, cashFlows) {
+            let total = 0;
+            for (let j = 0; j < cashFlows.length; j++) {
+                const exponent = (cashFlows[j].date - cashFlows[0].date) / (1000 * 60 * 60 * 24 * 365);
+                total += cashFlows[j].amount / Math.pow(1 + rate, exponent);
+            }
+            return total;
+        }
+
         function getXIRR(cashFlows) {
-            let x0 = 0.1; // Initial guess 10%
-            let x1;
+            const hasPos = cashFlows.some(cf => cf.amount > 0);
+            const hasNeg = cashFlows.some(cf => cf.amount < 0);
+            if (!hasPos || !hasNeg) return NaN;
+
+            let x0 = 0.1;
             for (let i = 0; i < 100; i++) {
                 let f = 0;
                 let df = 0;
                 for (let j = 0; j < cashFlows.length; j++) {
-                    const days = (cashFlows[j].date - cashFlows[0].date) / (1000 * 60 * 60 * 24);
-                    const exponent = days / 365;
+                    const exponent = (cashFlows[j].date - cashFlows[0].date) / (1000 * 60 * 60 * 24 * 365);
                     f += cashFlows[j].amount / Math.pow(1 + x0, exponent);
                     df -= exponent * cashFlows[j].amount / Math.pow(1 + x0, exponent + 1);
                 }
-                x1 = x0 - f / df;
-                if (Math.abs(x1 - x0) < 0.0001) return x1 * 100;
+                if (Math.abs(f) < 1e-7) return x0 * 100;
+                if (!isFinite(df) || Math.abs(df) < 1e-12) break;
+                let x1 = x0 - f / df;
+                if (x1 <= -0.9999) x1 = (x0 - 0.9999) / 2;
+                if (Math.abs(x1 - x0) < 0.00001) return x1 * 100;
                 x0 = x1;
             }
-            return 0;
+
+            // Bisection fallback for extreme cash flows
+            let low = -0.99, high = 10.0;
+            let fLow = xnpv(low, cashFlows);
+            for (let i = 0; i < 100; i++) {
+                const mid = (low + high) / 2;
+                const fMid = xnpv(mid, cashFlows);
+                if (!isFinite(fMid)) return NaN;
+                if (Math.abs(fMid) < 1e-6 || (high - low) < 1e-6) return mid * 100;
+                if ((fLow > 0 && fMid > 0) || (fLow < 0 && fMid < 0)) {
+                    low = mid;
+                    fLow = fMid;
+                } else {
+                    high = mid;
+                }
+            }
+            return NaN;
         }
 
         function updateCalculations() {
             const rows = document.querySelectorAll('.transaction-row');
             const cashFlows = [];
             let totalInvested = 0;
-            let currentVal = 0;
+            let totalReturned = 0;
 
             rows.forEach((row) => {
                 const date = new Date(row.querySelector('.t-date').value);
@@ -573,7 +665,7 @@
                 if (!isNaN(date.getTime()) && amount !== 0) {
                     cashFlows.push({ date, amount });
                     if (amount < 0) totalInvested += Math.abs(amount);
-                    if (amount > 0) currentVal = amount; 
+                    if (amount > 0) totalReturned += amount;
                 }
             });
 
@@ -582,14 +674,16 @@
             cashFlows.sort((a, b) => a.date - b.date);
 
             const xirr = getXIRR(cashFlows);
-            const absProfit = currentVal - totalInvested;
+            const absProfit = totalReturned - totalInvested;
 
-            document.getElementById('xirrResult').textContent = (isNaN(xirr) ? "Error" : xirr.toFixed(2)) + "%";
+            document.getElementById('xirrResult').textContent = (isNaN(xirr) ? "N/A" : xirr.toFixed(2) + "%");
             document.getElementById('totalInvestedDisp').textContent = formatInr(totalInvested);
             document.getElementById('absoluteProfitDisp').textContent = formatInr(absProfit);
 
-            document.getElementById('insightsBox').innerHTML = `
-                <p>💡 <strong>Analysis:</strong> You invested a total of ${formatInr(totalInvested)}. Your current portfolio value is <strong>${formatInr(currentVal)}</strong>.</p>
+            document.getElementById('insightsBox').innerHTML = isNaN(xirr)
+                ? `<p>⚠️ <strong>Check Cash Flows:</strong> Ensure you have at least one negative outflow (investment) and one positive inflow (current value/redemption) on valid dates.</p>`
+                : `
+                <p>💡 <strong>Analysis:</strong> You invested a total of ${formatInr(totalInvested)}. Your total redemption/current portfolio value is <strong>${formatInr(totalReturned)}</strong>.</p>
                 <p class="mt-2 text-blue-600 font-medium">💰 XIRR Result: This investment generated an annualized growth of <strong>${xirr.toFixed(2)}%</strong>.</p>
             `;
 

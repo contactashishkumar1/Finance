@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/notice-period-buyout-tax-calculator/#webpage",
+      "url": "https://arthcalculator.in/notice-period-buyout-tax-calculator/",
+      "name": "Notice Period Buyout Tax Refund Calculator",
+      "description": "Calculate tax deduction and refund on notice period buyout amount paid to former employers when switching jobs under Income Tax rules.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Notice Period Pay Buyout Tax & Cost Calculator",
+      "description": "Calculate tax deduction and refund on notice period buyout amount paid to former employers when switching jobs under Income Tax rules.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Notice Period Pay Buyout Tax & Cost Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -222,7 +282,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Basic Salary (or Gross) (₹)</label>
-                        <input type="number" inputmode="numeric" id="monthlySalary" placeholder="80000" value="80000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="monthlySalary" placeholder="80000" value="80000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Notice Period Shortfall (Unserved Days)</label>
@@ -238,7 +298,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Reimbursement Paid by New Employer (₹)</label>
-                        <input type="number" inputmode="numeric" id="reimbursementAmount" placeholder="80000" value="80000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="reimbursementAmount" placeholder="80000" value="80000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -471,7 +531,7 @@
             const shortfallDays = parseFloat(shortfallInput.value) || 0;
             const leaveDays = parseFloat(leaveInput.value) || 0;
             const reimbAmount = parseFloat(reimbInput.value) || 0;
-            const taxSlabPct = parseFloat(taxSlabSelect.value) || 20.8;
+            const _ts = parseFloat(taxSlabSelect.value); const taxSlabPct = isNaN(_ts) ? 20.8 : _ts;
 
             const dailySal = monthlySal / 30;
             const grossBuyout = dailySal * shortfallDays;

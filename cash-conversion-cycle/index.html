@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/cash-conversion-cycle/#webpage",
+      "url": "https://arthcalculator.in/cash-conversion-cycle/",
+      "name": "Cash Conversion Cycle (CCC) Calculator: Working Days",
+      "description": "Calculate Cash Conversion Cycle (CCC) in days for 2026 business analysis. Calculate DIO (Inventory Days), DSO (Receivables Days), and DPO (Payables Days).",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Cash Conversion Cycle CCC Calculator",
+      "description": "Calculate Cash Conversion Cycle (CCC) in days for 2026 business analysis. Calculate DIO (Inventory Days), DSO (Receivables Days), and DPO (Payables Days).",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Cash Conversion Cycle CCC Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -221,26 +281,26 @@
 
                 <div>
                     <label class="font-semibold text-slate-700 text-xs block mb-1">Total Annual Revenue (Sales)</label>
-                    <input type="number" inputmode="numeric" id="revenueInput" value="120000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                    <input type="number" inputmode="decimal" id="revenueInput" value="120000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div>
                     <label class="font-semibold text-slate-700 text-xs block mb-1">Cost of Goods Sold (COGS)</label>
-                    <input type="number" inputmode="numeric" id="cogsInput" value="80000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                    <input type="number" inputmode="decimal" id="cogsInput" value="80000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t text-xs">
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Avg Inventory</label>
-                        <input type="number" inputmode="numeric" id="invInput" value="12000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="invInput" value="12000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                     </div>
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Avg Receivables</label>
-                        <input type="number" inputmode="numeric" id="recInput" value="15000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="recInput" value="15000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                     </div>
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Avg Payables</label>
-                        <input type="number" inputmode="numeric" id="payInput" value="18000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="payInput" value="18000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                     </div>
                 </div>
             </div>

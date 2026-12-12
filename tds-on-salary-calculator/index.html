@@ -116,7 +116,7 @@
       "name": "4. Is Standard Deduction available in the New Tax Regime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Under Budget 2025, the standard deduction for the New Tax Regime has been increased to \u20b975,000 for FY 2025-26. Under the Old Tax Regime, it remains \u20b950,000."
+        "text": "Yes. Under Budget 2025, the standard deduction for the New Tax Regime has been increased to \u20b975,000 for FY 2026-27. Under the Old Tax Regime, it remains \u20b950,000."
       }
     },
     {
@@ -202,6 +202,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/tds-on-salary-calculator/#webpage",
+      "url": "https://arthcalculator.in/tds-on-salary-calculator/",
+      "name": "TDS on Salary Calculator 2026: Section 192 Monthly Deduction",
+      "description": "Calculate monthly in-hand salary and exact TDS deducted by employers under Section 192. Compare tax deductions under Old vs New Tax Regimes.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the TDS on Salary Calculator (Section 192) Calculator",
+      "description": "Calculate monthly in-hand salary and exact TDS deducted by employers under Section 192. Compare tax deductions under Old vs New Tax Regimes.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the TDS on Salary Calculator (Section 192) Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -255,13 +315,13 @@
 
                     <div class="mb-4">
                         <label class="text-xs font-medium text-slate-600 block mb-1">Gross Monthly Salary (₹)</label>
-                        <input type="number" inputmode="numeric" id="inpMonthly" value="120000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
+                        <input type="number" inputmode="decimal" id="inpMonthly" value="120000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Include Basic, HRA, and all allowances. (Before PF deduction).</p>
                     </div>
 
                     <div class="mb-6">
                         <label class="text-xs font-medium text-slate-600 block mb-1">Other Income Declared to HR (₹/Year)</label>
-                        <input type="number" inputmode="numeric" id="inpOther" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <input type="number" inputmode="decimal" id="inpOther" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">E.g., Bank FD Interest, Rental Income.</p>
                     </div>
 
@@ -284,15 +344,15 @@
                         
                         <div>
                             <label class="text-[10px] font-medium text-indigo-700 block mb-1">Exemptions (HRA/LTA) (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpHRA" value="120000" min="0" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                            <input type="number" inputmode="decimal" id="inpHRA" value="120000" min="0" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white" step="any">
                         </div>
                         <div>
                             <label class="text-[10px] font-medium text-indigo-700 block mb-1">Section 80C Investments (₹)</label>
-                            <input type="number" inputmode="numeric" id="inp80C" value="150000" min="0" max="150000" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                            <input type="number" inputmode="decimal" id="inp80C" value="150000" min="0" max="150000" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white" step="any">
                         </div>
                         <div>
                             <label class="text-[10px] font-medium text-indigo-700 block mb-1">Other Deductions (80D, 24b Home Loan) (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpOtherDed" value="25000" min="0" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                            <input type="number" inputmode="decimal" id="inpOtherDed" value="25000" min="0" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white" step="any">
                         </div>
                     </div>
 
@@ -479,7 +539,7 @@
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            Yes. Under Budget 2025, the standard deduction for the New Tax Regime has been increased to ₹75,000 for FY 2025-26. Under the Old Tax Regime, it remains ₹50,000.
+                            Yes. Under Budget 2025, the standard deduction for the New Tax Regime has been increased to ₹75,000 for FY 2026-27. Under the Old Tax Regime, it remains ₹50,000.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
@@ -654,7 +714,7 @@
             return new Intl.NumberFormat('en-IN').format(Math.round(val));
         }
 
-        // New Tax Regime Slabs — FY 2025-26 (Budget 2025)
+        // New Tax Regime Slabs — FY 2026-27
         function calcNewRegimeTax(income) {
             const originalIncome = income;
             if(income <= 400000) return {tax: 0, rebate: 0};
@@ -746,19 +806,6 @@
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('calcBtn').click();
         });
-    </script>
-    <script>
-
-        // Fetch Navbar and Footer
-        fetch("/navbar.html").then(res => res.text()).then(data => {
-            document.getElementById("navbar").innerHTML = data;
-            const btn = document.getElementById("menuBtn");
-            const menu = document.getElementById("mobileMenu");
-            if(btn){ btn.addEventListener("click", () => { const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); }); }
-        });
-        fetch("/footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; });
     </script>
 </body>
 </html>

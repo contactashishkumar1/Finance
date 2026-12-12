@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/nps-vs-epf-vs-ppf/#webpage",
+      "url": "https://arthcalculator.in/nps-vs-epf-vs-ppf/",
+      "name": "NPS vs EPF vs PPF Calculator (2026) – 3-Way Comparison",
+      "description": "Compare NPS, EPF, and PPF retirement schemes for 2026. Calculate expected maturity corpus, tax benefits (80C & 80CCD), returns, and lock-in rules.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the NPS vs EPF vs PPF Calculator",
+      "description": "Compare NPS, EPF, and PPF retirement schemes for 2026. Calculate expected maturity corpus, tax benefits (80C & 80CCD), returns, and lock-in rules.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the NPS vs EPF vs PPF Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -225,7 +285,7 @@
                         <label class="font-semibold text-slate-700">Monthly Contribution (Each)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="monthlyInput" value="10000" min="1000" step="1000" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                            <input type="number" inputmode="decimal" id="monthlyInput" value="10000" min="1000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
                     <input type="range" id="monthlyRange" min="1000" max="100000" step="1000" value="10000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
@@ -236,7 +296,7 @@
                     <div class="flex justify-between mb-2">
                         <label class="font-semibold text-slate-700">Investment Horizon</label>
                         <div class="relative">
-                            <input type="number" inputmode="numeric" id="yearsInput" value="20" min="5" max="35" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
+                            <input type="number" inputmode="numeric" id="yearsInput" value="20" min="5" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
                         </div>
                     </div>
@@ -247,15 +307,15 @@
                 <div class="grid grid-cols-3 gap-3 text-xs border-t pt-4">
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">NPS (10.5%)</label>
-                        <input type="number" inputmode="decimal" id="npsRateInput" value="10.5" step="0.5" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
+                        <input type="number" inputmode="decimal" id="npsRateInput" value="10.5" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">EPF (8.25%)</label>
-                        <input type="number" inputmode="decimal" id="epfRateInput" value="8.25" step="0.05" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
+                        <input type="number" inputmode="decimal" id="epfRateInput" value="8.25" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">PPF (7.10%)</label>
-                        <input type="number" inputmode="decimal" id="ppfRateInput" value="7.10" step="0.1" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
+                        <input type="number" inputmode="decimal" id="ppfRateInput" value="7.10" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                 </div>
             </div>
@@ -515,7 +575,9 @@
 
         function calculateAnnuityFv(monthlyContrib, annualRate, years) {
             const months = years * 12;
+            if (months <= 0 || monthlyContrib <= 0) return 0;
             const r_monthly = (annualRate / 100) / 12;
+            if (r_monthly <= 0) return monthlyContrib * months;
             return monthlyContrib * ((Math.pow(1 + r_monthly, months) - 1) / r_monthly) * (1 + r_monthly);
         }
 
@@ -523,9 +585,9 @@
             const monthly = parseFloat(elements.monthlyInput.value) || 0;
             const years = parseInt(elements.yearsInput.value) || 1;
             
-            const npsRate = parseFloat(elements.npsRateInput.value) || 10.5;
-            const epfRate = parseFloat(elements.epfRateInput.value) || 8.25;
-            const ppfRate = parseFloat(elements.ppfRateInput.value) || 7.10;
+            const _nr = parseFloat(elements.npsRateInput.value); const npsRate = isNaN(_nr) ? 10.5 : _nr;
+            const _er = parseFloat(elements.epfRateInput.value); const epfRate = isNaN(_er) ? 8.25 : _er;
+            const _pr = parseFloat(elements.ppfRateInput.value); const ppfRate = isNaN(_pr) ? 7.10 : _pr;
 
             const totalInvested = monthly * 12 * years;
 

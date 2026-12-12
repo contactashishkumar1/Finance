@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/sec-80eea-home-loan/#webpage",
+      "url": "https://arthcalculator.in/sec-80eea-home-loan/",
+      "name": "Section 80EEA Deduction Calculator: Affordable Housing",
+      "description": "Calculate additional ₹1.5 Lakh home loan interest tax deduction under Section 80EEA in India. Check stamp value criteria and eligibility rules.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Section 80EEA Home Loan Tax Calculator",
+      "description": "Calculate additional ₹1.5 Lakh home loan interest tax deduction under Section 80EEA in India. Check stamp value criteria and eligibility rules.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Section 80EEA Home Loan Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -221,19 +281,19 @@
                 <!-- Total Annual Interest Paid -->
                 <div class="mb-5">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Total Annual Home Loan Interest Paid in FY (₹)</label>
-                    <input type="number" inputmode="decimal" id="totalInterestPaid" placeholder="320000" value="320000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="totalInterestPaid" placeholder="320000" value="320000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm" step="any">
                 </div>
 
                 <!-- Stamp Duty Property Value & Eligibility Checks -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Property Stamp Duty Value (₹)</label>
-                        <input type="number" inputmode="numeric" id="stampValue" placeholder="4200000" value="4200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="stampValue" placeholder="4200000" value="4200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Must be ≤ ₹45 Lakhs for 80EEA</p>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate (%)</label>
-                        <input type="number" inputmode="numeric" id="taxSlab" placeholder="30" value="30" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="taxSlab" placeholder="30" value="30" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -489,7 +549,7 @@
             const interest = parseFloat(interestInput.value) || 0;
             const stampVal = parseFloat(stampInput.value) || 0;
             const isFirstHome = document.querySelector('input[name="firstHome"]:checked').value === 'yes';
-            const slabRate = (parseFloat(slabInput.value) || 30) / 100;
+            const _sr = parseFloat(slabInput.value); const slabRate = (isNaN(_sr) ? 30 : _sr) / 100;
             const sanctionDate = document.getElementById('loanSanctionDate').value;
             const oldRegime = document.getElementById('taxRegime').value === 'old';
             const claimed80EE = document.getElementById('claimed80EE').checked;

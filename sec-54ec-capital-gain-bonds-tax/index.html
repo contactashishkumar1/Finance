@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/sec-54ec-capital-gain-bonds-tax/#webpage",
+      "url": "https://arthcalculator.in/sec-54ec-capital-gain-bonds-tax/",
+      "name": "Section 54EC Calculator: Capital Gain Bonds Tax",
+      "description": "Calculate capital gains tax exemption under Section 54EC by investing in NHAI, REC, or PFC bonds up to ₹50 Lakh limit within 6 months.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Section 54EC Capital Gain Bonds Tax Calculator",
+      "description": "Calculate capital gains tax exemption under Section 54EC by investing in NHAI, REC, or PFC bonds up to ₹50 Lakh limit within 6 months.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Section 54EC Capital Gain Bonds Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -222,11 +282,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Net Long-Term Capital Gain (LTCG) (₹)</label>
-                        <input type="number" inputmode="numeric" id="ltcgGain" placeholder="6000000" value="6000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="ltcgGain" placeholder="6000000" value="6000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Planned 54EC Bond Investment (₹)</label>
-                        <input type="number" inputmode="numeric" id="bondInvestment" placeholder="5000000" value="5000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="bondInvestment" placeholder="5000000" value="5000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -451,7 +511,7 @@
         function calculate() {
             const gain = parseFloat(ltcgInput.value) || 0;
             const bondReq = parseFloat(bondInput.value) || 0;
-            const baseTaxRate = parseFloat(taxRateSelect.value) || 12.5;
+            const _tr = parseFloat(taxRateSelect.value); const baseTaxRate = isNaN(_tr) ? 12.5 : _tr;
 
             const effectiveTaxRatePct = baseTaxRate * 1.04; // include 4% Health & Education Cess
             const eligibleBondInvestment = Math.min(5000000, Math.min(gain, bondReq));

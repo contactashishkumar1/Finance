@@ -171,6 +171,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/ppf/#webpage",
+      "url": "https://arthcalculator.in/ppf/",
+      "name": "PPF Calculator India 2026: Public Provident Fund Growth",
+      "description": "Calculate Public Provident Fund maturity returns, annual interest, and tax-free corpus in India. Check 15-year wealth compounding benefits.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the PPF Calculator",
+      "description": "Calculate Public Provident Fund maturity returns, annual interest, and tax-free corpus in India. Check 15-year wealth compounding benefits.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the PPF Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -218,7 +278,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Annual Investment (₹)</label>
-                            <input type="number" inputmode="numeric" id="annualInput" value="150000" min="500" step="500" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <input type="number" inputmode="decimal" id="annualInput" value="150000" min="500" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="annualRange" min="500" max="150000" step="500" value="150000" class="w-full py-2 cursor-pointer">
                         <div id="limitWarning" class="hidden mt-3 p-2 bg-red-50 border border-red-100 rounded-lg text-[10px] text-red-600 font-medium">
@@ -241,7 +301,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="7.1" step="0.1" readonly class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-left sm:text-right font-semibold text-slate-500 cursor-not-allowed">
+                                <input type="number" inputmode="decimal" id="rateInput" value="7.1" step="any" readonly class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-left sm:text-right font-semibold text-slate-500 cursor-not-allowed">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>

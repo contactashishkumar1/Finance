@@ -170,6 +170,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/gold-loan-vs-personal-loan/#webpage",
+      "url": "https://arthcalculator.in/gold-loan-vs-personal-loan/",
+      "name": "Gold Loan vs Personal Loan 2026: Compare Interest & Savings",
+      "description": "Compare Gold Loan vs Personal Loan in India. Compare interest rates, loan-to-value (LTV) limits, processing fees, and monthly EMI payments.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Gold Loan vs. Personal Loan Optimizer ( Edition) Calculator",
+      "description": "Compare Gold Loan vs Personal Loan in India. Compare interest rates, loan-to-value (LTV) limits, processing fees, and monthly EMI payments.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Gold Loan vs. Personal Loan Optimizer ( Edition) Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -218,7 +278,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Required Amount (₹)</label>
-                            <input type="number" inputmode="numeric" id="loanAmount" value="300000" min="10000" step="5000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="loanAmount" value="300000" min="10000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="loanAmountRange" min="10000" max="2500000" step="10000" value="300000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -226,7 +286,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Tenure (Months)</label>
-                            <input type="number" inputmode="numeric" id="tenure" value="12" min="1" max="60" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="numeric" id="tenure" value="12" min="1" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="tenureRange" min="1" max="60" step="1" value="12" class="w-full py-2 cursor-pointer">
                     </div>
@@ -237,7 +297,7 @@
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Weight (Grams)</label>
-                                <input type="number" inputmode="numeric" id="goldWeight" value="50" min="1" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="goldWeight" value="50" min="1" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Purity</label>
@@ -251,11 +311,11 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Interest Rate (%)</label>
-                                <input type="number" inputmode="decimal" id="goldRate" value="9.5" step="0.1" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="goldRate" value="9.5" step="any" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Processing Fee (₹)</label>
-                                <input type="number" inputmode="numeric" id="goldProcFee" value="1000" min="0" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="goldProcFee" value="1000" min="0" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                     </div>
@@ -266,11 +326,11 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Interest Rate (%)</label>
-                                <input type="number" inputmode="decimal" id="plRate" value="13.5" step="0.1" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="plRate" value="13.5" step="any" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Processing Fee (%)</label>
-                                <input type="number" inputmode="decimal" id="plProcFee" value="1.5" step="0.1" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="plProcFee" value="1.5" step="any" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold">
                             </div>
                         </div>
                     </div>

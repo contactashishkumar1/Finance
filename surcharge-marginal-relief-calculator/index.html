@@ -173,6 +173,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/surcharge-marginal-relief-calculator/#webpage",
+      "url": "https://arthcalculator.in/surcharge-marginal-relief-calculator/",
+      "name": "Marginal Relief Calculator India 2026: Surcharge Relief",
+      "description": "Calculate marginal relief on income tax surcharge for high earners in India. Ensure tax payable does not exceed income above the threshold.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Surcharge & Marginal Relief Calculator",
+      "description": "Calculate marginal relief on income tax surcharge for high earners in India. Ensure tax payable does not exceed income above the threshold.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Surcharge & Marginal Relief Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -631,25 +691,8 @@
     <div id="footer"></div>
 
     <script>
-        // Load Navbar and Footer
-        fetch("/navbar.html")
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById("navbar").innerHTML = data;
-            const btn = document.getElementById("menuBtn");
-            const menu = document.getElementById("mobileMenu");
-            if(btn){
-                btn.addEventListener("click", () => {
-                    const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-                });
-            }
-        }).catch(() => {});
 
-        fetch("/footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; }).catch(() => {});
-
-        // Format Indian Currency
+// Format Indian Currency
         function formatINR(number) {
             return new Intl.NumberFormat('en-IN').format(Math.round(number));
         }
@@ -710,18 +753,19 @@
         const btnReset = document.getElementById('resetBtn');
         const overlay = document.getElementById('loadingOverlay');
 
-        // Input formatting logic
-        inpIncome.addEventListener('input', function(e) {
-            const cursorPosition = this.selectionStart;
-            const oldLength = this.value.length;
-            let val = this.value.replace(/[^\d]/g, '');
-            if (val) {
-                this.value = formatINR(parseInt(val, 10));
-                const newLength = this.value.length;
-                this.setSelectionRange(cursorPosition + (newLength - oldLength), cursorPosition + (newLength - oldLength));
-            } else {
-                this.value = '';
+        // Input formatting logic: edit raw digits smoothly, format Indian commas on blur
+        inpIncome.addEventListener('focus', function() {
+            this.value = this.value.replace(/,/g, '');
+        });
+        inpIncome.addEventListener('input', function() {
+            const clean = this.value.replace(/[^\d]/g, '');
+            if (this.value !== clean) {
+                this.value = clean;
             }
+        });
+        inpIncome.addEventListener('blur', function() {
+            const val = this.value.replace(/[^\d]/g, '');
+            this.value = val ? formatINR(parseInt(val, 10)) : '0';
         });
 
         function calculateRelief() {

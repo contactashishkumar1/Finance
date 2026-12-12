@@ -195,6 +195,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/ebitda/#webpage",
+      "url": "https://arthcalculator.in/ebitda/",
+      "name": "EBITDA Calculator: Operating Profit & Margin Breakdown",
+      "description": "Calculate EBITDA, operating profit margin, and earnings before interest, tax, depreciation, and amortization. Evaluate core business income.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the EBITDA Calculator",
+      "description": "Calculate EBITDA, operating profit margin, and earnings before interest, tax, depreciation, and amortization. Evaluate core business income.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the EBITDA Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -255,7 +315,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Net Income / Profit (₹)</label>
-                            <input type="number" inputmode="numeric" id="netIncomeIn" value="500000" min="0" step="10000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="netIncomeIn" value="500000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="netIncomeRan" min="0" max="10000000" step="10000" value="500000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -263,7 +323,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Interest Expense (₹)</label>
-                            <input type="number" inputmode="decimal" id="interestIn" value="50000" min="0" step="5000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="interestIn" value="50000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="interestRan" min="0" max="2000000" step="5000" value="50000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -271,7 +331,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Taxes (₹)</label>
-                            <input type="number" inputmode="numeric" id="taxesIn" value="125000" min="0" step="5000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="taxesIn" value="125000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="taxesRan" min="0" max="5000000" step="5000" value="125000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -279,7 +339,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Depreciation & Amortization (₹)</label>
-                            <input type="number" inputmode="numeric" id="daIn" value="75000" min="0" step="5000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="daIn" value="75000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="daRan" min="0" max="5000000" step="5000" value="75000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -287,7 +347,7 @@
                     <div class="mb-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                             <label class="text-xs font-bold text-blue-600 uppercase">Total Revenue (Optional) (₹)</label>
-                            <input type="number" inputmode="numeric" id="revenueIn" value="2500000" min="1" step="50000" class="w-full sm:w-32 px-3 py-1 border border-blue-200 rounded-lg text-left sm:text-right font-bold text-blue-700 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="revenueIn" value="2500000" min="1" step="any" class="w-full sm:w-32 px-3 py-1 border border-blue-200 rounded-lg text-left sm:text-right font-bold text-blue-700 focus:outline-none">
                         </div>
                         <p class="text-[10px] text-blue-400 mt-2 italic">Used to calculate EBITDA Margin %</p>
                     </div>

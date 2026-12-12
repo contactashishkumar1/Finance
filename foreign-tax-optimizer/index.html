@@ -189,6 +189,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/foreign-tax-optimizer/#webpage",
+      "url": "https://arthcalculator.in/foreign-tax-optimizer/",
+      "name": "Foreign Freelance Tax Calculator 2026: Sec 44ADA, GST & LRS",
+      "description": "Calculate net take-home for foreign freelancers in India. Optimize taxes under Section 44ADA, 20% TCS on LRS, and contractor income.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Foreign Freelance Tax Calculator",
+      "description": "Calculate net take-home for foreign freelancers in India. Optimize taxes under Section 44ADA, 20% TCS on LRS, and contractor income.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Foreign Freelance Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 
 <body class="text-slate-800 antialiased min-h-screen pb-12">
@@ -263,7 +323,7 @@
 
                             <label class="text-sm font-medium text-slate-600">Annual Foreign Income (₹)</label>
 
-                            <input type="number" inputmode="numeric" id="grossIncomeInput" value="3000000" min="0" step="50000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="grossIncomeInput" value="3000000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
 
                         </div>
 
@@ -275,7 +335,7 @@
 
                     <div class="mb-8">
                         <label class="text-sm font-medium text-slate-600 block mb-2">Cash Receipts in Professional Income (₹)</label>
-                        <input type="number" inputmode="numeric" id="cashReceiptsInput" value="0" min="0" step="10000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                        <input type="number" inputmode="decimal" id="cashReceiptsInput" value="0" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
                         <p id="adaEligibility" class="text-[10px] text-slate-400 mt-1">₹75L eligibility requires cash receipts of 5% or less.</p>
                     </div>
 
@@ -285,7 +345,7 @@
 
                             <label class="text-sm font-medium text-slate-600">Outward Remittance (₹)</label>
 
-                            <input type="number" inputmode="numeric" id="remittanceInput" value="800000" min="0" step="10000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="remittanceInput" value="800000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
 
                         </div>
 
@@ -301,7 +361,7 @@
 
                             <label class="text-sm font-medium text-slate-600 text-pretty">Equivalent Salaried CTC (₹)</label>
 
-                            <input type="number" inputmode="numeric" id="salariedCtcInput" value="3000000" min="0" step="50000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="salariedCtcInput" value="3000000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
 
                         </div>
 
@@ -686,7 +746,7 @@
 
     /**
 
-     * Logic for New Tax Regime FY 2025-26
+     * Logic for New Tax Regime FY 2026-27
 
      * Applies to provided taxable income after specific side-logic deductions
 

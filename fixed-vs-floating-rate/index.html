@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/fixed-vs-floating-rate/#webpage",
+      "url": "https://arthcalculator.in/fixed-vs-floating-rate/",
+      "name": "Fixed vs Floating Rate Calculator: Compare Total Interest",
+      "description": "Compare fixed interest rates against floating home loan rates. Evaluate total borrowing cost and future interest rate cycles before choosing.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Fixed vs Floating Home Loan Interest Rate Calculator",
+      "description": "Compare fixed interest rates against floating home loan rates. Evaluate total borrowing cost and future interest rate cycles before choosing.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Fixed vs Floating Home Loan Interest Rate Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -224,7 +284,7 @@
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
-                            <input type="number" inputmode="numeric" id="loanInput" value="5000000" min="100000" step="50000" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <input type="number" inputmode="decimal" id="loanInput" value="5000000" min="100000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="loanRange" min="100000" max="20000000" step="100000" value="5000000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -244,7 +304,7 @@
                         <h3 class="text-xs font-bold text-slate-500 uppercase mb-4">Fixed Rate Scenario</h3>
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                             <label class="text-sm font-medium text-slate-600">Fixed Rate (% p.a.)</label>
-                            <input type="number" inputmode="decimal" id="fixedRateInput" value="9.5" step="0.1" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="fixedRateInput" value="9.5" step="any" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
@@ -253,15 +313,15 @@
                         <div class="space-y-4">
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                                 <label class="text-sm font-medium text-slate-600">Start Rate (% p.a.)</label>
-                                <input type="number" inputmode="decimal" id="floatStartInput" value="8.5" step="0.1" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
+                                <input type="number" inputmode="decimal" id="floatStartInput" value="8.5" step="any" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
                             </div>
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                                 <label class="text-sm font-medium text-slate-600">Yearly Change (%)</label>
-                                <input type="number" inputmode="decimal" id="rateChangeInput" value="0.25" step="0.05" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
+                                <input type="number" inputmode="decimal" id="rateChangeInput" value="0.25" step="any" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
                             </div>
                             <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
                                 <label class="text-sm font-medium text-slate-600">Change Every (Yrs)</label>
-                                <input type="number" inputmode="numeric" id="changeFreqInput" value="2" step="1" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
+                                <input type="number" inputmode="decimal" id="changeFreqInput" value="2" step="any" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
                             </div>
                         </div>
                     </div>

@@ -176,6 +176,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/stock-position-size-calculator/#webpage",
+      "url": "https://arthcalculator.in/stock-position-size-calculator/",
+      "name": "Stock Position Size Calculator: Risk & Lot Sizing",
+      "description": "Calculate exact stock and options position size based on portfolio capital, account risk percentage (1%-2%), and trade stop-loss level.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Stock Position Size Calculator",
+      "description": "Calculate exact stock and options position size based on portfolio capital, account risk percentage (1%-2%), and trade stop-loss level.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Stock Position Size Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -222,7 +282,7 @@
                 <!-- Account Capital -->
                 <div class="mb-5">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Total Trading Account Capital (₹)</label>
-                    <input type="number" inputmode="numeric" id="accountCapital" placeholder="500000" value="500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="accountCapital" placeholder="500000" value="500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                 </div>
 
                 <!-- Risk Percentage -->
@@ -239,18 +299,18 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Entry Buy Price (₹)</label>
-                        <input type="number" inputmode="numeric" id="entryPrice" placeholder="500" value="500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="entryPrice" placeholder="500" value="500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Stop Loss Price (₹)</label>
-                        <input type="number" inputmode="numeric" id="stopLossPrice" placeholder="475" value="475" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="stopLossPrice" placeholder="475" value="475" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <!-- Target Price (Optional for R:R) -->
                 <div class="mb-6">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Profit Price (Optional for Risk:Reward)</label>
-                    <input type="number" inputmode="numeric" id="targetPrice" placeholder="550" value="550" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="targetPrice" placeholder="550" value="550" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                 </div>
 
                 <div class="flex gap-3">

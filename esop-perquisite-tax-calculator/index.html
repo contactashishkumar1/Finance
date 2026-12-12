@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/esop-perquisite-tax-calculator/#webpage",
+      "url": "https://arthcalculator.in/esop-perquisite-tax-calculator/",
+      "name": "ESOP Perquisite Tax Calculator: Exercise FMV & Tax",
+      "description": "Calculate ESOP perquisite salary tax and capital gains. Compute exercise cash outgo, FMV tax, DPIIT deferral relief, and exit LTCG.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the ESOP Perquisite Tax Calculator",
+      "description": "Calculate ESOP perquisite salary tax and capital gains. Compute exercise cash outgo, FMV tax, DPIIT deferral relief, and exit LTCG.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the ESOP Perquisite Tax Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -221,17 +281,17 @@
 
                 <div>
                     <label class="font-semibold text-slate-700 text-xs block mb-1">Number of Vested ESOP Options to Exercise</label>
-                    <input type="number" inputmode="numeric" id="optionsCountInput" value="5000" min="100" step="500" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                    <input type="number" inputmode="decimal" id="optionsCountInput" value="5000" min="100" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Strike / Exercise Price (₹)</label>
-                        <input type="number" inputmode="numeric" id="strikePriceInput" value="10" min="1" step="5" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="strikePriceInput" value="10" min="1" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
                         <label class="font-semibold text-slate-700 block mb-1">Fair Market Value (FMV) (₹)</label>
-                        <input type="number" inputmode="numeric" id="fmvInput" value="250" min="10" step="10" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <input type="number" inputmode="decimal" id="fmvInput" value="250" min="10" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 

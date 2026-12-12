@@ -175,6 +175,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/education-loan-refinancing-calculator/#webpage",
+      "url": "https://arthcalculator.in/education-loan-refinancing-calculator/",
+      "name": "Education Loan Refinancing Calculator 2026",
+      "description": "Calculate interest savings by refinancing higher education loans at lower interest rates. Compare repayment tenures, monthly EMIs, and payoff time.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Education Loan Refinancing Calculator",
+      "description": "Calculate interest savings by refinancing higher education loans at lower interest rates. Compare repayment tenures, monthly EMIs, and payoff time.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Education Loan Refinancing Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -221,18 +281,18 @@
                 <!-- Outstanding Principal -->
                 <div class="mb-5">
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">Outstanding Education Loan Balance (₹)</label>
-                    <input type="number" inputmode="numeric" id="loanBalance" placeholder="3000000" value="3000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                    <input type="number" inputmode="decimal" id="loanBalance" placeholder="3000000" value="3000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm" step="any">
                 </div>
 
                 <!-- Current Rate vs New PSU Bank Rate -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Current Rate (% p.a.) [NBFC/Private]</label>
-                        <input type="number" inputmode="decimal" id="currRate" placeholder="13.5" value="13.5" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="currRate" placeholder="13.5" value="13.5" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">New PSU Bank Rate (% p.a.)</label>
-                        <input type="number" inputmode="decimal" id="newRate" placeholder="9.5" value="9.5" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm">
+                        <input type="number" inputmode="decimal" id="newRate" placeholder="9.5" value="9.5" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-blue-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 

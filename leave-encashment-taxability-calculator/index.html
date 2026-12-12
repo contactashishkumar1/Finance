@@ -202,6 +202,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/leave-encashment-taxability-calculator/#webpage",
+      "url": "https://arthcalculator.in/leave-encashment-taxability-calculator/",
+      "name": "Leave Encashment Tax Exemption: Section 10(10AA)",
+      "description": "Calculate tax-free Leave Encashment on retirement or resignation. Updated with the new ₹25 Lakh exemption limit for private employees.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Leave Encashment Exemption Calculator",
+      "description": "Calculate tax-free Leave Encashment on retirement or resignation. Updated with the new ₹25 Lakh exemption limit for private employees.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Leave Encashment Exemption Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -279,11 +339,11 @@
                     <div id="privateInputsBlock">
                         <div class="mb-4">
                             <label class="text-xs font-medium text-slate-600 block mb-1">Total Leave Encashment Received (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpReceived" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpReceived" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         </div>
                         <div class="mb-4">
                             <label class="text-xs font-medium text-slate-600 block mb-1">Average Monthly Salary of Last 10 Months (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpSalary" value="70000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpSalary" value="70000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                             <p class="text-[10px] text-slate-400 mt-1">Include Basic Pay + Dearness Allowance (DA).</p>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
@@ -298,14 +358,14 @@
                         </div>
                         <div class="mb-6">
                             <label class="text-xs font-medium text-slate-600 block mb-1">Total Leaves already availed/encashed during service (Days)</label>
-                            <input type="number" inputmode="numeric" id="inpLeaveAvailed" value="100" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpLeaveAvailed" value="100" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         </div>
                     </div>
 
                     <div id="govtInputsBlock" style="display:none;">
                         <div class="mb-6">
                             <label class="text-xs font-medium text-slate-600 block mb-1">Total Leave Encashment Received (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpReceivedGovt" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpReceivedGovt" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         </div>
                     </div>
 
@@ -681,19 +741,6 @@
             toggleInputs();
             document.getElementById('calcBtn').click();
         });
-    </script>
-    <script>
-
-        // Fetch Navbar and Footer
-        fetch("/navbar.html").then(res => res.text()).then(data => {
-            document.getElementById("navbar").innerHTML = data;
-            const btn = document.getElementById("menuBtn");
-            const menu = document.getElementById("mobileMenu");
-            if(btn){ btn.addEventListener("click", () => { const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); }); }
-        });
-        fetch("/footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; });
     </script>
 </body>
 </html>

@@ -202,6 +202,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/set-off-carry-forward-losses-calculator/#webpage",
+      "url": "https://arthcalculator.in/set-off-carry-forward-losses-calculator/",
+      "name": "Set Off & Carry Forward Losses Calculator 2026",
+      "description": "Calculate set off and carry forward of intraday, F&O, speculative, and capital losses against taxable income under Income Tax rules.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Set Off and Carry Forward of Losses Calculator",
+      "description": "Calculate set off and carry forward of intraday, F&O, speculative, and capital losses against taxable income under Income Tax rules.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Set Off and Carry Forward of Losses Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -257,33 +317,33 @@
                     <div class="space-y-4">
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Income from Salary (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpSalary" value="1000000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
+                            <input type="number" inputmode="decimal" id="inpSalary" value="1000000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50" step="any">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Income/Loss from House Property (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpHP" value="-250000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpHP" value="-250000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                             <p class="text-[10px] text-slate-400 mt-1">Inter-head set off max limit is -2,00,000.</p>
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Normal Business Profit/Loss (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpBiz" value="-150000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpBiz" value="-150000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                             <p class="text-[10px] text-slate-400 mt-1">Cannot set off against Salary.</p>
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Speculative Business Profit/Loss (₹)</label>
-                            <input type="number" inputmode="decimal" id="inpSpecBiz" value="50000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpSpecBiz" value="50000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Short-Term Capital Gain/Loss (STCG/STCL) (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpSTCG" value="80000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpSTCG" value="80000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Long-Term Capital Gain/Loss (LTCG/LTCL) (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpLTCG" value="-40000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <input type="number" inputmode="decimal" id="inpLTCG" value="-40000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-600 block mb-1">Income from Other Sources (₹)</label>
-                            <input type="number" inputmode="numeric" id="inpOther" value="30000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
+                            <input type="number" inputmode="decimal" id="inpOther" value="30000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50" step="any">
                         </div>
                     </div>
 
@@ -752,19 +812,6 @@
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('calcBtn').click();
         });
-    </script>
-    <script>
-
-        // Fetch Navbar and Footer
-        fetch("/navbar.html").then(res => res.text()).then(data => {
-            document.getElementById("navbar").innerHTML = data;
-            const btn = document.getElementById("menuBtn");
-            const menu = document.getElementById("mobileMenu");
-            if(btn){ btn.addEventListener("click", () => { const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); }); }
-        });
-        fetch("/footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; });
     </script>
 </body>
 </html>

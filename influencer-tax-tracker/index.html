@@ -168,6 +168,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/influencer-tax-tracker/#webpage",
+      "url": "https://arthcalculator.in/influencer-tax-tracker/",
+      "name": "Influencer Tax Tracker | Section 44ADA Expense Optimizer",
+      "description": "Track creator expenses and optimize taxes under Section 44ADA. Calculate net profit for YouTubers and Instagram influencers in India (2026).",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Influencer Business Expense & Tax Tracker Calculator",
+      "description": "Track creator expenses and optimize taxes under Section 44ADA. Calculate net profit for YouTubers and Instagram influencers in India (2026).",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Influencer Business Expense & Tax Tracker Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -216,7 +276,7 @@
 
                     <div class="mb-8">
                         <label class="text-sm font-medium text-slate-600 block mb-2">Total Annual Revenue (₹)</label>
-                        <input type="number" inputmode="numeric" id="revenueInput" value="4000000" min="0" step="50000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold text-fuchsia-600 focus:ring-2 focus:ring-fuchsia-500 outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="revenueInput" value="4000000" min="0" step="any" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold text-fuchsia-600 focus:ring-2 focus:ring-fuchsia-500 outline-none transition-all">
                         <p class="text-[10px] text-slate-400 mt-2">Sum of Brands + AdSense + Affiliates + Courses.</p>
                     </div>
 
@@ -225,22 +285,22 @@
                         
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Content Creation (Gear, Edit, Rent)</label>
-                            <input type="number" inputmode="numeric" id="expCreation" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <input type="number" inputmode="decimal" id="expCreation" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         </div>
                         
                         <div>
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Marketing & Distribution (Ads, Tools)</label>
-                            <input type="number" inputmode="numeric" id="expMarketing" value="200000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <input type="number" inputmode="decimal" id="expMarketing" value="200000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Travel & Shoots</label>
-                                <input type="number" inputmode="numeric" id="expTravel" value="400000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="expTravel" value="400000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Outsourcing (Mgmt, Agencies)</label>
-                                <input type="number" inputmode="numeric" id="expOutsource" value="600000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty">
+                                <input type="number" inputmode="decimal" id="expOutsource" value="600000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty" step="any">
                             </div>
                         </div>
                     </div>

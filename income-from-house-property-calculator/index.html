@@ -209,6 +209,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/income-from-house-property-calculator/#webpage",
+      "url": "https://arthcalculator.in/income-from-house-property-calculator/",
+      "name": "House Property Income Calculator: Sec 24 Deductions",
+      "description": "Calculate Income from House Property under Section 24. Compute Gross Annual Value, Municipal Taxes, 30% Standard Deduction, and Net Taxable Rent.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Income from House Property Calculator",
+      "description": "Calculate Income from House Property under Section 24. Compute Gross Annual Value, Municipal Taxes, 30% Standard Deduction, and Net Taxable Rent.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Income from House Property Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -290,14 +350,14 @@
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <label class="text-xs font-medium text-slate-600">Gross Annual Value (Rent Received)</label>
-                                <input type="number" inputmode="numeric" id="gavInput" value="300000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input type="number" inputmode="decimal" id="gavInput" value="300000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                             </div>
                             <input type="range" id="gavRange" min="0" max="2000000" step="10000" value="300000" class="w-full py-2 cursor-pointer">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-2">
                                 <label class="text-xs font-medium text-slate-600">Municipal Taxes Paid (₹)</label>
-                                <input type="number" inputmode="numeric" id="taxesInput" value="20000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <input type="number" inputmode="decimal" id="taxesInput" value="20000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                             </div>
                             <input type="range" id="taxesRange" min="0" max="100000" step="1000" value="20000" class="w-full py-2 cursor-pointer">
                         </div>
@@ -306,7 +366,7 @@
                     <div class="mt-6 mb-8">
                         <div class="flex justify-between items-center mb-2">
                             <label class="text-xs font-medium text-slate-600">Home Loan Interest Paid u/s 24(b)</label>
-                            <input type="number" inputmode="decimal" id="interestInput" value="150000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none text-red-600">
+                            <input type="number" inputmode="decimal" id="interestInput" value="150000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none text-red-600" step="any">
                         </div>
                         <input type="range" id="interestRange" min="0" max="1000000" step="5000" value="150000" class="w-full py-2 cursor-pointer">
                     </div>
@@ -766,19 +826,6 @@
             updateUI();
             calculate();
         });
-    </script>
-    <script>
-
-        // Fetch Navbar and Footer
-        fetch("/navbar.html").then(res => res.text()).then(data => {
-            document.getElementById("navbar").innerHTML = data;
-            const btn = document.getElementById("menuBtn");
-            const menu = document.getElementById("mobileMenu");
-            if(btn){ btn.addEventListener("click", () => { const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); }); }
-        });
-        fetch("/footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; });
     </script>
 </body>
 </html>

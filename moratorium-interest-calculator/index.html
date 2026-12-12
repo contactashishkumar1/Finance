@@ -167,6 +167,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/moratorium-interest-calculator/#webpage",
+      "url": "https://arthcalculator.in/moratorium-interest-calculator/",
+      "name": "Moratorium Interest Calculator: Loan Deferment & Extra Cost",
+      "description": "Calculate the true cost of loan moratoriums. Measure interest capitalization and increase in monthly EMI or tenure after EMI deferment.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Moratorium Interest Calculator",
+      "description": "Calculate the true cost of loan moratoriums. Measure interest capitalization and increase in monthly EMI or tenure after EMI deferment.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Moratorium Interest Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar"></div>
@@ -225,7 +285,7 @@
                         <label class="font-semibold text-slate-700">Outstanding Loan Amount</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="numeric" id="principalInput" value="2000000" min="100000" step="50000" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                            <input type="number" inputmode="decimal" id="principalInput" value="2000000" min="100000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
                     <input type="range" id="principalRange" min="100000" max="10000000" step="50000" value="2000000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
@@ -236,11 +296,11 @@
                     <div class="flex justify-between mb-2">
                         <label class="font-semibold text-slate-700">Annual Interest Rate</label>
                         <div class="relative">
-                            <input type="number" inputmode="decimal" id="rateInput" value="9.0" min="5" max="20" step="0.1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
+                            <input type="number" inputmode="decimal" id="rateInput" value="9.0" min="5" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
                         </div>
                     </div>
-                    <input type="range" id="rateRange" min="5" max="18" step="0.1" value="9.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <input type="range" id="rateRange" min="5" max="20" step="0.1" value="9.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
                 </div>
 
                 <!-- Moratorium Duration -->
@@ -260,7 +320,7 @@
                     <div class="flex justify-between mb-2">
                         <label class="font-semibold text-slate-700">Remaining Loan Tenure</label>
                         <div class="relative">
-                            <input type="number" inputmode="numeric" id="tenureYearsInput" value="15" min="1" max="30" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
+                            <input type="number" inputmode="numeric" id="tenureYearsInput" value="15" min="1" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
                         </div>
                     </div>
@@ -525,6 +585,7 @@
         function calculateEmi(P, r_annual, n_months) {
             if (n_months <= 0 || P <= 0) return 0;
             const r = r_annual / 12 / 100;
+            if (r <= 0) return P / n_months;
             return P * r * (Math.pow(1 + r, n_months) / (Math.pow(1 + r, n_months) - 1));
         }
 

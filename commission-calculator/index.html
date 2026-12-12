@@ -176,6 +176,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/commission-calculator/#webpage",
+      "url": "https://arthcalculator.in/commission-calculator/",
+      "name": "Commission Calculator – Sales Percentage & Brokerage Payout",
+      "description": "Calculate sales commission based on percentage or flat rate. Supports tiered commission structures, broker fees, and bonus payouts easily.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Commission Calculator",
+      "description": "Calculate sales commission based on percentage or flat rate. Supports tiered commission structures, broker fees, and bonus payouts easily.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Commission Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12 text-pretty">
     <div id="navbar"></div>
@@ -232,14 +292,14 @@
 
                     <div class="mb-8">
                         <label for="salesInput" class="text-xs font-bold text-slate-500 uppercase block mb-2">Total Sales Amount (₹)</label>
-                        <input type="number" inputmode="numeric" id="salesInput" value="500000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all">
+                        <input type="number" inputmode="decimal" id="salesInput" value="500000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none transition-all" step="any">
                         <input type="range" id="salesRange" min="5000" max="10000000" step="5000" value="500000" class="w-full mt-2 accent-blue-600">
                     </div>
 
                     <div class="mb-8" id="standardCommGroup">
                         <div class="flex justify-between items-center mb-2">
                             <label for="commInput" class="text-xs font-bold text-slate-500 uppercase block">Commission Rate (%)</label>
-                            <input type="number" inputmode="decimal" id="commInput" value="5" step="0.1" class="w-20 px-2 py-1 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="commInput" value="5" step="any" class="w-20 px-2 py-1 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="commRange" min="0.1" max="50" step="0.1" value="5" class="w-full accent-blue-600">
                     </div>
@@ -261,11 +321,11 @@
                         <div class="grid grid-cols-2 gap-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Tier 1 Limit (₹)</label>
-                                <input type="number" inputmode="numeric" id="tierLimit" value="500000" class="w-full px-3 py-2 border rounded-lg text-sm font-bold">
+                                <input type="number" inputmode="decimal" id="tierLimit" value="500000" class="w-full px-3 py-2 border rounded-lg text-sm font-bold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-400 uppercase block mb-1">Tier 2 Rate (%)</label>
-                                <input type="number" inputmode="decimal" id="tierRate2" value="8" step="0.1" class="w-full px-3 py-2 border rounded-lg text-sm font-bold">
+                                <input type="number" inputmode="decimal" id="tierRate2" value="8" step="any" class="w-full px-3 py-2 border rounded-lg text-sm font-bold">
                             </div>
                         </div>
                         <p class="text-[9px] text-slate-400 leading-tight">Logic: Std rate up to limit, Tier 2 rate on amount above limit.</p>
@@ -274,11 +334,11 @@
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div>
                             <label for="bonusInput" class="text-xs font-bold text-slate-500 uppercase block mb-2">Fixed Bonus (₹)</label>
-                            <input type="number" inputmode="numeric" id="bonusInput" value="0" class="w-full px-3 py-2 border rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="bonusInput" value="0" class="w-full px-3 py-2 border rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500" step="any">
                         </div>
                         <div>
                             <label for="unitsInput" class="text-xs font-bold text-slate-500 uppercase block mb-2 text-pretty">No. of Sales</label>
-                            <input type="number" inputmode="numeric" id="unitsInput" value="1" min="1" class="w-full px-3 py-2 border rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="unitsInput" value="1" min="1" class="w-full px-3 py-2 border rounded-lg font-bold text-sm focus:ring-2 focus:ring-blue-500" step="any">
                         </div>
                     </div>
 

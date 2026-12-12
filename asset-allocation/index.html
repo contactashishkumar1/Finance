@@ -171,6 +171,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/asset-allocation/#webpage",
+      "url": "https://arthcalculator.in/asset-allocation/",
+      "name": "Asset Allocation Calculator – Equity, Debt & Gold Portfolio",
+      "description": "Calculate optimal asset allocation across stocks, bonds, and gold based on your risk tolerance and age. Free portfolio rebalancing tool.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Asset Allocation Calculator",
+      "description": "Calculate optimal asset allocation across stocks, bonds, and gold based on your risk tolerance and age. Free portfolio rebalancing tool.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Asset Allocation Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -236,13 +296,13 @@
                             <label class="text-sm font-medium text-slate-600">Your Current Age</label>
                             <input type="number" inputmode="numeric" id="ageInput" value="30" min="18" max="100" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
-                        <input type="range" id="ageRange" min="18" max="80" step="1" value="30" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="ageRange" min="18" max="100" step="1" value="30" class="w-full py-2 cursor-pointer">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
                             <label class="text-sm font-medium text-slate-600">Investable Amount (₹)</label>
-                            <input type="number" inputmode="numeric" id="monthlyInput" value="1000000" min="10000" step="10000" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all text-pretty">
+                            <input type="number" inputmode="decimal" id="monthlyInput" value="1000000" min="10000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all text-pretty">
                         </div>
                         <input type="range" id="monthlyRange" min="10000" max="50000000" step="10000" value="1000000" class="w-full py-2 cursor-pointer">
                     </div>

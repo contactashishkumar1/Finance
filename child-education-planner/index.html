@@ -166,6 +166,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/child-education-planner/#webpage",
+      "url": "https://arthcalculator.in/child-education-planner/",
+      "name": "Child Education Cost 2040 Projector – SIP Goal Planner India",
+      "description": "Estimate future higher education costs for engineering, medical or MBA degrees with inflation projections using our secure calculator.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Child Education Cost 2040 Projector (SIP Goal Planner) Calculator",
+      "description": "Estimate future higher education costs for engineering, medical or MBA degrees with inflation projections using our secure calculator.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Child Education Cost 2040 Projector (SIP Goal Planner) Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -225,7 +285,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <label class="text-sm font-medium text-slate-600">Today's Cost of Degree (₹)</label>
-                            <input type="number" inputmode="numeric" id="baseCost" value="2500000" step="50000" class="w-28 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-indigo-600">
+                            <input type="number" inputmode="decimal" id="baseCost" value="2500000" step="any" class="w-28 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-indigo-600">
                         </div>
                         <input type="range" id="baseCostRange" min="500000" max="15000000" step="100000" value="2500000" class="w-full py-2 cursor-pointer">
                         <p class="text-[10px] text-slate-400 mt-1 italic">Average MBA/Medical cost in 2026.</p>
@@ -234,17 +294,17 @@
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase block mb-1">Education Inflation (%)</label>
-                            <input type="number" inputmode="decimal" id="inflationRate" value="10" step="0.5" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <input type="number" inputmode="decimal" id="inflationRate" value="10" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase block mb-1">Expected SIP Return (%)</label>
-                            <input type="number" inputmode="decimal" id="sipReturn" value="12" step="0.5" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <input type="number" inputmode="decimal" id="sipReturn" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                     </div>
 
                     <div class="mb-6 p-4 bg-indigo-50 rounded-xl border border-indigo-100">
                         <label class="text-[10px] font-bold text-indigo-700 uppercase block mb-2 tracking-wider">Existing Savings for Goal (₹)</label>
-                        <input type="number" inputmode="numeric" id="savingsInput" value="500000" step="10000" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-sm font-bold text-slate-800">
+                        <input type="number" inputmode="decimal" id="savingsInput" value="500000" step="any" class="w-full px-3 py-2 border border-indigo-200 rounded-lg text-sm font-bold text-slate-800">
                     </div>
 
                     <button type="button" id="calcBtn" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">
@@ -498,7 +558,7 @@
         const yearsToGoal = Math.max(1, tAge - cAge);
         
         const todayCost = parseFloat(elements.baseCost.value) || 0;
-        const inflation = (parseFloat(elements.inflationRate.value) || 10) / 100;
+        const _inf = parseFloat(elements.inflationRate.value); const inflation = (isNaN(_inf) ? 10 : _inf) / 100;
         const expectedReturn = (parseFloat(elements.sipReturn.value) || 12) / 100;
         const currentSavings = parseFloat(elements.savingsInput.value) || 0;
 

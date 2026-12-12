@@ -166,6 +166,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/hlv-calculator/#webpage",
+      "url": "https://arthcalculator.in/hlv-calculator/",
+      "name": "Human Life Value Calculator 2026: Find Term Insurance Needs",
+      "description": "Calculate Human Life Value (HLV) to find your ideal life insurance cover. Protect family living standards and replace future earning capacity.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Human Life Value Calculator",
+      "description": "Calculate Human Life Value (HLV) to find your ideal life insurance cover. Protect family living standards and replace future earning capacity.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the Human Life Value Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar"></div>
@@ -224,18 +284,18 @@
 
                     <div class="mb-8">
                         <label class="text-sm font-medium text-slate-600 block mb-2">Monthly Family Expenses (₹)</label>
-                        <input type="number" inputmode="decimal" id="monthlyExpenses" value="60000" step="5000" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
+                        <input type="number" inputmode="decimal" id="monthlyExpenses" value="60000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 outline-none">
                         <p class="text-[10px] text-slate-400 mt-1">Include rent, groceries, bills, and school fees.</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase block mb-1">Total Debts (₹)</label>
-                            <input type="number" inputmode="numeric" id="totalDebts" value="4500000" step="50000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="totalDebts" value="4500000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
                             <label class="text-xs font-medium text-slate-500 uppercase block mb-1">Big Goals (₹)</label>
-                            <input type="number" inputmode="numeric" id="bigGoals" value="2500000" step="50000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-blue-500">
+                            <input type="number" inputmode="decimal" id="bigGoals" value="2500000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
@@ -244,11 +304,11 @@
                         <div class="space-y-4">
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Current Life Cover (₹)</label>
-                                <input type="number" inputmode="numeric" id="currentCover" value="1000000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="currentCover" value="1000000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
                                 <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Liquid Savings (₹)</label>
-                                <input type="number" inputmode="numeric" id="savings" value="500000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                                <input type="number" inputmode="decimal" id="savings" value="500000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                     </div>

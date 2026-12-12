@@ -142,7 +142,7 @@
       "name": "7. What is the difference between Old and New Tax Regime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Old Regime allows deductions like 80C, 80D, HRA, etc., while the New Regime has lower slab rates but does not allow most deductions. From FY 2025-26, the New Regime is the default."
+        "text": "The Old Regime allows deductions like 80C, 80D, HRA, etc., while the New Regime has lower slab rates but does not allow most deductions. For FY 2026-27, the New Regime is the default."
       }
     },
     {
@@ -173,6 +173,66 @@
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/tds-on-property-sale-calculator/#webpage",
+      "url": "https://arthcalculator.in/tds-on-property-sale-calculator/",
+      "name": "TDS on Property Sale (194-IA) Calculator | 1% or 20%?",
+      "description": "Calculate the exact TDS to be deducted on purchase of immovable property over ₹50 Lakhs under Section 194-IA. Know the rules, deadlines, and penalty.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the TDS on Property Sale (Section 194-IA) Calculator",
+      "description": "Calculate the exact TDS to be deducted on purchase of immovable property over ₹50 Lakhs under Section 194-IA. Know the rules, deadlines, and penalty.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Financial Inputs",
+          "text": "Enter your amounts, rates, and duration values into the TDS on Property Sale (Section 194-IA) Calculator input fields."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Review Instant Results",
+          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Copy, Print, or Reset",
+          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+        }
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body class="text-slate-800 antialiased min-h-screen pb-12">
     <div id="navbar"></div>
@@ -237,7 +297,7 @@
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                 <span class="text-slate-400 font-medium">₹</span>
                             </div>
-                            <input type="text" id="saleConsideration" value="60,00,000" class="block w-full pl-8 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 font-semibold transition-colors" placeholder="e.g., 6000000">
+                            <input type="text" inputmode="numeric" id="saleConsideration" value="60,00,000" class="block w-full pl-8 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 font-semibold transition-colors" placeholder="e.g., 6000000">
                         </div>
                     </div>
 
@@ -251,7 +311,7 @@
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                 <span class="text-slate-400 font-medium">₹</span>
                             </div>
-                            <input type="text" id="stampDutyValue" value="65,00,000" class="block w-full pl-8 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 font-semibold transition-colors" placeholder="e.g., 6500000">
+                            <input type="text" inputmode="numeric" id="stampDutyValue" value="65,00,000" class="block w-full pl-8 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 font-semibold transition-colors" placeholder="e.g., 6500000">
                         </div>
                     </div>
 
@@ -517,7 +577,7 @@
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            The Old Regime allows deductions like 80C, 80D, HRA, etc., while the New Regime has lower slab rates but does not allow most deductions. From FY 2025-26, the New Regime is the default.
+                            The Old Regime allows deductions like 80C, 80D, HRA, etc., while the New Regime has lower slab rates but does not allow most deductions. For FY 2026-27, the New Regime is the default.
                         </div>
                     </details>
     
@@ -660,25 +720,8 @@
     <div id="footer"></div>
 
     <script>
-        // Load Navbar and Footer
-        fetch("/navbar.html")
-        .then(res => res.text())
-        .then(data => {
-            document.getElementById("navbar").innerHTML = data;
-            const btn = document.getElementById("menuBtn");
-            const menu = document.getElementById("mobileMenu");
-            if(btn){
-                btn.addEventListener("click", () => {
-                    const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-                });
-            }
-        }).catch(() => {});
 
-        fetch("/footer.html").then(res => res.text()).then(data => { document.getElementById("footer").innerHTML = data; }).catch(() => {});
-
-        // Format Indian Currency
+// Format Indian Currency
         function formatINR(number) {
             return new Intl.NumberFormat('en-IN').format(Math.round(number));
         }
@@ -708,18 +751,20 @@
         const outNetPayable = document.getElementById('resNetPayable');
         const outTdsText = document.getElementById('resTdsText');
 
-        // Input formatting logic
+        // Input formatting logic: edit raw digits smoothly, format Indian commas on blur
         [inpSale, inpStamp].forEach(input => {
-            input.addEventListener('input', function(e) {
-                const cursorPosition = this.selectionStart;
-                const oldLength = this.value.length;
-                
-                let val = this.value.replace(/[^\d]/g, '');
-                if (val) {
-                    this.value = formatINR(parseInt(val, 10));
-                    const newLength = this.value.length;
-                    this.setSelectionRange(cursorPosition + (newLength - oldLength), cursorPosition + (newLength - oldLength));
+            input.addEventListener('focus', function() {
+                this.value = this.value.replace(/,/g, '');
+            });
+            input.addEventListener('input', function() {
+                const clean = this.value.replace(/[^\d]/g, '');
+                if (this.value !== clean) {
+                    this.value = clean;
                 }
+            });
+            input.addEventListener('blur', function() {
+                const val = this.value.replace(/[^\d]/g, '');
+                this.value = val ? formatINR(parseInt(val, 10)) : '0';
             });
         });
 
