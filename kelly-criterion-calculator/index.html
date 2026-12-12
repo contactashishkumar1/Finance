@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelly Criterion Calculator 2026: Full &amp; Half-Kelly Position Sizing</title>
+    <meta name="description" content="Calculate mathematically optimal trade allocation using the Kelly Criterion formula f* = (bp - q)/b from your win probability and average Win:Loss payoff ratio.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/kelly-criterion-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Kelly Criterion Calculator 2026: Full &amp; Half-Kelly Position Sizing">
+    <meta property="og:description" content="Calculate mathematically optimal trade allocation using the Kelly Criterion formula f* = (bp - q)/b from your win probability and average Win:Loss payoff ratio.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/kelly-criterion-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Kelly Criterion",
+      "item": "https://arthcalculator.in/kelly-criterion-calculator/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kelly Criterion",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/kelly-criterion-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does a negative Kelly % mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If Expected Value `(p \u00d7 b) - q <= 0`, you have zero or negative statistical edge\u2014the Kelly formula tells you to allocate 0% and skip the trade completely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do institutional traders prefer Half-Kelly or Quarter-Kelly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Full Kelly assumes your future win rate and payoff ratio are known with 100% certainty. Even small estimation error can cause over-betting; Half-Kelly eliminates ruin risk while keeping 75% of max CAGR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Kelly % the total position size or the max risk amount?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In binary bets where you lose 100% of stake, f* is total position %. In trading with a stop-loss (say 1% risk vs 2% target), f* represents the capital risked per trade (or margin at risk) when `b` is measured in Reward-to-Risk R-multiples!"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I ever bet above 100% Kelly (2x Kelly)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never\u2014mathematically, betting twice Full Kelly reduces expected geometric compounding growth rate all the way back down to 0%, and anything above 2x produces negative CAGR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many historical trades do I need for reliable Kelly inputs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At least 50 to 100+ out-of-sample live or backtested trades across varying market regimes before trusting win-rate and payoff averages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Kelly apply to long-term asset allocation like stocks vs bonds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Continuous Kelly (`(mu - rf) / sigma^2`) is widely used by quantitative portfolio managers to size equity leverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does commission/slippage change Kelly sizing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deduct round-trip brokerage, STT, and slippage from your average win and add them to average loss before running Kelly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can multiple correlated positions be sized at Full Kelly simultaneously?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! If two trades move together (e.g., NIFTY + BANKNIFTY), split total combined correlated risk inside one combined Kelly budget."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/kelly-criterion-calculator/#webpage",
+      "url": "https://arthcalculator.in/kelly-criterion-calculator/",
+      "name": "Kelly Criterion Calculator 2026: Full & Half-Kelly Position Sizing",
+      "description": "Calculate mathematically optimal trade allocation using the Kelly Criterion formula f* = (bp - q)/b from your win probability and average Win:Loss payoff ratio.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Kelly Criterion",
+      "description": "Calculate mathematically optimal trade allocation using the Kelly Criterion formula f* = (bp - q)/b from your win probability and average Win:Loss payoff ratio.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Account Capital & Strategy Win Rate (%)",
+          "text": "Input total trading capital and empirical win probability."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set Average Win vs Loss Ratio (b)",
+          "text": "Enter average profit divided by average stop-loss size."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Apply Half or Quarter Kelly",
+          "text": "Inspect Full, Half, and Quarter Kelly capital allocations and edge EV."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        input[type="range"] { accent-color: #2563eb; height: 6px; }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">Kelly Criterion</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Kelly Criterion &amp; Fractional Kelly Position Size Calculator</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">Determine the mathematically optimal capital fraction per trade to maximize geometric compounding growth without over-betting into ruin.</p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-tool" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Quant Sizing 2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">Strategy Win Rate, Payoff &amp; Portfolio</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="capInput" class="block text-xs font-medium text-slate-600 mb-1">Trading Capital</label><input type="number" inputmode="decimal" id="capInput" value="100000" min="100" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="winInput" class="block text-xs font-medium text-slate-600 mb-1">Win Probability (%)</label><input type="number" inputmode="decimal" id="winInput" value="55" min="1" max="99" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div><label for="avgWInput" class="block text-xs font-medium text-slate-600 mb-1">Average Win Amount ($)</label><input type="number" inputmode="decimal" id="avgWInput" value="1500" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="avgLInput" class="block text-xs font-medium text-slate-600 mb-1">Average Loss Amount ($)</label><input type="number" inputmode="decimal" id="avgLInput" value="1000" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Calculate Optimal Kelly Size</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Half-Kelly Allocation (50%)</p>
+                        <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Expected Value per Trade</p>
+                        <h3 id="kpi2Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Optimal Position Sizing Recommendation</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Full Kelly Optimal Fraction (f*)</p>
+                            <span id="primaryVal" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">—</span>
+                            <p id="primarySub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1"></p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Recommended Capital (Half-Kelly)</p>
+                                <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">Full vs Fractional Kelly Growth vs Drawdown</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 sticky top-0">
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Sizing Tier</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Allocation %</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Position Size</th></tr>
+                            </thead>
+                            <tbody id="resultTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Why Traders Use Half-Kelly Instead of Full Kelly</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>Formulated by John Kelly Jr. at Bell Labs, the <strong>Kelly Criterion</strong> calculates the exact capital percentage that maximizes long-term logarithmic portfolio compounding when you possess a positive edge. However, because win rates and reward-to-risk ratios fluctuate in real markets, betting Full Kelly leads to painful 50%+ drawdowns—so professional funds trade <strong>Half-Kelly (0.5 × f*)</strong>, capturing <strong>75% of maximum theoretical growth with only half the volatility</strong>! Also verify fixed stop-loss sizing via our <a href="/stock-position-size-calculator/" class="text-blue-600 underline font-medium">Stock Position Size Calculator</a> and <a href="/risk-reward-calculator/" class="text-blue-600 underline font-medium">Risk-Reward Calculator</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Kelly Criterion Formula</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">b = Average Win ÷ Average Loss (Net Odds) &nbsp;|&nbsp; q = 1 − Win Probability (p)<br>Full Kelly Fraction f* = [(b × p) − q] ÷ b = p − (q ÷ b)</div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class='font-bold mb-2'>Example: 55% Win Rate, 1.5:1 Reward-to-Risk ($1,500 Win vs $1,000 Loss), $100,000 Account</p><ul class='list-disc ml-5 space-y-1'><li>Expected Value = (0.55 × 1.5) − (0.45 × 1) = <strong>+0.375R per trade</strong>.</li><li>Full Kelly = <strong>25.0%</strong> ($25,000) | Recommended Half-Kelly = <strong>12.5%</strong> ($12,500)!</li></ul>
+                </div>
+            </section>
+            
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="guide-table">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Kelly Fraction vs Compounding &amp; Drawdown Profile</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                        <thead><tr class="bg-slate-50"><th class="p-3 border-b font-bold text-slate-700">Fraction</th><th class="p-3 border-b font-bold text-slate-700">% of Max Geometric Growth</th><th class="p-3 border-b font-bold text-slate-700">Portfolio Volatility</th></tr></thead>
+                        <tbody><tr><td class="p-3 border-b font-medium text-slate-800">Quarter-Kelly (0.25x)</td><td class="p-3 border-b text-slate-600">~43.8% of max growth</td><td class="p-3 border-b text-slate-600">Ultra-low drawdown (~25% vol)</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Half-Kelly (0.50x — Ideal)</td><td class="p-3 border-b text-slate-600">~75.0% of max growth</td><td class="p-3 border-b text-slate-600">Balanced ~50% volatility reduction</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Full Kelly (1.00x)</td><td class="p-3 border-b text-slate-600">100% theoretical peak</td><td class="p-3 border-b text-slate-600">Severe drawdowns on slight win-rate drift</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Over-Kelly (&gt; 2.00x)</td><td class="p-3 border-b text-slate-600">Negative long-term growth</td><td class="p-3 border-b text-slate-600">Eventual mathematical ruin</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Financial Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/stock-position-size-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Stock Position Size</h4></a>
+                    <a href="/risk-reward-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Risk-Reward Ratio</h4></a>
+                    <a href="/black-scholes-options-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Black-Scholes Greeks</h4></a>
+                    <a href="/stop-loss/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Stop-Loss Planner</h4></a>
+                    <a href="/sharpe-ratio/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Sharpe Ratio</h4></a>
+                    <a href="/sortino-ratio/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Sortino Ratio</h4></a>
+                    <a href="/intraday-profit-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Intraday Profit</h4></a>
+                    <a href="/mtf-margin-trading-cost-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">MTF Leverage</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What does a negative Kelly % mean?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">If Expected Value `(p × b) - q &lt;= 0`, you have zero or negative statistical edge—the Kelly formula tells you to allocate 0% and skip the trade completely.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why do institutional traders prefer Half-Kelly or Quarter-Kelly?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Full Kelly assumes your future win rate and payoff ratio are known with 100% certainty. Even small estimation error can cause over-betting; Half-Kelly eliminates ruin risk while keeping 75% of max CAGR.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is Kelly % the total position size or the max risk amount?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">In binary bets where you lose 100% of stake, f* is total position %. In trading with a stop-loss (say 1% risk vs 2% target), f* represents the capital risked per trade (or margin at risk) when `b` is measured in Reward-to-Risk R-multiples!</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I ever bet above 100% Kelly (2x Kelly)?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Never—mathematically, betting twice Full Kelly reduces expected geometric compounding growth rate all the way back down to 0%, and anything above 2x produces negative CAGR.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How many historical trades do I need for reliable Kelly inputs?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">At least 50 to 100+ out-of-sample live or backtested trades across varying market regimes before trusting win-rate and payoff averages.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does Kelly apply to long-term asset allocation like stocks vs bonds?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes! Continuous Kelly (`(mu - rf) / sigma^2`) is widely used by quantitative portfolio managers to size equity leverage.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does commission/slippage change Kelly sizing?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Deduct round-trip brokerage, STT, and slippage from your average win and add them to average loss before running Kelly.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can multiple correlated positions be sized at Full Kelly simultaneously?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">No! If two trades move together (e.g., NIFTY + BANKNIFTY), split total combined correlated risk inside one combined Kelly budget.</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        
+        const els = {
+            capInput:document.getElementById('capInput'), winInput:document.getElementById('winInput'),
+            avgWInput:document.getElementById('avgWInput'), avgLInput:document.getElementById('avgLInput'),
+            kpi1Val:document.getElementById('kpi1Val'), kpi2Val:document.getElementById('kpi2Val'),
+            primaryVal:document.getElementById('primaryVal'), primarySub:document.getElementById('primarySub'),
+            sideBadgeVal:document.getElementById('sideBadgeVal'), resultTableBody:document.getElementById('resultTableBody'),
+            insightsBox:document.getElementById('insightsBox'), calcBtn:document.getElementById('calcBtn')
+        };
+        function fmt(v){ return '$'+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(v)); }
+        function calc(){
+            const cap = Math.max(0, parseFloat(els.capInput.value)||0);
+            const p = Math.min(0.999, Math.max(0.001, (parseFloat(els.winInput.value)||55)/100));
+            const q = 1 - p;
+            const avgW = Math.max(0.01, parseFloat(els.avgWInput.value)||1500);
+            const avgL = Math.max(0.01, parseFloat(els.avgLInput.value)||1000);
+            const b = avgW / avgL;
+
+            const evR = p*b - q;
+            const rawKelly = (b*p - q) / b;
+            const fullK = Math.max(0, rawKelly);
+            const halfK = fullK * 0.5;
+            const qtrK = fullK * 0.25;
+
+            els.kpi1Val.textContent = (halfK*100).toFixed(2) + '%';
+            els.kpi2Val.textContent = (evR>=0?'+':'') + evR.toFixed(3) + 'R';
+            els.primaryVal.textContent = (fullK*100).toFixed(2) + '%';
+            els.primarySub.textContent = rawKelly>0 ? `Win:Loss Ratio b = ${b.toFixed(2)}:1 | Half-Kelly = ${fmt(cap*halfK)}` : 'Negative or Zero Edge (Do Not Trade)';
+            els.sideBadgeVal.textContent = fmt(cap * halfK);
+
+            els.resultTableBody.innerHTML = [
+                ['Quarter-Kelly (0.25x Conservative)', (qtrK*100).toFixed(2)+'%', fmt(cap*qtrK)],
+                ['Half-Kelly (0.50x Recommended)', (halfK*100).toFixed(2)+'%', fmt(cap*halfK)],
+                ['Full Kelly (1.00x Theoretical Max)', (fullK*100).toFixed(2)+'%', fmt(cap*fullK)]
+            ].map(([k,pct,amt],i)=>`<tr class="${i===1?'bg-slate-50 font-bold text-slate-900':''}"><td class="px-3 py-2.5 border-b border-slate-100">${k}</td><td class="px-2 py-2.5 border-b border-slate-100 text-right">${pct}</td><td class="px-3 py-2.5 border-b border-slate-100 text-right">${amt}</td></tr>`).join('');
+
+            els.insightsBox.innerHTML = rawKelly > 0
+                ? `<p><strong>Positive Edge (+${evR.toFixed(3)}R):</strong> Risking <strong>${(halfK*100).toFixed(2)}% (${fmt(cap*halfK)})</strong> per setup captures ~75% of theoretical peak growth while protecting against losing streaks.</p>`
+                : `<p><strong>No Statistical Edge:</strong> Expectancy is negative (${evR.toFixed(3)}R). Either raise win rate above ${(1/(1+b)*100).toFixed(1)}% or improve Reward:Risk ratio before trading.</p>`;
+        }
+        [els.capInput,els.winInput,els.avgWInput,els.avgLInput].forEach(x=>x.addEventListener('input',calc));
+        document.getElementById('resetBtn').addEventListener('click',()=>{els.capInput.value='100000';els.winInput.value='55';els.avgWInput.value='1500';els.avgLInput.value='1000';calc();});
+        els.calcBtn.addEventListener('click',calc);
+        window.addEventListener('DOMContentLoaded',calc);
+        
+    </script>
+</body>
+</html>

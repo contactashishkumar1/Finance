@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway Fee Calculator 2026: Razorpay, Stripe &amp; PayPal Net Payout</title>
+    <meta name="description" content="Calculate net payout and invoice gross-up for Razorpay (2% + 18% GST), Stripe (2.9% + $0.30), and PayPal international transactions.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/payment-gateway-fee-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Payment Gateway Fee Calculator 2026: Razorpay, Stripe &amp; PayPal Net Payout">
+    <meta property="og:description" content="Calculate net payout and invoice gross-up for Razorpay (2% + 18% GST), Stripe (2.9% + $0.30), and PayPal international transactions.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/payment-gateway-fee-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Payment Gateway Fee",
+      "item": "https://arthcalculator.in/payment-gateway-fee-calculator/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Payment Gateway Fee",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/payment-gateway-fee-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is Razorpay's 2% fee actually 2.36% deducted from settlement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because India charges 18% GST on financial service fees\u2014so 2% \u00d7 1.18 = 2.36% total deduction (GST-registered merchants reclaim the 0.36% GST as ITC)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does PayPal charge Indian freelancers receiving USD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PayPal typically charges 4.4% + $0.30 fixed fee + roughly 3%\u20134% currency conversion spread, plus 18% GST on the fee component in India."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is UPI zero MDR on Razorpay or Cashfree?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NPCI Person-to-Merchant UPI enjoys zero MDR rules for standard domestic UPI transactions on many plans, though larger aggregators may charge platform fees on custom enterprise settlements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I invoice a client so I receive exact \u20b950,000 after Stripe/Razorpay fees?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide (Target Net + Fixed Fee \u00d7 (1+Tax%)) by (1 \u2212 Effective MDR%), shown automatically as 'Gross Charge to Net Target' above."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Stripe charge extra for international cards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes\u2014Stripe US typically adds +1.5% for international cards and +1% for currency conversion on top of 2.9% + $0.30."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I claim Input Tax Credit on the 18% GST charged by Razorpay/PayU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided you enter your business GSTIN in your gateway dashboard so monthly tax invoices generate cleanly in GSTR-2B."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do RBI Payment Aggregator rules affect settlement speed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most verified Indian merchants settle T+1 or T+2 business days directly into linked current accounts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I toggle between INR (\u20b9) and USD ($) presets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes\u2014select Razorpay India, Stripe US, or PayPal International in the preset dropdown."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/payment-gateway-fee-calculator/#webpage",
+      "url": "https://arthcalculator.in/payment-gateway-fee-calculator/",
+      "name": "Payment Gateway Fee Calculator 2026: Razorpay, Stripe & PayPal Net Payout",
+      "description": "Calculate net payout and invoice gross-up for Razorpay (2% + 18% GST), Stripe (2.9% + $0.30), and PayPal international transactions.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Payment Gateway Fee",
+      "description": "Calculate net payout and invoice gross-up for Razorpay (2% + 18% GST), Stripe (2.9% + $0.30), and PayPal international transactions.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select Gateway Preset & Amount",
+          "text": "Pick Razorpay, Stripe US, PayPal Int'l, or custom MDR% + Fixed Fee."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Verify Fee Tax % (18% India GST)",
+          "text": "Adjust GST/tax on service fees if applicable."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Check Net Settlement & Gross-Up Charge",
+          "text": "Review exact fee deducted and target invoice amount needed."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        input[type="range"] { accent-color: #2563eb; height: 6px; }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">Payment Gateway Fee</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Payment Gateway Fee Calculator (2026) – Razorpay, Stripe &amp; PayPal</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">Find your exact <strong>net bank settlement</strong> after gateway MDR, fixed fee, FX markup, and 18% GST on fees—plus how much to bill to receive a target net amount.</p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-tool" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Updated for 2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">Gateway &amp; Transaction Amount</h2>
+                    
+                    <div class="mb-5">
+                        <label for="presetSelect" class="block text-xs font-medium text-slate-600 mb-1">Gateway Preset</label>
+                        <select id="presetSelect" class="w-full px-3 py-2.5 border border-slate-200 rounded-lg bg-slate-50 font-semibold text-sm">
+                            <option value="rp_dom" selected>Razorpay / Cashfree India (2.0% + 18% GST)</option>
+                            <option value="rp_intl">Razorpay International / Amex (3.0% + 18% GST)</option>
+                            <option value="stripe_us">Stripe US Domestic (2.9% + $0.30)</option>
+                            <option value="paypal_intl">PayPal Cross-Border (4.4% + $0.30 + FX)</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="amtInput" class="block text-xs font-medium text-slate-600 mb-1">Invoice Amount</label><input type="number" inputmode="decimal" id="amtInput" value="50000" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="mdrInput" class="block text-xs font-medium text-slate-600 mb-1">MDR / Gateway %</label><input type="number" inputmode="decimal" id="mdrInput" value="2.0" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div><label for="fixedInput" class="block text-xs font-medium text-slate-600 mb-1">Fixed Fee / Txn</label><input type="number" inputmode="decimal" id="fixedInput" value="0" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="feeTaxInput" class="block text-xs font-medium text-slate-600 mb-1">GST / Tax on Fee (%)</label><input type="number" inputmode="decimal" id="feeTaxInput" value="18" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Calculate Net Payout</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Total Gateway Fee + Tax</p>
+                        <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Gross Charge to Net Target</p>
+                        <h3 id="kpi2Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Settlement &amp; Pass-On Calculation</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Net Payout Settled to Bank</p>
+                            <span id="primaryVal" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">—</span>
+                            <p id="primarySub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1"></p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Effective Fee Drag (%)</p>
+                                <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">Fee Deduction Breakdown</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 sticky top-0">
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Component</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Amount</th></tr>
+                            </thead>
+                            <tbody id="resultTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How Razorpay, Stripe &amp; PayPal Fees Reduce Your Revenue</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>In India, payment gateways like Razorpay, Cashfree, and PayU charge <strong>2% domestic MDR + 18% GST on that 2% fee</strong> (= 2.36% total drag), whereas US/global Stripe charges 2.9% + $0.30 (plus 1%–1.5% international/FX fees). Use the Reverse Target Charge number when passing gateway charges transparently onto B2B invoices! Also check export tax benefits via <a href="/freelance-gst-lut-export-tax/" class="text-blue-600 underline font-medium">GST Export LUT Calculator</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Net Settlement &amp; Gross-Up Formula</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">Total Fee = (Amount × MDR% + Fixed Fee) × (1 + FeeTax%)<br>Invoice Amount to Receive Exact Net X = (X + Fixed × (1+FeeTax%)) ÷ [1 − MDR% × (1+FeeTax%)]</div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class='font-bold mb-2'>Example: ₹50,000 Customer Payment on Razorpay Domestic Card (2% MDR + 18% GST on Fee)</p><ul class='list-disc ml-5 space-y-1'><li>Gateway Fee: ₹1,000 + ₹180 GST = <strong>₹1,180 (2.36%)</strong> → Bank Settlement: <strong>₹48,820</strong>.</li><li>To receive full ₹50,000 net after fees, bill customer: <strong>₹51,208.52</strong>!</li></ul>
+                </div>
+            </section>
+            
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Financial Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/freelance-gst-lut-export-tax/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">GST Export LUT</h4></a>
+                    <a href="/freelance-rate-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Freelance Rate</h4></a>
+                    <a href="/roas-break-even-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">ROAS &amp; Margin</h4></a>
+                    <a href="/ecommerce-marketplace-profit-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Marketplace Profit</h4></a>
+                    <a href="/gst/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">GST Calculator</h4></a>
+                    <a href="/vat-sales-tax-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">VAT Calculator</h4></a>
+                    <a href="/gst-itc-setoff-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">GST ITC Set-Off</h4></a>
+                    <a href="/profit-margin/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Profit Margin</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is Razorpay&#x27;s 2% fee actually 2.36% deducted from settlement?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Because India charges 18% GST on financial service fees—so 2% × 1.18 = 2.36% total deduction (GST-registered merchants reclaim the 0.36% GST as ITC).</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How much does PayPal charge Indian freelancers receiving USD?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">PayPal typically charges 4.4% + $0.30 fixed fee + roughly 3%–4% currency conversion spread, plus 18% GST on the fee component in India.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is UPI zero MDR on Razorpay or Cashfree?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">NPCI Person-to-Merchant UPI enjoys zero MDR rules for standard domestic UPI transactions on many plans, though larger aggregators may charge platform fees on custom enterprise settlements.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do I invoice a client so I receive exact ₹50,000 after Stripe/Razorpay fees?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Divide (Target Net + Fixed Fee × (1+Tax%)) by (1 − Effective MDR%), shown automatically as &#x27;Gross Charge to Net Target&#x27; above.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does Stripe charge extra for international cards?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes—Stripe US typically adds +1.5% for international cards and +1% for currency conversion on top of 2.9% + $0.30.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I claim Input Tax Credit on the 18% GST charged by Razorpay/PayU?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes, provided you enter your business GSTIN in your gateway dashboard so monthly tax invoices generate cleanly in GSTR-2B.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do RBI Payment Aggregator rules affect settlement speed?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Most verified Indian merchants settle T+1 or T+2 business days directly into linked current accounts.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I toggle between INR (₹) and USD ($) presets?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes—select Razorpay India, Stripe US, or PayPal International in the preset dropdown.</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        
+        const PRES = {
+            rp_dom:{ sym:'₹', loc:'en-IN', amt:50000, mdr:2.0, fix:0, tax:18 },
+            rp_intl:{ sym:'₹', loc:'en-IN', amt:50000, mdr:3.0, fix:0, tax:18 },
+            stripe_us:{ sym:'$', loc:'en-US', amt:1000, mdr:2.9, fix:0.30, tax:0 },
+            paypal_intl:{ sym:'$', loc:'en-US', amt:1000, mdr:4.4, fix:0.30, tax:0 }
+        };
+        const els = {
+            presetSelect:document.getElementById('presetSelect'), amtInput:document.getElementById('amtInput'),
+            mdrInput:document.getElementById('mdrInput'), fixedInput:document.getElementById('fixedInput'),
+            feeTaxInput:document.getElementById('feeTaxInput'), kpi1Val:document.getElementById('kpi1Val'),
+            kpi2Val:document.getElementById('kpi2Val'), primaryVal:document.getElementById('primaryVal'),
+            primarySub:document.getElementById('primarySub'), sideBadgeVal:document.getElementById('sideBadgeVal'),
+            resultTableBody:document.getElementById('resultTableBody'), insightsBox:document.getElementById('insightsBox'),
+            calcBtn:document.getElementById('calcBtn')
+        };
+        function fmt(v){
+            const p = PRES[els.presetSelect.value]||PRES.rp_dom;
+            return p.sym + new Intl.NumberFormat(p.loc,{minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+        }
+        function calc(){
+            const amt = Math.max(0,parseFloat(els.amtInput.value)||0);
+            const mdr = Math.max(0,parseFloat(els.mdrInput.value)||0)/100;
+            const fix = Math.max(0,parseFloat(els.fixedInput.value)||0);
+            const tax = Math.max(0,parseFloat(els.feeTaxInput.value)||0)/100;
+
+            const baseFee = amt * mdr + fix;
+            const gstFee = baseFee * tax;
+            const totFee = baseFee + gstFee;
+            const net = Math.max(0, amt - totFee);
+
+            const effRate = mdr * (1 + tax);
+            const grossUp = effRate < 0.99 ? (amt + fix*(1+tax)) / (1 - effRate) : amt;
+            const effDragPct = amt > 0 ? (totFee / amt) * 100 : 0;
+
+            els.kpi1Val.textContent = fmt(totFee);
+            els.kpi2Val.textContent = fmt(grossUp);
+            els.primaryVal.textContent = fmt(net);
+            els.primarySub.textContent = `Bill ${fmt(grossUp)} if passing fees cleanly to net full ${fmt(amt)}`;
+            els.sideBadgeVal.textContent = effDragPct.toFixed(2) + '% Drag';
+
+            els.resultTableBody.innerHTML = [
+                ['Customer Gross Payment', fmt(amt)],
+                ['Gateway MDR + Fixed Fee', '-' + fmt(baseFee)],
+                [`Tax / GST on Fee (${els.feeTaxInput.value}%)`, '-' + fmt(gstFee)],
+                ['Net Settlement Received', fmt(net)],
+                ['Gross-Up Invoice to Net Target', fmt(grossUp)]
+            ].map(([k,v],i)=>`<tr class="${i===3?'bg-slate-50 font-bold text-slate-900':''}"><td class="px-3 py-2.5 border-b border-slate-100">${k}</td><td class="px-3 py-2.5 border-b border-slate-100 text-right">${v}</td></tr>`).join('');
+            els.insightsBox.innerHTML = `<p><strong>Settlement Note:</strong> Effective deduction is <strong>${effDragPct.toFixed(2)}%</strong> (${fmt(totFee)}). ${gstFee>0?`You can claim <strong>${fmt(gstFee)}</strong> back as GST Input Tax Credit if GSTIN is registered.`:''}</p>`;
+        }
+        function applyPreset(){
+            const p = PRES[els.presetSelect.value]||PRES.rp_dom;
+            els.amtInput.value=String(p.amt); els.mdrInput.value=String(p.mdr);
+            els.fixedInput.value=String(p.fix); els.feeTaxInput.value=String(p.tax); calc();
+        }
+        els.presetSelect.addEventListener('change',applyPreset);
+        [els.amtInput,els.mdrInput,els.fixedInput,els.feeTaxInput].forEach(x=>x.addEventListener('input',calc));
+        document.getElementById('resetBtn').addEventListener('click',applyPreset);
+        els.calcBtn.addEventListener('click',calc);
+        window.addEventListener('DOMContentLoaded',calc);
+        
+    </script>
+</body>
+</html>

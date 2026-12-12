@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black-Scholes Option Pricing &amp; Greeks Calculator 2026: Delta, Theta</title>
+    <meta name="description" content="Calculate theoretical European Call &amp; Put fair value plus exact Black-Scholes Option Greeks: Delta, Gamma, Daily Theta decay, Vega (1% IV), and Rho.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/black-scholes-options-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Black-Scholes Option Pricing &amp; Greeks Calculator 2026: Delta, Theta">
+    <meta property="og:description" content="Calculate theoretical European Call &amp; Put fair value plus exact Black-Scholes Option Greeks: Delta, Gamma, Daily Theta decay, Vega (1% IV), and Rho.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/black-scholes-options-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Black-Scholes Greeks",
+      "item": "https://arthcalculator.in/black-scholes-options-calculator/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Black-Scholes Greeks",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/black-scholes-options-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Black-Scholes assume about Implied Volatility?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Black-Scholes assumes constant volatility across the option's remaining life until expiration and lognormal asset returns\u2014so traders watch volatility skew/smiles across strikes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is Put price slightly different from Call price at the exact same ATM strike?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Put-Call Parity (`C - P = S*e^(-qT) - K*e^(-rT)`), positive risk-free interest rates make Calls worth slightly more than Puts at the same strike, while dividends pull Put values higher."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Daily Theta shown in the table?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Annual Theta divided by 365 calendar days\u2014showing approximately how much extrinsic premium erodes over one calendar day if spot and IV stay flat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Black-Scholes work for American-style equity options or NIFTY/BANKNIFTY European options?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NIFTY, BANKNIFTY, and SPX index options are strictly European-style (exercisable only at expiry), fitting Black-Scholes cleanly; American stock options can diverge slightly near deep ITM ex-dividend dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Vega matter around earnings or RBI/Fed policy days?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "High Vega means a sudden drop in Implied Volatility after earnings ('IV crush') can wipe out extrinsic option value even if you guessed price direction correctly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is Gamma highest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gamma peaks for at-the-money (ATM) options right before expiration\u2014meaning Delta flips explosively on expiration week."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Implied Volatility be entered as a percentage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, enter annualized percentage directly (for example `25` for 25% IV or `14.5` for 14.5% India VIX)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Call Delta related to Put Delta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With zero dividends, Put Delta equals `Call Delta \u2212 1` (so a 0.60 Delta Call pairs with a \u22120.40 Delta Put)."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/black-scholes-options-calculator/#webpage",
+      "url": "https://arthcalculator.in/black-scholes-options-calculator/",
+      "name": "Black-Scholes Option Pricing & Greeks Calculator 2026: Delta, Theta",
+      "description": "Calculate theoretical European Call & Put fair value plus exact Black-Scholes Option Greeks: Delta, Gamma, Daily Theta decay, Vega (1% IV), and Rho.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Black-Scholes Greeks",
+      "description": "Calculate theoretical European Call & Put fair value plus exact Black-Scholes Option Greeks: Delta, Gamma, Daily Theta decay, Vega (1% IV), and Rho.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Spot Price, Strike & Days to Expiry",
+          "text": "Input current market price, option strike, and remaining calendar days."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set Implied Volatility (%), Risk-Free Rate & Yield",
+          "text": "Specify annualized IV %, 10Y/T-bill rate %, and dividend yield %."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review Fair Call/Put Prices & All 5 Greeks",
+          "text": "Inspect exact Black-Scholes prices plus Delta, Gamma, Theta, Vega, and Rho."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        input[type="range"] { accent-color: #2563eb; height: 6px; }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">Black-Scholes Greeks</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Black-Scholes Option Pricing &amp; Greeks Calculator</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">Compute theoretical Call and Put option fair value along with Delta, Gamma, daily Theta decay, Vega, and Rho instantaneously.</p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-tool" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Derivatives &amp; Greeks</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">Underlying Spot, Strike, IV &amp; Expiry</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="spotInput" class="block text-xs font-medium text-slate-600 mb-1">Spot Price (S)</label><input type="number" inputmode="decimal" id="spotInput" value="100" min="0.01" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="strikeInput" class="block text-xs font-medium text-slate-600 mb-1">Strike Price (K)</label><input type="number" inputmode="decimal" id="strikeInput" value="100" min="0.01" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="daysInput" class="block text-xs font-medium text-slate-600 mb-1">Days to Expiry</label><input type="number" inputmode="numeric" id="daysInput" value="30" min="1" max="1825" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="ivInput" class="block text-xs font-medium text-slate-600 mb-1">Implied Volatility (%)</label><input type="number" inputmode="decimal" id="ivInput" value="25" min="0.1" max="300" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div><label for="rfInput" class="block text-xs font-medium text-slate-600 mb-1">Risk-Free Rate (%)</label><input type="number" inputmode="decimal" id="rfInput" value="5.0" min="0" max="25" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="divInput" class="block text-xs font-medium text-slate-600 mb-1">Dividend Yield (%)</label><input type="number" inputmode="decimal" id="divInput" value="0.0" min="0" max="25" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Calculate Option Fair Value</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Call Option Fair Value</p>
+                        <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Put Option Fair Value</p>
+                        <h3 id="kpi2Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Black-Scholes Option Valuation &amp; Greeks</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Call / Put Fair Price</p>
+                            <span id="primaryVal" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">—</span>
+                            <p id="primarySub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1"></p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Intrinsic + Time Value</p>
+                                <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">Complete Option Greeks Breakdown</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 sticky top-0">
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Option Greek</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Call Option</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Put Option</th></tr>
+                            </thead>
+                            <tbody id="resultTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How the Black-Scholes Option Pricing Model Works</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>Developed by Fischer Black, Myron Scholes, and Robert Merton, the <strong>Black-Scholes Model</strong> computes arbitrage-free European option fair value using five market inputs: Spot Price (<code>S</code>), Strike Price (<code>K</code>), Time to Expiration in years (<code>T</code>), Implied Volatility (<code>σ</code>), and Risk-Free Interest Rate (<code>r</code>) (plus continuous dividend yield <code>q</code>). Option buyers fight daily <strong>Theta</strong> time decay while option sellers capture Theta while managing <strong>Delta</strong> and <strong>Vega</strong> volatility expansion. Pair with <a href="/option-payoff-calculator/" class="text-blue-600 underline font-medium">Option Payoff Diagram</a> and <a href="/option-iv-rank-percentile/" class="text-blue-600 underline font-medium">Option IV Rank Percentile</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Black-Scholes Formula</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">d<sub>1</sub> = [ln(S/K) + (r − q + 0.5σ<sup>2</sup>)T] ÷ (σ√T) &nbsp;|&nbsp; d<sub>2</sub> = d<sub>1</sub> − σ√T<br>Call = S·e<sup>−qT</sup>N(d<sub>1</sub>) − K·e<sup>−rT</sup>N(d<sub>2</sub>) &nbsp;|&nbsp; Put = K·e<sup>−rT</sup>N(−d<sub>2</sub>) − S·e<sup>−qT</sup>N(−d<sub>1</sub>)</div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class='font-bold mb-2'>Example: Spot $100, Strike $100 ATM, 30 Days (0.0822 Yrs), 25% IV, 5% Risk-Free Rate, 0% Dividend</p><ul class='list-disc ml-5 space-y-1'><li><strong>Call Fair Value:</strong> $3.06 (Delta +0.54, Daily Theta −$0.050/day, Vega +0.114 per 1% IV).</li><li><strong>Put Fair Value:</strong> $2.65 (Delta −0.46, Daily Theta −$0.037/day).</li></ul>
+                </div>
+            </section>
+            
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="guide-table">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Quick Reference Guide to Option Greeks</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                        <thead><tr class="bg-slate-50"><th class="p-3 border-b font-bold text-slate-700">Greek</th><th class="p-3 border-b font-bold text-slate-700">What It Measures</th><th class="p-3 border-b font-bold text-slate-700">Sign (Long Call / Long Put)</th></tr></thead>
+                        <tbody><tr><td class="p-3 border-b font-medium text-slate-800">Delta (Δ)</td><td class="p-3 border-b text-slate-600">Option price change per +$1 underlying move</td><td class="p-3 border-b text-slate-600">+0 to +1 (Call) / −1 to 0 (Put)</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Gamma (Γ)</td><td class="p-3 border-b text-slate-600">Rate of change in Delta per +$1 move</td><td class="p-3 border-b text-slate-600">Always Positive for Long Options</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Theta (Θ / Day)</td><td class="p-3 border-b text-slate-600">1-day option time-value erosion</td><td class="p-3 border-b text-slate-600">Negative for Option Buyers</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Vega (ν)</td><td class="p-3 border-b text-slate-600">Price change per +1% jump in Implied Volatility</td><td class="p-3 border-b text-slate-600">Always Positive for Long Options</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Financial Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/option-payoff-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Option Payoff</h4></a>
+                    <a href="/option-iv-rank-percentile/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">IV Rank Percentile</h4></a>
+                    <a href="/option-selling-roi-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Option Selling ROI</h4></a>
+                    <a href="/straddle-strangle-volatility-breakeven/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Straddle Breakeven</h4></a>
+                    <a href="/kelly-criterion-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Kelly Position Size</h4></a>
+                    <a href="/mtf-margin-trading-cost-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">MTF Interest</h4></a>
+                    <a href="/nifty-wheel-strategy-roi/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Wheel Strategy ROI</h4></a>
+                    <a href="/butterfly-spread-option-risk/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Butterfly Spread</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What does Black-Scholes assume about Implied Volatility?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Black-Scholes assumes constant volatility across the option&#x27;s remaining life until expiration and lognormal asset returns—so traders watch volatility skew/smiles across strikes.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is Put price slightly different from Call price at the exact same ATM strike?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Under Put-Call Parity (`C - P = S*e^(-qT) - K*e^(-rT)`), positive risk-free interest rates make Calls worth slightly more than Puts at the same strike, while dividends pull Put values higher.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Daily Theta shown in the table?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Annual Theta divided by 365 calendar days—showing approximately how much extrinsic premium erodes over one calendar day if spot and IV stay flat.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does Black-Scholes work for American-style equity options or NIFTY/BANKNIFTY European options?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">NIFTY, BANKNIFTY, and SPX index options are strictly European-style (exercisable only at expiry), fitting Black-Scholes cleanly; American stock options can diverge slightly near deep ITM ex-dividend dates.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why does Vega matter around earnings or RBI/Fed policy days?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">High Vega means a sudden drop in Implied Volatility after earnings (&#x27;IV crush&#x27;) can wipe out extrinsic option value even if you guessed price direction correctly.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">When is Gamma highest?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Gamma peaks for at-the-money (ATM) options right before expiration—meaning Delta flips explosively on expiration week.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can Implied Volatility be entered as a percentage?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes, enter annualized percentage directly (for example `25` for 25% IV or `14.5` for 14.5% India VIX).</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is Call Delta related to Put Delta?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">With zero dividends, Put Delta equals `Call Delta − 1` (so a 0.60 Delta Call pairs with a −0.40 Delta Put).</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        
+        const els = {
+            spotInput:document.getElementById('spotInput'), strikeInput:document.getElementById('strikeInput'),
+            daysInput:document.getElementById('daysInput'), ivInput:document.getElementById('ivInput'),
+            rfInput:document.getElementById('rfInput'), divInput:document.getElementById('divInput'),
+            kpi1Val:document.getElementById('kpi1Val'), kpi2Val:document.getElementById('kpi2Val'),
+            primaryVal:document.getElementById('primaryVal'), primarySub:document.getElementById('primarySub'),
+            sideBadgeVal:document.getElementById('sideBadgeVal'), resultTableBody:document.getElementById('resultTableBody'),
+            insightsBox:document.getElementById('insightsBox'), calcBtn:document.getElementById('calcBtn')
+        };
+        function normPdf(x){ return Math.exp(-0.5*x*x)/Math.sqrt(2*Math.PI); }
+        function normCdf(x){
+            const s = x < 0 ? -1 : 1;
+            const z = Math.abs(x)/Math.sqrt(2);
+            const t = 1/(1 + 0.3275911*z);
+            const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-z*z);
+            return 0.5*(1 + s*y);
+        }
+        function calc(){
+            const S = Math.max(0.01, parseFloat(els.spotInput.value)||100);
+            const K = Math.max(0.01, parseFloat(els.strikeInput.value)||100);
+            const T = Math.max(1, parseInt(els.daysInput.value,10)||30)/365;
+            const v = Math.max(0.001, (parseFloat(els.ivInput.value)||25)/100);
+            const r = Math.max(0, (parseFloat(els.rfInput.value)||0)/100);
+            const q = Math.max(0, (parseFloat(els.divInput.value)||0)/100);
+
+            const srt = v * Math.sqrt(T);
+            const d1 = (Math.log(S/K) + (r - q + 0.5*v*v)*T) / srt;
+            const d2 = d1 - srt;
+            const eqT = Math.exp(-q*T), erT = Math.exp(-r*T);
+
+            const call = S*eqT*normCdf(d1) - K*erT*normCdf(d2);
+            const put = K*erT*normCdf(-d2) - S*eqT*normCdf(-d1);
+
+            const callDelta = eqT*normCdf(d1);
+            const putDelta = eqT*(normCdf(d1)-1);
+            const gamma = (eqT*normPdf(d1))/(S*srt);
+            const vega = (S*eqT*normPdf(d1)*Math.sqrt(T))/100;
+            const callTheta = (-S*eqT*normPdf(d1)*v/(2*Math.sqrt(T)) - r*K*erT*normCdf(d2) + q*S*eqT*normCdf(d1))/365;
+            const putTheta = (-S*eqT*normPdf(d1)*v/(2*Math.sqrt(T)) + r*K*erT*normCdf(-d2) - q*S*eqT*normCdf(-d1))/365;
+            const callRho = (K*T*erT*normCdf(d2))/100;
+            const putRho = (-K*T*erT*normCdf(-d2))/100;
+
+            const callInt = Math.max(0, S - K), putInt = Math.max(0, K - S);
+
+            els.kpi1Val.textContent = call.toFixed(2);
+            els.kpi2Val.textContent = put.toFixed(2);
+            els.primaryVal.textContent = `${call.toFixed(2)} / ${put.toFixed(2)}`;
+            els.primarySub.textContent = `Intrinsic (C/P): ${callInt.toFixed(2)} / ${putInt.toFixed(2)} | Time Value (C/P): ${(call-callInt).toFixed(2)} / ${(put-putInt).toFixed(2)}`;
+            els.sideBadgeVal.textContent = `${(call-callInt).toFixed(2)} / ${(put-putInt).toFixed(2)}`;
+
+            els.resultTableBody.innerHTML = [
+                ['Fair Value Price', call.toFixed(2), put.toFixed(2)],
+                ['Delta (Δ per $1 Spot)', callDelta.toFixed(4), putDelta.toFixed(4)],
+                ['Gamma (Γ Delta Speed)', gamma.toFixed(4), gamma.toFixed(4)],
+                ['Daily Theta (Θ per day)', callTheta.toFixed(4), putTheta.toFixed(4)],
+                ['Vega (ν per +1% IV)', vega.toFixed(4), vega.toFixed(4)],
+                ['Rho (ρ per +1% Rate)', callRho.toFixed(4), putRho.toFixed(4)]
+            ].map(([g,c,p],i)=>`<tr class="${i===0?'bg-slate-50 font-bold text-slate-900':''}"><td class="px-3 py-2 border-b border-slate-100">${g}</td><td class="px-2 py-2 border-b border-slate-100 text-right">${c}</td><td class="px-3 py-2 border-b border-slate-100 text-right">${p}</td></tr>`).join('');
+
+            els.insightsBox.innerHTML = `<p><strong>Greeks Insight:</strong> At ${(v*100).toFixed(1)}% IV with ${els.daysInput.value} DTE, a Call loses <strong>${Math.abs(callTheta).toFixed(3)}/day</strong> to time decay while gaining <strong>+${vega.toFixed(3)}</strong> per +1% IV spike.</p>`;
+        }
+        [els.spotInput,els.strikeInput,els.daysInput,els.ivInput,els.rfInput,els.divInput].forEach(x=>x.addEventListener('input',calc));
+        document.getElementById('resetBtn').addEventListener('click',()=>{els.spotInput.value='100';els.strikeInput.value='100';els.daysInput.value='30';els.ivInput.value='25';els.rfInput.value='5.0';els.divInput.value='0.0';calc();});
+        els.calcBtn.addEventListener('click',calc);
+        window.addEventListener('DOMContentLoaded',calc);
+        
+    </script>
+</body>
+</html>

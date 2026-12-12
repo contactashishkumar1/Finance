@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EOQ &amp; Reorder Point Inventory Calculator 2026: Safety Stock</title>
+    <meta name="description" content="Calculate Economic Order Quantity (EOQ), Safety Stock, Reorder Point (ROP), optimal purchase frequency, and total annual inventory holding + ordering cost.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/eoq-reorder-point-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="EOQ &amp; Reorder Point Inventory Calculator 2026: Safety Stock">
+    <meta property="og:description" content="Calculate Economic Order Quantity (EOQ), Safety Stock, Reorder Point (ROP), optimal purchase frequency, and total annual inventory holding + ordering cost.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/eoq-reorder-point-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EOQ & Reorder Point",
+      "item": "https://arthcalculator.in/eoq-reorder-point-calculator/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EOQ & Reorder Point",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/eoq-reorder-point-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Economic Order Quantity (EOQ) tell a business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EOQ gives the exact quantity of units to purchase per replenishment order to minimize total annual inventory holding costs plus ordering/shipping setup costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What goes into Annual Holding Cost per unit (H)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Warehouse storage rent, capital cost/interest tied up in stock, insurance, shrinkage/theft, and perishability\u2014typically 15%\u201325% of SKU unit cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Reorder Point (ROP) different from EOQ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EOQ tells you HOW MUCH to order; Reorder Point tells you WHEN to trigger the purchase order so stock arrives right before running empty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much Safety Stock should D2C sellers hold?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually 5\u201314 days of average daily sales (or Z-score \u00d7 demand volatility) to absorb unexpected courier delays or viral demand spikes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does EOQ apply to dropshipping businesses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No\u2014dropshippers hold zero warehouse stock. EOQ applies to FBA, 3PL, retail, and manufacturing inventory models."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to EOQ if supplier volume discounts are offered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compare total cost (Purchase Price + EOQ Holding + Ordering) across the EOQ batch vs the higher discount MOQ batch to verify if extra warehouse drag erases the discount."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many days between reorders does EOQ create?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Time Between Orders = 365 \u00f7 (Annual Demand \u00f7 EOQ)\u2014giving a clear calendar cadence for procurement teams."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this formula work for both INR and USD costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes\u2014just keep Ordering Cost and Holding Cost in the same currency."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/eoq-reorder-point-calculator/#webpage",
+      "url": "https://arthcalculator.in/eoq-reorder-point-calculator/",
+      "name": "EOQ & Reorder Point Inventory Calculator 2026: Safety Stock",
+      "description": "Calculate Economic Order Quantity (EOQ), Safety Stock, Reorder Point (ROP), optimal purchase frequency, and total annual inventory holding + ordering cost.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the EOQ & Reorder Point",
+      "description": "Calculate Economic Order Quantity (EOQ), Safety Stock, Reorder Point (ROP), optimal purchase frequency, and total annual inventory holding + ordering cost.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Annual Demand & Order Setup Cost",
+          "text": "Input annual units sold and fixed cost per purchase order/shipment."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Set Unit Holding Cost, Lead Time & Safety Stock",
+          "text": "Specify annual warehouse holding cost per unit, supplier lead days, and safety buffer."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Read Exact EOQ & Trigger Point",
+          "text": "Get exact batch quantity, PO frequency, and Reorder Point level."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        input[type="range"] { accent-color: #2563eb; height: 6px; }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">EOQ &amp; Reorder Point</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Economic Order Quantity (EOQ) &amp; Reorder Point Calculator (2026)</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">Find the ideal inventory batch size <strong>√(2DS ÷ H)</strong> and exact <strong>Reorder Point</strong> to stop over-ordering while preventing costly stockouts.</p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-tool" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Supply Chain</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">SKU Demand &amp; Cost Inputs</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="demInput" class="block text-xs font-medium text-slate-600 mb-1">Annual Demand (Units)</label><input type="number" inputmode="decimal" id="demInput" value="12000" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="orderCostInput" class="block text-xs font-medium text-slate-600 mb-1">Cost Per Order Setup ($)</label><input type="number" inputmode="decimal" id="orderCostInput" value="150" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="holdCostInput" class="block text-xs font-medium text-slate-600 mb-1">Holding Cost / Unit / Yr ($)</label><input type="number" inputmode="decimal" id="holdCostInput" value="4" min="0.01" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="leadInput" class="block text-xs font-medium text-slate-600 mb-1">Supplier Lead Time (Days)</label><input type="number" inputmode="decimal" id="leadInput" value="7" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="mb-6"><label for="safetyInput" class="block text-xs font-medium text-slate-600 mb-1">Safety Stock Buffer (Units)</label><input type="number" inputmode="decimal" id="safetyInput" value="100" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Calculate Optimal Order Size</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Optimal Orders Per Year</p>
+                        <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Reorder Point (ROP Units)</p>
+                        <h3 id="kpi2Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Inventory Optimization Plan</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Economic Order Quantity (EOQ)</p>
+                            <span id="primaryVal" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">—</span>
+                            <p id="primarySub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1"></p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Total Annual Inv. Cost</p>
+                                <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">Inventory Metrics Summary</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 sticky top-0">
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Metric</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Optimal Value</th></tr>
+                            </thead>
+                            <tbody id="resultTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How Economic Order Quantity (EOQ) Balances Inventory Costs</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>Ordering huge quantities once a year slashes purchase-order admin & freight fees—but ties up warehouse space, cash flow, and obsolescence risk. Ordering tiny batches weekly saves storage but multiplies shipping costs. <strong>EOQ</strong> pinpoints the exact mathematical sweet spot where Annual Ordering Cost equals Annual Holding Cost. Track warehouse efficiency on our <a href="/inventory-turnover/" class="text-blue-600 underline font-medium">Inventory Turnover Calculator</a> and cash cycle on <a href="/cash-conversion-cycle/" class="text-blue-600 underline font-medium">Cash Conversion Cycle</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">EOQ &amp; Reorder Point Formula</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">EOQ = √[(2 × Annual Demand × Order Cost) ÷ Annual Holding Cost Per Unit]<br>Reorder Point (ROP) = (Daily Demand × Supplier Lead Time Days) + Safety Stock</div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class='font-bold mb-2'>Example: 12,000 Annual Units, $150/Order Setup Cost, $4/Unit Annual Holding, 7-Day Lead Time</p><ul class='list-disc ml-5 space-y-1'><li>Optimal Order Batch (EOQ): √(2×12000×150÷4) = <strong>949 Units</strong> (~12.6 orders/yr).</li><li>Reorder Point (w/ 100 Safety Stock): Place new PO whenever stock hits <strong>330 Units</strong>!</li></ul>
+                </div>
+            </section>
+            
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Financial Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/inventory-turnover/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Inventory Turnover</h4></a>
+                    <a href="/cash-conversion-cycle/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Cash Conversion Cycle</h4></a>
+                    <a href="/working-capital/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Working Capital</h4></a>
+                    <a href="/break-even-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Break-Even Point</h4></a>
+                    <a href="/ecommerce-marketplace-profit-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Marketplace Profit</h4></a>
+                    <a href="/roas-break-even-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">ROAS &amp; Margin</h4></a>
+                    <a href="/contribution-margin/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Contribution Margin</h4></a>
+                    <a href="/bill-discounting-treds-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Bill Discounting</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What does Economic Order Quantity (EOQ) tell a business?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">EOQ gives the exact quantity of units to purchase per replenishment order to minimize total annual inventory holding costs plus ordering/shipping setup costs.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What goes into Annual Holding Cost per unit (H)?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Warehouse storage rent, capital cost/interest tied up in stock, insurance, shrinkage/theft, and perishability—typically 15%–25% of SKU unit cost.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is Reorder Point (ROP) different from EOQ?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">EOQ tells you HOW MUCH to order; Reorder Point tells you WHEN to trigger the purchase order so stock arrives right before running empty.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How much Safety Stock should D2C sellers hold?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Usually 5–14 days of average daily sales (or Z-score × demand volatility) to absorb unexpected courier delays or viral demand spikes.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does EOQ apply to dropshipping businesses?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">No—dropshippers hold zero warehouse stock. EOQ applies to FBA, 3PL, retail, and manufacturing inventory models.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What happens to EOQ if supplier volume discounts are offered?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Compare total cost (Purchase Price + EOQ Holding + Ordering) across the EOQ batch vs the higher discount MOQ batch to verify if extra warehouse drag erases the discount.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How many days between reorders does EOQ create?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Time Between Orders = 365 ÷ (Annual Demand ÷ EOQ)—giving a clear calendar cadence for procurement teams.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does this formula work for both INR and USD costs?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes—just keep Ordering Cost and Holding Cost in the same currency.</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        
+        const els = {
+            demInput:document.getElementById('demInput'), orderCostInput:document.getElementById('orderCostInput'),
+            holdCostInput:document.getElementById('holdCostInput'), leadInput:document.getElementById('leadInput'),
+            safetyInput:document.getElementById('safetyInput'), kpi1Val:document.getElementById('kpi1Val'),
+            kpi2Val:document.getElementById('kpi2Val'), primaryVal:document.getElementById('primaryVal'),
+            primarySub:document.getElementById('primarySub'), sideBadgeVal:document.getElementById('sideBadgeVal'),
+            resultTableBody:document.getElementById('resultTableBody'), insightsBox:document.getElementById('insightsBox'),
+            calcBtn:document.getElementById('calcBtn')
+        };
+        function calc(){
+            const D = Math.max(1,parseFloat(els.demInput.value)||1);
+            const S = Math.max(0,parseFloat(els.orderCostInput.value)||0);
+            const H = Math.max(0.01,parseFloat(els.holdCostInput.value)||1);
+            const lead = Math.max(0,parseFloat(els.leadInput.value)||0);
+            const safe = Math.max(0,parseFloat(els.safetyInput.value)||0);
+
+            const eoq = Math.round(Math.sqrt((2 * D * S) / H));
+            const effEoq = Math.max(1, eoq);
+            const ordersYr = D / effEoq;
+            const daysCycle = 365 / Math.max(0.01, ordersYr);
+            const dailyDem = D / 365;
+            const rop = Math.round(dailyDem * lead + safe);
+            const annOrderCost = ordersYr * S;
+            const annHoldCost = (effEoq / 2 + safe) * H;
+            const totCost = annOrderCost + annHoldCost;
+
+            els.kpi1Val.textContent = ordersYr.toFixed(1) + ' / yr';
+            els.kpi2Val.textContent = rop.toLocaleString() + ' Units';
+            els.primaryVal.textContent = effEoq.toLocaleString() + ' Units';
+            els.primarySub.textContent = `Order Every ~${Math.round(daysCycle)} Days (${dailyDem.toFixed(1)} units/day sold)`;
+            els.sideBadgeVal.textContent = '$' + Math.round(totCost).toLocaleString();
+
+            els.resultTableBody.innerHTML = [
+                ['Optimal Batch Quantity (EOQ)', effEoq.toLocaleString() + ' units'],
+                ['Average Daily Demand', dailyDem.toFixed(2) + ' units/day'],
+                ['Reorder Trigger Stock Level (ROP)', rop.toLocaleString() + ' units'],
+                ['Annual Ordering Setup Cost', '$' + Math.round(annOrderCost).toLocaleString()],
+                ['Annual Warehouse Holding Cost (incl. Safety Stock)', '$' + Math.round(annHoldCost).toLocaleString()],
+                ['Combined Annual Inventory Cost', '$' + Math.round(totCost).toLocaleString()]
+            ].map(([k,v],i)=>`<tr class="${i===5?'bg-slate-50 font-bold text-slate-900':''}"><td class="px-3 py-2.5 border-b border-slate-100">${k}</td><td class="px-3 py-2.5 border-b border-slate-100 text-right">${v}</td></tr>`).join('');
+            els.insightsBox.innerHTML = `<p><strong>Procurement Rule:</strong> Place an order for <strong>${effEoq.toLocaleString()} units</strong> every time available stock falls to <strong>${rop.toLocaleString()} units</strong> (~every ${Math.round(daysCycle)} days).</p>`;
+        }
+        function resetDefaults(){
+            els.demInput.value='12000'; els.orderCostInput.value='150';
+            els.holdCostInput.value='4'; els.leadInput.value='7'; els.safetyInput.value='100'; calc();
+        }
+        [els.demInput,els.orderCostInput,els.holdCostInput,els.leadInput,els.safetyInput].forEach(x=>x.addEventListener('input',calc));
+        document.getElementById('resetBtn').addEventListener('click',resetDefaults);
+        els.calcBtn.addEventListener('click',calc);
+        window.addEventListener('DOMContentLoaded',calc);
+        
+    </script>
+</body>
+</html>
