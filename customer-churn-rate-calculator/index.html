@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Rate &amp; Revenue Retention Calculator 2026</title>
+    <meta name="description" content="Calculate monthly &amp; annual compounded Customer Churn Rate %, Net Revenue Churn %, Average Customer Lifespan (months), and annual lost ARR.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/customer-churn-rate-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Customer Churn Rate &amp; Revenue Retention Calculator 2026">
+    <meta property="og:description" content="Calculate monthly &amp; annual compounded Customer Churn Rate %, Net Revenue Churn %, Average Customer Lifespan (months), and annual lost ARR.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/customer-churn-rate-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Customer Churn Rate",
+      "item": "https://arthcalculator.in/customer-churn-rate-calculator/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Customer Churn Rate",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/customer-churn-rate-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is Annual Churn NOT equal to 12 \u00d7 Monthly Churn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because retained customers shrink month over month, multiplying `(1 - m)` twelve times accounts for compounding decay\u2014for example, 5%/mo compounds to `1 - 0.95^12 = 46.0%` yearly rather than 60%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Negative Net MRR Churn mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Negative revenue churn happens when existing customers upgrade or add seats faster than cancellations occur\u2014meaning existing cohorts grow even with zero new sales!"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do new customers acquired mid-month go in the denominator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard SaaS reporting excludes mid-month new signups from that month's churn denominator (or uses dedicated cohort-based retention), preventing artificially depressed churn during growth spikes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Average Customer Lifespan calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Simple steady-state customer lifetime in months equals `1 \u00f7 Monthly Logo Churn Rate` (e.g., 2% monthly churn gives `1 / 0.02 = 50 months` average lifetime)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Logo Churn differ from Revenue Churn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Logo churn tracks raw account count lost; Revenue churn weighs lost MRR/ARR (losing one enterprise whale hurts Revenue churn far more than losing ten tiny starter accounts)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do annual billing plans drastically slash churn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Annual upfront contracts reduce involuntary credit-card failure churn (which drives 20%\u201335% of B2C/SMB churn) and drop cancellation touchpoints from 12 times/yr to 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is involuntary churn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Failed subscription renewals due to expired cards, insufficient funds, or bank blocks\u2014often recoverable via smart dunning emails."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does churn connect directly to LTV (Customer Lifetime Value)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Customer LTV = `(ARPU \u00d7 Gross Margin %) \u00f7 Monthly Churn Rate`\u2014halving churn instantly doubles customer LTV!"
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/customer-churn-rate-calculator/#webpage",
+      "url": "https://arthcalculator.in/customer-churn-rate-calculator/",
+      "name": "Customer Churn Rate & Revenue Retention Calculator 2026",
+      "description": "Calculate monthly & annual compounded Customer Churn Rate %, Net Revenue Churn %, Average Customer Lifespan (months), and annual lost ARR.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Customer Churn Rate",
+      "description": "Calculate monthly & annual compounded Customer Churn Rate %, Net Revenue Churn %, Average Customer Lifespan (months), and annual lost ARR.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Starting Customers & Churned Accounts",
+          "text": "Input count at period start and customers canceled in the month."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter Starting MRR, Lost MRR & Expansion MRR",
+          "text": "Track dollar revenue lost vs upsells from existing users."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Review Compounded Churn & Lifespan",
+          "text": "Inspect annualized churn %, customer lifetime, and Net MRR Retention."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        input[type="range"] { accent-color: #2563eb; height: 6px; }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">Customer Churn Rate</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Customer Churn Rate &amp; Revenue Retention Calculator</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">Compute monthly and annualized customer churn, net MRR churn after expansions, and exact average customer lifespan for subscription businesses.</p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-tool" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Subscription SaaS 2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">Starting Accounts, Churned Users &amp; MRR Flows</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="custInput" class="block text-xs font-medium text-slate-600 mb-1">Start Customers (#)</label><input type="number" inputmode="numeric" id="custInput" value="1000" min="1" max="100000000" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="lostCustInput" class="block text-xs font-medium text-slate-600 mb-1">Churned Customers (#)</label><input type="number" inputmode="numeric" id="lostCustInput" value="25" min="0" max="100000000" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div><label for="mrrInput" class="block text-xs font-medium text-slate-600 mb-1">Start MRR ($)</label><input type="number" inputmode="decimal" id="mrrInput" value="50000" min="1" step="any" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-right font-semibold text-sm"></div>
+                        <div><label for="lostMrrInput" class="block text-xs font-medium text-slate-600 mb-1">Churned MRR ($)</label><input type="number" inputmode="decimal" id="lostMrrInput" value="1250" min="0" step="any" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-right font-semibold text-sm"></div>
+                        <div><label for="expMrrInput" class="block text-xs font-medium text-slate-600 mb-1">Expansion MRR ($)</label><input type="number" inputmode="decimal" id="expMrrInput" value="1500" min="0" step="any" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-right font-semibold text-sm"></div>
+                    </div>
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Calculate Churn &amp; Lifespan</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Annualized Logo Churn Rate</p>
+                        <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Avg Customer Lifespan</p>
+                        <h3 id="kpi2Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Churn &amp; Retention Health Summary</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Monthly Customer Churn Rate</p>
+                            <span id="primaryVal" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">—</span>
+                            <p id="primarySub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1"></p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Net MRR Churn / Retention</p>
+                                <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">12-Month Compound Retention Projection</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 sticky top-0">
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Subscription Metric</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Computed Rate / Value</th></tr>
+                            </thead>
+                            <tbody id="resultTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Why Small Monthly Churn Drops Compound Into Massive Annual Revenue Loss</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>A seemingly small <strong>5% monthly customer churn</strong> does NOT mean losing 5%—Wait: compounded over 12 months (`1 - 0.95^12`), you lose <strong>46% of your entire customer base every single year</strong>! That forces sales teams onto an exhausting treadmill just to replace leaked MRR. Conversely, achieving <strong>negative net MRR churn</strong> (when upsells/expansions exceed churned MRR) creates unstoppable compounding growth. Model full ARR/NDR growth on <a href="/saas-mrr-arr-ndr-calculator/" class="text-blue-600 underline font-medium">SaaS MRR / ARR &amp; NDR Calculator</a> and <a href="/rule-of-40-calculator/" class="text-blue-600 underline font-medium">Rule of 40 Calculator</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Compounded Churn &amp; Customer Lifespan Formulas</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">Monthly Logo Churn (m) = Churned Customers ÷ Start-of-Month Customers<br>Annualized Compound Churn = [1 − (1 − m)<sup>12</sup>] × 100<br>Avg Customer Lifespan (Months) = 1 ÷ Monthly Logo Churn | Net MRR Churn = (Lost MRR − Expansion MRR) ÷ Start MRR</div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class='font-bold mb-2'>Example: 1,000 Starting Customers ($50k MRR), 25 Lost, $1,250 Lost MRR vs $1,500 Expansion MRR</p><ul class='list-disc ml-5 space-y-1'><li>Monthly Logo Churn = <strong>2.50%</strong> → Annual Compound Churn = <strong>26.20%</strong> (Avg Lifespan = <strong>40.0 months</strong>).</li><li>Net MRR Churn = (1,250 − 1,500) ÷ 50,000 = <strong>−0.50% / mo</strong> (Net Negative Churn = 100.5% monthly NRR!).</li></ul>
+                </div>
+            </section>
+            
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="guide-table">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Subscription Churn Benchmarks by Segment</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                        <thead><tr class="bg-slate-50"><th class="p-3 border-b font-bold text-slate-700">Customer Segment</th><th class="p-3 border-b font-bold text-slate-700">Healthy Monthly Churn</th><th class="p-3 border-b font-bold text-slate-700">Annual Equivalent</th></tr></thead>
+                        <tbody><tr><td class="p-3 border-b font-medium text-slate-800">Enterprise B2B SaaS</td><td class="p-3 border-b text-slate-600">0.3% – 0.8% / mo</td><td class="p-3 border-b text-slate-600">3.5% – 9.2% / yr</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Mid-Market B2B SaaS</td><td class="p-3 border-b text-slate-600">1.0% – 2.0% / mo</td><td class="p-3 border-b text-slate-600">11.4% – 21.5% / yr</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">SMB / Consumer Subscription</td><td class="p-3 border-b text-slate-600">3.0% – 6.0% / mo</td><td class="p-3 border-b text-slate-600">30.6% – 52.4% / yr</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Financial Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/saas-mrr-arr-ndr-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">SaaS MRR / ARR &amp; NDR</h4></a>
+                    <a href="/saas-metrics-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">SaaS LTV &amp; CAC</h4></a>
+                    <a href="/rule-of-40-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Rule of 40 Score</h4></a>
+                    <a href="/startup-burn-rate-runway/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Burn Rate &amp; Runway</h4></a>
+                    <a href="/roas-break-even-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">ROAS Break-Even</h4></a>
+                    <a href="/payback-period-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">CAC Payback</h4></a>
+                    <a href="/safe-note-conversion-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">SAFE Conversion</h4></a>
+                    <a href="/startup-valuation-cap-table-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Cap Table</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is Annual Churn NOT equal to 12 × Monthly Churn?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Because retained customers shrink month over month, multiplying `(1 - m)` twelve times accounts for compounding decay—for example, 5%/mo compounds to `1 - 0.95^12 = 46.0%` yearly rather than 60%.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What does Negative Net MRR Churn mean?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Negative revenue churn happens when existing customers upgrade or add seats faster than cancellations occur—meaning existing cohorts grow even with zero new sales!</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Do new customers acquired mid-month go in the denominator?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Standard SaaS reporting excludes mid-month new signups from that month&#x27;s churn denominator (or uses dedicated cohort-based retention), preventing artificially depressed churn during growth spikes.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is Average Customer Lifespan calculated?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Simple steady-state customer lifetime in months equals `1 ÷ Monthly Logo Churn Rate` (e.g., 2% monthly churn gives `1 / 0.02 = 50 months` average lifetime).</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does Logo Churn differ from Revenue Churn?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Logo churn tracks raw account count lost; Revenue churn weighs lost MRR/ARR (losing one enterprise whale hurts Revenue churn far more than losing ten tiny starter accounts).</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why do annual billing plans drastically slash churn?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Annual upfront contracts reduce involuntary credit-card failure churn (which drives 20%–35% of B2C/SMB churn) and drop cancellation touchpoints from 12 times/yr to 1.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is involuntary churn?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Failed subscription renewals due to expired cards, insufficient funds, or bank blocks—often recoverable via smart dunning emails.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does churn connect directly to LTV (Customer Lifetime Value)?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Customer LTV = `(ARPU × Gross Margin %) ÷ Monthly Churn Rate`—halving churn instantly doubles customer LTV!</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        
+        const els = {
+            custInput:document.getElementById('custInput'), lostCustInput:document.getElementById('lostCustInput'),
+            mrrInput:document.getElementById('mrrInput'), lostMrrInput:document.getElementById('lostMrrInput'),
+            expMrrInput:document.getElementById('expMrrInput'), kpi1Val:document.getElementById('kpi1Val'),
+            kpi2Val:document.getElementById('kpi2Val'), primaryVal:document.getElementById('primaryVal'),
+            primarySub:document.getElementById('primarySub'), sideBadgeVal:document.getElementById('sideBadgeVal'),
+            resultTableBody:document.getElementById('resultTableBody'), insightsBox:document.getElementById('insightsBox'),
+            calcBtn:document.getElementById('calcBtn')
+        };
+        function fmt(v){ return (v<0?'-':'')+'$'+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(Math.abs(v))); }
+        function calc(){
+            const c0 = Math.max(1, parseInt(els.custInput.value,10)||1000);
+            const cLost = Math.min(c0, Math.max(0, parseInt(els.lostCustInput.value,10)||0));
+            const mrr0 = Math.max(1, parseFloat(els.mrrInput.value)||50000);
+            const mrrLost = Math.min(mrr0, Math.max(0, parseFloat(els.lostMrrInput.value)||0));
+            const mrrExp = Math.max(0, parseFloat(els.expMrrInput.value)||0);
+
+            const mLogo = cLost / c0;
+            const annLogo = (1 - Math.pow(1 - mLogo, 12))*100;
+            const lifespanMo = mLogo > 0 ? 1 / mLogo : Infinity;
+            const grossMrrChurn = (mrrLost / mrr0)*100;
+            const netMrrChurn = ((mrrLost - mrrExp)/mrr0)*100;
+            const annNrr = Math.pow(1 - ((mrrLost - mrrExp)/mrr0), 12)*100;
+
+            els.kpi1Val.textContent = annLogo.toFixed(1) + '% / yr';
+            els.kpi2Val.textContent = isFinite(lifespanMo) ? lifespanMo.toFixed(1) + ' Mo' : '∞';
+            els.primaryVal.textContent = (mLogo*100).toFixed(2) + '% / mo';
+            els.primarySub.textContent = `Gross MRR Churn: ${grossMrrChurn.toFixed(2)}%/mo | Annualized NRR: ${annNrr.toFixed(1)}%`;
+            els.sideBadgeVal.textContent = (netMrrChurn>=0?'+':'') + netMrrChurn.toFixed(2) + '% / mo';
+
+            els.resultTableBody.innerHTML = [
+                ['Monthly Customer (Logo) Churn', (mLogo*100).toFixed(2) + '%'],
+                ['Compounded Annual Logo Churn', annLogo.toFixed(2) + '%'],
+                ['Average Customer Lifespan', isFinite(lifespanMo)?`${lifespanMo.toFixed(1)} Months (${(lifespanMo/12).toFixed(1)} Yrs)`:'Zero Churn'],
+                ['Monthly Net MRR Churn', (netMrrChurn>=0?'+':'') + netMrrChurn.toFixed(2) + '%'],
+                ['Implied 12-Month Net Dollar Retention (NDR)', annNrr.toFixed(1) + '%']
+            ].map(([k,v],i)=>`<tr class="${i===4?'bg-slate-50 font-bold text-slate-900':''}"><td class="px-3 py-2 border-b border-slate-100">${k}</td><td class="px-3 py-2 border-b border-slate-100 text-right">${v}</td></tr>`).join('');
+
+            els.insightsBox.innerHTML = netMrrChurn < 0
+                ? `<p><strong>Negative Net Churn Unlocked!</strong> Monthly upgrades (${fmt(mrrExp)}) outpace lost MRR (${fmt(mrrLost)}), propelling existing cohorts to <strong>${annNrr.toFixed(1)}%</strong> annual NRR.</p>`
+                : `<p><strong>Retention Watch:</strong> At ${(mLogo*100).toFixed(2)}% monthly churn, <strong>${annLogo.toFixed(1)}%</strong> of logos leave annually. Raising expansion MRR above ${fmt(mrrLost)} creates negative churn.</p>`;
+        }
+        [els.custInput,els.lostCustInput,els.mrrInput,els.lostMrrInput,els.expMrrInput].forEach(x=>x.addEventListener('input',calc));
+        document.getElementById('resetBtn').addEventListener('click',()=>{els.custInput.value='1000';els.lostCustInput.value='25';els.mrrInput.value='50000';els.lostMrrInput.value='1250';els.expMrrInput.value='1500';calc();});
+        els.calcBtn.addEventListener('click',calc);
+        window.addEventListener('DOMContentLoaded',calc);
+        
+    </script>
+</body>
+</html>

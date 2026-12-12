@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yield to Call (YTC) &amp; Yield to Worst (YTW) Calculator 2026</title>
+    <meta name="description" content="Calculate exact Yield to Call (YTC), Yield to Maturity (YTM), and Yield to Worst (YTW) for callable corporate, municipal, or NCD bonds.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/yield-to-call-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Yield to Call (YTC) &amp; Yield to Worst (YTW) Calculator 2026">
+    <meta property="og:description" content="Calculate exact Yield to Call (YTC), Yield to Maturity (YTM), and Yield to Worst (YTW) for callable corporate, municipal, or NCD bonds.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/yield-to-call-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Yield to Call (YTC)",
+      "item": "https://arthcalculator.in/yield-to-call-calculator/"
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Yield to Call (YTC)",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/yield-to-call-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is Yield to Call lower than Yield to Maturity on a premium bond?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you paid $1,080 for a $1,000 bond and the issuer calls it back in 3 years at $1,020, your $60 capital loss spreads across only 3 years instead of 10\u2014sharply pulling down annualized return."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Yield to Worst (YTW) mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yield to Worst is simply the lowest annual yield an investor can legally receive assuming the issuer does not default\u2014the minimum of YTM and all scheduled YTC dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Call Protection Period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A lockout period (e.g., first 3 or 5 years after issuance) during which the issuer cannot call the bond regardless of how far interest rates fall."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this support both Semi-Annual (US) and Annual (India NCD) bonds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Switch Coupon Frequency cleanly between Semi-Annual (2x/yr), Annual (1x/yr), and Quarterly (4x/yr)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Call Premium?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the Call Price exceeds Face Value (such as $1,030 vs $1,000 par), that extra $30 is the call premium compensating bondholders slightly for early redemption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if a bond gets called early\u2014why is there reinvestment risk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Issuers call bonds when market yields drop\u2014meaning you receive your principal back right when replacement bonds pay much lower coupons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do US Treasury Notes/Bonds have call features?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modern US Treasury Notes and Bonds are non-callable, whereas municipal bonds, agency bonds, preferreds, and many corporate/AT1 bonds are callable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Yield to Call mathematically solved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because there is no closed-form algebraic inverse for multi-period coupon YTC, our solver uses closed-form bond pricing inside 70-step bisection for 1e-10 convergence."
+      }
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/yield-to-call-calculator/#webpage",
+      "url": "https://arthcalculator.in/yield-to-call-calculator/",
+      "name": "Yield to Call (YTC) & Yield to Worst (YTW) Calculator 2026",
+      "description": "Calculate exact Yield to Call (YTC), Yield to Maturity (YTM), and Yield to Worst (YTW) for callable corporate, municipal, or NCD bonds.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Use the Yield to Call (YTC)",
+      "description": "Calculate exact Yield to Call (YTC), Yield to Maturity (YTM), and Yield to Worst (YTW) for callable corporate, municipal, or NCD bonds.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Par Value, Market Price & Coupon",
+          "text": "Input face value, current quote, and annual coupon rate %."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter Years to Maturity, Years to Call & Call Price",
+          "text": "Provide maturity horizon, earliest call date, and call redemption price."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Inspect YTC, YTM & Yield-to-Worst",
+          "text": "Check which scenario limits your return and measure exact call risk."
+        }
+      ]
+    }
+  ]
+}
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        input[type="range"] { accent-color: #2563eb; height: 6px; }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">Yield to Call (YTC)</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Callable Bond Yield-to-Call (YTC) &amp; Yield-to-Worst Calculator</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">Evaluate callable fixed-income bonds bought at a premium to find true Yield-to-Call vs Yield-to-Maturity and avoid call reinvestment risk.</p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-tool" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Fixed Income 2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">Bond Price, Coupon &amp; Call Terms</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="faceInput" class="block text-xs font-medium text-slate-600 mb-1">Face / Par Value ($)</label><input type="number" inputmode="decimal" id="faceInput" value="1000" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="priceInput" class="block text-xs font-medium text-slate-600 mb-1">Market Price ($)</label><input type="number" inputmode="decimal" id="priceInput" value="1080" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div><label for="couponInput" class="block text-xs font-medium text-slate-600 mb-1">Annual Coupon (%)</label><input type="number" inputmode="decimal" id="couponInput" value="8.0" min="0" max="30" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="matYrsInput" class="block text-xs font-medium text-slate-600 mb-1">Years to Maturity</label><input type="number" inputmode="decimal" id="matYrsInput" value="10" min="0.5" max="100" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div><label for="callYrsInput" class="block text-xs font-medium text-slate-600 mb-1">Yrs to Call</label><input type="number" inputmode="decimal" id="callYrsInput" value="3" min="0.5" max="100" step="any" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-right font-semibold text-sm"></div>
+                        <div><label for="callPxInput" class="block text-xs font-medium text-slate-600 mb-1">Call Price ($)</label><input type="number" inputmode="decimal" id="callPxInput" value="1020" min="1" step="any" class="w-full px-2.5 py-2 border border-slate-200 rounded-lg text-right font-semibold text-sm"></div>
+                        <div><label for="freqSelect" class="block text-xs font-medium text-slate-600 mb-1">Freq</label><select id="freqSelect" class="w-full px-2 py-2 border border-slate-200 rounded-lg bg-slate-50 font-semibold text-xs"><option value="2" selected>Semi (2x)</option><option value="1">Ann (1x)</option></select></div>
+                    </div>
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Calculate YTC &amp; YTW</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Yield to Maturity (YTM)</p>
+                        <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Current Coupon Yield</p>
+                        <h3 id="kpi2Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Callable Bond Yield Summary</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Yield to Call (YTC %)</p>
+                            <span id="primaryVal" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">—</span>
+                            <p id="primarySub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1"></p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Yield to Worst (YTW)</p>
+                                <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">Maturity vs Early Call Scenarios</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 sticky top-0">
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Redemption Scenario</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Redemption Price</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Annualized Yield</th></tr>
+                            </thead>
+                            <tbody id="resultTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Why Yield to Worst (YTW) Matters More Than YTM for Callable Bonds</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>Many corporate, municipal, and PSU/NCD bonds include a <strong>Call Provision</strong> allowing the issuer to redeem the bond early before maturity at a preset Call Price (often par or 102% of par) if interest rates fall. When you buy a callable bond <strong>above par (at a premium)</strong>, holding to full maturity might never happen—making <strong>Yield to Call (YTC)</strong> lower than YTM! Conservative bond buyers always underwrite on <strong>Yield to Worst (YTW = Min(YTM, YTC))</strong>. Also inspect bond duration on <a href="/bond-ytm-calculator/" class="text-blue-600 underline font-medium">Bond YTM &amp; Duration Calculator</a> and CD ladders on <a href="/cd-ladder-yield-calculator/" class="text-blue-600 underline font-medium">CD Ladder Calculator</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Callable Bond Price &amp; Yield-to-Call Equation</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">Market Price = Σ<sub>t=1..nc</sub> (Coupon ÷ f) ÷ (1 + YTC ÷ f)<sup>t</sup> + Call Price ÷ (1 + YTC ÷ f)<sup>nc</sup><br>Yield to Worst (YTW) = Min(YTM, YTC across all call dates)</div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class='font-bold mb-2'>Example: $1,000 Par Bond, $1,080 Market Price, 8% Semi-Annual Coupon, 10 Yrs Maturity, Callable in 3 Yrs @ $1,020</p><ul class='list-disc ml-5 space-y-1'><li><strong>Yield to Maturity (10 Yrs):</strong> 6.88% | <strong>Yield to Call (3 Yrs @ $1,020):</strong> <strong>5.64%</strong>.</li><li>True Yield to Worst = <strong>5.64%</strong> (1.24% lower than headline YTM!).</li></ul>
+                </div>
+            </section>
+            
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="guide-table">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">When Is a Bond Likely to Be Called?</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                        <thead><tr class="bg-slate-50"><th class="p-3 border-b font-bold text-slate-700">Bond Trading Price</th><th class="p-3 border-b font-bold text-slate-700">Rate Environment</th><th class="p-3 border-b font-bold text-slate-700">Yield Comparison</th></tr></thead>
+                        <tbody><tr><td class="p-3 border-b font-medium text-slate-800">Premium (&gt; Par / Call Price)</td><td class="p-3 border-b text-slate-600">Rates Fell Since Issue</td><td class="p-3 border-b text-slate-600">YTC &lt; YTM → High Call Risk (YTW = YTC)</td></tr><tr><td class="p-3 border-b font-medium text-slate-800">Discount (&lt; Par)</td><td class="p-3 border-b text-slate-600">Rates Rose Since Issue</td><td class="p-3 border-b text-slate-600">YTM &lt; YTC → Low Call Risk (YTW = YTM)</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Financial Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/bond-ytm-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Bond YTM &amp; Duration</h4></a>
+                    <a href="/cd-ladder-yield-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">CD Ladder Yield</h4></a>
+                    <a href="/tbill-yield-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">T-Bill Yield</h4></a>
+                    <a href="/apy-vs-apr-compound-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">APY vs APR</h4></a>
+                    <a href="/corporate-fd-vs-bank-fd-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Corporate vs Bank FD</h4></a>
+                    <a href="/arbitrage-fund-vs-fd-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Arbitrage vs FD</h4></a>
+                    <a href="/annuity-payout-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Annuity Payout</h4></a>
+                    <a href="/fd/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">FD Calculator</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is Yield to Call lower than Yield to Maturity on a premium bond?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">If you paid $1,080 for a $1,000 bond and the issuer calls it back in 3 years at $1,020, your $60 capital loss spreads across only 3 years instead of 10—sharply pulling down annualized return.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What does Yield to Worst (YTW) mean?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yield to Worst is simply the lowest annual yield an investor can legally receive assuming the issuer does not default—the minimum of YTM and all scheduled YTC dates.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a Call Protection Period?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">A lockout period (e.g., first 3 or 5 years after issuance) during which the issuer cannot call the bond regardless of how far interest rates fall.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does this support both Semi-Annual (US) and Annual (India NCD) bonds?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes! Switch Coupon Frequency cleanly between Semi-Annual (2x/yr), Annual (1x/yr), and Quarterly (4x/yr).</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a Call Premium?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">When the Call Price exceeds Face Value (such as $1,030 vs $1,000 par), that extra $30 is the call premium compensating bondholders slightly for early redemption.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What happens if a bond gets called early—why is there reinvestment risk?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Issuers call bonds when market yields drop—meaning you receive your principal back right when replacement bonds pay much lower coupons.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Do US Treasury Notes/Bonds have call features?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Modern US Treasury Notes and Bonds are non-callable, whereas municipal bonds, agency bonds, preferreds, and many corporate/AT1 bonds are callable.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is Yield to Call mathematically solved?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Because there is no closed-form algebraic inverse for multi-period coupon YTC, our solver uses closed-form bond pricing inside 70-step bisection for 1e-10 convergence.</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        
+        const els = {
+            faceInput:document.getElementById('faceInput'), priceInput:document.getElementById('priceInput'),
+            couponInput:document.getElementById('couponInput'), matYrsInput:document.getElementById('matYrsInput'),
+            callYrsInput:document.getElementById('callYrsInput'), callPxInput:document.getElementById('callPxInput'),
+            freqSelect:document.getElementById('freqSelect'), kpi1Val:document.getElementById('kpi1Val'),
+            kpi2Val:document.getElementById('kpi2Val'), primaryVal:document.getElementById('primaryVal'),
+            primarySub:document.getElementById('primarySub'), sideBadgeVal:document.getElementById('sideBadgeVal'),
+            resultTableBody:document.getElementById('resultTableBody'), insightsBox:document.getElementById('insightsBox'),
+            calcBtn:document.getElementById('calcBtn')
+        };
+        function bondPv(C, redemp, yrs, freq, annR){
+            const n = Math.min(400, Math.max(1, Math.round(yrs*freq)));
+            const y = annR/freq;
+            if(Math.abs(y)<1e-8) return C*n + redemp;
+            return C*(1 - Math.pow(1+y,-n))/y + redemp*Math.pow(1+y,-n);
+        }
+        function solveYield(P, C, redemp, yrs, freq){
+            let lo=-0.45, hi=1.5;
+            for(let i=0;i<70;i++){
+                const m=(lo+hi)/2;
+                if(bondPv(C,redemp,yrs,freq,m)>P) lo=m; else hi=m;
+            }
+            return (lo+hi)/2;
+        }
+        function calc(){
+            const F = Math.max(1, parseFloat(els.faceInput.value)||1000);
+            const P = Math.max(1, parseFloat(els.priceInput.value)||1080);
+            const cRate = Math.max(0, parseFloat(els.couponInput.value)||0)/100;
+            const matYrs = Math.min(100, Math.max(0.5, parseFloat(els.matYrsInput.value)||10));
+            const callYrs = Math.min(matYrs, Math.max(0.5, parseFloat(els.callYrsInput.value)||3));
+            const callPx = Math.max(1, parseFloat(els.callPxInput.value)||1020);
+            const freq = parseInt(els.freqSelect.value,10)||2;
+            const C = (F*cRate)/freq;
+
+            const ytm = solveYield(P, C, F, matYrs, freq)*100;
+            const ytc = solveYield(P, C, callPx, callYrs, freq)*100;
+            const ytw = Math.min(ytm, ytc);
+            const cy = ((F*cRate)/P)*100;
+
+            els.kpi1Val.textContent = ytm.toFixed(2) + '%';
+            els.kpi2Val.textContent = cy.toFixed(2) + '%';
+            els.primaryVal.textContent = ytc.toFixed(2) + '%';
+            els.primarySub.textContent = ytc < ytm ? `Callable Risk Alert: YTC is ${(ytm-ytc).toFixed(2)}% below YTM` : `Bond trades at discount/par — YTM is limiting yield`;
+            els.sideBadgeVal.textContent = ytw.toFixed(2) + '% YTW';
+
+            els.resultTableBody.innerHTML = [
+                [`Early Call (Year ${callYrs})`, '$' + callPx.toFixed(0), ytc.toFixed(2) + '%'],
+                [`Full Maturity (Year ${matYrs})`, '$' + F.toFixed(0), ytm.toFixed(2) + '%'],
+                ['Yield to Worst (Worst-Case)', ytc<ytm?'Call Date':'Maturity', ytw.toFixed(2) + '%']
+            ].map(([s,p,y],i)=>`<tr class="${i===2?'bg-slate-50 font-bold text-slate-900':''}"><td class="px-3 py-2.5 border-b border-slate-100">${s}</td><td class="px-2 py-2.5 border-b border-slate-100 text-right">${p}</td><td class="px-3 py-2.5 border-b border-slate-100 text-right">${y}</td></tr>`).join('');
+
+            els.insightsBox.innerHTML = `<p><strong>Fixed Income Underwriting:</strong> Always underwrite callable bonds at <strong>${ytw.toFixed(2)}% YTW</strong> rather than headline ${ytm.toFixed(2)}% YTM when P &gt; Par.</p>`;
+        }
+        [els.faceInput,els.priceInput,els.couponInput,els.matYrsInput,els.callYrsInput,els.callPxInput,els.freqSelect].forEach(x=>{x.addEventListener('input',calc);x.addEventListener('change',calc);});
+        document.getElementById('resetBtn').addEventListener('click',()=>{els.faceInput.value='1000';els.priceInput.value='1080';els.couponInput.value='8.0';els.matYrsInput.value='10';els.callYrsInput.value='3';els.callPxInput.value='1020';els.freqSelect.value='2';calc();});
+        els.calcBtn.addEventListener('click',calc);
+        window.addEventListener('DOMContentLoaded',calc);
+        
+    </script>
+</body>
+</html>

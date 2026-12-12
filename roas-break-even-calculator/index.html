@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VNZR2RC9K9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-VNZR2RC9K9');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROAS & Break-Even CPA Calculator 2026: Ad Profit & D2C Margin Tool</title>
+    <meta name="description" content="Calculate Break-Even ROAS, max allowable CPA, and true net ad profit after COGS, shipping, RTO returns, payment gateway fees, and GST/sales tax for Meta & Google Ads.">
+    <meta name="author" content="ArthCalculator">
+    <meta name="last-modified" content="2026-12-12">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arthcalculator.in/roas-break-even-calculator/">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="ROAS & Break-Even CPA Calculator 2026: Ad Profit & D2C Margin Tool">
+    <meta property="og:description" content="Find your exact Break-Even ROAS & Max CPA before scaling Meta or Google Ads—factoring COGS, forward/RTO shipping, gateway fees, and tax.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arthcalculator.in/roas-break-even-calculator/">
+    <meta property="og:site_name" content="ArthCalculator">
+    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+
+    <!-- Breadcrumb Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://arthcalculator.in/"},
+        {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://arthcalculator.in/calculators/"},
+        {"@type": "ListItem", "position": 3, "name": "ROAS & Break-Even CPA Calculator", "item": "https://arthcalculator.in/roas-break-even-calculator/"}
+      ]
+    }
+    </script>
+
+    <!-- SoftwareApplication Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "ROAS & Break-Even CPA Calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "url": "https://arthcalculator.in/roas-break-even-calculator/",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+    }
+    </script>
+
+    <!-- FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Break-Even ROAS and how is it calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Break-Even ROAS is the minimum Return on Ad Spend required so your ad campaign generates zero profit and zero loss. Formula: Break-Even ROAS = 1 ÷ Contribution Margin Ratio = Selling Price ÷ Net Contribution Per Delivered Order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my Meta Ads ROAS positive while my bank balance shrinks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ad platforms measure ROAS on gross top-line revenue (Revenue ÷ Ad Spend) and ignore COGS, shipping, COD/RTO returns, GST, and payment gateway fees. If your contribution margin is 35%, you need a 2.86x ROAS just to break even—a 2.5x ROAS actually loses money on every order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do COD returns and RTO impact Break-Even ROAS in Indian D2C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On an RTO order, you lose both forward & return shipping plus packaging AND already spent marketing ad cost with zero collected revenue. A 15% RTO rate shrinks net realized revenue per placed order while raising your true Break-Even ROAS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Max Break-Even CPA (Cost Per Acquisition)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Break-Even CPA equals your exact dollar or rupee contribution profit per order before ad spend. Any CPA below this cap yields net contribution profit on the first purchase."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should GST be deducted before calculating ROAS profit margin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If your selling price is GST-inclusive, tax collected belongs to the government, not your margin. Deducting GST-exclusive revenue properly lowers contribution margin and gives an honest Break-Even ROAS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a good target ROAS above break-even when scaling ads?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most profitable e-commerce brands target at least 1.35x to 1.6x their Break-Even ROAS on cold traffic to cover fixed salaries, agency retainers, and inventory risk, while relying on repeat purchases for LTV upside."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Actual ROAS different from Blended MER (Marketing Efficiency Ratio)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Platform ROAS tracks attributed revenue inside Meta/Google Ads Manager; MER divides total store revenue across all channels by total ad spend, eliminating cross-channel attribution overlap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What levers lower Break-Even ROAS fastest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Increasing Average Order Value (AOV) via product bundles, reducing RTO returns through prepaid discounts, and negotiating lower COGS or shipping slabs raise margin—dropping Break-Even ROAS dramatically."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- WebPage, Organization & HowTo Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://arthcalculator.in/#organization",
+          "name": "ArthCalculator",
+          "url": "https://arthcalculator.in/",
+          "logo": {"@type": "ImageObject", "url": "https://arthcalculator.in/logo.png"}
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://arthcalculator.in/roas-break-even-calculator/#webpage",
+          "url": "https://arthcalculator.in/roas-break-even-calculator/",
+          "name": "ROAS & Break-Even CPA Calculator 2026: Ad Profit & D2C Margin Tool",
+          "description": "Calculate Break-Even ROAS, max allowable CPA, and true net ad profit after COGS, shipping, RTO returns, payment fees, and tax.",
+          "inLanguage": "en",
+          "isPartOf": {"@type": "WebSite", "name": "ArthCalculator", "url": "https://arthcalculator.in/"},
+          "publisher": {"@id": "https://arthcalculator.in/#organization"}
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to Calculate Break-Even ROAS & Net Ad Profit",
+          "step": [
+            {"@type": "HowToStep", "position": 1, "name": "Enter Unit Economics", "text": "Input Selling Price (AOV), COGS, Shipping, Payment Gateway Fee %, GST/Tax %, and RTO %."},
+            {"@type": "HowToStep", "position": 2, "name": "Enter Campaign Performance", "text": "Input Ad Spend and Gross Attributed Revenue to test your actual ROAS."},
+            {"@type": "HowToStep", "position": 3, "name": "Inspect Profit & ROAS Scaling Table", "text": "Review Break-Even ROAS, Max Break-Even CPA, Net Profit, and ROAS scenario sensitivity."}
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/css/style.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+        details summary { list-style: none; }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary svg { transform: rotate(180deg); }
+        .formula-box { background: #f1f5f9; padding: 1.5rem; border-radius: 1rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-12">
+    <div id="navbar"></div>
+
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex list-none p-0">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">ROAS & Break-Even CPA</li>
+                </ol>
+            </nav>
+
+            <div class="flex flex-col md:flex-row justify-between items-center text-pretty">
+                <div class="max-w-3xl">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">ROAS & Break-Even CPA Calculator (2026) – D2C Ad Profit Analyzer</h1>
+                    <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">
+                        Find your true <strong>Break-Even ROAS, Max CPA, and Net Campaign Profit</strong> after COGS, shipping, RTO returns, payment gateway fees, and tax before scaling ads.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
+                        <a href="#about-roas" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">About ROAS</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#formula" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Formula</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#example" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">Example</a>
+                        <span class="text-slate-300">|</span>
+                        <a href="#faqs" class="text-blue-600 text-xs sm:text-sm font-semibold hover:underline">FAQs</a>
+                    </div>
+                </div>
+                <div class="hidden md:block mt-4 md:mt-0">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-blue-100 shadow-sm">Business & D2C Tool</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        <div id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-md sm:text-lg font-semibold text-slate-700 uppercase tracking-wide">Unit & Ad Economics</h2>
+                        <select id="currencySelect" class="px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50 text-xs font-bold text-slate-700 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="USD" selected>$ USD</option>
+                            <option value="INR">₹ INR</option>
+                            <option value="GBP">£ GBP</option>
+                            <option value="EUR">€ EUR</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label for="aovInput" class="block text-xs font-medium text-slate-600 mb-1.5">Avg Order Value (AOV)</label>
+                            <input type="number" inputmode="decimal" id="aovInput" value="80" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="cogsInput" class="block text-xs font-medium text-slate-600 mb-1.5">COGS + Packaging / Unit</label>
+                            <input type="number" inputmode="decimal" id="cogsInput" value="24" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div>
+                            <label for="shipInput" class="block text-xs font-medium text-slate-600 mb-1.5">Shipping Cost / Order</label>
+                            <input type="number" inputmode="decimal" id="shipInput" value="7" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="rtoPctInput" class="block text-xs font-medium text-slate-600 mb-1.5">RTO / Return Rate (%)</label>
+                            <input type="number" inputmode="decimal" id="rtoPctInput" value="5" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label for="gatewayPctInput" class="block text-xs font-medium text-slate-600 mb-1.5">Gateway / Platform Fee (%)</label>
+                            <input type="number" inputmode="decimal" id="gatewayPctInput" value="2.9" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="taxPctInput" class="block text-xs font-medium text-slate-600 mb-1.5">GST / Tax Included (%)</label>
+                            <input type="number" inputmode="decimal" id="taxPctInput" value="0" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6 pt-3 border-t border-slate-100">
+                        <div>
+                            <label for="adSpendInput" class="block text-xs font-medium text-slate-600 mb-1.5">Total Ad Spend</label>
+                            <input type="number" inputmode="decimal" id="adSpendInput" value="5000" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="adRevInput" class="block text-xs font-medium text-slate-600 mb-1.5">Attributed Revenue</label>
+                            <input type="number" inputmode="decimal" id="adRevInput" value="15000" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">
+                        Calculate ROAS & Ad Profit
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Actual Campaign ROAS</p>
+                        <h3 id="actualRoasCard" class="text-lg sm:text-xl font-bold leading-tight">3.00x</h3>
+                    </div>
+                    <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
+                        <p class="text-emerald-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Max Break-Even CPA</p>
+                        <h3 id="breakEvenCpaCard" class="text-lg sm:text-xl font-bold leading-tight">$0.00</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-6">
+                <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                    <h2 class="text-slate-800 font-bold text-lg mb-6">Campaign Profitability Verdict</h2>
+                    <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4">
+                        <div>
+                            <p class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Break-Even ROAS Required</p>
+                            <span id="beRoasDisp" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block mt-1">0.00x</span>
+                            <p id="marginSub" class="text-xs sm:text-sm text-blue-600 font-semibold mt-1">Net Contribution Margin Before Ads: 0%</p>
+                        </div>
+                        <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
+                            <div class="h-8 w-1 bg-emerald-500 rounded-full mr-3" id="profitIndicatorBar"></div>
+                            <div>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Net Ad Profit</p>
+                                <p id="netProfitDisp" class="font-bold text-emerald-700 text-base">$0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-3">ROAS Multiplier Sensitivity Matrix (At Current Spend)</h3>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl mb-6">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50">
+                                <tr>
+                                    <th class="px-3 py-3 font-semibold text-slate-500 border-b">Target ROAS</th>
+                                    <th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Gross Revenue</th>
+                                    <th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Blended CPA</th>
+                                    <th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">Net Profit / Loss</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matrixBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4"></div>
+
+                    <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
+                        <button type="button" id="resetBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Reset</button>
+                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors"><span id="copySummaryText">Copy Result</span></button>
+                        <button type="button" onclick="window.print()" class="flex-1 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">Print</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-12 mb-12 text-pretty">
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-roas">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Why Break-Even ROAS Matters Before Scaling Ads</h2>
+                <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>Ad managers only report top-line Return on Ad Spend—leaving founders blind to COGS, logistics, GST, and COD/RTO failures. Knowing your exact <strong>Break-Even ROAS</strong> and <strong>Max CPA</strong> tells media buyers instantly when an ad set is generating cash versus burning margin. Combine with our <a href="/cod-rto-loss-calculator/" class="text-blue-600 underline font-medium">COD RTO Loss Optimizer</a>, <a href="/dimensional-weight-shipping-calculator/" class="text-blue-600 underline font-medium">Volumetric Shipping Weight</a>, <a href="/ecommerce-marketplace-profit-calculator/" class="text-blue-600 underline font-medium">Marketplace Seller Profit</a>, and <a href="/gst-profit-calculator/" class="text-blue-600 underline font-medium">GST Profit Calculator</a>.</p>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="formula">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Break-Even ROAS Formula & Worked Example</h2>
+                <div class="formula-box text-blue-800 text-center mb-6 text-sm">
+                    Contribution Margin % = (Net Realized Revenue − COGS − Shipping − Fees) ÷ Gross AOV<br>
+                    Break-Even ROAS = 1 ÷ Contribution Margin Ratio &nbsp;|&nbsp; Max Break-Even CPA = Net Contribution Per Order
+                </div>
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
+                    <p class="font-bold text-slate-900 mb-2">Example: $80 AOV, $24 COGS, $7 Shipping, 5% Returns, 2.9% Gateway Fee, $5,000 Spend → $15,000 Revenue</p>
+                    <ul class="list-disc ml-5 space-y-1">
+                        <li>Effective Realized Revenue / Order (after 5% returns): $76.00</li>
+                        <li>Pre-Ad Variable Cost (COGS $22.80 delivered + Shipping $7 + Gateway $2.20): $32.00 → <strong>Max Break-Even CPA: $44.00</strong> (55.0% margin).</li>
+                        <li><strong>Break-Even ROAS:</strong> 1 ÷ 0.550 = <strong>1.82x</strong>. At Actual <strong>3.00x ROAS</strong> ($15k revenue), Net Campaign Profit = <strong>$3,248</strong>!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-xl font-bold text-slate-900 mb-6">Related Business & Marketing Calculators</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="/profit-margin/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Profit Margin</h4></a>
+                    <a href="/markup-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Markup Calculator</h4></a>
+                    <a href="/contribution-margin/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Contribution Margin</h4></a>
+                    <a href="/break-even-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Break-Even Point</h4></a>
+                    <a href="/saas-metrics-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">SaaS LTV:CAC</h4></a>
+                    <a href="/gst-profit-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">GST Profit Tool</h4></a>
+                    <a href="/roi-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">ROI Calculator</h4></a>
+                    <a href="/discount-calculator/" class="p-4 border border-slate-100 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-all text-center"><h4 class="font-bold text-slate-800 text-xs">Discount Calculator</h4></a>
+                </div>
+            </section>
+
+            <section class="max-w-4xl mx-auto py-6" id="faqs">
+                <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Break-Even ROAS and how is it calculated?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Break-Even ROAS = 1 ÷ Contribution Margin Ratio, showing the exact ad return multiple where net profit before fixed overhead equals zero.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is my Meta Ads ROAS positive while my bank balance shrinks?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Ad platforms ignore COGS, shipping, GST, payment fees, and returns; whenever Actual ROAS is below your Break-Even ROAS, every ad sale loses cash.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do COD returns and RTO impact Break-Even ROAS in Indian D2C?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">RTO orders waste both shipping and ad spend without collecting revenue, compressing average contribution per checkout and raising Break-Even ROAS.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Max Break-Even CPA (Cost Per Acquisition)?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">It is the maximum ad cost you can spend to acquire one order before your campaign becomes unprofitable on first purchase.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Should GST be deducted before calculating ROAS profit margin?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes—if prices include GST/VAT, net collectible sales equal Gross Price ÷ (1 + Tax%), preventing inflated margin assumptions.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a good target ROAS above break-even when scaling ads?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Brands generally target at least 1.35x to 1.6x their Break-Even ROAS on prospecting ads to fund salaries and fixed expenses.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is Actual ROAS different from Blended MER?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Platform ROAS counts channel-attributed conversions; MER divides total store sales by total marketing spend for clean cash-flow truth.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What levers lower Break-Even ROAS fastest?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Higher AOV bundles, prepaid-checkout incentives to curb RTO, and lower COGS/shipping per order quickly expand contribution margin.</div></details>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="arthcalculatorLinkingHub"></div>
+    <script src="/js/related-tools.js" defer></script>
+    <script src="/js/search.js" defer></script>
+    <script src="/js/calculator-actions.js" defer></script>
+    <div id="footer"></div>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+            fetch("/navbar.html").then(res => res.text()).then(data => {
+                document.getElementById("navbar").innerHTML = data;
+                const btn = document.getElementById("menuBtn");
+                const menu = document.getElementById("mobileMenu");
+                if (btn && menu) {
+                    btn.addEventListener("click", () => {
+                        const isOpen = menu.classList.toggle("hidden") === false;
+                        btn.setAttribute("aria-expanded", String(isOpen));
+                        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+                    });
+                }
+            });
+            fetch("/footer.html").then(res => res.text()).then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+        });
+
+        const CURR = {
+            USD: { sym: '$', locale: 'en-US', aov: 80, cogs: 24, ship: 7, rto: 5, fee: 2.9, tax: 0, spend: 5000, rev: 15000 },
+            INR: { sym: '₹', locale: 'en-IN', aov: 1500, cogs: 450, ship: 110, rto: 15, fee: 2.0, tax: 12, spend: 100000, rev: 320000 },
+            GBP: { sym: '£', locale: 'en-GB', aov: 70, cogs: 21, ship: 6, rto: 5, fee: 2.5, tax: 20, spend: 4000, rev: 12000 },
+            EUR: { sym: '€', locale: 'en-IE', aov: 75, cogs: 22, ship: 6, rto: 5, fee: 2.5, tax: 19, spend: 4500, rev: 13500 }
+        };
+
+        const els = {
+            currencySelect: document.getElementById('currencySelect'),
+            aovInput: document.getElementById('aovInput'),
+            cogsInput: document.getElementById('cogsInput'),
+            shipInput: document.getElementById('shipInput'),
+            rtoPctInput: document.getElementById('rtoPctInput'),
+            gatewayPctInput: document.getElementById('gatewayPctInput'),
+            taxPctInput: document.getElementById('taxPctInput'),
+            adSpendInput: document.getElementById('adSpendInput'),
+            adRevInput: document.getElementById('adRevInput'),
+            actualRoasCard: document.getElementById('actualRoasCard'),
+            breakEvenCpaCard: document.getElementById('breakEvenCpaCard'),
+            beRoasDisp: document.getElementById('beRoasDisp'),
+            marginSub: document.getElementById('marginSub'),
+            profitIndicatorBar: document.getElementById('profitIndicatorBar'),
+            netProfitDisp: document.getElementById('netProfitDisp'),
+            matrixBody: document.getElementById('matrixBody'),
+            insightsBox: document.getElementById('insightsBox'),
+            calcBtn: document.getElementById('calcBtn')
+        };
+
+        function fmtMoney(v, decimals = 0) {
+            const c = CURR[els.currencySelect.value] || CURR.USD;
+            const sign = v < 0 ? '-' : '';
+            return sign + c.sym + new Intl.NumberFormat(c.locale, { maximumFractionDigits: decimals, minimumFractionDigits: decimals }).format(Math.abs(v));
+        }
+
+        function updateCalculations() {
+            const aov = Math.max(0.01, parseFloat(els.aovInput.value) || 0);
+            const cogs = Math.max(0, parseFloat(els.cogsInput.value) || 0);
+            const ship = Math.max(0, parseFloat(els.shipInput.value) || 0);
+            const rtoPct = Math.min(99, Math.max(0, parseFloat(els.rtoPctInput.value) || 0)) / 100;
+            const feePct = Math.max(0, parseFloat(els.gatewayPctInput.value) || 0) / 100;
+            const taxPct = Math.max(0, parseFloat(els.taxPctInput.value) || 0) / 100;
+            const adSpend = Math.max(0, parseFloat(els.adSpendInput.value) || 0);
+            const adRev = Math.max(0, parseFloat(els.adRevInput.value) || 0);
+
+            const deliveredRatio = 1 - rtoPct;
+            const netRevExTaxPerOrder = (aov * deliveredRatio) / (1 + taxPct);
+            const netCostPerOrder = (cogs * deliveredRatio) + ship + (aov * deliveredRatio * feePct);
+            const contribPerOrder = netRevExTaxPerOrder - netCostPerOrder;
+            const marginRatio = aov > 0 ? contribPerOrder / aov : 0;
+
+            const beRoas = marginRatio > 0 ? 1 / marginRatio : Infinity;
+            const actualRoas = adSpend > 0 ? adRev / adSpend : 0;
+            const campaignProfit = (adRev * marginRatio) - adSpend;
+
+            els.actualRoasCard.textContent = `${actualRoas.toFixed(2)}x`;
+            els.breakEvenCpaCard.textContent = fmtMoney(contribPerOrder, 2);
+            els.beRoasDisp.textContent = isFinite(beRoas) ? `${beRoas.toFixed(2)}x` : 'N/A (Neg. Margin)';
+            els.marginSub.textContent = `Pre-Ad Contribution Margin (after RTO & Tax): ${(marginRatio * 100).toFixed(1)}%`;
+            els.netProfitDisp.textContent = fmtMoney(campaignProfit, 0);
+
+            if (campaignProfit >= 0) {
+                els.netProfitDisp.className = 'font-bold text-emerald-700 text-base';
+                els.profitIndicatorBar.className = 'h-8 w-1 bg-emerald-500 rounded-full mr-3';
+            } else {
+                els.netProfitDisp.className = 'font-bold text-rose-600 text-base';
+                els.profitIndicatorBar.className = 'h-8 w-1 bg-rose-500 rounded-full mr-3';
+            }
+
+            const roasLevels = [1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
+            els.matrixBody.innerHTML = roasLevels.map(mult => {
+                const simRev = adSpend * mult;
+                const orders = aov > 0 ? simRev / aov : 0;
+                const cpa = orders > 0 ? adSpend / orders : 0;
+                const profit = (simRev * marginRatio) - adSpend;
+                const pCls = profit >= 0 ? 'text-emerald-700 font-bold' : 'text-rose-600 font-semibold';
+                return `<tr class="hover:bg-slate-50">
+                    <td class="px-3 py-2 border-b border-slate-100 font-medium">${mult.toFixed(1)}x</td>
+                    <td class="px-3 py-2 border-b border-slate-100 text-right">${fmtMoney(simRev)}</td>
+                    <td class="px-3 py-2 border-b border-slate-100 text-right">${fmtMoney(cpa, 2)}</td>
+                    <td class="px-3 py-2 border-b border-slate-100 text-right ${pCls}">${fmtMoney(profit)}</td>
+                </tr>`;
+            }).join('');
+
+            els.insightsBox.innerHTML = marginRatio <= 0
+                ? `<p><strong>Margin Alert:</strong> Variable costs + tax/RTO exceed your selling price! Raise AOV or cut COGS/shipping before running paid ads.</p>`
+                : actualRoas >= beRoas
+                    ? `<p><strong>Profitable to Scale:</strong> Your <strong>${actualRoas.toFixed(2)}x ROAS</strong> clears your <strong>${beRoas.toFixed(2)}x</strong> break-even floor—generating <strong>${fmtMoney(campaignProfit)}</strong> net contribution profit on ${fmtMoney(adSpend)} spend.</p>`
+                    : `<p><strong>Below Break-Even:</strong> Your ${actualRoas.toFixed(2)}x ROAS sits below the required <strong>${beRoas.toFixed(2)}x</strong> floor, losing <strong>${fmtMoney(Math.abs(campaignProfit))}</strong> unless repeat LTV recovers acquisition cost.</p>`;
+        }
+
+        function applyDefaults() {
+            const c = CURR[els.currencySelect.value] || CURR.USD;
+            els.aovInput.value = String(c.aov); els.cogsInput.value = String(c.cogs);
+            els.shipInput.value = String(c.ship); els.rtoPctInput.value = String(c.rto);
+            els.gatewayPctInput.value = String(c.fee); els.taxPctInput.value = String(c.tax);
+            els.adSpendInput.value = String(c.spend); els.adRevInput.value = String(c.rev);
+            updateCalculations();
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', applyDefaults);
+        els.currencySelect.addEventListener('change', applyDefaults);
+        [els.aovInput, els.cogsInput, els.shipInput, els.rtoPctInput, els.gatewayPctInput, els.taxPctInput, els.adSpendInput, els.adRevInput].forEach(el => {
+            el.addEventListener('input', updateCalculations);
+        });
+        els.calcBtn.addEventListener('click', updateCalculations);
+        window.addEventListener('DOMContentLoaded', updateCalculations);
+    </script>
+</body>
+</html>

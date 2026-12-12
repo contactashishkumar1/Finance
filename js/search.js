@@ -2790,7 +2790,707 @@
         "icon": "\ud83d\udcc8",
         "category": "Mutual Funds",
         "keys": "xirr vs cagr vs absolute return xirr vs cagr vs absolute return calculator mutual funds stocks formula finance calculator"
-    }
+    },
+    {
+        "name": "8th Pay Commission Salary Calculator",
+        "url": "/8th-pay-commission-salary-calculator/",
+        "icon": "\ud83d\udcb5",
+        "category": "Salary",
+        "keys": "8th pay commission 8th cpc fitment factor pay matrix level basic pay da merger hra central govt salary calculator"
+    },
+    {
+        "name": "Gold Jewellery Price Calculator",
+        "url": "/gold-jewellery-price-calculator/",
+        "icon": "\ud83e\ude99",
+        "category": "Personal",
+        "keys": "gold jewellery price making charges 22k 18k 24k 916 hallmark wastage stone 3% gst calculator india"
+    },
+    {
+        "name": "RERA Carpet Area & Loading % Calculator",
+        "url": "/carpet-area-loading-calculator/",
+        "icon": "\ud83c\udfe0",
+        "category": "Real Estate",
+        "keys": "rera carpet area super built up loading percentage effective price sq ft real estate flat calculator"
+    },
+    {
+        "name": "ULIP vs Mutual Fund + Term Plan Calculator",
+        "url": "/ulip-vs-mutual-fund-calculator/",
+        "icon": "\ud83d\udcc8",
+        "category": "Mutual Funds",
+        "keys": "ulip vs mutual fund term insurance sec 10(10d) 2.5 lakh ltcg comparison calculator india"
+    },
+    {
+        "name": "GST ITC Set-Off Calculator (Rule 88A)",
+        "url": "/gst-itc-setoff-calculator/",
+        "icon": "\ud83e\uddfe",
+        "category": "Business",
+        "keys": "gst itc input tax credit setoff rule 88a igst cgst sgst gstr 3b cash challan rcm calculator"
+    },
+    {
+        "name": "Loan Amortization Schedule Calculator",
+        "url": "/amortization-schedule-calculator/",
+        "icon": "\ud83c\udfe6",
+        "category": "Loans",
+        "keys": "loan amortization schedule mortgage prepayment monthly yearly csv emi principal interest calculator"
+    },
+    {
+        "name": "401(k) Retirement & Match Calculator",
+        "url": "/401k-calculator/",
+        "icon": "\ud83c\udfdb\ufe0f",
+        "category": "Planning",
+        "keys": "401k retirement employer match irs limit catch up us pension withdrawal calculator"
+    },
+    {
+        "name": "Roth IRA vs Traditional IRA Calculator",
+        "url": "/roth-vs-traditional-ira-calculator/",
+        "icon": "\ud83c\udfdb\ufe0f",
+        "category": "Planning",
+        "keys": "roth ira traditional backdoor tax bracket retirement after tax calculator"
+    },
+    {
+        "name": "ROAS & Break-Even CPA Calculator",
+        "url": "/roas-break-even-calculator/",
+        "icon": "\ud83d\udcbc",
+        "category": "Business",
+        "keys": "roas break even cpa meta google ads d2c profit margin rto cogs shipping calculator"
+    },
+    {
+        "name": "Debt Snowball vs Debt Avalanche Calculator",
+        "url": "/debt-snowball-vs-avalanche-calculator/",
+        "icon": "\ud83d\udcb3",
+        "category": "Loans",
+        "keys": "debt snowball debt avalanche credit card payoff multi loan apr interest saved calculator"
+    },
+{
+    "name": "Education Loan EMI",
+    "url": "/education-loan-emi-calculator/",
+    "icon": "🎓",
+    "category": "Loans",
+    "keys": "education loan emi moratorium simple interest section 80e student india"
+},
+{
+    "name": "Loan Against Property",
+    "url": "/loan-against-property-calculator/",
+    "icon": "🏢",
+    "category": "Loans",
+    "keys": "loan against property lap emi ltv eligibility mortgage india"
+},
+{
+    "name": "Overdraft vs Term Loan",
+    "url": "/overdraft-vs-term-loan-calculator/",
+    "icon": "🏦",
+    "category": "Loans",
+    "keys": "overdraft home saver od sbi maxgain vs term loan interest saved india"
+},
+{
+    "name": "Auto Loan Refinance",
+    "url": "/auto-loan-refinance-calculator/",
+    "icon": "🚗",
+    "category": "Loans",
+    "keys": "auto car loan refinance monthly interest savings apr break even"
+},
+{
+    "name": "Reverse Mortgage",
+    "url": "/reverse-mortgage-calculator/",
+    "icon": "🏡",
+    "category": "Loans",
+    "keys": "reverse mortgage senior citizen payout home equity lump sum monthly"
+},
+{
+    "name": "Student Loan Repayment",
+    "url": "/student-loan-repayment-calculator/",
+    "icon": "📚",
+    "category": "Loans",
+    "keys": "student loan repayment idr save income driven forgiveness payoff"
+},
+{
+    "name": "20/4/10 Car Affordability",
+    "url": "/20-4-10-car-affordability-calculator/",
+    "icon": "🚙",
+    "category": "Loans",
+    "keys": "20 4 10 rule car affordability budget down payment emi running cost"
+},
+{
+    "name": "Credit Utilization",
+    "url": "/credit-utilization-calculator/",
+    "icon": "💳",
+    "category": "Loans",
+    "keys": "credit utilization ratio cibil fico 30 percent 10 percent paydown"
+},
+{
+    "name": "DRIP Calculator",
+    "url": "/drip-dividend-reinvestment-calculator/",
+    "icon": "💸",
+    "category": "Mutual Funds",
+    "keys": "drip dividend reinvestment plan share compounding yield on cost"
+},
+{
+    "name": "Bond YTM Calculator",
+    "url": "/bond-ytm-calculator/",
+    "icon": "📜",
+    "category": "Personal",
+    "keys": "bond yield to maturity ytm current yield duration price sensitivity"
+},
+{
+    "name": "Dollar Cost Averaging",
+    "url": "/dollar-cost-averaging-calculator/",
+    "icon": "📊",
+    "category": "Mutual Funds",
+    "keys": "dollar cost averaging dca vs lump sum sip periodic investing return"
+},
+{
+    "name": "Graham Number Value",
+    "url": "/graham-number-intrinsic-value-calculator/",
+    "icon": "💎",
+    "category": "Mutual Funds",
+    "keys": "benjamin graham number intrinsic value eps bvps margin of safety stock"
+},
+{
+    "name": "Annuity Payout",
+    "url": "/annuity-payout-calculator/",
+    "icon": "👵",
+    "category": "Planning",
+    "keys": "annuity payout immediate deferred pension monthly income retirement"
+},
+{
+    "name": "Arbitrage Fund vs FD",
+    "url": "/arbitrage-fund-vs-fd-calculator/",
+    "icon": "⚖️",
+    "category": "Mutual Funds",
+    "keys": "arbitrage fund vs bank fd debt fund post tax stcg ltcg slab india"
+},
+{
+    "name": "Crypto Staking & IL",
+    "url": "/crypto-staking-impermanent-loss-calculator/",
+    "icon": "🪙",
+    "category": "Trading",
+    "keys": "crypto staking apy apr impermanent loss defi liquidity pool lp vs hodl"
+},
+{
+    "name": "Hourly to Salary",
+    "url": "/hourly-to-salary-calculator/",
+    "icon": "⏱️",
+    "category": "Salary",
+    "keys": "hourly wage to annual monthly weekly salary paycheck pto converter"
+},
+{
+    "name": "Overtime Pay",
+    "url": "/overtime-pay-calculator/",
+    "icon": "🕒",
+    "category": "Salary",
+    "keys": "overtime pay 1.5x time and half 2x double time payroll hourly"
+},
+{
+    "name": "US Income Tax",
+    "url": "/us-income-tax-calculator/",
+    "icon": "🇺🇸",
+    "category": "Tax",
+    "keys": "us federal income tax brackets fica social security medicare standard deduction"
+},
+{
+    "name": "UK Income Tax",
+    "url": "/uk-income-tax-calculator/",
+    "icon": "🇬🇧",
+    "category": "Tax",
+    "keys": "uk income tax paye national insurance take home pay hmrc personal allowance"
+},
+{
+    "name": "UAE Gratuity",
+    "url": "/uae-gratuity-calculator/",
+    "icon": "🇦🇪",
+    "category": "Salary",
+    "keys": "uae dubai gratuity end of service mohre labour law 21 30 days"
+},
+{
+    "name": "Sec 80CCD NPS Tax",
+    "url": "/section-80ccd-nps-tax-calculator/",
+    "icon": "🛡️",
+    "category": "Tax",
+    "keys": "section 80ccd 1b 80ccd 2 corporate nps employer tax saving fy 2026-27 india"
+},
+{
+    "name": "Customs Duty India",
+    "url": "/customs-duty-calculator-india/",
+    "icon": "🚢",
+    "category": "Business",
+    "keys": "customs duty bcd sws igst import landing cost cbiz india"
+},
+{
+    "name": "Seller Marketplace Profit",
+    "url": "/ecommerce-marketplace-profit-calculator/",
+    "icon": "📦",
+    "category": "Business",
+    "keys": "amazon flipkart meesho seller profit referral closing shipping gst fee"
+},
+{
+    "name": "Startup Valuation & Cap Table",
+    "url": "/startup-valuation-cap-table-calculator/",
+    "icon": "🦄",
+    "category": "Business",
+    "keys": "startup pre post money valuation cap table equity dilution esop pool"
+},
+{
+    "name": "SaaS MRR & NDR",
+    "url": "/saas-mrr-arr-ndr-calculator/",
+    "icon": "☁️",
+    "category": "Business",
+    "keys": "saas mrr arr growth churn net dollar retention ndr cohort valuation"
+},
+{
+    "name": "EOQ & Reorder Point",
+    "url": "/eoq-reorder-point-calculator/",
+    "icon": "🏭",
+    "category": "Business",
+    "keys": "eoq economic order quantity reorder point rop safety stock inventory"
+},
+{
+    "name": "Bill Discounting / TReDS",
+    "url": "/bill-discounting-treds-calculator/",
+    "icon": "🧾",
+    "category": "Business",
+    "keys": "bill discounting invoice factoring treds effective apr msme working capital"
+},
+{
+    "name": "VAT & Sales Tax",
+    "url": "/vat-sales-tax-calculator/",
+    "icon": "🧮",
+    "category": "Business",
+    "keys": "vat sales tax gst reverse extract add uk eu uae singapore us"
+},
+{
+    "name": "Payment Gateway Fee",
+    "url": "/payment-gateway-fee-calculator/",
+    "icon": "💠",
+    "category": "Business",
+    "keys": "payment gateway mdr fee razorpay stripe paypal net payout gross up"
+},
+{
+    "name": "CPM / RPM Ad Revenue",
+    "url": "/cpm-cpc-ctr-ad-revenue-calculator/",
+    "icon": "📺",
+    "category": "Business",
+    "keys": "youtube rpm adsense cpm cpc ctr digital ad revenue monetization"
+},
+{
+    "name": "Franchise ROI & Payback",
+    "url": "/franchise-roi-payback-calculator/",
+    "icon": "🏪",
+    "category": "Business",
+    "keys": "franchise roi royalty fee capex payback period break even profit"
+},
+{
+    "name": "Home Interior Cost",
+    "url": "/home-interior-renovation-cost-calculator/",
+    "icon": "🛋️",
+    "category": "Real Estate",
+    "keys": "home interior design kitchen wardrobe renovation cost per sqft india"
+},
+{
+    "name": "HELOC Payment",
+    "url": "/heloc-payment-calculator/",
+    "icon": "🏠",
+    "category": "Loans",
+    "keys": "heloc home equity line of credit draw period interest only repayment"
+},
+{
+    "name": "Coast & Barista FIRE",
+    "url": "/coast-fire-barista-fire-calculator/",
+    "icon": "🌴",
+    "category": "Planning",
+    "keys": "coast fire barista fire early semi retirement corpus target age"
+},
+{
+    "name": "Car Insurance IDV & NCB",
+    "url": "/car-insurance-idv-ncb-calculator/",
+    "icon": "🚘",
+    "category": "Personal",
+    "keys": "car motor insurance idv irdai depreciation ncb no claim bonus zero dep"
+},
+{
+    "name": "Fuel Cost & Mileage",
+    "url": "/fuel-cost-mileage-calculator/",
+    "icon": "⛽",
+    "category": "Personal",
+    "keys": "fuel cost mileage kmpl mpg trip expense petrol diesel cng split"
+},
+{
+    "name": "APR vs APY Converter",
+    "url": "/apy-vs-apr-compound-calculator/",
+    "icon": "📈",
+    "category": "Personal",
+    "keys": "apy vs apr effective annual rate ear nominal compounding frequency"
+},
+{
+    "name": "Electricity Bill & kWh",
+    "url": "/electricity-bill-calculator/",
+    "icon": "⚡",
+    "category": "Personal",
+    "keys": "electricity bill kwh wattage appliance monthly slab tariff power cost"
+},
+{
+    "name": "MTF Margin Cost",
+    "url": "/mtf-margin-trading-cost-calculator/",
+    "icon": "📉",
+    "category": "Trading",
+    "keys": "mtf margin trading facility broker interest pledge leverage break even india"
+},
+{
+    "name": "TROP vs Term + SIP",
+    "url": "/trop-vs-pure-term-sip-calculator/",
+    "icon": "☂️",
+    "category": "Personal",
+    "keys": "term insurance trop return of premium vs pure term plus sip irr"
+},
+{
+    "name": "FD Premature Withdrawal Calculator",
+    "url": "/fd-premature-withdrawal-calculator/",
+    "icon": "🏦",
+    "category": "Personal",
+    "keys": "fd premature withdrawal penalty card rate step down closure payout india"
+},
+{
+    "name": "Post Office TD Calculator",
+    "url": "/post-office-td-calculator/",
+    "icon": "📮",
+    "category": "Govt Schemes",
+    "keys": "post office time deposit potd 1 2 3 5 year rate 80c india post"
+},
+{
+    "name": "NPS Vatsalya Calculator",
+    "url": "/nps-vatsalya-calculator/",
+    "icon": "👶",
+    "category": "Govt Schemes",
+    "keys": "nps vatsalya minor child pension corpus age 18 60 pfrda india"
+},
+{
+    "name": "MSME Interest (Sec 16) Calculator",
+    "url": "/msme-delayed-payment-interest-calculator/",
+    "icon": "⚖️",
+    "category": "Business",
+    "keys": "msme delayed payment interest section 16 3x rbi bank rate 43b h invoice"
+},
+{
+    "name": "LTA Exemption Calculator",
+    "url": "/lta-tax-exemption-calculator/",
+    "icon": "✈️",
+    "category": "Salary",
+    "keys": "lta leave travel allowance section 10 5 tax exemption air rail india"
+},
+{
+    "name": "Chit Fund Return IRR Calculator",
+    "url": "/chit-fund-return-calculator/",
+    "icon": "🪙",
+    "category": "Personal",
+    "keys": "chit fund irr xirr auction bid discount foreman commission dividend india"
+},
+{
+    "name": "Gold Loan LTV & EMI Calculator",
+    "url": "/gold-loan-ltv-emi-calculator/",
+    "icon": "🥇",
+    "category": "Loans",
+    "keys": "gold loan per gram rate rbi 75 ltv bullet vs emi muthoot sbi calculator"
+},
+{
+    "name": "NRI FCNR Deposit Calculator",
+    "url": "/fcnr-deposit-calculator/",
+    "icon": "🌐",
+    "category": "Personal",
+    "keys": "nri fcnr deposit usd gbp eur tax free inr depreciation yield india"
+},
+{
+    "name": "Employer Perquisite Tax Calculator",
+    "url": "/employer-perquisite-tax-calculator/",
+    "icon": "🚘",
+    "category": "Tax",
+    "keys": "employer perquisite tax rule 3 rent free accommodation company car india"
+},
+{
+    "name": "Home Loan SIP Offset Calculator",
+    "url": "/home-loan-sip-offset-calculator/",
+    "icon": "🏡",
+    "category": "Loans",
+    "keys": "home loan sip offset interest free recovery parallel mutual fund india"
+},
+{
+    "name": "PITI Mortgage Calculator",
+    "url": "/piti-mortgage-calculator/",
+    "icon": "🏠",
+    "category": "Loans",
+    "keys": "piti mortgage payment principal interest property tax insurance pmi hoa"
+},
+{
+    "name": "Mortgage Refinance Break-Even Calculator",
+    "url": "/mortgage-refinance-break-even-calculator/",
+    "icon": "🔄",
+    "category": "Loans",
+    "keys": "mortgage refinance break even closing costs monthly savings apr"
+},
+{
+    "name": "Bi-Weekly Mortgage Calculator",
+    "url": "/biweekly-mortgage-calculator/",
+    "icon": "📆",
+    "category": "Loans",
+    "keys": "biweekly mortgage payoff 26 half payments accelerated interest saved"
+},
+{
+    "name": "Home Closing Costs Calculator",
+    "url": "/home-closing-costs-calculator/",
+    "icon": "📋",
+    "category": "Real Estate",
+    "keys": "home closing costs buyer cash to close seller net proceeds escrow title"
+},
+{
+    "name": "CD Ladder Calculator",
+    "url": "/cd-ladder-yield-calculator/",
+    "icon": "📶",
+    "category": "Personal",
+    "keys": "cd ladder yield certificate of deposit blended apy rungs maturity"
+},
+{
+    "name": "529 College Savings Calculator",
+    "url": "/529-college-savings-calculator/",
+    "icon": "🎓",
+    "category": "Planning",
+    "keys": "529 college savings plan tax free growth tuition roth rollover"
+},
+{
+    "name": "HSA Triple-Tax Savings Calculator",
+    "url": "/hsa-triple-tax-savings-calculator/",
+    "icon": "🏥",
+    "category": "Tax",
+    "keys": "hsa health savings account triple tax fica medical retirement corpus"
+},
+{
+    "name": "Social Security Break-Even Calculator",
+    "url": "/social-security-breakeven-calculator/",
+    "icon": "👴",
+    "category": "Planning",
+    "keys": "social security break even age 62 vs 67 fra vs 70 delayed credits"
+},
+{
+    "name": "IRS RMD Calculator",
+    "url": "/rmd-required-minimum-distribution-calculator/",
+    "icon": "📑",
+    "category": "Planning",
+    "keys": "rmd required minimum distribution irs uniform lifetime table secure 2.0 73"
+},
+{
+    "name": "Canada RRSP vs TFSA Calculator",
+    "url": "/canada-rrsp-vs-tfsa-calculator/",
+    "icon": "🇨🇦",
+    "category": "Planning",
+    "keys": "canada rrsp vs tfsa post tax retirement wealth marginal bracket refund"
+},
+{
+    "name": "US Capital Gains Tax Calculator",
+    "url": "/us-capital-gains-tax-calculator/",
+    "icon": "🇺🇸",
+    "category": "Tax",
+    "keys": "us capital gains tax stcg ltcg 0 15 20 bracket 3.8 niit surtax"
+},
+{
+    "name": "US Self-Employment Tax Calculator",
+    "url": "/us-self-employment-tax-calculator/",
+    "icon": "🧾",
+    "category": "Tax",
+    "keys": "us self employment tax 15.3 schedule se qbi 20 quarterly 1040 es 1099"
+},
+{
+    "name": "UK Stamp Duty (SDLT) Calculator",
+    "url": "/uk-stamp-duty-sdlt-calculator/",
+    "icon": "🇬🇧",
+    "category": "Real Estate",
+    "keys": "uk stamp duty sdlt first time buyer 300k additional property 5 surcharge"
+},
+{
+    "name": "UK Salary vs Dividend Calculator",
+    "url": "/uk-salary-vs-dividend-calculator/",
+    "icon": "💷",
+    "category": "Tax",
+    "keys": "uk ltd director salary vs dividend tax optimizer corporation tax ni"
+},
+{
+    "name": "Singapore CPF Calculator",
+    "url": "/singapore-cpf-calculator/",
+    "icon": "🇸🇬",
+    "category": "Salary",
+    "keys": "singapore cpf contribution oa sa ma split 8000 ow ceiling retirement sum"
+},
+{
+    "name": "Cash-on-Cash Return Calculator",
+    "url": "/cash-on-cash-return-calculator/",
+    "icon": "🏘️",
+    "category": "Real Estate",
+    "keys": "cash on cash return coc cap rate dscr rental property cash flow"
+},
+{
+    "name": "Fix & Flip Profit Calculator",
+    "url": "/fix-and-flip-profit-calculator/",
+    "icon": "🔨",
+    "category": "Real Estate",
+    "keys": "fix and flip 70 rule mao arv rehab budget house flipping profit"
+},
+{
+    "name": "Airbnb Profit Calculator",
+    "url": "/airbnb-profit-calculator/",
+    "icon": "🏖️",
+    "category": "Real Estate",
+    "keys": "airbnb short term rental occupancy adr net profit yield"
+},
+{
+    "name": "Rent Affordability Calculator",
+    "url": "/rent-affordability-calculator/",
+    "icon": "🛋️",
+    "category": "Personal",
+    "keys": "rent affordability 30 rule 40x landlord budget"
+},
+{
+    "name": "UK Inheritance Tax Calculator",
+    "url": "/uk-inheritance-tax-calculator/",
+    "icon": "🏛️",
+    "category": "Tax",
+    "keys": "uk inheritance tax iht nil rate band 325k rnrb taper 40 percent"
+},
+{
+    "name": "Black-Scholes Greeks Calculator",
+    "url": "/black-scholes-options-calculator/",
+    "icon": "⚡",
+    "category": "Trading",
+    "keys": "black scholes option pricing greeks delta gamma theta vega rho call put"
+},
+{
+    "name": "Kelly Criterion Calculator",
+    "url": "/kelly-criterion-calculator/",
+    "icon": "🎯",
+    "category": "Trading",
+    "keys": "kelly criterion half kelly optimal position size win rate risk"
+},
+{
+    "name": "P/E & Earnings Yield Calculator",
+    "url": "/pe-ratio-valuation-calculator/",
+    "icon": "📊",
+    "category": "Mutual Funds",
+    "keys": "pe ratio forward pe earnings yield 10y bond yield spread valuation"
+},
+{
+    "name": "Stock Split & Bonus Calculator",
+    "url": "/stock-split-bonus-calculator/",
+    "icon": "✂️",
+    "category": "Mutual Funds",
+    "keys": "stock split bonus share ratio ex date adjusted price cost basis"
+},
+{
+    "name": "Rights Issue (TERP) Calculator",
+    "url": "/terp-rights-issue-calculator/",
+    "icon": "📜",
+    "category": "Mutual Funds",
+    "keys": "terp theoretical ex rights price rights entitlement re value dilution"
+},
+{
+    "name": "Yield to Call (YTC) Calculator",
+    "url": "/yield-to-call-calculator/",
+    "icon": "🔔",
+    "category": "Personal",
+    "keys": "yield to call ytc yield to worst ytw callable bond premium risk"
+},
+{
+    "name": "SAFE Note Conversion Calculator",
+    "url": "/safe-note-conversion-calculator/",
+    "icon": "🚀",
+    "category": "Business",
+    "keys": "yc post money safe convertible note valuation cap discount series a"
+},
+{
+    "name": "Sequence Risk Simulator Calculator",
+    "url": "/sequence-of-returns-risk-calculator/",
+    "icon": "📉",
+    "category": "Planning",
+    "keys": "sequence of returns risk retirement crash order withdrawal survival"
+},
+{
+    "name": "Crypto Profit & Target Calculator",
+    "url": "/crypto-profit-loss-calculator/",
+    "icon": "🪙",
+    "category": "Trading",
+    "keys": "crypto profit loss break even fees target price 2x 5x roi"
+},
+{
+    "name": "Crypto Mining Profit Calculator",
+    "url": "/crypto-mining-profitability-calculator/",
+    "icon": "⛏️",
+    "category": "Trading",
+    "keys": "crypto mining profitability watts kwh electricity pool rig payback"
+},
+{
+    "name": "COD RTO Loss Calculator",
+    "url": "/cod-rto-loss-calculator/",
+    "icon": "📦",
+    "category": "Business",
+    "keys": "cod rto loss prepaid discount d2c ecommerce shipping waste india"
+},
+{
+    "name": "Dimensional Weight Calculator",
+    "url": "/dimensional-weight-shipping-calculator/",
+    "icon": "📐",
+    "category": "Business",
+    "keys": "dimensional volumetric weight shipping lxwxh 5000 139 courier"
+},
+{
+    "name": "FIFO vs LIFO Inventory Calculator",
+    "url": "/fifo-lifo-inventory-calculator/",
+    "icon": "🏭",
+    "category": "Business",
+    "keys": "fifo lifo weighted average wac inventory cogs ending stock"
+},
+{
+    "name": "SaaS Rule of 40 Calculator",
+    "url": "/rule-of-40-calculator/",
+    "icon": "☁️",
+    "category": "Business",
+    "keys": "saas rule of 40 rule of x arr growth fcf margin valuation multiple"
+},
+{
+    "name": "Customer Churn Rate Calculator",
+    "url": "/customer-churn-rate-calculator/",
+    "icon": "🔁",
+    "category": "Business",
+    "keys": "customer churn rate annual compound retention mrr churn lifespan"
+},
+{
+    "name": "Food Cost & Menu Pricing Calculator",
+    "url": "/food-cost-menu-pricing-calculator/",
+    "icon": "🍽️",
+    "category": "Business",
+    "keys": "restaurant food cost percentage menu dish pricing prime cost cloud kitchen"
+},
+{
+    "name": "Creator Sponsorship Rate Calculator",
+    "url": "/sponsorship-rate-calculator/",
+    "icon": "🎬",
+    "category": "Business",
+    "keys": "influencer youtube instagram sponsorship rate cpm usage rights brand deal"
+},
+{
+    "name": "CapEx vs OpEx NPV Calculator",
+    "url": "/capex-vs-opex-calculator/",
+    "icon": "🖥️",
+    "category": "Business",
+    "keys": "capex vs opex lease vs buy npv depreciation tax shield wacc"
+},
+{
+    "name": "Sinking Fund Planner Calculator",
+    "url": "/sinking-fund-calculator/",
+    "icon": "💰",
+    "category": "Personal",
+    "keys": "sinking fund multi goal monthly savings irregular bills planner"
+},
+{
+    "name": "College / MBA Degree ROI Calculator",
+    "url": "/college-degree-roi-calculator/",
+    "icon": "🎓",
+    "category": "Planning",
+    "keys": "college mba degree roi payback opportunity cost tuition salary uplift"
+}
 ];
 
     let overlay, card, inputField, resultsBox;
