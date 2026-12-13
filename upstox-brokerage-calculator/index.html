@@ -22,7 +22,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <link rel="stylesheet" href="/css/style.min.css">
 
     <meta property="og:type" content="website">
@@ -30,8 +31,9 @@
     <meta property="og:description" content="Calculate Upstox brokerage charges (up to ₹20/order), STT, NSE transaction fees, 18% GST, stamp duty &amp; DP charges + exact trade breakeven.">
     <meta property="og:url" content="https://arthcalculator.in/upstox-brokerage-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/trading.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/trading.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <script type="application/ld+json">
@@ -218,6 +220,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200 min-h-screen">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -257,9 +260,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -421,9 +434,44 @@
 
         <!-- Educational Content (Mandatory) -->
         <article class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-10 prose prose-slate max-w-none text-sm sm:text-base">
-            <h2 class="text-2xl font-bold text-slate-900 mb-4">How Upstox Total Trade Cost Is Calculated</h2>
-            <p>Even with flat ₹20 discount brokerage per executed order, statutory levies—including Securities Transaction Tax (STT), NSE exchange transaction charges, SEBI ₹10/crore turnover fees, Stamp Duty, and 18% GST on (Brokerage + Exchange + SEBI fees)—determine your exact points to break even.</p>
-            <p>For Delivery trades, Depository Participant (DP) charges (editable default ₹18.50 incl. GST) apply once per scrip sold on a trading day.</p>
+            <h2 class="text-2xl font-bold text-slate-900 mb-3">Upstox Brokerage, Hidden Charges &amp; Platform Review (2026)</h2>
+            <p>When calculating net trade profitability on <strong>Upstox</strong> (Upstox Pro (Web & Mobile) + Developer API), brokerage is only one slice of total transaction cost. Statutory levies—Securities Transaction Tax (STT), NSE/BSE transaction charges, SEBI ₹10/crore turnover fee, Buy-side Stamp Duty, Depository Participant (DP) fees, and 18% GST—often exceed the broker's commission on small or high-turnover trades.</p>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Upstox Account Fees, AMC, DP &amp; MTF Breakdown</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose mb-6">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr><th class="p-3 font-semibold">Fee Head</th><th class="p-3 font-semibold">Upstox 2026 Structure</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-bold text-slate-800">Account Opening Fee</td><td class="p-3">₹0 Online Account Opening</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Annual Maintenance (AMC)</td><td class="p-3">₹0 AMC for accounts opened under zero-AMC promo; legacy plans ₹150–₹300 + GST/yr</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Equity Delivery Tariff</td><td class="p-3">2.5% or ₹20/order (whichever is lower — effectively capped at ₹20 for orders ≥ ₹800)</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Equity Intraday Tariff</td><td class="p-3">0.05% or ₹20/order (whichever is lower)</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">DP Sell Charge (Per ISIN/Day)</td><td class="p-3">₹18.50 + GST/inclusive modeled depository fee per scrip per sell day</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Call &amp; Trade / Square-Off</td><td class="p-3">₹50 + GST per Call & Trade or RMS square-off</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Worked Upstox Cost &amp; Breakeven Benchmarks (NSE 2026)</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose mb-6">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr><th class="p-3 font-semibold">Sample Trade</th><th class="p-3 text-right font-semibold">Upstox Brokerage</th><th class="p-3 text-right font-semibold">Total Charges (Incl. STT &amp; GST)</th><th class="p-3 text-right font-semibold">Points to Breakeven</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">Delivery: 100 Shares @ ₹1,000 → ₹1,050</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹293.13</td><td class="p-3 text-right">₹2.93/sh</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Intraday: 500 Shares @ ₹1,000 → ₹1,010</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹224.61</td><td class="p-3 text-right">₹0.45/sh</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Nifty Options: 150 Qty @ ₹120 → ₹145</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹86.68</td><td class="p-3 text-right">₹0.58/unit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Upstox MTF Margin Interest &amp; Who Should Choose It</h3>
+            <p><strong>Margin Trading Facility (MTF):</strong> Upstox MTF provides up to 2x–4x leverage on approved stocks at ~18% p.a. (₹20/day per ₹40,000 slab structure depending on plan).</p>
+            <p><strong>Best Suited For:</strong> Active F&O scalpers and API/TradingView chart traders who want fast option-chain execution and GTT orders.</p>
+            <p><strong>Key Cost Watchout:</strong> Delivery orders carry up to ₹20 brokerage on both buy and sell legs (total ₹40 round-trip brokerage), making small delivery trades below ₹10,000 relatively costlier than ₹0-delivery brokers.</p>
         </article>
 
         <!-- FAQs Section -->
@@ -669,6 +717,8 @@
     <script src="/js/global.js" defer></script>
     <script src="/js/search.js" defer></script>
     <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     <div id="footer">
 <!-- @footer:start -->
 <footer class="bg-slate-50 border-t border-slate-200 mt-16">

@@ -22,7 +22,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <link rel="stylesheet" href="/css/style.min.css">
 
     <meta property="og:type" content="website">
@@ -30,8 +31,9 @@
     <meta property="og:description" content="Calculate exact wealth from ₹15,000/month SIP for 20 years at 10%, 12% &amp; 15% CAGR. Test 10% annual Step-Up SIP &amp; 12.5% LTCG post-tax payout.">
     <meta property="og:url" content="https://arthcalculator.in/15000-sip-for-20-years-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/mutual-funds.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/mutual-funds.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <script type="application/ld+json">
@@ -218,6 +220,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200 min-h-screen">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -257,9 +260,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -348,22 +361,22 @@
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="monthlyInp" class="text-xs font-semibold text-slate-700">Monthly SIP (₹)</label><input type="number" inputmode="decimal" id="monthlyInp" value="15000" min="100" step="100" class="w-32 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="monthlyRng" min="500" max="100000" step="500" value="15000" class="w-full cursor-pointer">
+                    <input type="range" id="monthlyRng" min="500" max="100000" step="500" value="15000" class="w-full cursor-pointer" aria-label="Monthly SIP (₹) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="yearsInp" class="text-xs font-semibold text-slate-700">Investment Duration (Years)</label><input type="number" inputmode="numeric" id="yearsInp" value="20" min="1" max="40" step="1" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="yearsRng" min="1" max="40" step="1" value="20" class="w-full cursor-pointer">
+                    <input type="range" id="yearsRng" min="1" max="40" step="1" value="20" class="w-full cursor-pointer" aria-label="Investment Duration (Years) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="rateInp" class="text-xs font-semibold text-slate-700">Expected Return (% p.a.)</label><input type="number" inputmode="decimal" id="rateInp" value="12" min="1" max="30" step="0.5" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="rateRng" min="6" max="24" step="0.5" value="12" class="w-full cursor-pointer">
+                    <input type="range" id="rateRng" min="6" max="24" step="0.5" value="12" class="w-full cursor-pointer" aria-label="Expected Return (% p.a.) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="stepInp" class="text-xs font-semibold text-slate-700">Annual Step-Up (%)</label><input type="number" inputmode="decimal" id="stepInp" value="0" min="0" max="50" step="1" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="stepRng" min="0" max="30" step="1" value="0" class="w-full cursor-pointer">
+                    <input type="range" id="stepRng" min="0" max="30" step="1" value="0" class="w-full cursor-pointer" aria-label="Annual Step-Up (%) slider">
                 </div>
             </div>
 
@@ -425,12 +438,40 @@
 
         <!-- Educational Content (Mandatory) -->
         <article class="bg-white rounded-2xl p-6 sm:p-10 card-shadow border border-slate-200 mb-10 prose prose-slate max-w-none text-sm sm:text-base leading-relaxed space-y-5">
-            <h2 class="text-2xl font-bold text-slate-900">₹15,000 SIP for 20 Years: Complete Compounding Breakdown</h2>
-            <p>Investing <strong>₹15,000 every month for 20 years</strong> means you contribute a total principal of <strong>₹36.00 Lakh</strong>. At a conservative 12% p.a. equity mutual fund CAGR, compounding turns that ₹36.00 Lakh investment into <strong>₹1.50 Cr</strong>—meaning <strong>76.0% of your final corpus is pure compounding profit</strong> (₹1.14 Cr).</p>
-            <h3>What If You Add a 10% Annual Step-Up?</h3>
-            <p>If your income rises each year and you increase your ₹15,000 SIP by just 10% annually, your corpus after 20 years at 12% jumps from ₹1.50 Cr to <strong>₹2.98 Cr</strong> (investing ₹1.03 Cr total).</p>
-            <h3>2026 Mutual Fund Taxation (LTCG @ 12.5%)</h3>
-            <p>Under current FY 2026-27 Indian tax rules, long-term capital gains on equity mutual funds held &gt;12 months are taxed at <strong>12.5%</strong> on gains exceeding ₹1.25 Lakh per financial year. Assuming a single lump-sum redemption, estimated LTCG tax (before cess) on ₹1.14 Cr gain is roughly <strong>₹14.08 Lakh</strong>, leaving <strong>₹1.36 Cr</strong> post-tax—or you can stagger redemptions across years to save tax.</p>
+            <h2 class="text-2xl font-bold text-slate-900">₹15,000/Month SIP for 20 Years: ₹1.50 Crore Long-Term Compounding Engine</h2>
+            <p>Investing <strong>₹15,000 every month for 20 years</strong> accumulates a total principal of <strong>₹36.00 Lakh</strong>. At 12% p.a. expected equity mutual fund CAGR, compounding expands that to <strong>₹1.50 Cr</strong>—meaning <strong>76.0% of your maturity value (₹1.14 Cr)</strong> is compounding gain.</p>
+
+            <h3 class="text-lg font-bold text-slate-800">Year-by-Year Milestone Growth &amp; Inflation-Adjusted Value (12% CAGR, 6% Inflation)</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr>
+                            <th class="p-3 font-semibold">Horizon</th>
+                            <th class="p-3 text-right font-semibold">Principal Invested</th>
+                            <th class="p-3 text-right font-semibold">Wealth Gained</th>
+                            <th class="p-3 text-right font-semibold">Nominal Corpus (12%)</th>
+                            <th class="p-3 text-right font-semibold">Today&apos;s Purchasing Power (6% Inf.)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class=""><td class="p-3 font-semibold text-slate-800">Year 3</td><td class="p-3 text-right">₹5.40 Lakh</td><td class="p-3 text-right font-semibold text-emerald-700">₹1.13 Lakh</td><td class="p-3 text-right font-bold text-blue-700">₹6.53 Lakh</td><td class="p-3 text-right text-slate-600">₹5.48 Lakh</td></tr>
+<tr class=""><td class="p-3 font-semibold text-slate-800">Year 5</td><td class="p-3 text-right">₹9.00 Lakh</td><td class="p-3 text-right font-semibold text-emerald-700">₹3.37 Lakh</td><td class="p-3 text-right font-bold text-blue-700">₹12.37 Lakh</td><td class="p-3 text-right text-slate-600">₹9.25 Lakh</td></tr>
+<tr class=""><td class="p-3 font-semibold text-slate-800">Year 10</td><td class="p-3 text-right">₹18.00 Lakh</td><td class="p-3 text-right font-semibold text-emerald-700">₹16.85 Lakh</td><td class="p-3 text-right font-bold text-blue-700">₹34.85 Lakh</td><td class="p-3 text-right text-slate-600">₹19.46 Lakh</td></tr>
+<tr class=""><td class="p-3 font-semibold text-slate-800">Year 15</td><td class="p-3 text-right">₹27.00 Lakh</td><td class="p-3 text-right font-semibold text-emerald-700">₹48.69 Lakh</td><td class="p-3 text-right font-bold text-blue-700">₹75.69 Lakh</td><td class="p-3 text-right text-slate-600">₹31.58 Lakh</td></tr>
+<tr class=" bg-blue-50/50"><td class="p-3 font-semibold text-slate-800">Year 20</td><td class="p-3 text-right">₹36.00 Lakh</td><td class="p-3 text-right font-semibold text-emerald-700">₹1.14 Cr</td><td class="p-3 text-right font-bold text-blue-700">₹1.50 Cr</td><td class="p-3 text-right text-slate-600">₹46.73 Lakh</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800">Step-Up Leverage, Cost of Delay &amp; Portfolio Mix</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>10% Annual Step-Up Impact:</strong> Raising your ₹15,000 SIP by 10% every year lifts the 20-year 12% corpus from ₹1.50 Cr to <strong>₹2.98 Cr</strong> (total invested ₹1.03 Cr).</li>
+                <li><strong>Cost of a 3-Year Delay:</strong> Waiting 3 years leaves only 17 years of compounding, shrinking the flat 12% corpus to ₹1.00 Cr—an opportunity cost of <strong>₹49.68 Lakh</strong>.</li>
+                <li><strong>Fund Selection for 20 Years (₹15,000/mo):</strong> At ₹15,000/month over 20 years, maintain a 50% Large/Index + 30% Flexi-Cap + 20% Mid-Cap portfolio and rebalance annually to keep equity drift under 5%.</li>
+                <li><strong>2026 LTCG Tax Planning:</strong> Under FY 2026-27 rules, redeeming all ₹1.50 Cr at once incurs ~<strong>₹14.08 Lakh</strong> in 12.5% LTCG tax (above the ₹1.25 Lakh annual exemption, before cess). Staggering redemptions across 3–5 years via SWP keeps significantly more tax-free.</li>
+            </ul>
+            <p class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 text-xs sm:text-sm text-slate-700 not-prose"><strong>Key Takeaway for ₹15,000 × 20 Years:</strong> You cross ₹1.50 Crore flat at 12%—while adding a 10% annual step-up vaults the 20-year corpus past ₹3.00 Crore.</p>
         </article>
 
         <!-- FAQs Section -->
@@ -676,6 +717,8 @@
     <script src="/js/global.js" defer></script>
     <script src="/js/search.js" defer></script>
     <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     <div id="footer">
 <!-- @footer:start -->
 <footer class="bg-slate-50 border-t border-slate-200 mt-16">

@@ -155,8 +155,8 @@
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -175,6 +175,13 @@
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
         }
     </style>
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ArthCalculator">
+    <meta name="twitter:title" content="Financial Calculators India (2026) – 500 Tax, SIP &amp; EMI">
+    <meta name="twitter:description" content="Calculate Income Tax (New vs Old), SIP returns, Home Loan EMI, In-Hand Salary &amp; 500+ tools for India and global markets. Updated FY 2026-27.">
+    <meta name="twitter:image" content="https://arthcalculator.in/og-image.jpg">
 </head>
 
 <body class="text-slate-800 antialiased">
@@ -182,6 +189,7 @@
     <!-- Navigation Bar Container (Dynamic Fetch) -->
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -221,9 +229,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -358,7 +376,7 @@
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-10 sm:py-12 space-y-12 sm:space-y-14">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 py-10 sm:py-12 space-y-12 sm:space-y-14">
 
         <!-- Interactive Quick-Calc Preview Widget -->
         <section id="quick-calc" aria-label="Quick Calculator Preview">
@@ -1335,6 +1353,44 @@
                         <a href="/calculators/#stocks" class="text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors">Explore all 22 Stocks & Valuation Tools →</a>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Original 2026 India Data Studies -->
+        <section aria-labelledby="studies-2026-heading" class="mb-14">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2 text-left">
+                <div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mb-2 border border-blue-100">Original 2026 Research</span>
+                    <h2 id="studies-2026-heading" class="text-xl sm:text-2xl font-bold text-slate-900">2026 India Financial Data Studies</h2>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1">Benchmark analysis backed by FY 2026-27 tax rules, state tariffs, and real APR math.</p>
+                </div>
+                <a href="/blog/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 whitespace-nowrap">Browse All 114 Guides →</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+                <a href="/blog/2026-india-salary-inflation-tax-study/" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-400 card-shadow hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-100">Salary &amp; Tax Study</span>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-3 mb-2">FY 2026-27 India Salary, Inflation &amp; Real Pay Study</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Analyzes ₹8L–₹30L CTC vs take-home pay, the ₹12.75L Section 87A cliff, EPF vs ₹1,800 cap, and inflation breakeven raises.</p>
+                    </div>
+                    <span class="text-xs font-bold text-blue-600 mt-4 pt-3 border-t border-slate-100 group-hover:translate-x-1 transition-transform inline-block">Read 2026 Study →</span>
+                </a>
+                <a href="/blog/2026-no-cost-emi-hidden-cost-study/" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-400 card-shadow hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div>
+                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-100">Consumer Credit Study</span>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-3 mb-2">True Cost of No-Cost EMI in India (2026 APR &amp; GST)</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Reveals hidden processing fees, 18% GST on interest components, and lost instant cash discounts across 3–12 month EMI tenures.</p>
+                    </div>
+                    <span class="text-xs font-bold text-blue-600 mt-4 pt-3 border-t border-slate-100 group-hover:translate-x-1 transition-transform inline-block">Read 2026 Study →</span>
+                </a>
+                <a href="/blog/2026-ev-vs-petrol-15-cities-india/" class="bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-400 card-shadow hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div>
+                        <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full border border-indigo-100">15-City TCO Study</span>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mt-3 mb-2">5-Year EV vs Petrol Cost Across 15 Indian Cities</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">Compares Delhi, Mumbai, Bengaluru, Chennai, and Pune 5-year ownership costs using state electricity tariffs, fuel prices, and road tax.</p>
+                    </div>
+                    <span class="text-xs font-bold text-blue-600 mt-4 pt-3 border-t border-slate-100 group-hover:translate-x-1 transition-transform inline-block">Read 2026 Study →</span>
+                </a>
             </div>
         </section>
 

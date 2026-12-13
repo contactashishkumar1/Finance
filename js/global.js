@@ -1,5 +1,34 @@
 (function () {
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.classList.toggle("dark", isDark);
+    document.querySelectorAll('[data-theme-toggle="1"]').forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(isDark));
+      const moon = btn.querySelector(".theme-icon-moon");
+      const sun = btn.querySelector(".theme-icon-sun");
+      if (moon) moon.classList.toggle("hidden", isDark);
+      if (sun) sun.classList.toggle("hidden", !isDark);
+    });
+  }
+
+  try {
+    if (localStorage.getItem("arth_theme") === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+  } catch (_) {}
+
   function bindNavbarInteractions() {
+    applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    document.querySelectorAll('[data-theme-toggle="1"]').forEach((tBtn) => {
+      if (tBtn.dataset.themeBound) return;
+      tBtn.dataset.themeBound = "1";
+      tBtn.addEventListener("click", () => {
+        const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+        try { localStorage.setItem("arth_theme", next); } catch (_) {}
+        applyTheme(next);
+      });
+    });
+
     const btn = document.getElementById("menuBtn");
     const menu = document.getElementById("mobileMenu");
     if (btn && menu && !btn.dataset.navBound) {
@@ -149,6 +178,13 @@
   }
 
   function initAll() {
+    const skipLink = document.getElementById("skipToMainLink");
+    if (skipLink) {
+      const mainEl = document.querySelector("main");
+      if (mainEl && mainEl.id) {
+        skipLink.setAttribute("href", "#" + mainEl.id);
+      }
+    }
     initLayout();
     registerPwa();
     trackRecentCalculator();

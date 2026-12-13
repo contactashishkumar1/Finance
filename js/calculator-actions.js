@@ -404,17 +404,110 @@
         document.head.appendChild(style);
     }
 
+    // 6. SMART QUICK PRESETS FOR CALCULATORS WITHOUT CUSTOM PRESET CHIPS
+    function initAutoPresets() {
+        const container = document.querySelector('#calculator, main');
+        if (!container) return;
+        const text = container.textContent || '';
+        if (
+            container.querySelector('[onclick*="Preset"], [onclick*="preset"], [data-preset], .preset-btn, #arthAutoPresets') ||
+            /\bPresets:/i.test(text)
+        ) {
+            return;
+        }
+        const firstCard = container.querySelector('.lg\\:col-span-5, .lg\\:col-span-6, .bg-white.rounded-2xl.card-shadow');
+        if (!firstCard) return;
+
+        const numInputs = Array.from(
+            firstCard.querySelectorAll('input[type="number"], input[type="text"][inputmode="numeric"], input[type="text"][inputmode="decimal"]')
+        ).filter(el => el.offsetParent !== null);
+        if (numInputs.length === 0) return;
+
+        // Pick primary monetary/amount input (first large input >= 100 or first input)
+        const parseNumeric = (raw) => parseFloat(String(raw || '').replace(/,/g, '').trim());
+        const primary = numInputs.find(el => parseNumeric(el.value) >= 100) || numInputs[0];
+        const hadCommas = primary.type === 'text' && String(primary.value).includes(',');
+        const baseVal = parseNumeric(primary.value);
+        if (!isFinite(baseVal) || baseVal <= 0) return;
+
+        const minAttr = parseFloat(primary.getAttribute('min'));
+        const maxAttr = parseFloat(primary.getAttribute('max'));
+        const stepAttr = parseFloat(primary.getAttribute('step')) || 1;
+
+        function clampSnap(v) {
+            let x = v;
+            if (isFinite(minAttr)) x = Math.max(minAttr, x);
+            if (isFinite(maxAttr)) x = Math.min(maxAttr, x);
+            if (stepAttr >= 1) x = Math.round(x / stepAttr) * stepAttr;
+            return x;
+        }
+
+        const vLow = clampSnap(baseVal * 0.5);
+        const vMid = clampSnap(baseVal);
+        const vHigh = clampSnap(baseVal * 2);
+        if (vLow === vMid && vMid === vHigh) return;
+
+        function fmtChip(v) {
+            if (baseVal >= 100000) {
+                if (v >= 10000000) return '₹' + (v / 10000000).toFixed(v % 10000000 === 0 ? 0 : 1) + ' Cr';
+                if (v >= 100000) return '₹' + (v / 100000).toFixed(v % 100000 === 0 ? 0 : 1) + 'L';
+            }
+            if (baseVal >= 1000) return v.toLocaleString('en-IN');
+            return String(v);
+        }
+
+        const bar = document.createElement('div');
+        bar.id = 'arthAutoPresets';
+        bar.className = 'flex flex-wrap items-center gap-1.5 mb-4 pb-3 border-b border-slate-100 no-print';
+        bar.innerHTML = '<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Quick Presets:</span>';
+
+        const specs = [
+            { label: `0.5× (${fmtChip(vLow)})`, val: vLow },
+            { label: `Default (${fmtChip(vMid)})`, val: vMid },
+            { label: `2× (${fmtChip(vHigh)})`, val: vHigh }
+        ];
+        const seen = new Set();
+        specs.forEach((sp, idx) => {
+            if (seen.has(sp.val)) return;
+            seen.add(sp.val);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.preset = String(sp.val);
+            btn.className = idx === 1
+                ? 'px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors'
+                : 'px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors';
+            btn.textContent = sp.label;
+            btn.addEventListener('click', () => {
+                primary.value = hadCommas ? sp.val.toLocaleString('en-IN') : String(sp.val);
+                primary.dispatchEvent(new Event('input', { bubbles: true }));
+                primary.dispatchEvent(new Event('change', { bubbles: true }));
+                const calcBtn = document.getElementById('calcBtn') || document.getElementById('calculateBtn') || document.getElementById('btnCalculate');
+                if (calcBtn && typeof calcBtn.click === 'function') calcBtn.click();
+            });
+            bar.appendChild(btn);
+        });
+
+        const heading = firstCard.querySelector('h2, h3');
+        if (heading && heading.parentElement === firstCard) {
+            heading.insertAdjacentElement('afterend', bar);
+        } else {
+            firstCard.insertBefore(bar, firstCard.firstChild);
+        }
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initLiveCalculation();
             initDynamicInputRangeSync();
             initFaqAccordionStyles();
+            initAutoPresets();
             setTimeout(updateDynamicInsights, 300);
         });
     } else {
         initLiveCalculation();
         initDynamicInputRangeSync();
         initFaqAccordionStyles();
+        initAutoPresets();
         setTimeout(updateDynamicInsights, 300);
     }
 })();

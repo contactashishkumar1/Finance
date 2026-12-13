@@ -26,7 +26,7 @@
     <meta property="og:description" content="Compare 2026 EV vs Petrol car running cost per km, monthly savings, and break-even in India. Presets for Nexon EV, Punch EV, Tiago EV &amp; MG Windsor.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/ev-vs-petrol/">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/realestate.jpg">
     <meta property="og:site_name" content="ArthCalculator">
 
     <!-- Schema Markup -->
@@ -154,7 +154,8 @@
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
@@ -166,6 +167,7 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/realestate.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <!-- WebPage, Organization & HowTo Schema -->
@@ -231,6 +233,7 @@
 <body class="text-slate-800 antialiased min-h-screen pb-12">
 <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -270,9 +273,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -346,7 +359,7 @@
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4">
+    <main id="main-content" class="max-w-6xl mx-auto px-4">
         <!-- 2026 Indian Car & City Rate Presets -->
         <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -382,7 +395,7 @@
                             <label class="text-sm font-medium text-slate-600">Monthly Driving (km)</label>
                             <input type="number" inputmode="decimal" id="monthlyKmInput" value="1500" min="1" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500" step="any">
                         </div>
-                        <input type="range" id="monthlyKmRange" min="500" max="5000" step="100" value="1500" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="monthlyKmRange" min="500" max="5000" step="100" value="1500" class="w-full py-2 cursor-pointer" aria-label="Monthly Driving (km) slider">
                     </div>
 
                     <!-- ICE Inputs -->
@@ -444,7 +457,7 @@
                             <label class="text-sm font-medium text-slate-600">Ownership Duration (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="7" min="1" class="w-full sm:w-20 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
-                        <input type="range" id="yearsRange" min="1" max="15" step="1" value="7" class="w-full py-2 cursor-pointer">
+                        <input type="range" id="yearsRange" min="1" max="15" step="1" value="7" class="w-full py-2 cursor-pointer" aria-label="Ownership Duration (Years) slider">
                     </div>
 
                     <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-2">
@@ -618,7 +631,17 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            
+        <aside class="max-w-5xl mx-auto mb-8 bg-gradient-to-r from-blue-50 to-slate-50 border border-blue-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-white px-2.5 py-0.5 rounded-full border border-blue-200 mb-1.5">ArthCalculator 2026 Research</span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">2026 Data Study: 5-Year EV vs Petrol Cost Across 15 Indian Cities</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Compare city-by-city 5-year TCO across Delhi, Mumbai, Bengaluru, Chennai, and Pune factoring state electricity tariffs, fuel rates, and road tax waivers.</p>
+            </div>
+            <a href="/blog/2026-ev-vs-petrol-15-cities-india/" class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors whitespace-nowrap">Read the 15-City EV Study →</a>
+        </aside>
+
+        <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
@@ -842,6 +865,7 @@
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
 <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
 <script src="/js/embed-widget.js" defer></script>
 <div id="footer">
 <!-- @footer:start -->

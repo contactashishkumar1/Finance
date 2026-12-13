@@ -22,7 +22,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <link rel="stylesheet" href="/css/style.min.css">
 
     <meta property="og:type" content="website">
@@ -30,8 +31,9 @@
     <meta property="og:description" content="Calculate monthly EMI, total interest, 50% FOIR salary eligibility &amp; prepayment savings for a ₹50 Lakh home loan over 10, 15, 20, or 30 years.">
     <meta property="og:url" content="https://arthcalculator.in/home-loan-emi-50-lakh-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/loans.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/loans.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <script type="application/ld+json">
@@ -218,6 +220,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200 min-h-screen">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -257,9 +260,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -348,17 +361,17 @@
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="loanInp" class="text-xs font-semibold text-slate-700">Home Loan Amount (₹)</label><input type="number" inputmode="decimal" id="loanInp" value="5000000" min="100000" step="100000" class="w-36 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="loanRng" min="500000" max="50000000" step="100000" value="5000000" class="w-full cursor-pointer">
+                    <input type="range" id="loanRng" min="500000" max="50000000" step="100000" value="5000000" class="w-full cursor-pointer" aria-label="Home Loan Amount (₹) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="rateInp" class="text-xs font-semibold text-slate-700">Interest Rate (% p.a.)</label><input type="number" inputmode="decimal" id="rateInp" value="8.5" min="5" max="15" step="0.05" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="rateRng" min="6.5" max="13" step="0.05" value="8.5" class="w-full cursor-pointer">
+                    <input type="range" id="rateRng" min="6.5" max="13" step="0.05" value="8.5" class="w-full cursor-pointer" aria-label="Interest Rate (% p.a.) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="yrsInp" class="text-xs font-semibold text-slate-700">Loan Tenure (Years)</label><input type="number" inputmode="numeric" id="yrsInp" value="20" min="1" max="30" class="w-20 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="yrsRng" min="3" max="30" step="1" value="20" class="w-full cursor-pointer">
+                    <input type="range" id="yrsRng" min="3" max="30" step="1" value="20" class="w-full cursor-pointer" aria-label="Loan Tenure (Years) slider">
                 </div>
 
                 <label class="flex items-center gap-2.5 p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl cursor-pointer text-xs font-semibold text-emerald-900">
@@ -428,6 +441,13 @@
                 <li><strong>Over-relying on 30-Year Tenures:</strong> Pick 20 years if cash flow allows, or take 25 years and pre-pay 5% principal annually.</li>
                 <li><strong>Assuming Section 24(b) Tax Breaks Apply to New Regime:</strong> Under the default New Tax Regime (FY 2026-27), self-occupied housing loan interest deduction under Section 24(b) is not available.</li>
             </ul>
+        
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-2.5 text-xs sm:text-sm">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">₹50 Lakh Loan Strategy (Metro 2BHK–3BHK Sweet Spot)</h3>
+                <p><strong>Down Payment &amp; Salary Benchmark:</strong> At 8.50% for 20 years, monthly EMI is <strong>₹43,391</strong> (total interest ₹54.14 Lakh), requiring roughly <strong>₹96,425/month</strong> net household income at 45% FOIR. Stepping down to 15 years (₹49,237/mo) cuts lifetime interest to ₹38.63 Lakh—saving <strong>₹15.51 Lakh</strong>.</p>
+                <p>A ₹50 Lakh loan puts you in the classic metro buyer bracket (~₹62.5L–₹67L property value). Because banks restrict LTV above ₹30L–₹75L differently (typically 80% up to ₹75L), budget ₹12.5L–₹15L upfront including stamp duty and registration.</p>
+                <p>Paying one extra EMI every 12 months (or increasing EMI by 5% annually as salary rises) shrinks a 20-year ₹50L loan to ~11.5 years and saves over ₹24 Lakh in interest.</p>
+            </div>
         </section>
 
         <!-- FAQs Section -->
@@ -673,6 +693,8 @@
     <script src="/js/global.js" defer></script>
     <script src="/js/search.js" defer></script>
     <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     <div id="footer">
 <!-- @footer:start -->
 <footer class="bg-slate-50 border-t border-slate-200 mt-16">
