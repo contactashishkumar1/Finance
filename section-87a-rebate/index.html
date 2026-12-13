@@ -12,10 +12,10 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Section 87A Rebate Calculator FY 2026-27: Zero Tax</title>
-    <meta name="description" content="Calculate Section 87A rebate up to ₹60,000 under the New Tax Regime. Check eligibility, marginal relief, and pay zero tax on income up to ₹12 Lakh.">
+    <title>Section 87A Rebate Calculator FY 2026-27 – ₹60,000 Limit</title>
+    <meta name="description" content="Calculate Section 87A tax rebate (₹60,000) and marginal relief for FY 2026-27 New &amp; Old Regimes. Check zero-tax eligibility up to ₹12.75 Lakh salaried.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-08">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/section-87a-rebate/">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <meta property="og:title" content="Section 87A Rebate Calculator FY 2026-27 – ₹60,000 Tax Rebate Check">
-    <meta property="og:description" content="Instantly check if your income qualifies for ₹60,000 Section 87A rebate. Under New Regime, income up to ₹12L is effectively tax-free.">
+    <meta property="og:title" content="Section 87A Rebate Calculator FY 2026-27 – ₹60,000 Limit">
+    <meta property="og:description" content="Calculate Section 87A tax rebate (₹60,000) and marginal relief for FY 2026-27 New &amp; Old Regimes. Check zero-tax eligibility up to ₹12.75 Lakh salaried.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/section-87a-rebate/">
     <meta property="og:site_name" content="ArthCalculator">
@@ -190,8 +190,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/section-87a-rebate/#webpage",
       "url": "https://arthcalculator.in/section-87a-rebate/",
-      "name": "Section 87A Rebate Calculator FY 2026-27: Zero Tax",
-      "description": "Calculate Section 87A rebate up to ₹60,000 under the New Tax Regime. Check eligibility, marginal relief, and pay zero tax on income up to ₹12 Lakh.",
+      "name": "Section 87A Rebate Calculator FY 2026-27 – ₹60,000 Limit",
+      "description": "Calculate Section 87A tax rebate (₹60,000) and marginal relief for FY 2026-27 New &amp; Old Regimes. Check zero-tax eligibility up to ₹12.75 Lakh salaried.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -205,7 +205,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Section 87A Rebate Eligibility Calculator",
-      "description": "Calculate Section 87A rebate up to ₹60,000 under the New Tax Regime. Check eligibility, marginal relief, and pay zero tax on income up to ₹12 Lakh.",
+      "description": "Calculate Section 87A tax rebate (₹60,000) and marginal relief for FY 2026-27 New &amp; Old Regimes. Check zero-tax eligibility up to ₹12.75 Lakh salaried.",
       "step": [
         {
           "@type": "HowToStep",
@@ -348,6 +348,20 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4" id="calculator">
+        <!-- Quick Section 87A Income Presets -->
+        <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick Section 87A Income Presets (FY 2026-27)</span>
+                <span class="text-[11px] text-slate-400">Test zero-tax cutoffs, marginal relief &amp; STCG exclusion</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="apply87Preset('new','salaried',1275000,0,0,0,0,0)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">₹12.75L Salaried (Zero Tax)</button>
+                <button type="button" onclick="apply87Preset('new','business',1200000,0,0,0,0,0)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">₹12L Business / Freelancer</button>
+                <button type="button" onclick="apply87Preset('new','salaried',1300000,0,0,0,0,0)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">₹13L Salaried (Marginal Relief)</button>
+                <button type="button" onclick="apply87Preset('old','salaried',700000,150000,0,0,0,0)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">₹7L Old Regime (80C + Std Ded)</button>
+            </div>
+        </div>
+
         <div class="flex flex-col lg:flex-row gap-8 mb-12">
             <!-- Left: Input -->
             <div class="w-full lg:w-1/2 bg-white rounded-2xl card-shadow border border-slate-100 p-6 sm:p-8">
@@ -382,7 +396,7 @@
                 <!-- Total Income -->
                 <div class="mb-5">
                     <label class="block text-sm font-semibold text-slate-700 mb-1.5">Total Gross Income (All Sources) ₹</label>
-                    <input type="number" inputmode="decimal" id="grossIncome" placeholder="e.g. 1500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none text-lg transition-all" step="any">
+                    <input type="number" inputmode="decimal" id="grossIncome" value="1275000" placeholder="e.g. 1500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none text-lg transition-all" step="any">
                     <p class="text-xs text-slate-400 mt-1">Include salary, business income, rent, FD interest, etc.</p>
                 </div>
 
@@ -474,6 +488,16 @@
                         <div class="flex justify-between text-slate-400 text-xs">
                             <span>Effective Tax Rate</span>
                             <span id="r_eff_rate">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Next Logical Step -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-5">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Taxpayers</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="/income-tax/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-emerald-700 font-semibold hover:border-emerald-400 transition-colors">Full Income Tax Calculator →</a>
+                            <a href="/new-old-tax-breakeven/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-emerald-700 font-semibold hover:border-emerald-400 transition-colors">New vs Old Regime Breakeven →</a>
+                            <a href="/capital-gains-tax/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-emerald-700 font-semibold hover:border-emerald-400 transition-colors">STCG / LTCG Exclusion Check →</a>
                         </div>
                     </div>
                 </div>
@@ -587,19 +611,7 @@
         </section>
 
         <!-- Related -->
-        <section class="mb-12">
-            <h2 class="text-xl font-bold text-slate-800 mb-5">Related Calculators</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                <a href="/income-tax/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">Income Tax Calculator</p><p class="text-xs text-slate-400 mt-1">Full tax computation</p></a>
-                <a href="/new-old-tax-breakeven/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">New vs Old Regime</p><p class="text-xs text-slate-400 mt-1">Breakeven comparison</p></a>
-                <a href="/surcharge-marginal-relief-calculator/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">Surcharge & Marginal Relief</p><p class="text-xs text-slate-400 mt-1">HNI tax planning</p></a>
-                <a href="/capital-gains-tax/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">Capital Gains Tax</p><p class="text-xs text-slate-400 mt-1">STCG & LTCG</p></a>
-                <a href="/80c-tax-saving/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">Section 80C Calculator</p><p class="text-xs text-slate-400 mt-1">Tax saving investments</p></a>
-                <a href="/advance-tax/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">Advance Tax Calculator</p><p class="text-xs text-slate-400 mt-1">Quarterly installments</p></a>
-                <a href="/tds-on-salary-calculator/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">TDS on Salary</p><p class="text-xs text-slate-400 mt-1">Monthly TDS deduction</p></a>
-                <a href="/ctc-to-in-hand/" class="bg-white border border-slate-200 rounded-xl p-4 hover:border-emerald-400 hover:shadow-md transition-all group"><p class="text-sm font-semibold text-slate-700 group-hover:text-emerald-700">CTC to In-Hand Salary</p><p class="text-xs text-slate-400 mt-1">Take-home salary</p></a>
-            </div>
-        </section>
+        
 
         <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
@@ -758,7 +770,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1002,11 +1014,31 @@ International Money Transfer
             }
         }
 
+        function apply87Preset(regime, emp, gross, c80, hra, d80, other, spec) {
+            const rad = document.querySelector(`input[name="regime"][value="${regime}"]`);
+            if (rad) {
+                rad.checked = true;
+                document.getElementById('oldDedSection').classList.toggle('hidden', regime !== 'old');
+            }
+            document.getElementById('empType87').value = emp;
+            document.getElementById('grossIncome').value = gross;
+            document.getElementById('old80c').value = c80 || '';
+            document.getElementById('oldHRA').value = hra || '';
+            document.getElementById('old80d').value = d80 || '';
+            document.getElementById('oldOther').value = other || '';
+            document.getElementById('specialIncome').value = spec || '';
+            calc87();
+        }
+
         function copy87Results() {
             if (!last87.gross) return;
             const t = `Section 87A Rebate Check (ArthCalculator.in)\nGross: ${fmtI(last87.gross)} | Taxable: ${fmtI(last87.taxableIncome)}\nEligible: ${last87.eligible?'Yes':'No'} | Rebate: ${fmtI(last87.rebate)}\nNet Tax: ${fmtI(last87.netTax)}`;
             navigator.clipboard.writeText(t).then(() => alert('Copied!'));
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('grossIncome').value) calc87();
+        });
 
 
 

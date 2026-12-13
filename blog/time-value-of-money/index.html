@@ -12,22 +12,22 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Time Value of Money (TVM) Explained with Examples</title>
-<meta name="description" content="Learn the Time Value of Money (TVM) concept. Understand why ₹100 today is worth more than ₹100 tomorrow with Future Value and Present Value formulas.">
+<title>Time Value of Money (TVM) Calculator, Formula &amp; Examples</title>
+<meta name="description" content="Calculate Present Value (PV) and Future Value (FV) using the Time Value of Money formula. Compare inflation erosion &amp; compounding power.">
 <meta name="robots" content="index,follow">
     <meta name="author" content="ArthCalculator Editorial Team">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
 <link rel="canonical" href="https://arthcalculator.in/blog/time-value-of-money/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Time Value of Money (TVM) Explained with Examples">
-<meta property="og:description" content="Understand the core principle of finance: Present Value, Future Value, and how time impacts wealth.">
+<meta property="og:title" content="Time Value of Money (TVM) Calculator, Formula &amp; Examples">
+<meta property="og:description" content="Calculate Present Value (PV) and Future Value (FV) using the Time Value of Money formula. Compare inflation erosion &amp; compounding power.">
 <meta property="og:url" content="https://arthcalculator.in/blog/time-value-of-money/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
 <meta property="og:site_name" content="ArthCalculator">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Time Value of Money (TVM) Explained with Examples">
-<meta name="twitter:description" content="Why a Rupee today is worth more than a Rupee tomorrow.">
+<meta name="twitter:title" content="Time Value of Money (TVM) Calculator, Formula &amp; Examples">
+<meta name="twitter:description" content="Calculate Present Value (PV) and Future Value (FV) using the Time Value of Money formula. Compare inflation erosion &amp; compounding power.">
 <link rel="stylesheet" href="/css/style.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
       "name": "Time Value of Money Explained",
       "url": "https://arthcalculator.in/blog/time-value-of-money/",
       "inLanguage": "en-IN",
-      "dateModified": "2026-04-01T08:00:00+05:30"
+      "dateModified": "2026-12-13T08:00:00+05:30"
     },
     {
       "@type": "Article",
@@ -62,7 +62,7 @@
         }
       },
       "datePublished": "2025-01-15T08:00:00+05:30",
-      "dateModified": "2026-04-01T08:00:00+05:30",
+      "dateModified": "2026-12-13T08:00:00+05:30",
       "inLanguage": "en-IN"
     },
     {
@@ -301,6 +301,36 @@
             </header>
 
 <div class="prose mt-10">
+                <!-- @blogminicalc:start -->
+<section id="blogMiniCalc" class="not-prose bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+    <div>
+      <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">Interactive Tool</span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Instant Time Value of Money (PV & FV) Calculator</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">See both what today's rupee grows into (FV) and what future money is worth today (PV).</p>
+    </div>
+  </div>
+  
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Amount / Cash Flow (₹)</label><input id="bm_tvm_a" type="number" value="100000" step="10000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Discount / Growth Rate (%)</label><input id="bm_tvm_r" type="number" value="10" step="0.5" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Time Period (Years)</label><input id="bm_tvm_y" type="number" value="10" min="1" max="50" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+  <div><span class="text-[11px] uppercase font-bold text-emerald-600 block">Future Value (Today's Cash)</span><strong id="bm_tvm_fv" class="text-base text-emerald-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-blue-600 block">Present Value (Future Cash)</span><strong id="bm_tvm_pv" class="text-base text-blue-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-slate-500 block">Discount Factor</span><strong id="bm_tvm_df" class="text-base text-slate-900">—</strong></div>
+</div>
+  <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+    <span class="text-[11px] font-semibold text-slate-500">Need deeper year-by-year charts &amp; PDF/Copy export?</span>
+    <div class="flex flex-wrap gap-2">
+      <a href="/time-value-of-money/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Full TVM Calculator →</a>
+    <a href="/compound-interest/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Compound Interest Tool →</a>
+    <a href="/dcf/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">DCF Calculator →</a>
+    </div>
+  </div>
+</section>
+<!-- @blogminicalc:end -->
                 <!-- Executive Summary Section -->
                 <section class="not-prose space-y-4 mb-10">
                     <div class="bg-blue-50/70 border-2 border-blue-100/90 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -352,7 +382,28 @@
     <p class="mt-2 text-sm leading-6">When lottery winners are given a choice between receiving ₹10 Crores spread out over 20 years, or taking a single lump sum of ₹6 Crores today, financially literate winners ALWAYS take the smaller lump sum today. Why? Because investing ₹6 Crores immediately (Time Value of Money) will generate vastly more wealth than waiting 20 years for the rest of the cash.</p>
   </div>
 
-  <h2 class="text-2xl font-bold text-slate-900">The Core Components of TVM</h2>
+  
+<h2 class="text-2xl font-bold text-slate-900">Time Value of Money: FV vs PV Discounting Table (₹1,00,000 Base)</h2>
+<div class="overflow-x-auto not-prose my-6 border border-slate-200 rounded-xl shadow-sm">
+  <table class="w-full text-sm text-left">
+    <thead class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+      <tr>
+        <th class="p-3 sm:p-4">Annual Rate (r)</th>
+        <th class="p-3 sm:p-4 text-right">FV After 5 Yrs</th>
+        <th class="p-3 sm:p-4 text-right">FV After 10 Yrs</th>
+        <th class="p-3 sm:p-4 text-right">PV of ₹1L Due in 5 Yrs</th>
+        <th class="p-3 sm:p-4 text-right">PV of ₹1L Due in 10 Yrs</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-200 bg-white">
+      <tr><td class="p-3 sm:p-4 font-bold">6% (Low Risk / CPI)</td><td class="p-3 sm:p-4 text-right">₹1,33,823</td><td class="p-3 sm:p-4 text-right">₹1,79,085</td><td class="p-3 sm:p-4 text-right text-rose-600">₹74,726</td><td class="p-3 sm:p-4 text-right text-rose-600">₹55,839</td></tr>
+      <tr class="bg-blue-50/40"><td class="p-3 sm:p-4 font-bold">8% (Debt / Bond Avg)</td><td class="p-3 sm:p-4 text-right">₹1,46,933</td><td class="p-3 sm:p-4 text-right">₹2,15,892</td><td class="p-3 sm:p-4 text-right text-rose-600">₹68,058</td><td class="p-3 sm:p-4 text-right text-rose-600">₹46,319</td></tr>
+      <tr><td class="p-3 sm:p-4 font-bold">10% (Balanced Growth)</td><td class="p-3 sm:p-4 text-right">₹1,61,051</td><td class="p-3 sm:p-4 text-right">₹2,59,374</td><td class="p-3 sm:p-4 text-right text-rose-600">₹62,092</td><td class="p-3 sm:p-4 text-right text-rose-600">₹38,554</td></tr>
+      <tr><td class="p-3 sm:p-4 font-bold">12% (Equity WACC)</td><td class="p-3 sm:p-4 text-right">₹1,76,234</td><td class="p-3 sm:p-4 text-right font-bold text-emerald-700">₹3,10,585</td><td class="p-3 sm:p-4 text-right text-rose-600">₹56,743</td><td class="p-3 sm:p-4 text-right text-rose-600">₹32,197</td></tr>
+    </tbody>
+  </table>
+</div>
+<h2 class="text-2xl font-bold text-slate-900">The Core Components of TVM</h2>
   <p>To calculate TVM, you need to understand five interlocking mathematical variables. Every financial calculator uses these five letters:</p>
   
   <ul class="list-disc pl-6 mb-4">
@@ -511,7 +562,7 @@
                     <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
                 </div>
             </a>
-            <a href="/dcf-valuation-calculator/" class="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-xl transition-all shadow-sm group flex flex-col justify-between">
+            <a href="/dcf/" class="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-xl transition-all shadow-sm group flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">Calculator</span>
@@ -799,7 +850,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -905,5 +956,23 @@ International Money Transfer
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
     
+<!-- @blogminicalcjs:start -->
+<script>
+(function(){
+  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  function calc(){
+    const a = parseFloat(document.getElementById('bm_tvm_a').value)||0;
+    const r = (parseFloat(document.getElementById('bm_tvm_r').value)||0)/100;
+    const y = parseFloat(document.getElementById('bm_tvm_y').value)||0;
+    const f = Math.pow(1+r, y);
+    document.getElementById('bm_tvm_fv').textContent = fmt(a * f);
+    document.getElementById('bm_tvm_pv').textContent = fmt(a / f);
+    document.getElementById('bm_tvm_df').textContent = f.toFixed(2) + 'x';
+  }
+  ['bm_tvm_a','bm_tvm_r','bm_tvm_y'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<!-- @blogminicalcjs:end -->
 </body>
 </html>

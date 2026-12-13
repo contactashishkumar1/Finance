@@ -66,7 +66,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                     </div>
-                    <input type="text" id="globalSearchInputField" placeholder="Search 411+ calculators (e.g. sip, income tax, emi)..." class="w-full bg-transparent text-slate-800 placeholder-slate-400 font-semibold text-base sm:text-base focus:outline-none" style="border: none !important; outline: none !important; box-shadow: none !important; padding: 6px 0 !important; width: 100% !important; background: transparent !important; display: block !important;" autocomplete="off" spellcheck="false">
+                    <input type="text" id="globalSearchInputField" placeholder="Search 500+ calculators (e.g. sip, income tax, emi)..." class="w-full bg-transparent text-slate-800 placeholder-slate-400 font-semibold text-base sm:text-base focus:outline-none" style="border: none !important; outline: none !important; box-shadow: none !important; padding: 6px 0 !important; width: 100% !important; background: transparent !important; display: block !important;" autocomplete="off" spellcheck="false">
                     <button type="button" id="closeSearchBtn" aria-label="Close search" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-3 py-2 rounded-xl uppercase tracking-wider transition-colors shrink-0 min-h-[36px]"><span class="hidden sm:inline">Esc</span><span class="sm:hidden">✕ Close</span></button>
                 </div>
 
@@ -80,7 +80,7 @@
                     </div>
                     <div class="flex items-center gap-1.5 font-bold text-slate-500">
                         <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-                        411+ Verified Calculators
+                        500 Verified Calculators
                     </div>
                 </div>
             </div>`;

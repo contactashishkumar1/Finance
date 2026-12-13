@@ -12,10 +12,10 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brokerage Calculator India – Zerodha, Groww & Upstox Fees</title>
-    <meta name="description" content="Calculate brokerage, STT, GST, and SEBI turnover charges across Zerodha, Groww, and Upstox. Know exact net profit before placing a trade.">
+    <title>Brokerage Calculator India 2026: Zerodha, Groww &amp; Upstox</title>
+    <meta name="description" content="Compare exact stock brokerage, STT, GST, stamp duty &amp; DP charges on Zerodha, Groww, Upstox &amp; Angel One for Intraday &amp; Delivery + breakeven.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-03-22">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/brokerage-calculator/">
   <link rel="icon" href="/favicon.png" type="image/png">
@@ -25,8 +25,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <meta property="og:title" content="Brokerage Calculator India – Zerodha, Groww & Upstox Fees">
-    <meta property="og:description" content="Calculate brokerage, STT, GST, and SEBI turnover charges across Zerodha, Groww, and Upstox. Know exact net profit before placing a trade.">
+    <meta property="og:title" content="Brokerage Calculator India 2026: Zerodha, Groww &amp; Upstox">
+    <meta property="og:description" content="Compare exact stock brokerage, STT, GST, stamp duty &amp; DP charges on Zerodha, Groww, Upstox &amp; Angel One for Intraday &amp; Delivery + breakeven.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/brokerage-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
@@ -194,8 +194,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/brokerage-calculator/#webpage",
       "url": "https://arthcalculator.in/brokerage-calculator/",
-      "name": "Brokerage Calculator India – Zerodha, Groww & Upstox Fees",
-      "description": "Calculate brokerage, STT, GST, and SEBI turnover charges across Zerodha, Groww, and Upstox. Know exact net profit before placing a trade.",
+      "name": "Brokerage Calculator India 2026: Zerodha, Groww & Upstox",
+      "description": "Compare exact stock brokerage, STT, GST, stamp duty & DP charges on Zerodha, Groww, Upstox & Angel One for Intraday & Delivery + breakeven.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -357,9 +357,13 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4">
-        <div class="mb-6 flex flex-wrap gap-2 justify-center md:justify-start">
-            <button onclick="applyExample()" class="border border-slate-200 text-[10px] px-3 py-1.5 rounded-full font-bold uppercase tracking-tighter text-slate-600 hover:bg-slate-50 transition-all">Apply Example</button>
-            <button onclick="resetCalculator()" class="border border-slate-200 text-[10px] px-3 py-1.5 rounded-full font-bold uppercase tracking-tighter text-red-500 hover:bg-red-50 transition-all">Reset All</button>
+        <div class="mb-6 flex flex-wrap items-center gap-2 justify-center md:justify-start">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Broker Presets:</span>
+            <button type="button" onclick="applyBrokPreset('zerodha','intraday',1000,1010,500)" class="border border-blue-200 bg-blue-50 text-xs px-3 py-1 rounded-full font-semibold text-blue-700 hover:bg-blue-100 transition-all">Zerodha Intraday</button>
+            <button type="button" onclick="applyBrokPreset('zerodha','delivery',1000,1050,100)" class="border border-slate-200 bg-white text-xs px-3 py-1 rounded-full font-semibold text-slate-700 hover:bg-slate-50 transition-all">Zerodha Delivery (₹0)</button>
+            <button type="button" onclick="applyBrokPreset('groww','intraday',1000,1015,200)" class="border border-slate-200 bg-white text-xs px-3 py-1 rounded-full font-semibold text-slate-700 hover:bg-slate-50 transition-all">Groww Intraday</button>
+            <button type="button" onclick="applyBrokPreset('angelone','delivery',500,540,200)" class="border border-slate-200 bg-white text-xs px-3 py-1 rounded-full font-semibold text-slate-700 hover:bg-slate-50 transition-all">Angel One Delivery</button>
+            <button type="button" onclick="resetCalculator()" class="border border-slate-200 text-[10px] px-3 py-1.5 rounded-full font-bold uppercase tracking-tighter text-red-500 hover:bg-red-50 transition-all">Reset</button>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16 text-pretty">
@@ -504,6 +508,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Quick Reference Table -->
+        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Indian Stock Broker Fee Comparison (Zerodha vs Groww vs Upstox vs Angel One)</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full self-start sm:self-auto">2026 Fee Schedule</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Broker</th>
+                            <th class="p-3 font-bold text-slate-700">Equity Delivery</th>
+                            <th class="p-3 font-bold text-slate-700">Equity Intraday</th>
+                            <th class="p-3 font-bold text-slate-700">F&amp;O (Options / Futures)</th>
+                            <th class="p-3 font-bold text-slate-700">DP Charges (Sell)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">Zerodha</td><td class="p-3 font-bold text-emerald-700">₹0 (Free)</td><td class="p-3">0.03% or ₹20/order</td><td class="p-3">Flat ₹20/order</td><td class="p-3">₹13.5 + 18% GST</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Groww</td><td class="p-3">0.05% or ₹20/order</td><td class="p-3">0.05% or ₹20/order</td><td class="p-3">Flat ₹20/order</td><td class="p-3">₹13.5 + 18% GST</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Upstox</td><td class="p-3">Up to ₹20/order</td><td class="p-3">0.05% or ₹20/order</td><td class="p-3">Flat ₹20/order</td><td class="p-3">₹18.5 + GST</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Angel One</td><td class="p-3">₹0 (or ₹20/order)</td><td class="p-3">0.03% or ₹20/order</td><td class="p-3">Flat ₹20/order</td><td class="p-3">₹20 + GST</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-pretty mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-6">Brokerage Charges for Zerodha vs Groww vs Upstox</h2>
@@ -661,11 +692,11 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <a href="/cash-futures-arbitrage-yield/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/zerodha-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Cash-Futures Arbitrage Spread Return Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Zerodha Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -677,11 +708,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/covered-call-downside-cushion/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/groww-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Covered Call Break-Even & Cushion Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Groww Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -693,11 +724,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/fo-tax-audit-turnover-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/angel-one-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">F&O Tax Audit Turnover Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Angel One Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -709,11 +740,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/fibonacci-retracement-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/upstox-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Fibonacci Retracement Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Upstox Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -725,11 +756,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/futures-profit/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/dhan-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Futures Profit Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Dhan Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -741,11 +772,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/intraday-profit-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/kotak-neo-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Intraday Profit Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Kotak Neo Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -757,11 +788,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/iron-condor-strategy-pnl/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/icici-direct-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Iron Condor 4-Leg Strategy PnL Visualizer</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">ICICI Direct Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -773,11 +804,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/butterfly-spread-option-risk/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/hdfc-sky-brokerage-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Long Butterfly Option Strategy Risk-Reward Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">HDFC Sky Brokerage Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -801,7 +832,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -819,42 +850,9 @@
 <!-- @linkinghub:end -->
 </div>
 
-            <section class="max-w-6xl mx-auto pt-8 border-t border-slate-200 text-pretty">
-                <div class="text-center mb-10">
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Popular Trader Tools</h2>
-                </div>
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
-                    <a href="/stock-average/" class="p-4 bg-white border border-slate-200 rounded-xl text-center card-shadow hover:border-blue-500 transition-all text-pretty"><h4 class="text-xs font-bold text-slate-800">Stock Average</h4></a>
-                    <a href="/brokerage-calculator/" class="p-4 bg-blue-50 border border-blue-200 rounded-xl text-center card-shadow text-pretty"><h4 class="text-xs font-bold text-blue-800">Brokerage</h4></a>
-                    <a href="/intraday-profit-calculator/" class="p-4 bg-white border border-slate-200 rounded-xl text-center card-shadow hover:border-blue-500 transition-all text-pretty"><h4 class="text-xs font-bold text-slate-800">Intraday Profit</h4></a>
-                    <a href="/options-profit/" class="p-4 bg-white border border-slate-200 rounded-xl text-center card-shadow hover:border-blue-500 transition-all text-pretty"><h4 class="text-xs font-bold text-slate-800">Options Profit</h4></a>
-                    <a href="/risk-reward-calculator/" class="p-4 bg-white border border-slate-200 rounded-xl text-center card-shadow hover:border-blue-500 transition-all text-pretty"><h4 class="text-xs font-bold text-slate-800">Risk Reward</h4></a>
-                </div>
-            </section>
+            
 
-            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-center text-pretty">
-                <h2 class="text-xl font-bold text-slate-900 mb-8 uppercase tracking-wider md:text-left text-pretty text-pretty">Related Financial Tools</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <a href="/sip/" class="p-5 border border-slate-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all group flex flex-col items-center text-pretty text-pretty">
-                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight">SIP Calculator</h4>
-                    </a>
-                    <a href="/net-worth/" class="p-5 border border-slate-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all group flex flex-col items-center text-pretty text-pretty">
-                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight">Net Worth</h4>
-                    </a>
-                    <a href="/income-tax/" class="p-5 border border-slate-100 rounded-2xl hover:border-blue-500 hover:bg-blue-50 transition-all group flex flex-col items-center text-pretty text-pretty">
-                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-3 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight">Income Tax</h4>
-                    </a>
-                </div>
-            </section>
+            
         </div>
     </main>
 
@@ -1118,6 +1116,16 @@ International Money Transfer
             elements.buyPrice.value = 0;
             elements.sellPrice.value = 0;
             elements.quantity.value = 0;
+            calculate();
+        }
+
+        function applyBrokPreset(broker, type, buy, sell, qty) {
+            elements.brokerSelect.value = broker;
+            if (typeof handleBrokerChange === 'function') handleBrokerChange();
+            elements.tradeType.value = type;
+            elements.buyPrice.value = buy;
+            elements.sellPrice.value = sell;
+            elements.quantity.value = qty;
             calculate();
         }
 

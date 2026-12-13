@@ -12,11 +12,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Land Area Converter India: Sq Ft, Gaj, Bigha, Acre, Guntha</title>
-    <meta name="description" content="Convert property and land measurements across Indian units: Square Feet, Square Yards (Gaj), Bigha, Guntha, Acre, and Hectare instantly.">
+    <title>Land & Plot Area Converter India: Sq Ft to Gaj, Bigha, Acre</title>
+    <meta name="description" content="Instant Indian land area converter: Sq Ft to Gaj, Bigha, Acre, Guntha, Cent, Marla & Kanal. Includes 1600/4000 sq ft presets & price per sq ft/gaj.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/property-area-converter/">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,8 @@
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Land Area Converter India: Sq Ft, Gaj, Bigha, Acre, Guntha">
-    <meta property="og:description" content="Convert property and land measurements across Indian units: Square Feet, Square Yards (Gaj), Bigha, Guntha, Acre, and Hectare instantly.">
+    <meta property="og:title" content="Land & Plot Area Converter India: Sq Ft to Gaj, Bigha, Acre">
+    <meta property="og:description" content="Instant Indian land area converter: Sq Ft to Gaj, Bigha, Acre, Guntha, Cent, Marla & Kanal. Includes 1600/4000 sq ft presets & price per sq ft/gaj.">
     <meta property="og:url" content="https://arthcalculator.in/property-area-converter/">
     <meta property="og:site_name" content="ArthCalculator">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -69,12 +69,7 @@
   "name": "Property Area & Plot Size Converter",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
-  "url": "https://arthcalculator.in/property-area-converter/",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "INR"
-  }
+  "url": "https://arthcalculator.in/property-area-converter/"
 }
 </script>
 
@@ -195,8 +190,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/property-area-converter/#webpage",
       "url": "https://arthcalculator.in/property-area-converter/",
-      "name": "Land Area Converter India: Sq Ft, Gaj, Bigha, Acre, Guntha",
-      "description": "Convert property and land measurements across Indian units: Square Feet, Square Yards (Gaj), Bigha, Guntha, Acre, and Hectare instantly.",
+      "name": "Land & Plot Area Converter India: Sq Ft to Gaj, Bigha, Acre",
+      "description": "Instant Indian land area converter: Sq Ft to Gaj, Bigha, Acre, Guntha, Cent, Marla & Kanal. Includes 1600/4000 sq ft presets & price per sq ft/gaj.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -363,6 +358,17 @@
                     <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">Multi-Unit Engine</span>
                 </div>
 
+                <!-- Quick Presets -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Quick Presets:</span>
+                    <button type="button" onclick="applyAreaPreset(1000,'sqft')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">1,000 Sq Ft</button>
+                    <button type="button" onclick="applyAreaPreset(1600,'sqft')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">1,600 Sq Ft → Gaj</button>
+                    <button type="button" onclick="applyAreaPreset(4000,'sqft')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">4,000 Sq Ft → Gaj</button>
+                    <button type="button" onclick="applyAreaPreset(1,'acre')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">1 Acre → Sq Ft</button>
+                    <button type="button" onclick="applyAreaPreset(1,'guntha')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">1 Guntha</button>
+                    <button type="button" onclick="applyAreaPreset(1,'bigha_up')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">1 Bigha (UP)</button>
+                </div>
+
                 <!-- Converter Mode Switch: Quantity vs Plot Length/Width -->
                 <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1.5 rounded-xl text-xs font-bold text-center">
                     <button id="modeQtyBtn" class="py-2 rounded-lg bg-white shadow-sm text-blue-600 transition-all">Direct Quantity Mode</button>
@@ -507,6 +513,34 @@
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Quick Reference Table -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-200 mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Quick Land Area Conversion Chart (Sq Ft, Gaj, Acre &amp; Guntha)</h2>
+                <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full self-start sm:self-auto">1 Gaj = 9 Sq Ft</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Popular Plot / Land Size</th>
+                            <th class="p-3 font-bold text-slate-700">Square Feet (Sq Ft)</th>
+                            <th class="p-3 font-bold text-slate-700">Gaj (Sq Yards)</th>
+                            <th class="p-3 font-bold text-slate-700">Acre / Guntha / Cent</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">100 Gaj Plot</td><td class="p-3 font-bold text-blue-600">900 Sq Ft</td><td class="p-3">100 Gaj</td><td class="p-3 text-slate-600">0.0207 Acre · 0.83 Guntha</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">1,000 Sq Ft Plot</td><td class="p-3 font-bold text-blue-600">1,000 Sq Ft</td><td class="p-3">111.11 Gaj</td><td class="p-3 text-slate-600">0.0230 Acre · 2.30 Cent</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">1,600 Sq Ft in Gaj</td><td class="p-3 font-bold text-blue-600">1,600 Sq Ft</td><td class="p-3">177.78 Gaj</td><td class="p-3 text-slate-600">0.0367 Acre · 1.47 Guntha</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">4,000 Sq Ft in Gaj</td><td class="p-3 font-bold text-blue-600">4,000 Sq Ft</td><td class="p-3">444.44 Gaj</td><td class="p-3 text-slate-600">0.0918 Acre · 3.67 Guntha</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">1 Guntha / 1 Cent</td><td class="p-3 font-bold text-blue-600">1,089 / 435.6 Sq Ft</td><td class="p-3">121 / 48.4 Gaj</td><td class="p-3 text-slate-600">40 Gunthas = 100 Cents = 1 Acre</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">1 Acre Land</td><td class="p-3 font-bold text-blue-600">43,560 Sq Ft</td><td class="p-3">4,840 Gaj</td><td class="p-3 text-slate-600">0.4047 Hectare · 8 Kanal</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- Educational Content Section -->
         <article class="bg-white rounded-2xl p-6 md:p-10 card-shadow border border-slate-100 mb-16 prose prose-slate max-w-none">
@@ -881,11 +915,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/uk-stamp-duty-sdlt-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/property-brokerage-commission-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🇬🇧</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">UK Stamp Duty (SDLT)</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Property Brokerage & 2% Commission Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -909,7 +943,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1152,6 +1186,14 @@ International Money Transfer
             
             calculateAreaConversion();
         });
+
+        function applyAreaPreset(val, unit) {
+            const qtyBtn = document.getElementById('modeQtyBtn');
+            if (qtyBtn) qtyBtn.click();
+            document.getElementById('areaValueInput').value = val;
+            document.getElementById('sourceUnitSelect').value = unit;
+            if (typeof calculateAreaConversion === 'function') calculateAreaConversion();
+        }
     </script>
 </body>
 </html>

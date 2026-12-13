@@ -12,11 +12,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Building Material Calculator India: Cement, Steel, Bricks</title>
-    <meta name="description" content="Calculate building material quantities—cement bags, steel reinforcement, sand, and bricks—for residential house construction in India.">
+    <title>House Construction Material Calculator India: Cement/Steel</title>
+    <meta name="description" content="Calculate cement bags, TMT steel (kg), sand, bricks &amp; raw material cost for 1000, 1200, 1500 &amp; 2000 sq ft houses in India. Instant BOQ chart.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/house-construction-material/">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,8 @@
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Building Material Calculator India: Cement, Steel, Bricks">
-    <meta property="og:description" content="Calculate building material quantities—cement bags, steel reinforcement, sand, and bricks—for residential house construction in India.">
+    <meta property="og:title" content="House Construction Material Calculator India: Cement/Steel">
+    <meta property="og:description" content="Calculate cement bags, TMT steel (kg), sand, bricks &amp; raw material cost for 1000, 1200, 1500 &amp; 2000 sq ft houses in India. Instant BOQ chart.">
     <meta property="og:url" content="https://arthcalculator.in/house-construction-material/">
     <meta property="og:site_name" content="ArthCalculator">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -187,8 +187,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/house-construction-material/#webpage",
       "url": "https://arthcalculator.in/house-construction-material/",
-      "name": "Building Material Calculator India: Cement, Steel, Bricks",
-      "description": "Calculate building material quantities—cement bags, steel reinforcement, sand, and bricks—for residential house construction in India.",
+      "name": "House Construction Material Calculator India: Cement/Steel",
+      "description": "Calculate cement bags, TMT steel (kg), sand, bricks & raw material cost for 1000, 1200, 1500 & 2000 sq ft houses in India. Instant BOQ chart.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -342,12 +342,27 @@
             </p>
         </div>
 
+        <!-- Intent Switch Banner (BOQ vs Total Budget) -->
+        <div class="mb-6 bg-blue-50/80 border border-blue-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
+            <span>This tool computes <strong>exact Cement bags, TMT Steel kg, Sand &amp; Bricks quantity</strong>. Want total multi-floor contractor budget per sq ft?</span>
+            <a href="/home-construction-cost/" class="font-bold text-blue-700 hover:underline whitespace-nowrap">Open Home Construction Cost Estimator →</a>
+        </div>
+
         <!-- Calculator Interface -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
             
             <!-- Inputs -->
             <div class="lg:col-span-6 bg-white rounded-2xl p-6 md:p-8 card-shadow border border-slate-100 space-y-6">
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">Built-Up Area Input</h2>
+
+                <!-- Plot Area Presets -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">House Size Presets:</span>
+                    <button type="button" onclick="applyConstPreset(1000)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">1,000 Sq Ft</button>
+                    <button type="button" onclick="applyConstPreset(1200)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">1,200 Sq Ft</button>
+                    <button type="button" onclick="applyConstPreset(1500)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">1,500 Sq Ft</button>
+                    <button type="button" onclick="applyConstPreset(2000)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">2,000 Sq Ft</button>
+                </div>
 
                 <!-- Total Built-up Area in Sq Ft -->
                 <div>
@@ -436,6 +451,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Quick Reference Table -->
+        <section class="bg-white rounded-2xl p-5 sm:p-6 card-shadow border border-slate-200 mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">House Construction Material Quantity Chart (1,000 – 2,000 Sq Ft)</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full self-start sm:self-auto">Standard Thumb Rules (2026)</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Built-Up Area</th>
+                            <th class="p-3 font-bold text-slate-700">Cement (0.40/sq ft)</th>
+                            <th class="p-3 font-bold text-slate-700">TMT Steel (3.8 kg/sq ft)</th>
+                            <th class="p-3 font-bold text-slate-700">Sand (1.8 cu.ft/sq ft)</th>
+                            <th class="p-3 font-bold text-slate-700">Bricks (18/sq ft)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">1,000 Sq Ft</td><td class="p-3 font-bold text-blue-600">400 Bags</td><td class="p-3">3,800 kg (3.8 T)</td><td class="p-3">1,800 cu.ft</td><td class="p-3">18,000 Bricks</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">1,200 Sq Ft</td><td class="p-3 font-bold text-blue-600">480 Bags</td><td class="p-3">4,560 kg (4.56 T)</td><td class="p-3">2,160 cu.ft</td><td class="p-3">21,600 Bricks</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">1,500 Sq Ft</td><td class="p-3 font-bold text-blue-600">600 Bags</td><td class="p-3">5,700 kg (5.7 T)</td><td class="p-3">2,700 cu.ft</td><td class="p-3">27,000 Bricks</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">2,000 Sq Ft</td><td class="p-3 font-bold text-blue-600">800 Bags</td><td class="p-3">7,600 kg (7.6 T)</td><td class="p-3">3,600 cu.ft</td><td class="p-3">36,000 Bricks</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- Educational Content Section -->
         <article class="bg-white rounded-2xl p-6 md:p-10 card-shadow border border-slate-100 mb-16 prose prose-slate max-w-none">
@@ -762,7 +804,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -783,6 +825,7 @@
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
 <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     
     <div id="footer">
 <!-- @footer:start -->
@@ -931,6 +974,12 @@ International Money Transfer
             
             calculateMaterials();
         });
+
+        function applyConstPreset(area) {
+            elements.areaInput.value = area;
+            elements.areaRange.value = Math.min(area, 10000);
+            calculateMaterials();
+        }
     </script>
 </body>
 </html>

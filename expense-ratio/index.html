@@ -12,18 +12,18 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Ratio Calculator – Direct vs Regular Plan Impact</title>
-    <meta name="description" content="Calculate how mutual fund expense ratios reduce long-term returns. Compare Direct vs Regular plans and see wealth lost to management fees.">
+    <title>Mutual Fund Expense Ratio Calculator – Direct vs Regular</title>
+    <meta name="description" content="Calculate how mutual fund expense ratios reduce SIP and lumpsum returns. Compare Direct vs Regular plans and see exact wealth lost to fees.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-04-12">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/expense-ratio/">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Expense Ratio Calculator – Direct vs Regular Plan Impact">
-    <meta property="og:description" content="Calculate how mutual fund expense ratios reduce long-term returns. Compare Direct vs Regular plans and see wealth lost to management fees.">
+    <meta property="og:title" content="Mutual Fund Expense Ratio Calculator – Direct vs Regular">
+    <meta property="og:description" content="Calculate how mutual fund expense ratios reduce SIP and lumpsum returns. Compare Direct vs Regular plans and see exact wealth lost to fees.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/expense-ratio/">
     <meta property="og:site_name" content="ArthCalculator">
@@ -194,8 +194,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/expense-ratio/#webpage",
       "url": "https://arthcalculator.in/expense-ratio/",
-      "name": "Expense Ratio Calculator – Direct vs Regular Plan Impact",
-      "description": "Calculate how mutual fund expense ratios reduce long-term returns. Compare Direct vs Regular plans and see wealth lost to management fees.",
+      "name": "Mutual Fund Expense Ratio Calculator – Direct vs Regular",
+      "description": "Calculate how mutual fund expense ratios reduce SIP and lumpsum returns. Compare Direct vs Regular plans and see exact wealth lost to fees.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -209,7 +209,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Expense Ratio Calculator",
-      "description": "Calculate how mutual fund expense ratios reduce long-term returns. Compare Direct vs Regular plans and see wealth lost to management fees.",
+      "description": "Calculate how mutual fund expense ratios reduce SIP and lumpsum returns. Compare Direct vs Regular plans and see exact wealth lost to fees.",
       "step": [
         {
           "@type": "HowToStep",
@@ -362,7 +362,21 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16 text-pretty">
+        <!-- Quick Mutual Fund Plan Presets -->
+        <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick Mutual Fund Plan Presets (₹15K SIP · 20 Yrs)</span>
+                <span class="text-[11px] text-slate-400">Compare Direct vs Regular TER drag</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applyExpensePreset(0,15000,12,0.15,20)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">Direct Index Fund (0.15%)</button>
+                <button type="button" onclick="applyExpensePreset(0,15000,12,0.75,20)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">Direct Flexi-Cap (0.75%)</button>
+                <button type="button" onclick="applyExpensePreset(0,15000,12,1.75,20)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors">Regular Equity (1.75%)</button>
+                <button type="button" onclick="applyExpensePreset(100000,10000,12,2.00,15)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">Lumpsum + SIP (2.0% Regular)</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-12 text-pretty">
             <!-- Left Side: Inputs -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow text-pretty text-pretty">
@@ -463,6 +477,16 @@
                         </div>
                         <div class="text-center sm:text-right text-pretty text-pretty">
                              <a href="/sip/" class="text-[10px] text-blue-600 hover:underline font-bold uppercase tracking-widest text-pretty">Analyze Standard SIP →</a>
+                        </div>
+                    </div>
+
+                    <!-- Next Logical Step -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-5">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Mutual Fund Investors</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="/sip/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Standard SIP Returns →</a>
+                            <a href="/step-up-sip/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Boost Wealth via Step-Up SIP →</a>
+                            <a href="/capital-gains-tax/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Calculate LTCG Exit Tax →</a>
                         </div>
                     </div>
                 
@@ -601,22 +625,6 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <a href="/mutual-fund-expense-ratio-impact/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Mutual Fund Expense Ratio Impact</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
                 <a href="/asset-allocation/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
@@ -729,6 +737,22 @@
                         </span>
                     </div>
                 </a>
+                <a href="/portfolio-rebalancing/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Portfolio Rebalancing Calculator</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
                 </div>
             </section>
             <section class="bg-gradient-to-b from-white to-slate-50/60 p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-12 relative overflow-hidden max-w-6xl mx-auto">
@@ -741,7 +765,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -759,23 +783,7 @@
 <!-- @linkinghub:end -->
 </div>
 
-            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-center text-pretty text-pretty text-pretty">
-                <h2 class="text-xl font-bold text-slate-900 mb-8 uppercase tracking-wider md:text-left text-pretty text-pretty text-pretty">Advanced Portfolio Analytics</h2>
-                <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-pretty text-pretty">
-                    <a href="/xirr/" class="p-5 border border-slate-100 rounded-2xl hover:border-indigo-500 hover:bg-indigo-50 transition-all group flex flex-col items-center text-center text-pretty text-pretty">
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight text-pretty">XIRR Calc</h4>
-                    </a>
-                    <a href="/alpha/" class="p-5 border border-slate-100 rounded-2xl hover:border-indigo-500 hover:bg-indigo-50 transition-all group flex flex-col items-center text-center text-pretty text-pretty text-pretty text-pretty">
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight">Alpha Tool</h4>
-                    </a>
-                    <a href="/beta/" class="p-5 border border-slate-100 rounded-2xl hover:border-indigo-500 hover:bg-indigo-50 transition-all group flex flex-col items-center text-center text-pretty text-pretty text-pretty text-pretty">
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight">Beta Tool</h4>
-                    </a>
-                    <a href="/inflation/" class="p-5 border border-slate-100 rounded-2xl hover:border-indigo-500 hover:bg-indigo-50 transition-all group flex flex-col items-center text-center text-pretty text-pretty text-pretty">
-                        <h4 class="font-bold text-slate-800 text-xs uppercase tracking-tight">Inflation</h4>
-                    </a>
-                </div>
-            </section>
+            
 
             
         </div>
@@ -947,6 +955,20 @@ International Money Transfer
 
             // Insights
             elements.insights.innerHTML = `⚠️ <strong>High Impact:</strong> An expense ratio of ${expenseRatio}% will reduce your final wealth by <strong>${formatInr(wealthLost)}</strong> over ${t} years. This represents <strong>${reductionPercent.toFixed(1)}%</strong> of your total potential growth lost to fees.`;
+        }
+
+        function applyExpensePreset(p, s, r, ter, y) {
+            elements.principalInp.value = p;
+            elements.principalRng.value = p;
+            elements.sipInp.value = s;
+            elements.sipRng.value = s;
+            elements.rateInp.value = r;
+            elements.rateRng.value = r;
+            elements.expenseInp.value = ter;
+            elements.expenseRng.value = ter;
+            elements.yearsInp.value = y;
+            elements.yearsRng.value = y;
+            calculate();
         }
 
         function setupSync(i, r) {

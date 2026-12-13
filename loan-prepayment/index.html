@@ -17,7 +17,7 @@
     <meta property="og:site_name" content="ArthCalculator">
     <meta name="description" content="Calculate interest savings and tenure reduction through extra part-prepayments on your loan in India. See how extra EMIs clear debt faster.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-03-08">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/loan-prepayment/">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -362,7 +362,21 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+        <!-- Quick Lump Sum Prepayment Presets -->
+        <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick Lump Sum Loan Prepayment Presets</span>
+                <span class="text-[11px] text-slate-400">See how one early part-payment cuts years off your tenure</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applyPrepayPreset(5000000,8.5,20,500000,12)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">₹50L Loan · ₹5L Prepay (Yr 1)</button>
+                <button type="button" onclick="applyPrepayPreset(5000000,8.5,20,1000000,24)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">₹50L Loan · ₹10L Prepay (Yr 2)</button>
+                <button type="button" onclick="applyPrepayPreset(3000000,9.0,15,300000,12)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">₹30L Loan · ₹3L Prepay</button>
+                <button type="button" onclick="applyPrepayPreset(7500000,8.75,20,1500000,36)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">₹75L Loan · ₹15L Prepay (Yr 3)</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-12">
             <!-- Inputs -->
             <div class="lg:col-span-6 space-y-6">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
@@ -454,6 +468,16 @@
                     </div>
 
                     <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+
+                    <!-- Next Logical Step -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Borrowers</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="/step-up-loan-calculator/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Try Annual Step-Up EMI →</a>
+                            <a href="/loan-balance-calculator/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Check Current Balance →</a>
+                            <a href="/home-loan-sip-offset-calculator/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Prepay vs Invest in SIP →</a>
+                        </div>
+                    </div>
                     
                     <p class="text-[10px] text-slate-400 italic">Analysis: By making this prepayment, your loan will close <span id="tenureDiffText" class="font-bold text-emerald-600">0 years</span> earlier than scheduled.</p>
 
@@ -711,7 +735,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -966,6 +990,20 @@ International Money Transfer
             } catch (err) {
                 console.error('Clipboard copy failed:', err);
             }
+        }
+
+        function applyPrepayPreset(loan, rate, yrs, prepay, month) {
+            elements.loanInp.value = loan;
+            elements.loanRng.value = loan;
+            elements.rateInp.value = rate;
+            elements.rateRng.value = rate;
+            elements.yearsInp.value = yrs;
+            elements.yearsRng.value = yrs;
+            elements.prepayInp.value = prepay;
+            elements.prepayRng.value = prepay;
+            elements.monthInp.value = month;
+            elements.monthRng.value = month;
+            updateCalculations();
         }
 
         function setupSync(i, r) {

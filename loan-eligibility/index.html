@@ -12,10 +12,10 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Eligibility Calculator India – Max Home Loan by Salary</title>
-    <meta name="description" content="Calculate your maximum home loan and personal loan eligibility based on monthly net salary, FOIR ratio, and existing EMI obligations in India.">
+    <title>Loan Eligibility Calculator by Salary India (₹25K–₹1.5L/Mo)</title>
+    <meta name="description" content="Check how much home or personal loan you can get on ₹35,000, ₹50,000, ₹75,000 or ₹1 Lakh salary. Instant FOIR-based EMI &amp; max loan chart.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/loan-eligibility/">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -27,8 +27,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Loan Eligibility Calculator India – Max Home Loan by Salary">
-    <meta property="og:description" content="Calculate your maximum home loan and personal loan eligibility based on monthly net salary, FOIR ratio, and existing EMI obligations in India.">
+    <meta property="og:title" content="Loan Eligibility Calculator by Salary India (₹25K–₹1.5L/Mo)">
+    <meta property="og:description" content="Check how much home or personal loan you can get on ₹35,000, ₹50,000, ₹75,000 or ₹1 Lakh salary. Instant FOIR-based EMI &amp; max loan chart.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/loan-eligibility/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -204,8 +204,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/loan-eligibility/#webpage",
       "url": "https://arthcalculator.in/loan-eligibility/",
-      "name": "Loan Eligibility Calculator India – Max Home Loan by Salary",
-      "description": "Calculate your maximum home loan and personal loan eligibility based on monthly net salary, FOIR ratio, and existing EMI obligations in India.",
+      "name": "Loan Eligibility Calculator by Salary India (₹25K–₹1.5L/Mo)",
+      "description": "Check how much home or personal loan you can get on ₹35,000, ₹50,000, ₹75,000 or ₹1 Lakh salary. Instant FOIR-based EMI & max loan chart.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -369,10 +369,19 @@
             <!-- Inputs -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
-                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">
+                    <h2 class="text-md sm:text-lg font-semibold mb-4 flex items-center text-slate-700 uppercase tracking-wide">
                         <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         Financial Profile
                     </h2>
+
+                    <!-- Salary Presets -->
+                    <div class="flex flex-wrap items-center gap-2 mb-6">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Salary Presets:</span>
+                        <button type="button" onclick="applyEligPreset(35000,0,8.5,20)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">₹35K Salary</button>
+                        <button type="button" onclick="applyEligPreset(50000,0,8.5,20)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">₹50K Salary</button>
+                        <button type="button" onclick="applyEligPreset(75000,0,8.5,20)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">₹75K Salary</button>
+                        <button type="button" onclick="applyEligPreset(100000,10000,8.5,20)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">₹1L (₹10K EMI)</button>
+                    </div>
 
                     <div class="mb-8">
                         <label class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Employment Type</label>
@@ -479,6 +488,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Quick Reference Table -->
+        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Home Loan Eligibility by Net Monthly Salary (60% FOIR, 8.5% Rate, ₹0 Existing EMI)</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full self-start sm:self-auto">Indian Bank FOIR Norms</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Net Monthly Salary</th>
+                            <th class="p-3 font-bold text-slate-700">Max Allowed EMI (60%)</th>
+                            <th class="p-3 font-bold text-slate-700">Max Loan (15 Yrs)</th>
+                            <th class="p-3 font-bold text-slate-700">Max Loan (20 Yrs)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">₹35,000 / month</td><td class="p-3">₹21,000</td><td class="p-3">₹21.33 Lakh</td><td class="p-3 font-bold text-blue-600">₹24.20 Lakh</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹50,000 / month</td><td class="p-3">₹30,000</td><td class="p-3">₹30.46 Lakh</td><td class="p-3 font-bold text-blue-600">₹34.57 Lakh</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹75,000 / month</td><td class="p-3">₹45,000</td><td class="p-3">₹45.70 Lakh</td><td class="p-3 font-bold text-blue-600">₹51.85 Lakh</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1,00,000 / month</td><td class="p-3">₹60,000</td><td class="p-3">₹60.93 Lakh</td><td class="p-3 font-bold text-blue-600">₹69.14 Lakh</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1,50,000 / month</td><td class="p-3">₹90,000</td><td class="p-3">₹91.39 Lakh</td><td class="p-3 font-bold text-blue-600">₹1.04 Crore</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- SEO Content Section -->
         <div class="space-y-12 mb-12 text-pretty">
@@ -604,11 +640,75 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <a href="/home-loan-eligibility-by-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Home Loan Eligibility by Salary Calculator</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
                 <a href="/loan-against-property-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏢</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Loan Against Property</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="/sbi-home-loan-emi-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏦</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">SBI Home Loan EMI Calculator</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="/icici-home-loan-emi-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏦</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">ICICI Home Loan EMI Calculator</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="/pmay-home-loan-subsidy-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏡</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">PMAY 2.0 Home Loan Subsidy Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -668,70 +768,6 @@
                         </span>
                     </div>
                 </a>
-                <a href="/education-loan-moratorium/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Education Loan Moratorium & Capitalization Calculator</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
-                <a href="/education-loan-refinancing-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Education Loan Refinancing Calculator</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
-                <a href="/gold-loan-vs-personal-loan/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Gold Loan vs. Personal Loan Calculator</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
-                <a href="/home-loan-balance-transfer/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Home Loan Balance Transfer (HLBT) Savings Tool Calculator</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
                 </div>
             </section>
             <section class="bg-gradient-to-b from-white to-slate-50/60 p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-12 relative overflow-hidden max-w-6xl mx-auto">
@@ -744,7 +780,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -952,6 +988,19 @@ International Money Transfer
             elements.calcBtn.addEventListener('click', updateCalculations);
             updateCalculations();
         });
+
+        function applyEligPreset(sal, existing, rate, yrs) {
+            elements.empType.value = 'salaried';
+            elements.salaryInp.value = sal;
+            elements.salaryRng.value = Math.min(sal, 1000000);
+            elements.existingInp.value = existing;
+            elements.existingRng.value = Math.min(existing, 200000);
+            elements.rateInp.value = rate;
+            elements.rateRng.value = rate;
+            elements.yearsInp.value = yrs;
+            elements.yearsRng.value = yrs;
+            updateCalculations();
+        }
 
         // NAVBAR & FOOTER FETCH
 
