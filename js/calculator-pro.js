@@ -1,0 +1,443 @@
+/**
+ * ArthCalculator.in - Pro Visualization, CSV Export & Shareable Scenario Engine
+ * File Asset Location: /js/calculator-pro.js
+ */
+(function () {
+    const CHART_CDN = "https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js";
+    let chartLibPromise = null;
+    let pendingConfig = null;
+    let lastSeriesData = null;
+    let donutInstance = null;
+    let seriesInstance = null;
+
+    function loadChartJs() {
+        if (window.Chart) return Promise.resolve(window.Chart);
+        if (chartLibPromise) return chartLibPromise;
+        chartLibPromise = new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = CHART_CDN;
+            s.async = true;
+            s.onload = () => resolve(window.Chart);
+            s.onerror = (e) => {
+                chartLibPromise = null;
+                reject(e);
+            };
+            document.head.appendChild(s);
+        });
+        return chartLibPromise;
+    }
+
+    function formatInrCompact(val) {
+        const num = Number(val) || 0;
+        const abs = Math.abs(num);
+        const sign = num < 0 ? "-" : "";
+        if (abs >= 10000000) return sign + "₹" + (abs / 10000000).toFixed(2) + " Cr";
+        if (abs >= 100000) return sign + "₹" + (abs / 100000).toFixed(2) + " L";
+        if (abs >= 1000) return sign + "₹" + (abs / 1000).toFixed(1) + "K";
+        return sign + "₹" + Math.round(abs).toLocaleString("en-IN");
+    }
+
+    function formatInrFull(val) {
+        const num = Math.round(Number(val) || 0);
+        return (num < 0 ? "-₹" : "₹") + Math.abs(num).toLocaleString("en-IN");
+    }
+
+    function findResultCard() {
+        const byId = document.getElementById("resultCard");
+        if (byId) return byId;
+        const copyBtn = document.getElementById("copySummaryBtn");
+        if (copyBtn) {
+            return copyBtn.closest(".card-shadow") || copyBtn.closest("div.bg-white") || copyBtn.parentElement;
+        }
+        return null;
+    }
+
+    function ensureChartContainer(hasSeries) {
+        const card = findResultCard();
+        if (!card) return null;
+
+        let wrap = document.getElementById("arthProCharts");
+        if (!wrap) {
+            wrap = document.createElement("div");
+            wrap.id = "arthProCharts";
+            wrap.className = "mb-8 no-print";
+            wrap.innerHTML = `
+                <div id="arthProChartGrid" class="grid grid-cols-1 ${hasSeries ? "md:grid-cols-2" : ""} gap-4">
+                    <div id="arthProDonutBox" class="bg-slate-50/70 border border-slate-100 rounded-xl p-4 hidden">
+                        <h4 id="arthProDonutTitle" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 text-center"></h4>
+                        <div class="relative h-52 w-full">
+                            <canvas id="arthProDonutCanvas"></canvas>
+                        </div>
+                    </div>
+                    <div id="arthProSeriesBox" class="bg-slate-50/70 border border-slate-100 rounded-xl p-4 hidden">
+                        <h4 id="arthProSeriesTitle" class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-3 text-center"></h4>
+                        <div class="relative h-52 w-full">
+                            <canvas id="arthProSeriesCanvas"></canvas>
+                        </div>
+                    </div>
+                </div>`;
+
+            const insertBeforeEl =
+                card.querySelector("#tableSection") ||
+                card.querySelector("#breakdownContainer") ||
+                card.querySelector("#slabTableContainer") ||
+                card.querySelector("table")?.closest("div.overflow-hidden, div.table-container, div") ||
+                card.querySelector("#insightsBox") ||
+                card.querySelector(".no-print");
+
+            if (insertBeforeEl && insertBeforeEl.parentElement === card) {
+                card.insertBefore(wrap, insertBeforeEl);
+            } else if (insertBeforeEl && card.contains(insertBeforeEl)) {
+                let topChild = insertBeforeEl;
+                while (topChild.parentElement && topChild.parentElement !== card) {
+                    topChild = topChild.parentElement;
+                }
+                card.insertBefore(wrap, topChild);
+            } else {
+                card.appendChild(wrap);
+            }
+        } else {
+            const grid = document.getElementById("arthProChartGrid");
+            if (grid) {
+                grid.className = `grid grid-cols-1 ${hasSeries ? "md:grid-cols-2" : ""} gap-4`;
+            }
+        }
+        return wrap;
+    }
+
+    function applyCharts(cfg) {
+        if (!window.Chart || !cfg) return;
+        const hasDonut = cfg.donut && Array.isArray(cfg.donut.values) && cfg.donut.values.some(v => Number(v) > 0);
+        const hasSeries = cfg.series && Array.isArray(cfg.series.labels) && cfg.series.labels.length > 0;
+        if (!hasDonut && !hasSeries) return;
+
+        ensureChartContainer(hasDonut && hasSeries);
+        const donutBox = document.getElementById("arthProDonutBox");
+        const seriesBox = document.getElementById("arthProSeriesBox");
+
+        if (hasDonut && donutBox) {
+            donutBox.classList.remove("hidden");
+            const titleEl = document.getElementById("arthProDonutTitle");
+            if (titleEl) titleEl.textContent = cfg.donut.title || "Breakdown";
+            const ctx = document.getElementById("arthProDonutCanvas").getContext("2d");
+            const cleanVals = cfg.donut.values.map(v => Math.max(0, Math.round(Number(v) || 0)));
+            const colors = cfg.donut.colors || ["#2563eb", "#10b981", "#f59e0b", "#ef4444"];
+
+            if (donutInstance) {
+                donutInstance.data.labels = cfg.donut.labels;
+                donutInstance.data.datasets[0].data = cleanVals;
+                donutInstance.data.datasets[0].backgroundColor = colors;
+                donutInstance.update("none");
+            } else {
+                donutInstance = new window.Chart(ctx, {
+                    type: "doughnut",
+                    data: {
+                        labels: cfg.donut.labels,
+                        datasets: [{
+                            data: cleanVals,
+                            backgroundColor: colors,
+                            borderWidth: 2,
+                            borderColor: "#ffffff",
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "66%",
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: {
+                                    boxWidth: 10,
+                                    boxHeight: 10,
+                                    padding: 12,
+                                    font: { family: "Inter, sans-serif", size: 11, weight: "600" },
+                                    color: "#475569"
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => {
+                                        const val = context.raw || 0;
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0) || 1;
+                                        const pct = ((val / total) * 100).toFixed(1);
+                                        return ` ${context.label}: ${formatInrFull(val)} (${pct}%)`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        } else if (donutBox) {
+            donutBox.classList.add("hidden");
+        }
+
+        if (hasSeries && seriesBox) {
+            seriesBox.classList.remove("hidden");
+            const titleEl = document.getElementById("arthProSeriesTitle");
+            if (titleEl) titleEl.textContent = cfg.series.title || "Projection";
+            const ctx = document.getElementById("arthProSeriesCanvas").getContext("2d");
+            const datasets = cfg.series.datasets.map(ds => ({
+                label: ds.label,
+                data: ds.data.map(v => Math.round(Number(v) || 0)),
+                backgroundColor: ds.color || "#2563eb",
+                borderColor: ds.color || "#2563eb",
+                borderRadius: cfg.series.stacked ? 3 : 4,
+                maxBarThickness: 28
+            }));
+            const stacked = cfg.series.stacked !== false;
+
+            if (seriesInstance) {
+                seriesInstance.data.labels = cfg.series.labels;
+                seriesInstance.data.datasets = datasets;
+                seriesInstance.options.scales.x.stacked = stacked;
+                seriesInstance.options.scales.y.stacked = stacked;
+                seriesInstance.update("none");
+            } else {
+                seriesInstance = new window.Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: cfg.series.labels,
+                        datasets: datasets
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: "index", intersect: false },
+                        scales: {
+                            x: {
+                                stacked: stacked,
+                                grid: { display: false },
+                                ticks: {
+                                    maxTicksLimit: 8,
+                                    font: { family: "Inter, sans-serif", size: 10 },
+                                    color: "#64748b"
+                                }
+                            },
+                            y: {
+                                stacked: stacked,
+                                border: { display: false },
+                                grid: { color: "#e2e8f0" },
+                                ticks: {
+                                    maxTicksLimit: 5,
+                                    font: { family: "Inter, sans-serif", size: 10 },
+                                    color: "#64748b",
+                                    callback: (val) => formatInrCompact(val)
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: {
+                                    boxWidth: 10,
+                                    boxHeight: 10,
+                                    padding: 12,
+                                    font: { family: "Inter, sans-serif", size: 11, weight: "600" },
+                                    color: "#475569"
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => ` ${context.dataset.label}: ${formatInrFull(context.raw)}`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        } else if (seriesBox) {
+            seriesBox.classList.add("hidden");
+        }
+    }
+
+    function escapeCsvCell(text) {
+        const s = String(text ?? "").replace(/\s+/g, " ").trim();
+        if (/[",\n]/.test(s)) {
+            return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+    }
+
+    function downloadCsvFile(filename, rows) {
+        const csvContent = "\uFEFF" + rows.map(r => r.map(escapeCsvCell).join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportBestCsv() {
+        const slug = (window.location.pathname.replace(/^\/+|\/+$/g, "") || "arthcalculator").replace(/[^a-z0-9-_]+/gi, "-");
+        const card = findResultCard();
+        const table = (card && card.querySelector("table")) || document.querySelector("main table");
+
+        if (table && table.querySelectorAll("tbody tr").length > 0) {
+            const rows = [];
+            table.querySelectorAll("tr").forEach(tr => {
+                const cells = Array.from(tr.querySelectorAll("th, td")).map(td => td.innerText);
+                if (cells.length > 0 && cells.some(c => c.trim())) rows.push(cells);
+            });
+            if (rows.length > 0) {
+                downloadCsvFile(`${slug}-schedule.csv`, rows);
+                return;
+            }
+        }
+
+        if (lastSeriesData && Array.isArray(lastSeriesData.labels) && lastSeriesData.labels.length > 0) {
+            const headers = ["Period", ...lastSeriesData.datasets.map(ds => ds.label)];
+            const rows = [headers];
+            lastSeriesData.labels.forEach((lbl, idx) => {
+                rows.push([lbl, ...lastSeriesData.datasets.map(ds => Math.round(Number(ds.data[idx]) || 0))]);
+            });
+            downloadCsvFile(`${slug}-projection.csv`, rows);
+        }
+    }
+
+    function getStateFields() {
+        const container = document.querySelector("#calculator, main") || document.body;
+        return Array.from(
+            container.querySelectorAll('input:not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]), select')
+        ).filter(el => el.id && el.offsetParent !== null);
+    }
+
+    function serializeUrlState() {
+        const url = new URL(window.location.href);
+        url.search = "";
+        const fields = getStateFields();
+        fields.forEach(el => {
+            if (el.type === "checkbox" || el.type === "radio") {
+                url.searchParams.set(el.id, el.checked ? "1" : "0");
+            } else if (el.value !== "") {
+                url.searchParams.set(el.id, el.value);
+            }
+        });
+        return url.toString();
+    }
+
+    function restoreUrlState() {
+        const params = new URLSearchParams(window.location.search);
+        if ([...params.keys()].length === 0) return false;
+
+        let changed = false;
+        params.forEach((val, key) => {
+            const el = document.getElementById(key);
+            if (!el || el.tagName === "SCRIPT") return;
+            if (el.type === "checkbox" || el.type === "radio") {
+                el.checked = val === "1" || val === "true";
+            } else {
+                el.value = val;
+            }
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+            changed = true;
+        });
+
+        if (changed) {
+            const calcBtn = document.getElementById("calcBtn") || document.getElementById("calculateBtn") || document.getElementById("btnCalculate");
+            if (calcBtn) setTimeout(() => calcBtn.click(), 0);
+        }
+        return changed;
+    }
+
+    function enhanceActionBar() {
+        const copyBtn = document.getElementById("copySummaryBtn");
+        if (!copyBtn) return;
+        const bar = copyBtn.closest(".no-print") || copyBtn.parentElement;
+        if (!bar) return;
+
+        const card = findResultCard();
+        const hasTable = Boolean((card && card.querySelector("table")) || document.querySelector("main table"));
+        if ((hasTable || lastSeriesData) && !document.getElementById("arthProCsvBtn")) {
+            const csvBtn = document.createElement("button");
+            csvBtn.type = "button";
+            csvBtn.id = "arthProCsvBtn";
+            csvBtn.className = "flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors";
+            csvBtn.innerHTML = `
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span>Export CSV</span>`;
+            csvBtn.addEventListener("click", exportBestCsv);
+            const shareExisting = document.getElementById("arthProShareBtn");
+            if (shareExisting) bar.insertBefore(csvBtn, shareExisting);
+            else bar.appendChild(csvBtn);
+        }
+
+        if (bar.dataset.arthProEnhanced === "1") return;
+        bar.dataset.arthProEnhanced = "1";
+        bar.classList.add("flex-wrap");
+
+        const shareBtn = document.createElement("button");
+        shareBtn.type = "button";
+        shareBtn.id = "arthProShareBtn";
+        shareBtn.className = "flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl border border-blue-200 transition-colors";
+        shareBtn.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+            <span id="arthProShareText">Share Link</span>`;
+        shareBtn.addEventListener("click", async () => {
+            const shareUrl = serializeUrlState();
+            try {
+                window.history.replaceState({}, "", shareUrl);
+            } catch (e) {}
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(shareUrl);
+                } else {
+                    const ta = document.createElement("textarea");
+                    ta.value = shareUrl;
+                    ta.style.position = "fixed";
+                    ta.style.left = "-9999px";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                }
+                const txt = document.getElementById("arthProShareText");
+                if (txt) {
+                    const orig = txt.textContent;
+                    txt.textContent = "✓ Link Copied!";
+                    setTimeout(() => { txt.textContent = orig; }, 2000);
+                }
+            } catch (err) {
+                console.error("Share copy failed:", err);
+            }
+        });
+        bar.appendChild(shareBtn);
+    }
+
+    window.ArthPro = {
+        render: function (cfg) {
+            if (!cfg) return;
+            pendingConfig = cfg;
+            if (cfg.series) lastSeriesData = cfg.series;
+            enhanceActionBar();
+            if (window.Chart) {
+                applyCharts(cfg);
+            } else {
+                loadChartJs()
+                    .then(() => {
+                        if (pendingConfig) applyCharts(pendingConfig);
+                    })
+                    .catch(() => {});
+            }
+        },
+        exportCsv: exportBestCsv
+    };
+
+    function initPro() {
+        enhanceActionBar();
+        restoreUrlState();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => setTimeout(initPro, 0));
+    } else {
+        setTimeout(initPro, 0);
+    }
+})();

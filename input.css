@@ -3,6 +3,49 @@
 @tailwind utilities;
 
 @layer base {
+  @media (max-width: 767px) {
+    html,
+    body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    nav[aria-label="Breadcrumb"] ol {
+      flex-wrap: wrap !important;
+      row-gap: 0.25rem;
+      justify-content: center;
+    }
+
+    input[type="range"] {
+      min-height: 32px;
+      touch-action: pan-y;
+    }
+
+    main .grid > div {
+      min-width: 0;
+    }
+
+    main .flex.no-print {
+      flex-wrap: wrap !important;
+      gap: 0.5rem !important;
+    }
+
+    main .flex.no-print > button {
+      min-height: 44px;
+      flex: 1 1 calc(50% - 0.25rem);
+    }
+
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    #mobileMenu a {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+    }
+  }
+
   @media (max-width: 639px) {
     input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
     select,
@@ -11,25 +54,112 @@
     }
 
     header.bg-white {
-      padding-top: 1.25rem !important;
-      padding-bottom: 1.25rem !important;
+      padding-top: 1.15rem !important;
+      padding-bottom: 1.15rem !important;
       margin-bottom: 1.25rem !important;
     }
 
     header.bg-white h1 {
-      font-size: 1.625rem !important;
-      line-height: 2rem !important;
+      font-size: 1.5rem !important;
+      line-height: 1.9rem !important;
       margin-bottom: 0.5rem !important;
+    }
+
+    #calculator,
+    main > .grid {
+      gap: 1.25rem !important;
+    }
+
+    main button#calcBtn,
+    main button#calculateBtn,
+    main button#btnCalculate {
+      min-height: 46px;
     }
   }
 }
 
 @layer utilities {
+  #navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
   .scrollbar-none {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
   .scrollbar-none::-webkit-scrollbar {
     display: none;
+  }
+  .nav-link {
+    position: relative;
+    padding-bottom: 4px;
+    transition: all 0.2s ease;
+  }
+  .nav-link:hover {
+    color: #2563eb;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #2563eb;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+  .nav-link.active {
+    color: #2563eb;
+    font-weight: 600;
+  }
+  .nav-link.active::after {
+    width: 100%;
+  }
+}
+
+@media print {
+  #navbar,
+  #footer,
+  #arthcalculatorLinkingHub,
+  #mobileQuickResultPill,
+  #mobileFloatingResultPill,
+  #faqs,
+  .no-print,
+  input[type="range"],
+  #calcBtn,
+  #calculateBtn,
+  #btnCalculate,
+  nav[aria-label="Breadcrumb"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    padding-bottom: 0 !important;
+  }
+
+  header.bg-white {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    margin-bottom: 1rem !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+  }
+
+  .card-shadow {
+    box-shadow: none !important;
+  }
+
+  .lg\:sticky {
+    position: static !important;
+  }
+
+  table,
+  section,
+  #resultCard {
+    break-inside: avoid;
   }
 }

@@ -1,30 +1,156 @@
-document.addEventListener("DOMContentLoaded", () => {
-  fetch("/navbar.html")
-    .then((res) => res.text())
-    .then((data) => {
-      const navbarEl = document.getElementById("navbar");
-      if (navbarEl) {
-        navbarEl.innerHTML = data;
-        const btn = document.getElementById("menuBtn");
-        const menu = document.getElementById("mobileMenu");
-        if (btn && menu) {
-          btn.addEventListener("click", () => {
-            const isOpen = menu.classList.toggle("hidden") === false;
-            btn.setAttribute("aria-expanded", String(isOpen));
-            btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-          });
-        }
-      }
-    })
-    .catch((err) => console.error("Error loading navbar:", err));
+(function () {
+  function bindNavbarInteractions() {
+    const btn = document.getElementById("menuBtn");
+    const menu = document.getElementById("mobileMenu");
+    if (btn && menu && !btn.dataset.navBound) {
+      btn.dataset.navBound = "1";
+      btn.addEventListener("click", () => {
+        const isOpen = menu.classList.toggle("hidden") === false;
+        btn.setAttribute("aria-expanded", String(isOpen));
+        btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+    }
 
-  fetch("/footer.html")
-    .then((res) => res.text())
-    .then((data) => {
-      const footerEl = document.getElementById("footer");
-      if (footerEl) {
-        footerEl.innerHTML = data;
+    const popBtn = document.getElementById("popularCalcBtn");
+    const popMenu = document.getElementById("popularCalcMenu");
+    if (popBtn && popMenu && !popBtn.dataset.navBound) {
+      popBtn.dataset.navBound = "1";
+      const setDropdown = (open) => {
+        popBtn.setAttribute("aria-expanded", String(open));
+        popMenu.classList.toggle("opacity-100", open);
+        popMenu.classList.toggle("visible", open);
+        popMenu.classList.toggle("scale-100", open);
+        popMenu.classList.toggle("opacity-0", !open);
+        popMenu.classList.toggle("invisible", !open);
+        popMenu.classList.toggle("scale-95", !open);
+      };
+      popBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const currentlyOpen = popBtn.getAttribute("aria-expanded") === "true";
+        setDropdown(!currentlyOpen);
+      });
+      document.addEventListener("click", (e) => {
+        if (!popBtn.contains(e.target) && !popMenu.contains(e.target)) {
+          if (popBtn.getAttribute("aria-expanded") === "true") setDropdown(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && popBtn.getAttribute("aria-expanded") === "true") {
+          setDropdown(false);
+          popBtn.focus();
+        }
+      });
+    }
+
+    const path = (window.location.pathname || "/").toLowerCase();
+    document.querySelectorAll("#navbar a.nav-link").forEach((link) => {
+      const href = (link.getAttribute("href") || "").toLowerCase();
+      if (href && href !== "/" && path.startsWith(href)) {
+        link.classList.add("active");
       }
-    })
-    .catch((err) => console.error("Error loading footer:", err));
-});
+    });
+  }
+
+  function initLayout() {
+    const navbarEl = document.getElementById("navbar");
+    if (navbarEl) {
+      if (navbarEl.querySelector("nav")) {
+        bindNavbarInteractions();
+      } else {
+        fetch("/navbar.html")
+          .then((res) => res.text())
+          .then((data) => {
+            navbarEl.innerHTML = data;
+            bindNavbarInteractions();
+          })
+          .catch((err) => console.error("Error loading navbar:", err));
+      }
+    }
+
+    const footerEl = document.getElementById("footer");
+    if (footerEl && !footerEl.querySelector("footer")) {
+      fetch("/footer.html")
+        .then((res) => res.text())
+        .then((data) => {
+          footerEl.innerHTML = data;
+        })
+        .catch((err) => console.error("Error loading footer:", err));
+    }
+  }
+
+  function registerPwa() {
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = "/manifest.webmanifest";
+      document.head.appendChild(link);
+    }
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  }
+
+  function trackRecentCalculator() {
+    try {
+      const isCalcPage = Boolean(document.querySelector('#calculator-actions, script[src*="calculator-actions.js"]'));
+      if (!isCalcPage) return;
+      let path = window.location.pathname || "/";
+      if (!path.endsWith("/")) path += "/";
+      if (path === "/" || path.startsWith("/calculators/") || path.startsWith("/blog/") || path.startsWith("/money-transfer/")) return;
+
+      const h1 = document.querySelector("main h1, header h1, h1");
+      let name = (h1 ? h1.textContent : document.title.split("|")[0].split("-")[0]).replace(/\s+/g, " ").trim();
+      if (!name) return;
+      if (name.length > 34) name = name.slice(0, 32).trim() + "…";
+
+      const key = "arth_recent_tools";
+      const existing = JSON.parse(localStorage.getItem(key) || "[]");
+      const filtered = (Array.isArray(existing) ? existing : []).filter((item) => item && item.url !== path && item.name);
+      filtered.unshift({ name, url: path });
+      localStorage.setItem(key, JSON.stringify(filtered.slice(0, 4)));
+    } catch (_) {}
+  }
+
+  function renderRecentToolsBar() {
+    try {
+      const bar = document.getElementById("recentToolsBar");
+      if (!bar) return;
+      const items = JSON.parse(localStorage.getItem("arth_recent_tools") || "[]");
+      if (!Array.isArray(items) || items.length === 0) return;
+
+      bar.replaceChildren();
+      const label = document.createElement("span");
+      label.className = "text-slate-400 font-semibold text-[11px] shrink-0";
+      label.textContent = "Recent:";
+      bar.appendChild(label);
+
+      items.slice(0, 4).forEach((item) => {
+        if (!item || typeof item.url !== "string" || typeof item.name !== "string") return;
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.className = "px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 font-medium text-xs transition-colors truncate max-w-[180px]";
+        a.textContent = item.name;
+        bar.appendChild(a);
+      });
+
+      if (bar.children.length > 1) {
+        bar.classList.remove("hidden");
+      }
+    } catch (_) {}
+  }
+
+  function initAll() {
+    initLayout();
+    registerPwa();
+    trackRecentCalculator();
+    renderRecentToolsBar();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
+  }
+})();

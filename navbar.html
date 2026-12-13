@@ -20,13 +20,13 @@
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
         <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
         
-        <div class="relative group">
-          <button class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
+        <div class="relative group" id="popularCalcDropdown">
+          <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
             Popular Calculators
             <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
           </button>
           
-          <div class="absolute top-full right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right scale-95 group-hover:scale-100 z-50">
+          <div id="popularCalcMenu" class="absolute top-full right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right scale-95 group-hover:scale-100 z-50">
             <div class="py-2 flex flex-col">
               <a href="/sip/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">SIP Calculator</a>
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
@@ -80,12 +80,3 @@
     </div>
   </div>
 </nav>
-
-<style>
-.nav-link { position:relative; padding-bottom:4px; transition:all 0.2s ease; }
-.nav-link:hover { color:#2563eb; }
-.nav-link::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:#2563eb; transition:width 0.25s ease; }
-.nav-link:hover::after { width:100%; }
-.nav-link.active { color:#2563eb; font-weight:600; }
-.nav-link.active::after { width:100%; }
-</style>
