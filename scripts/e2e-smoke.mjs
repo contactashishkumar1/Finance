@@ -319,7 +319,9 @@ async function run() {
     if (cdp) cdp.close();
     chromeProc.kill("SIGKILL");
     server.close();
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    try {
+      fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    } catch (_) {}
   }
 }
 

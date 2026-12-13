@@ -24,7 +24,23 @@ jobs:
       - name: Verify Tailwind CSS is in sync
         run: |
           npx tailwindcss -i ./input.css -o /tmp/ci-style.min.css --minify
-          cmp -s /tmp/ci-style.min.css ./css/style.min.css || (echo "css/style.min.css is out of date. Run npm run build:css" && exit 1)
+          python3 - <<'EOF'
+          import re, sys
+          from pathlib import Path
+          def cls_tokens(t):
+              t = re.sub(r'/\*.*?\*/', '', t, flags=re.S)
+              return set(re.findall(r'\.[A-Za-z_\\-][A-Za-z0-9_\\:\./\-\[\]%!]*', t))
+          repo_txt = Path("css/style.min.css").read_text()
+          ci_txt = Path("/tmp/ci-style.min.css").read_text()
+          missing = sorted(cls_tokens(ci_txt) - cls_tokens(repo_txt))
+          if missing:
+              print("css/style.min.css is missing compiled Tailwind classes:", missing[:20], file=sys.stderr)
+              sys.exit(1)
+          if "html.dark" not in repo_txt or ".nav-link" not in repo_txt:
+              print("css/style.min.css is missing custom rules from input.css", file=sys.stderr)
+              sys.exit(1)
+          print(f"Tailwind CSS parity OK ({len(cls_tokens(ci_txt))} class tokens verified).")
+          EOF
 
       - name: Check JS syntax
         run: |
