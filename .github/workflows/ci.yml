@@ -51,5 +51,11 @@ jobs:
       - name: Run site-wide SEO, Schema, Link & Accessibility audit
         run: python3 scripts/verify-site.py
 
+      - name: Setup Chrome for E2E smoke tests
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+
       - name: Run headless Chrome E2E behavioral smoke tests
+        env:
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: node scripts/e2e-smoke.mjs

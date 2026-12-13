@@ -135,6 +135,7 @@ async function run() {
     "--no-first-run",
     "--no-default-browser-check",
     "--remote-allow-origins=*",
+    "--remote-debugging-address=127.0.0.1",
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${userDataDir}`,
     "about:blank"
@@ -214,19 +215,33 @@ async function run() {
       return res.result?.value;
     }
 
+    async function waitFor(predicateExpr, timeoutMs = 6000) {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        const ok = await evalJs(`Boolean(${predicateExpr})`);
+        if (ok) return true;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      return false;
+    }
+
     async function goto(urlPath) {
-      const loadP = new Promise((resolve) => {
-        const handler = (m) => {
-          if (m.method === "Page.loadEventFired") {
-            cdp.listeners = cdp.listeners.filter((x) => x !== handler);
-            resolve();
-          }
-        };
-        cdp.onEvent(handler);
-      });
-      await cdp.send("Page.navigate", { url: baseUrl + urlPath });
-      await loadP;
-      await new Promise((r) => setTimeout(r, 450));
+      let domReady = false;
+      const handler = (m) => {
+        if (m.method === "Page.domContentEventFired" || m.method === "Page.loadEventFired") {
+          domReady = true;
+        }
+      };
+      cdp.onEvent(handler);
+      try {
+        await cdp.send("Page.navigate", { url: baseUrl + urlPath });
+        for (let i = 0; i < 100 && !domReady; i++) {
+          await new Promise((r) => setTimeout(r, 100));
+        }
+      } finally {
+        cdp.listeners = cdp.listeners.filter((x) => x !== handler);
+      }
+      await new Promise((r) => setTimeout(r, 500));
     }
 
     // 1. Homepage + Dark Mode + Quick Calculator + Mobile Overflow
@@ -293,6 +308,7 @@ async function run() {
 
     // 4. Car Loan (newly wired ArthPro + Embed + CSV + Share)
     await goto("/car-loan/");
+    await waitFor("document.getElementById('arthProCharts') && document.getElementById('arthEmbedTriggerBtn')", 6000);
     const carCheck = await evalJs(`(() => ({
       hasProCharts: Boolean(document.getElementById('arthProCharts')),
       hasShare: Boolean(document.getElementById('arthProShareBtn')),
