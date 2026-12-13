@@ -12,11 +12,11 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Superannuation Fund Calculator (2026) – Corpus & Annuity</title>
-    <meta name="description" content="Calculate retirement superannuation fund maturity corpus, tax-free commutation limit (1/3rd), and monthly annuity pension payouts for 2026.">
+    <title>Superannuation Calculator India (2026) – Corpus &amp; Pension</title>
+    <meta name="description" content="Calculate superannuation fund maturity corpus, 1/3rd tax-free commutation &amp; monthly annuity pension in India. Formula &amp; Section 17(2)(vii) limits.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/superannuation-calculator/">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,8 @@
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Superannuation Fund Calculator (2026)">
-    <meta property="og:description" content="Calculate superannuation corpus, tax exemption, and annuity pension in India.">
+    <meta property="og:title" content="Superannuation Calculator India (2026) – Corpus &amp; Pension">
+    <meta property="og:description" content="Calculate superannuation fund maturity corpus, 1/3rd tax-free commutation &amp; monthly annuity pension in India. Formula &amp; Section 17(2)(vii) limits.">
     <meta property="og:url" content="https://arthcalculator.in/superannuation-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -187,8 +187,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/superannuation-calculator/#webpage",
       "url": "https://arthcalculator.in/superannuation-calculator/",
-      "name": "Superannuation Fund Calculator (2026) – Corpus & Annuity",
-      "description": "Calculate retirement superannuation fund maturity corpus, tax-free commutation limit (1/3rd), and monthly annuity pension payouts for 2026.",
+      "name": "Superannuation Calculator India (2026) – Corpus &amp; Pension",
+      "description": "Calculate superannuation fund maturity corpus, 1/3rd tax-free commutation &amp; monthly annuity pension in India. Formula &amp; Section 17(2)(vii) limits.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -202,7 +202,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Superannuation Fund Calculator",
-      "description": "Calculate retirement superannuation fund maturity corpus, tax-free commutation limit (1/3rd), and monthly annuity pension payouts for 2026.",
+      "description": "Calculate superannuation fund maturity corpus, 1/3rd tax-free commutation &amp; monthly annuity pension in India. Formula &amp; Section 17(2)(vii) limits.",
       "step": [
         {
           "@type": "HowToStep",
@@ -342,8 +342,22 @@
             </p>
         </div>
 
+        <!-- Quick Corporate Superannuation Presets -->
+        <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick Superannuation Corpus Presets (8.5% Assumed Growth)</span>
+                <span class="text-[11px] text-slate-400">1/3rd Tax-Free Commutation + 2/3rd Monthly Pension</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applySuperPreset(50000,10,25,8.5)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition-colors">₹50k Basic (10% · 25 Yrs)</button>
+                <button type="button" onclick="applySuperPreset(100000,15,20,8.5)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">₹1L Basic (15% · 20 Yrs)</button>
+                <button type="button" onclick="applySuperPreset(200000,15,15,8.5)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">₹2L Basic VP/CXO (15% · 15 Yrs)</button>
+                <button type="button" onclick="applySuperPreset(80000,12,30,8.5)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">PSU / Long Service (₹80k · 30 Yrs)</button>
+            </div>
+        </div>
+
         <!-- Calculator Interface -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-10">
             
             <!-- Inputs -->
             <div class="lg:col-span-6 bg-white rounded-2xl p-6 md:p-8 card-shadow border border-slate-100 space-y-6">
@@ -448,9 +462,74 @@
                         <span class="font-bold text-slate-800">Total Capital Gains Earned</span>
                         <span class="font-black text-blue-600 text-base" id="totalGainsVal">₹0</span>
                     </div>
+
+                    <!-- Next Logical Step -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-4">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Retirement Planning</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="/nps/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Compare NPS Pension →</a>
+                            <a href="/epf/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Check EPF Corpus →</a>
+                            <a href="/gratuity/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Calculate Gratuity Benefit →</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Superannuation Formula & Maturity Table -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow mb-12 text-pretty">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Superannuation Calculation Formula &amp; Payout Benchmarks in India</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-100 w-fit">8.5% Growth · 6% Annuity Rate</span>
+            </div>
+            <div class="formula-box text-blue-900 text-xs sm:text-sm mb-5">
+                <strong>Formula:</strong> Monthly Deposit = Basic × Contribution% &nbsp;|&nbsp; Corpus FV = Dep × [((1+r)^n − 1)/r] × (1+r)<br>
+                <strong>Retirement Split (Sec 10(13)):</strong> 1/3rd Tax-Free Commuted Lump Sum + 2/3rd Annuity Pension (Corpus × 2/3 × 6% ÷ 12)
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-slate-600 uppercase text-[11px]">
+                        <tr>
+                            <th class="px-4 py-3 border-b font-semibold">Basic Salary &amp; Horizon</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">Monthly Deposit</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">Maturity Corpus</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">1/3rd Tax-Free Lumpsum</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">Monthly Annuity Pension</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-bold">₹50,000 Basic (10% · 25 Yrs)</td>
+                            <td class="px-4 py-3 text-right">₹5,000</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹51,96,844</td>
+                            <td class="px-4 py-3 text-right text-emerald-700 font-semibold">₹17,32,281</td>
+                            <td class="px-4 py-3 text-right font-bold text-blue-700">₹17,323/mo</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 bg-blue-50/40">
+                            <td class="px-4 py-3 font-bold">₹1,00,000 Basic (15% · 20 Yrs)</td>
+                            <td class="px-4 py-3 text-right">₹15,000</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹94,71,603</td>
+                            <td class="px-4 py-3 text-right text-emerald-700 font-semibold">₹31,57,201</td>
+                            <td class="px-4 py-3 text-right font-bold text-blue-700">₹31,572/mo</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-bold">₹2,00,000 Basic (15% · 15 Yrs)</td>
+                            <td class="px-4 py-3 text-right">₹30,000</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹1,09,30,470</td>
+                            <td class="px-4 py-3 text-right text-emerald-700 font-semibold">₹36,43,490</td>
+                            <td class="px-4 py-3 text-right font-bold text-blue-700">₹36,435/mo</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-bold">₹80,000 Basic (12% · 30 Yrs)</td>
+                            <td class="px-4 py-3 text-right">₹9,600</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹1,59,59,023</td>
+                            <td class="px-4 py-3 text-right text-emerald-700 font-semibold">₹53,19,674</td>
+                            <td class="px-4 py-3 text-right font-bold text-blue-700">₹53,197/mo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- Educational Content Section -->
         <article class="bg-white rounded-2xl p-6 md:p-10 card-shadow border border-slate-100 mb-16 prose prose-slate max-w-none">
@@ -771,7 +850,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -932,6 +1011,16 @@ International Money Transfer
             elements.monthlyDepositVal.textContent = formatIndian(monthlyDeposit);
             elements.totalInvestedVal.textContent = formatIndian(totalInvested);
             elements.totalGainsVal.textContent = formatIndian(totalGains);
+        }
+
+        function applySuperPreset(basic, pct, yrs, rate) {
+            elements.basicSalaryInput.value = basic;
+            elements.basicSalaryRange.value = basic;
+            elements.contribPctInput.value = pct;
+            elements.horizonYearsInput.value = yrs;
+            elements.horizonYearsRange.value = yrs;
+            elements.returnRateInput.value = rate;
+            calculateSuperannuation();
         }
 
         function setupSync(input, range) {

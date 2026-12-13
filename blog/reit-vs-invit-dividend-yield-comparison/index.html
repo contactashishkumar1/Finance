@@ -12,22 +12,22 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REITs vs InvITs in India: Dividend Yield & Tax Guide</title>
-    <meta name="description" content="Compare REITs and InvITs in India. Detailed analysis of 7%-10% distribution yields, taxability (Dividend, Interest, SPV Debt), and credit risk.">
+    <title>REIT vs InvIT Dividend Yield &amp; Tax Comparison (2026)</title>
+    <meta name="description" content="Calculate post-tax cash yield on Indian REITs vs InvITs (dividend vs interest vs repayment splits). Compare Embassy/Brookfield vs IndiGrid.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator Editorial Team">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/blog/reit-vs-invit-dividend-yield-comparison/">
     <link rel="icon" href="/favicon.ico">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="REITs vs InvITs in India: Dividend Yield & Tax Guide">
-    <meta property="og:description" content="Compare REITs (Real Estate Investment Trusts) and InvITs (Infrastructure Investment Trusts) in India. Detailed analysis of 7%-10% distribution yields, taxability, and risk.">
+    <meta property="og:title" content="REIT vs InvIT Dividend Yield &amp; Tax Comparison (2026)">
+    <meta property="og:description" content="Calculate post-tax cash yield on Indian REITs vs InvITs (dividend vs interest vs repayment splits). Compare Embassy/Brookfield vs IndiGrid.">
     <meta property="og:url" content="https://arthcalculator.in/blog/reit-vs-invit-dividend-yield-comparison/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
     <meta property="og:site_name" content="ArthCalculator">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="REITs vs InvITs in India: Dividend Yield & Tax Guide">
-    <meta name="twitter:description" content="Compare REITs (Real Estate Investment Trusts) and InvITs (Infrastructure Investment Trusts) in India. Detailed analysis of 7%-10% distribution yields, taxability, and risk.">
+    <meta name="twitter:title" content="REIT vs InvIT Dividend Yield &amp; Tax Comparison (2026)">
+    <meta name="twitter:description" content="Calculate post-tax cash yield on Indian REITs vs InvITs (dividend vs interest vs repayment splits). Compare Embassy/Brookfield vs IndiGrid.">
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
       "name": "REITs vs InvITs in India: Comparing Dividend Yields & Institutional Backing",
       "url": "https://arthcalculator.in/blog/reit-vs-invit-dividend-yield-comparison/",
       "inLanguage": "en-IN",
-      "dateModified": "2026-04-01T08:00:00+05:30"
+      "dateModified": "2026-12-13T08:00:00+05:30"
     },
     {
       "@type": "Article",
@@ -71,7 +71,7 @@
         "url": "https://arthcalculator.in/about/"
       },
       "datePublished": "2025-01-15T08:00:00+05:30",
-      "dateModified": "2026-04-01T08:00:00+05:30",
+      "dateModified": "2026-12-13T08:00:00+05:30",
       "inLanguage": "en-IN"
     },
     {
@@ -271,6 +271,36 @@
             </header>
 
             <div class="prose mt-10">
+                <!-- @blogminicalc:start -->
+<section id="blogMiniCalc" class="not-prose bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+    <div>
+      <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">Interactive Tool</span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Instant REIT vs InvIT Post-Tax Cash Yield Calculator</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Split distributions into taxable Interest vs Dividend & check true take-home yield at your slab.</p>
+    </div>
+  </div>
+  
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Investment Amount (₹)</label><input id="bm_ri_p" type="number" value="1000000" step="50000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Gross Yield (% p.a.)</label><input id="bm_ri_y" type="number" value="7.5" step="0.25" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Taxable Interest Share (%)</label><input id="bm_ri_t" type="number" value="55" min="0" max="100" step="5" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+  <div><span class="text-[11px] uppercase font-bold text-slate-500 block">Gross Annual Payout</span><strong id="bm_ri_g" class="text-base text-slate-900">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-emerald-600 block">Post-Tax (30% Slab)</span><strong id="bm_ri_n" class="text-base text-emerald-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-blue-600 block">Effective Net Yield</span><strong id="bm_ri_ny" class="text-base text-blue-700">—</strong></div>
+</div>
+  <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+    <span class="text-[11px] font-semibold text-slate-500">Need deeper year-by-year charts &amp; PDF/Copy export?</span>
+    <div class="flex flex-wrap gap-2">
+      <a href="/reit-invit-dividend-tax-yield/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Full REIT/InvIT Tax Tool →</a>
+    <a href="/dividend-yield/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Dividend Yield Calculator →</a>
+    <a href="/commercial-property-rental-yield/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Commercial Yield Tool →</a>
+    </div>
+  </div>
+</section>
+<!-- @blogminicalc:end -->
                 <!-- Executive Summary Section -->
                 <section class="not-prose space-y-4 mb-10">
                     <div class="bg-blue-50/70 border-2 border-blue-100/90 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -426,7 +456,7 @@
                     <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
                 </div>
             </a>
-            <a href="/dividend-yield-calculator/" class="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-xl transition-all shadow-sm group flex flex-col justify-between">
+            <a href="/dividend-yield/" class="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-xl transition-all shadow-sm group flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">Calculator</span>
@@ -679,7 +709,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -785,5 +815,25 @@ International Money Transfer
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
     
+<!-- @blogminicalcjs:start -->
+<script>
+(function(){
+  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  function calc(){
+    const p = parseFloat(document.getElementById('bm_ri_p').value)||0;
+    const y = (parseFloat(document.getElementById('bm_ri_y').value)||0)/100;
+    const tPct = (parseFloat(document.getElementById('bm_ri_t').value)||0)/100;
+    const gross = p * y;
+    const tax = gross * tPct * 0.312;
+    const net = gross - tax;
+    document.getElementById('bm_ri_g').textContent = fmt(gross) + '/yr';
+    document.getElementById('bm_ri_n').textContent = fmt(net) + '/yr';
+    document.getElementById('bm_ri_ny').textContent = p>0 ? ((net/p)*100).toFixed(2)+'%' : '0%';
+  }
+  ['bm_ri_p','bm_ri_y','bm_ri_t'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<!-- @blogminicalcjs:end -->
 </body>
 </html>

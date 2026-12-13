@@ -12,22 +12,22 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loan Prepayment Strategy: Should You Invest or Pay Off Debt?</title>
-<meta name="description" content="Discover the ultimate home loan prepayment strategy. Learn the mathematics of foreclosing your loan early vs investing extra cash in equities.">
+<title>Loan Prepayment vs Invest Calculator &amp; Strategy (2026)</title>
+<meta name="description" content="Calculate how much interest a lump sum loan prepayment saves and how many months get shaved off your home, car, or personal loan tenure.">
 <meta name="robots" content="index,follow">
     <meta name="author" content="ArthCalculator Editorial Team">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
 <link rel="canonical" href="https://arthcalculator.in/blog/loan-prepayment-strategy/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Loan Prepayment Strategy: Should You Invest or Pay Off Debt?">
-<meta property="og:description" content="A practical guide to home loan prepayment. Compare the mathematical benefits of prepaying debt versus investing in SIPs.">
+<meta property="og:title" content="Loan Prepayment vs Invest Calculator &amp; Strategy (2026)">
+<meta property="og:description" content="Calculate how much interest a lump sum loan prepayment saves and how many months get shaved off your home, car, or personal loan tenure.">
 <meta property="og:url" content="https://arthcalculator.in/blog/loan-prepayment-strategy/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
 <meta property="og:site_name" content="ArthCalculator">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Loan Prepayment Strategy: Should You Invest or Pay Off Debt?">
-<meta name="twitter:description" content="Should you prepay your home loan or invest? We break down the math.">
+<meta name="twitter:title" content="Loan Prepayment vs Invest Calculator &amp; Strategy (2026)">
+<meta name="twitter:description" content="Calculate how much interest a lump sum loan prepayment saves and how many months get shaved off your home, car, or personal loan tenure.">
 <link rel="stylesheet" href="/css/style.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
       "name": "Loan Prepayment Strategy Explained",
       "url": "https://arthcalculator.in/blog/loan-prepayment-strategy/",
       "inLanguage": "en-IN",
-      "dateModified": "2026-04-01T08:00:00+05:30"
+      "dateModified": "2026-12-13T08:00:00+05:30"
     },
     {
       "@type": "Article",
@@ -62,7 +62,7 @@
         }
       },
       "datePublished": "2025-01-15T08:00:00+05:30",
-      "dateModified": "2026-04-01T08:00:00+05:30",
+      "dateModified": "2026-12-13T08:00:00+05:30",
       "inLanguage": "en-IN"
     },
     {
@@ -301,6 +301,36 @@
             </header>
 
 <div class="prose mt-10">
+                <!-- @blogminicalc:start -->
+<section id="blogMiniCalc" class="not-prose bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+    <div>
+      <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">Interactive Tool</span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Instant Lump Sum Loan Prepayment Savings Calculator</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">See exact interest saved and months cut off your loan by making one lump-sum part-payment.</p>
+    </div>
+  </div>
+  
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Remaining Loan Balance (₹)</label><input id="bm_lps_b" type="number" value="4000000" step="100000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Lump Sum Prepayment (₹)</label><input id="bm_lps_p" type="number" value="500000" step="50000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Interest Rate (% / Yrs Left)</label><div class="flex gap-1.5"><input id="bm_lps_r" type="number" value="9.0" step="0.1" class="w-1/2 px-2 py-2 border border-slate-200 rounded-lg text-sm font-bold"><input id="bm_lps_y" type="number" value="15" min="1" max="30" class="w-1/2 px-2 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+  <div><span class="text-[11px] uppercase font-bold text-emerald-600 block">Total Interest Saved</span><strong id="bm_lps_sav" class="text-base text-emerald-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-blue-600 block">Months Shaved Off</span><strong id="bm_lps_cut" class="text-base text-blue-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-slate-500 block">Original Monthly EMI</span><strong id="bm_lps_emi" class="text-base text-slate-900">—</strong></div>
+</div>
+  <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+    <span class="text-[11px] font-semibold text-slate-500">Need deeper year-by-year charts &amp; PDF/Copy export?</span>
+    <div class="flex flex-wrap gap-2">
+      <a href="/loan-balance-calculator/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Loan Balance Tracker →</a>
+    <a href="/step-up-loan-calculator/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Step-Up EMI Tool →</a>
+    <a href="/emi/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">EMI Calculator →</a>
+    </div>
+  </div>
+</section>
+<!-- @blogminicalc:end -->
                 <!-- Executive Summary Section -->
                 <section class="not-prose space-y-4 mb-10">
                     <div class="bg-blue-50/70 border-2 border-blue-100/90 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -820,7 +850,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -926,5 +956,34 @@ International Money Transfer
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
     
+<!-- @blogminicalcjs:start -->
+<script>
+(function(){
+  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  function calc(){
+    const b = parseFloat(document.getElementById('bm_lps_b').value)||0;
+    const pre = Math.min(b, parseFloat(document.getElementById('bm_lps_p').value)||0);
+    const r = (parseFloat(document.getElementById('bm_lps_r').value)||0)/1200;
+    const y = Math.max(1, parseInt(document.getElementById('bm_lps_y').value)||1);
+    const n = y*12;
+    const emi = r>0 ? b*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : b/n;
+    const origInt = emi*n - b;
+    let rem = Math.max(0, b - pre), newInt = 0, m = 0;
+    while(rem > 0 && m < n){
+      const i = rem * r;
+      if(rem + i <= emi){ newInt += i; m++; rem = 0; break; }
+      newInt += i;
+      rem -= (emi - i);
+      m++;
+    }
+    document.getElementById('bm_lps_sav').textContent = fmt(Math.max(0, origInt - newInt));
+    document.getElementById('bm_lps_cut').textContent = Math.max(0, n - m) + ' Months';
+    document.getElementById('bm_lps_emi').textContent = fmt(emi) + '/mo';
+  }
+  ['bm_lps_b','bm_lps_p','bm_lps_r','bm_lps_y'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<!-- @blogminicalcjs:end -->
 </body>
 </html>

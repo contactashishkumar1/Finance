@@ -12,18 +12,18 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profit Margin Calculator – Gross, Operating & Net Margin %</title>
-    <meta name="description" content="Calculate gross margin, operating margin, and net profit margin from revenue and cost of goods sold (COGS). Plan business pricing easily.">
+    <title>Profit Percentage &amp; Margin Calculator India (₹ &amp; Markup)</title>
+    <meta name="description" content="Calculate profit percentage in Rupees, gross margin, net margin &amp; markup % instantly. Includes margin vs markup cheat sheet for Indian sellers.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/profit-margin/">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Profit Margin Calculator – Gross, Operating & Net Margin %">
-    <meta property="og:description" content="Calculate gross margin, operating margin, and net profit margin from revenue and cost of goods sold (COGS). Plan business pricing easily.">
+    <meta property="og:title" content="Profit Percentage &amp; Margin Calculator India (₹ &amp; Markup)">
+    <meta property="og:description" content="Calculate profit percentage in Rupees, gross margin, net margin &amp; markup % instantly. Includes margin vs markup cheat sheet for Indian sellers.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/profit-margin/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -215,8 +215,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/profit-margin/#webpage",
       "url": "https://arthcalculator.in/profit-margin/",
-      "name": "Profit Margin Calculator – Gross, Operating & Net Margin %",
-      "description": "Calculate gross margin, operating margin, and net profit margin from revenue and cost of goods sold (COGS). Plan business pricing easily.",
+      "name": "Profit Percentage & Margin Calculator India (₹ & Markup)",
+      "description": "Calculate profit percentage in Rupees, gross margin, net margin & markup % instantly. Includes margin vs markup cheat sheet for Indian sellers.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -392,10 +392,19 @@
             <!-- Left Side: Inputs -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow transition-all hover:shadow-lg">
-                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700">
+                    <h2 class="text-md sm:text-lg font-semibold mb-4 flex items-center text-slate-700">
                         <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         Financial Inputs
                     </h2>
+
+                    <!-- Margin Presets -->
+                    <div class="flex flex-wrap items-center gap-2 mb-6">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Pricing Presets:</span>
+                        <button type="button" onclick="applyMarginPreset(1000,1250,0)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">20% Margin</button>
+                        <button type="button" onclick="applyMarginPreset(1000,1500,5)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">₹1K → ₹1.5K</button>
+                        <button type="button" onclick="applyMarginPreset(5000,8000,8)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">D2C ₹5K → ₹8K</button>
+                        <button type="button" onclick="applyMarginPreset(10000,20000,10)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">50% Margin (2x)</button>
+                    </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
@@ -559,6 +568,33 @@
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Quick Reference Table -->
+        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Quick Profit Margin vs Markup % Conversion Chart (₹1,000 Cost Base)</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full self-start sm:self-auto">Margin ≠ Markup</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Cost Price</th>
+                            <th class="p-3 font-bold text-slate-700">Selling Price</th>
+                            <th class="p-3 font-bold text-slate-700">Gross Profit (₹)</th>
+                            <th class="p-3 font-bold text-slate-700">Profit Margin %</th>
+                            <th class="p-3 font-bold text-slate-700">Markup %</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1,000</td><td class="p-3">₹1,111</td><td class="p-3">₹111</td><td class="p-3 font-bold text-blue-600">10.0%</td><td class="p-3">11.1%</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1,000</td><td class="p-3">₹1,250</td><td class="p-3">₹250</td><td class="p-3 font-bold text-blue-600">20.0%</td><td class="p-3">25.0%</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1,000</td><td class="p-3">₹1,500</td><td class="p-3">₹500</td><td class="p-3 font-bold text-blue-600">33.3%</td><td class="p-3">50.0%</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1,000</td><td class="p-3">₹2,000</td><td class="p-3">₹1,000</td><td class="p-3 font-bold text-emerald-700">50.0%</td><td class="p-3">100.0%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <div class="space-y-12 mb-12" id="about">
             <!-- Educational Content Section -->
@@ -877,7 +913,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1087,6 +1123,15 @@ International Money Transfer
             elements.calcBtn.addEventListener('click', updateCalculations);
             updateCalculations();
         });
+
+        function applyMarginPreset(cost, rev, opex) {
+            elements.costIn.value = cost;
+            elements.costRan.value = Math.min(cost, 100000);
+            elements.revIn.value = rev;
+            elements.revRan.value = Math.min(rev, 150000);
+            elements.opexIn.value = opex;
+            updateCalculations();
+        }
     </script>
 </body>
 </html>

@@ -12,10 +12,10 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capital Gains Tax Calculator India 2026: STCG & LTCG</title>
-    <meta name="description" content="Calculate short-term and long-term capital gains tax on stocks, mutual funds, and real estate in India. Incorporate latest Budget tax rates.">
+    <title>LTCG &amp; STCG Capital Gains Tax Calculator India (FY 2026-27)</title>
+    <meta name="description" content="Calculate 12.5% LTCG (₹1.25L exemption) &amp; 20% STCG tax on equity shares, mutual funds &amp; property (with 20% indexation choice) for FY 2026-27.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-03-22">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/capital-gains-tax/">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -27,8 +27,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Capital Gains Tax Calculator India 2026: STCG & LTCG">
-    <meta property="og:description" content="Calculate short-term and long-term capital gains tax on stocks, mutual funds, and real estate in India. Incorporate latest Budget tax rates.">
+    <meta property="og:title" content="LTCG &amp; STCG Capital Gains Tax Calculator India (FY 2026-27)">
+    <meta property="og:description" content="Calculate 12.5% LTCG (₹1.25L exemption) &amp; 20% STCG tax on equity shares, mutual funds &amp; property (with 20% indexation choice) for FY 2026-27.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/capital-gains-tax/">
     <meta property="og:site_name" content="ArthCalculator">
@@ -200,8 +200,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/capital-gains-tax/#webpage",
       "url": "https://arthcalculator.in/capital-gains-tax/",
-      "name": "Capital Gains Tax Calculator India 2026: STCG & LTCG",
-      "description": "Calculate short-term and long-term capital gains tax on stocks, mutual funds, and real estate in India. Incorporate latest Budget tax rates.",
+      "name": "LTCG & STCG Capital Gains Tax Calculator India (FY 2026-27)",
+      "description": "Calculate 12.5% LTCG (₹1.25L exemption) & 20% STCG tax on equity shares, mutual funds & property (with 20% indexation choice) for FY 2026-27.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -369,10 +369,19 @@
             <!-- Left Side: Inputs -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow">
-                    <h2 class="text-md sm:text-lg font-semibold mb-6 flex items-center text-slate-700 uppercase tracking-wide">
+                    <h2 class="text-md sm:text-lg font-semibold mb-4 flex items-center text-slate-700 uppercase tracking-wide">
                         <svg class="w-5 h-5 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                         Asset Details
                     </h2>
+
+                    <!-- Tax Presets -->
+                    <div class="flex flex-wrap items-center gap-2 mb-6">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Presets:</span>
+                        <button type="button" onclick="applyCgtPreset('equity',500000,850000,'2024-01-10','2026-06-10')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">Equity LTCG (12.5%)</button>
+                        <button type="button" onclick="applyCgtPreset('equity',300000,450000,'2026-01-15','2026-08-10')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">Equity STCG (20%)</button>
+                        <button type="button" onclick="applyCgtPreset('realestate',4000000,7500000,'2020-05-01','2026-06-01')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">Property LTCG</button>
+                        <button type="button" onclick="applyCgtPreset('other',500000,900000,'2023-01-01','2026-06-01')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-colors">Gold LTCG (12.5%)</button>
+                    </div>
 
                     <div class="mb-6">
                         <label for="assetType" class="text-sm font-medium text-slate-600 block mb-2">Asset Type</label>
@@ -540,6 +549,34 @@
                 </div>
             </div>
         </div>
+
+        <!-- Above-the-Fold Quick Reference Table -->
+        <section class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow mb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">India Capital Gains Tax Rates Quick Chart (FY 2026-27)</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full self-start sm:self-auto">STCG 20% · LTCG 12.5%</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Asset Class</th>
+                            <th class="p-3 font-bold text-slate-700">LTCG Holding Cutoff</th>
+                            <th class="p-3 font-bold text-slate-700">STCG Tax Rate</th>
+                            <th class="p-3 font-bold text-slate-700">LTCG Tax Rate</th>
+                            <th class="p-3 font-bold text-slate-700">Key Exemption / Rule</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">Listed Shares &amp; Equity MFs</td><td class="p-3">&gt; 12 Months</td><td class="p-3 font-bold text-red-600">20% (+ 4% cess)</td><td class="p-3 font-bold text-blue-600">12.5% (+ cess)</td><td class="p-3 text-slate-600">₹1.25 Lakh LTCG/yr tax-free</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Real Estate / Property</td><td class="p-3">&gt; 24 Months</td><td class="p-3">Income Tax Slab</td><td class="p-3 font-bold text-blue-600">12.5% (no index.)</td><td class="p-3 text-slate-600">Pre-Jul 23 2024: lower of 12.5% or 20% w/ indexation</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Physical Gold / Unlisted</td><td class="p-3">&gt; 24 Months</td><td class="p-3">Income Tax Slab</td><td class="p-3 font-bold text-blue-600">12.5% (+ cess)</td><td class="p-3 text-slate-600">Gold ETFs &gt; 12M qualify for LTCG</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Debt Mutual Funds (Post Apr-23)</td><td class="p-3">N/A (Always STCG)</td><td class="p-3">Income Tax Slab</td><td class="p-3 text-slate-500">Taxed at Slab</td><td class="p-3 text-slate-600">No indexation benefit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
         <!-- content: SEO KNOWLEDGE -->
         <div class="space-y-12 mb-12">
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-pretty">
@@ -847,7 +884,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1186,6 +1223,19 @@ International Money Transfer
             elements.copyBtn.addEventListener('click', copyResults);
             calculate();
         });
+
+        function applyCgtPreset(asset, buy, sell, bDate, sDate) {
+            elements.assetType.value = asset;
+            elements.buyPrice.value = buy;
+            elements.buyRange.value = Math.min(buy, 10000000);
+            elements.sellPrice.value = sell;
+            elements.sellRange.value = Math.min(sell, 20000000);
+            elements.buyDate.value = bDate;
+            elements.sellDate.value = sDate;
+            elements.charges.value = 0;
+            elements.indexationToggle.checked = false;
+            calculate();
+        }
 
         // Fetch Script for Components
 

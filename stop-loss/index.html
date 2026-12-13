@@ -13,17 +13,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stop Loss & Target Calculator – Risk-Reward & Position Size</title>
-    <meta name="description" content="Calculate exact stop loss price, profit target exit, and risk-reward ratio. Determine optimal position sizing to protect your trading capital.">
+    <meta name="description" content="Calculate exact stop loss price, trailing stop-loss levels, profit target &amp; risk-reward ratio for Indian stocks. Presets for 1%–2% risk sizing.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/stop-loss/">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Stop Loss & Target Calculator – Risk-Reward & Position Size">
-    <meta property="og:description" content="Calculate exact stop loss price, profit target exit, and risk-reward ratio. Determine optimal position sizing to protect your trading capital.">
+    <meta property="og:title" content="Stop Loss &amp; Target Calculator – Risk-Reward &amp; Position Size">
+    <meta property="og:description" content="Calculate exact stop loss price, trailing stop-loss levels, profit target &amp; risk-reward ratio for Indian stocks. Presets for 1%–2% risk sizing.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/stop-loss/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -215,8 +215,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/stop-loss/#webpage",
       "url": "https://arthcalculator.in/stop-loss/",
-      "name": "Stop Loss & Target Calculator – Risk-Reward & Position Size",
-      "description": "Calculate exact stop loss price, profit target exit, and risk-reward ratio. Determine optimal position sizing to protect your trading capital.",
+      "name": "Stop Loss &amp; Target Calculator – Risk-Reward &amp; Position Size",
+      "description": "Calculate exact stop loss price, trailing stop-loss levels, profit target &amp; risk-reward ratio for Indian stocks. Presets for 1%–2% risk sizing.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -230,7 +230,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Stop Loss Calculator",
-      "description": "Calculate exact stop loss price, profit target exit, and risk-reward ratio. Determine optimal position sizing to protect your trading capital.",
+      "description": "Calculate exact stop loss price, trailing stop-loss levels, profit target &amp; risk-reward ratio for Indian stocks. Presets for 1%–2% risk sizing.",
       "step": [
         {
           "@type": "HowToStep",
@@ -386,8 +386,22 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4">
+        <!-- Quick Trading Stop Loss & R:R Presets -->
+        <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick Stop Loss &amp; Risk-Reward Presets</span>
+                <span class="text-[11px] text-slate-400">Load Intraday 1%, Swing 2%–5% &amp; 1:3 R/R setups</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applySlPreset(1000,1,200,1030)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">Intraday Tight (1% SL · 1:3 R/R)</button>
+                <button type="button" onclick="applySlPreset(1000,2,100,1060)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">Swing Trade (2% SL · 1:3 R/R)</button>
+                <button type="button" onclick="applySlPreset(2500,3,50,2725)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">Positional Equity (3% SL · +9%)</button>
+                <button type="button" onclick="applySlPreset(500,5,250,600)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">Mid-Cap Momentum (5% SL · 1:4)</button>
+            </div>
+        </div>
+
         <!-- Calculator Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-12">
             
             <!-- Left Side: Inputs -->
             <div class="lg:col-span-5 space-y-6">
@@ -529,6 +543,16 @@
                 
                     <!-- Smart Financial Insights Box -->
                     <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+
+                    <!-- Next Logical Step -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Risk Management</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="/position-size-calculator/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Position Size by Capital % →</a>
+                            <a href="/risk-reward-calculator/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Win-Rate Expectancy Tool →</a>
+                            <a href="/intraday-profit-calculator/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Intraday Equity P&amp;L →</a>
+                        </div>
+                    </div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -885,7 +909,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1075,6 +1099,18 @@ International Money Transfer
                 `;
                 elements.table.appendChild(row);
             });
+        }
+
+        function applySlPreset(entry, sl, qty, target) {
+            elements.entryIn.value = entry;
+            elements.entryRan.value = entry;
+            elements.slIn.value = sl;
+            elements.slRan.value = sl;
+            elements.qtyIn.value = qty;
+            elements.qtyRan.value = qty;
+            elements.targetIn.value = target;
+            elements.targetRan.value = target;
+            updateCalculations();
         }
 
         function setupSync(input, range) {

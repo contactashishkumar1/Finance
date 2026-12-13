@@ -12,22 +12,22 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>P/E vs P/B Ratio: When to Use Which Valuation Metric</title>
-    <meta name="description" content="Compare Price-to-Earnings (P/E) vs Price-to-Book (P/B) ratio. Learn sector applicability, value traps, DuPont RoE linkage, and screening rules.">
+    <title>P/E vs P/B Ratio Calculator &amp; Stock Valuation Guide</title>
+    <meta name="description" content="Calculate P/E ratio, P/B ratio, and implied ROE to spot undervalued Indian stocks vs expensive growth names. Compare banking vs IT valuation.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator Editorial Team">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/blog/pe-ratio-vs-pb-ratio-valuation/">
     <link rel="icon" href="/favicon.ico">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="P/E vs P/B Ratio: When to Use Which Valuation Metric">
-    <meta property="og:description" content="Compare Price-to-Earnings (P/E) vs Price-to-Book (P/B) ratio. Learn sector applicability, value traps, DuPont connection (P/B = P/E x RoE), and screening rules.">
+    <meta property="og:title" content="P/E vs P/B Ratio Calculator &amp; Stock Valuation Guide">
+    <meta property="og:description" content="Calculate P/E ratio, P/B ratio, and implied ROE to spot undervalued Indian stocks vs expensive growth names. Compare banking vs IT valuation.">
     <meta property="og:url" content="https://arthcalculator.in/blog/pe-ratio-vs-pb-ratio-valuation/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
     <meta property="og:site_name" content="ArthCalculator">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="P/E vs P/B Ratio: When to Use Which Valuation Metric">
-    <meta name="twitter:description" content="Compare Price-to-Earnings (P/E) vs Price-to-Book (P/B) ratio. Learn sector applicability, value traps, DuPont connection (P/B = P/E x RoE), and screening rules.">
+    <meta name="twitter:title" content="P/E vs P/B Ratio Calculator &amp; Stock Valuation Guide">
+    <meta name="twitter:description" content="Calculate P/E ratio, P/B ratio, and implied ROE to spot undervalued Indian stocks vs expensive growth names. Compare banking vs IT valuation.">
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
       "name": "P/E Ratio vs P/B Ratio: When to Use Which Stock Valuation Metric",
       "url": "https://arthcalculator.in/blog/pe-ratio-vs-pb-ratio-valuation/",
       "inLanguage": "en-IN",
-      "dateModified": "2026-04-01T08:00:00+05:30"
+      "dateModified": "2026-12-13T08:00:00+05:30"
     },
     {
       "@type": "Article",
@@ -71,7 +71,7 @@
         "url": "https://arthcalculator.in/about/"
       },
       "datePublished": "2025-01-15T08:00:00+05:30",
-      "dateModified": "2026-04-01T08:00:00+05:30",
+      "dateModified": "2026-12-13T08:00:00+05:30",
       "inLanguage": "en-IN"
     },
     {
@@ -271,6 +271,36 @@
             </header>
 
             <div class="prose mt-10">
+                <!-- @blogminicalc:start -->
+<section id="blogMiniCalc" class="not-prose bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+    <div>
+      <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100">Interactive Tool</span>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Instant P/E, P/B & Implied ROE Stock Screener</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Enter share price, EPS, and Book Value per Share to verify Price-to-Earnings vs Price-to-Book.</p>
+    </div>
+  </div>
+  
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Share Price (₹)</label><input id="bm_pe_p" type="number" value="1500" step="10" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Annual EPS (₹)</label><input id="bm_pe_eps" type="number" value="60" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+  <div><label class="text-xs font-bold text-slate-600 block mb-1">Book Value / Share (₹)</label><input id="bm_pe_bv" type="number" value="400" step="10" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-bold"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-sm">
+  <div><span class="text-[11px] uppercase font-bold text-blue-600 block">P/E Ratio</span><strong id="bm_pe_out" class="text-base text-blue-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-indigo-600 block">P/B Ratio</span><strong id="bm_pb_out" class="text-base text-indigo-700">—</strong></div>
+  <div><span class="text-[11px] uppercase font-bold text-emerald-600 block">Implied ROE (EPS÷BV)</span><strong id="bm_roe_out" class="text-base text-emerald-700">—</strong></div>
+</div>
+  <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+    <span class="text-[11px] font-semibold text-slate-500">Need deeper year-by-year charts &amp; PDF/Copy export?</span>
+    <div class="flex flex-wrap gap-2">
+      <a href="/eps-calculator/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">EPS Calculator →</a>
+    <a href="/dcf/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">DCF Intrinsic Value →</a>
+    <a href="/cagr/" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors">Stock CAGR Tool →</a>
+    </div>
+  </div>
+</section>
+<!-- @blogminicalc:end -->
                 <!-- Executive Summary Section -->
                 <section class="not-prose space-y-4 mb-10">
                     <div class="bg-blue-50/70 border-2 border-blue-100/90 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -430,7 +460,7 @@
                     <span class="ml-1 group-hover:translate-x-1 transition-transform">→</span>
                 </div>
             </a>
-            <a href="/dcf-valuation-calculator/" class="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-xl transition-all shadow-sm group flex flex-col justify-between">
+            <a href="/dcf/" class="bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-xl transition-all shadow-sm group flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-100">Calculator</span>
@@ -697,7 +727,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -803,5 +833,21 @@ International Money Transfer
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
     
+<!-- @blogminicalcjs:start -->
+<script>
+(function(){
+  function calc(){
+    const p = parseFloat(document.getElementById('bm_pe_p').value)||0;
+    const eps = parseFloat(document.getElementById('bm_pe_eps').value)||0.01;
+    const bv = parseFloat(document.getElementById('bm_pe_bv').value)||0.01;
+    document.getElementById('bm_pe_out').textContent = (p/eps).toFixed(2) + 'x';
+    document.getElementById('bm_pb_out').textContent = (p/bv).toFixed(2) + 'x';
+    document.getElementById('bm_roe_out').textContent = ((eps/bv)*100).toFixed(1) + '%';
+  }
+  ['bm_pe_p','bm_pe_eps','bm_pe_bv'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  calc();
+})();
+</script>
+<!-- @blogminicalcjs:end -->
 </body>
 </html>

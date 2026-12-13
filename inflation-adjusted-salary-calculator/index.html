@@ -12,18 +12,18 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inflation Adjusted Salary Calculator – Real Income Value</title>
-    <meta name="description" content="Calculate real salary growth after inflation. Find the future income required to maintain your lifestyle with cost-of-living adjustments.">
+    <title>Salary Inflation Calculator India – Real Income Value</title>
+    <meta name="description" content="Calculate salary inflation impact in India. Check your real purchasing power, required future CTC, and salary shortfall to beat cost of living.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-04-12">
+    <meta name="last-modified" content="2026-12-13">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/inflation-adjusted-salary-calculator/">
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Inflation Adjusted Salary Calculator – Real Income Value">
-    <meta property="og:description" content="Calculate real salary growth after inflation. Find the future income required to maintain your lifestyle with cost-of-living adjustments.">
+    <meta property="og:title" content="Salary Inflation Calculator India – Real Income Value">
+    <meta property="og:description" content="Calculate salary inflation impact in India. Check your real purchasing power, required future CTC, and salary shortfall to beat cost of living.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/inflation-adjusted-salary-calculator/">
     <meta property="og:image" content="https://arthcalculator.in/logo.png">
@@ -197,8 +197,8 @@
       "@type": "WebPage",
       "@id": "https://arthcalculator.in/inflation-adjusted-salary-calculator/#webpage",
       "url": "https://arthcalculator.in/inflation-adjusted-salary-calculator/",
-      "name": "Inflation Adjusted Salary Calculator – Real Income Value",
-      "description": "Calculate real salary growth after inflation. Find the future income required to maintain your lifestyle with cost-of-living adjustments.",
+      "name": "Salary Inflation Calculator India – Real Income Value",
+      "description": "Calculate salary inflation impact in India. Check your real purchasing power, required future CTC, and salary shortfall to beat cost of living.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -212,7 +212,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Inflation Adjusted Salary Calculator",
-      "description": "Calculate real salary growth after inflation. Find the future income required to maintain your lifestyle with cost-of-living adjustments.",
+      "description": "Calculate salary inflation impact in India. Check your real purchasing power, required future CTC, and salary shortfall to beat cost of living.",
       "step": [
         {
           "@type": "HowToStep",
@@ -361,13 +361,21 @@
     </header>
 
     <main class="max-w-6xl mx-auto px-4">
-        <!-- Quick Actions -->
-        <div class="mb-6 flex flex-wrap gap-2 justify-center md:justify-start">
-            <button onclick="applyExample()" class="border border-slate-200 text-[10px] px-3 py-1.5 rounded-full font-bold uppercase tracking-tighter text-slate-600 hover:bg-red-50 transition-all">Apply Example</button>
-            <button onclick="resetCalculator()" class="border border-slate-200 text-[10px] px-3 py-1.5 rounded-full font-bold uppercase tracking-tighter text-red-500 hover:bg-red-50 transition-all">Reset All</button>
+        <!-- Quick Indian Salary vs Inflation Presets -->
+        <div class="mb-6 bg-white p-4 rounded-2xl border border-slate-200 card-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Quick India Salary vs Inflation Presets</span>
+                <span class="text-[11px] text-slate-400">Compare hike vs CPI cost-of-living rate</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applySalPreset(1000000,10,6,8)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors">₹10L @ 8% Hike vs 6% CPI</button>
+                <button type="button" onclick="applySalPreset(1500000,10,7,6)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition-colors">₹15L @ 6% Hike vs 7% Metro Inflation</button>
+                <button type="button" onclick="applySalPreset(2400000,10,6,11)" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors">₹24L @ 11% Hike vs 6% CPI</button>
+                <button type="button" onclick="applyExample()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors">15Y Low-Hike Erosion Example</button>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16 text-pretty">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-10 text-pretty">
             <!-- Left Side: Inputs -->
             <div class="lg:col-span-5 space-y-6">
                 <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 card-shadow text-pretty">
@@ -461,12 +469,22 @@
                         <div>
                             <p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Actual Expected Salary</p>
                             <p class="font-bold text-slate-800 text-lg sm:text-xl" id="expectedDisp">₹0</p>
-                            <p class="text-[9px] text-slate-400 italic">Plan with <a href="/take-home-salary/" class="underline">Take Home Pay</a>.</p>
+                            <p class="text-[9px] text-slate-400 italic">Plan with <a href="/in-hand-salary/" class="underline">Take Home Pay</a>.</p>
                         </div>
                         <div class="text-right">
                             <p class="text-[10px] text-slate-400 uppercase font-bold mb-1">Salary Shortfall</p>
                             <p class="font-bold text-red-600 text-lg sm:text-xl" id="shortfallDisp">₹0</p>
                             <p class="text-[9px] text-slate-400 italic">Gap to maintain lifestyle.</p>
+                        </div>
+                    </div>
+
+                    <!-- Next Logical Step -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mt-5">
+                        <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Salaried Professionals</p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <a href="/salary-hike/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Calculate Appraisal Hike % →</a>
+                            <a href="/ctc-to-in-hand/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Check In-Hand Salary →</a>
+                            <a href="/step-up-sip/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Beat Inflation with Step-Up SIP →</a>
                         </div>
                     </div>
                 
@@ -493,6 +511,52 @@
                 </button>
             </div>
         </div>
+
+        <!-- Above-the-Fold Salary Purchasing Power & Break-Even Reference Table -->
+        <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow mb-12 text-pretty">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">How Inflation Erodes a ₹10 Lakh Salary (Required CTC vs Real Value)</h2>
+                <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-100 w-fit">Base Salary: ₹10,00,000 / Year</span>
+            </div>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-slate-600 uppercase text-[11px]">
+                        <tr>
+                            <th class="px-4 py-3 border-b font-semibold">Annual Inflation Rate</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">Salary Needed After 5 Yrs</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">Salary Needed After 10 Yrs</th>
+                            <th class="px-4 py-3 border-b font-semibold text-right">Purchasing Power of ₹10L (10Y)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-bold">5% (Moderate CPI)</td>
+                            <td class="px-4 py-3 text-right">₹12,76,282</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹16,28,895</td>
+                            <td class="px-4 py-3 text-right text-rose-600">₹6,13,913</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 bg-blue-50/40">
+                            <td class="px-4 py-3 font-bold">6% (India Avg CPI)</td>
+                            <td class="px-4 py-3 text-right">₹13,38,226</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹17,90,848</td>
+                            <td class="px-4 py-3 text-right text-rose-600">₹5,58,395</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-bold">7% (Metro Cost of Living)</td>
+                            <td class="px-4 py-3 text-right">₹14,02,552</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹19,67,151</td>
+                            <td class="px-4 py-3 text-right text-rose-600">₹5,08,349</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-bold">8% (High Lifestyle CPI)</td>
+                            <td class="px-4 py-3 text-right">₹14,69,328</td>
+                            <td class="px-4 py-3 text-right font-semibold">₹21,58,925</td>
+                            <td class="px-4 py-3 text-right text-rose-600">₹4,63,193</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <!-- content: SEO Knowledge Sections -->
         <div class="space-y-12 mb-12 text-pretty">
@@ -646,22 +710,6 @@
                         </span>
                     </div>
                 </a>
-                <a href="/take-home-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Take Home Salary Calculator</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
                 <a href="/8th-pay-commission-salary-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
@@ -694,11 +742,11 @@
                         </span>
                     </div>
                 </a>
-                <a href="/bonus-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/8-lpa-in-hand-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Bonus Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">8 LPA In-Hand Salary Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -710,11 +758,27 @@
                         </span>
                     </div>
                 </a>
-                <a href="/car-lease-vs-buy/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                <a href="/10-lpa-in-hand-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
                         <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Corporate Car Lease vs Buy Calculator</h4>
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">10 LPA In-Hand Salary Calculator</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+                <a href="/12-lpa-in-hand-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">12 LPA In-Hand Salary Calculator</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -738,7 +802,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 411 Tools
+                        Explore All 500 Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -937,6 +1001,18 @@ International Money Transfer
             elements.infRng.value = 6;
             elements.growthInp.value = 8;
             elements.growthRng.value = 8;
+            calculate();
+        }
+
+        function applySalPreset(sal, yrs, inf, growth) {
+            elements.salInp.value = sal;
+            elements.salRng.value = sal;
+            elements.yearsInp.value = yrs;
+            elements.yearsRng.value = yrs;
+            elements.infInp.value = inf;
+            elements.infRng.value = inf;
+            elements.growthInp.value = growth;
+            elements.growthRng.value = growth;
             calculate();
         }
 
