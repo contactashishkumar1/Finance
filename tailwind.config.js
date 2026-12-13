@@ -7,6 +7,9 @@ module.exports = {
     "./js/**/*.js",
     "./**/*.html",
     "./**/*.js",
+    "!./node_modules/**",
+    "!./scripts/**",
+    "!./.git/**",
   ],
   theme: {
     extend: {},
