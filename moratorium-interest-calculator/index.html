@@ -21,7 +21,8 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
@@ -30,7 +31,7 @@
     <meta property="og:description" content="Calculate accrued interest during loan moratorium periods in India.">
     <meta property="og:url" content="https://arthcalculator.in/moratorium-interest-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/loans.jpg">
     <!-- Breadcrumb Schema -->
     
     <!-- Breadcrumb Schema -->
@@ -155,7 +156,8 @@
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
@@ -166,6 +168,7 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/loans.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <!-- WebPage, Organization & HowTo Schema -->
@@ -231,6 +234,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -270,9 +274,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -317,7 +331,7 @@
 </div>
     
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         
         <!-- Breadcrumb -->
         <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
@@ -358,7 +372,7 @@
                             <input type="number" inputmode="decimal" id="principalInput" value="2000000" min="100000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
-                    <input type="range" id="principalRange" min="100000" max="10000000" step="50000" value="2000000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <input type="range" id="principalRange" min="100000" max="10000000" step="50000" value="2000000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Principal slider">
                 </div>
 
                 <!-- Interest Rate -->
@@ -370,7 +384,7 @@
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
                         </div>
                     </div>
-                    <input type="range" id="rateRange" min="5" max="20" step="0.1" value="9.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <input type="range" id="rateRange" min="5" max="20" step="0.1" value="9.0" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Annual Interest Rate slider">
                 </div>
 
                 <!-- Moratorium Duration -->
@@ -382,7 +396,7 @@
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Months</span>
                         </div>
                     </div>
-                    <input type="range" id="moratoriumMonthsRange" min="1" max="36" step="1" value="6" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <input type="range" id="moratoriumMonthsRange" min="1" max="36" step="1" value="6" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Moratorium Months slider">
                 </div>
 
                 <!-- Remaining Tenure After Moratorium -->
@@ -394,7 +408,7 @@
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
                         </div>
                     </div>
-                    <input type="range" id="tenureYearsRange" min="1" max="30" step="1" value="15" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                    <input type="range" id="tenureYearsRange" min="1" max="30" step="1" value="15" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Tenure Years slider">
                 </div>
             </div>
 
@@ -795,6 +809,8 @@
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
 <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     
     <div id="footer">
 <!-- @footer:start -->

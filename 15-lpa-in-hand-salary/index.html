@@ -22,7 +22,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <link rel="stylesheet" href="/css/style.min.css">
 
     <meta property="og:type" content="website">
@@ -30,8 +31,9 @@
     <meta property="og:description" content="Calculate monthly take-home salary for ₹15 LPA CTC in India (FY 2026-27). See exact New Regime income tax, EPF deduction &amp; Employer NPS savings.">
     <meta property="og:url" content="https://arthcalculator.in/15-lpa-in-hand-salary/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/salary.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/salary.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <script type="application/ld+json">
@@ -218,6 +220,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200 min-h-screen">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -257,9 +260,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -348,12 +361,12 @@
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="ctcInp" class="text-xs font-semibold text-slate-700">Annual CTC (₹)</label><input type="number" inputmode="decimal" id="ctcInp" value="1500000" min="100000" step="50000" class="w-36 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="ctcRng" min="300000" max="5000000" step="50000" value="1500000" class="w-full cursor-pointer">
+                    <input type="range" id="ctcRng" min="300000" max="5000000" step="50000" value="1500000" class="w-full cursor-pointer" aria-label="Annual CTC (₹) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="basicInp" class="text-xs font-semibold text-slate-700">Basic Salary (% of CTC)</label><input type="number" inputmode="decimal" id="basicInp" value="50" min="30" max="70" step="1" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="basicRng" min="30" max="70" step="1" value="50" class="w-full cursor-pointer">
+                    <input type="range" id="basicRng" min="30" max="70" step="1" value="50" class="w-full cursor-pointer" aria-label="Basic Salary (% of CTC) slider">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -423,15 +436,46 @@
 
         <!-- Educational Content (Mandatory) -->
         <article class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-10 prose prose-slate max-w-none text-sm sm:text-base">
-            <h2 class="text-2xl font-bold text-slate-900 mb-4">How 15 LPA In-Hand Salary Is Calculated (FY 2026-27)</h2>
-            <p>Under the FY 2026-27 New Tax Regime, after the ₹75,000 Standard Deduction, your estimated annual income tax (including 4% cess) at 15 LPA is ₹83,460.</p>
-            <p>For a <strong>₹15,00,000 (15 LPA) CTC</strong> with 50% Basic pay (₹750,000/year), Employer PF (₹90,000/year) is deducted first from CTC to arrive at Gross Salary (₹1,410,000). Subtracting Employee PF (₹90,000), ₹2,400 annual Professional Tax, and Income Tax gives your net monthly bank credit of <strong>₹102,845/month</strong> (or <strong>₹113,356/month</strong> if your company caps PF at ₹1,800/month).</p>
-            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Common Mistakes Checking 15 LPA Offers</h3>
+            <h2 class="text-2xl font-bold text-slate-900 mb-3">₹15 LPA Salary Analysis (Mid-Senior Professional Tier — FY 2026-27)</h2>
+            <p>At ₹15 LPA, you enter the 15% New Regime marginal slab cleanly (Gross ₹14.10L, Taxable ₹13.35L, annual tax ₹83,460). You cross the milestone ₹1 Lakh/month net credit (₹1,02,845/mo).</p>
+            <p>With a <strong>₹15,00,000 (15 LPA) CTC</strong> assuming 50% Basic pay (₹7,50,000/year), your Gross Salary is <strong>₹14,10,000</strong> under uncapped 12% EPF or <strong>₹14,78,400</strong> under the ₹1,800/month statutory EPF cap. After deducting Employee EPF, ₹2,400 annual Professional Tax, and FY 2026-27 New Regime Income Tax (₹83,460/year, or <strong>5.56%</strong> of CTC), your monthly bank credit is <strong>₹1,02,845/month</strong> (or <strong>₹1,13,356/month</strong> with capped EPF).</p>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">₹15 LPA Structure Comparison: Uncapped EPF vs ₹1,800 Cap vs Employer NPS</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose mb-6">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr>
+                            <th class="p-3 font-semibold">Component (Annual / Monthly)</th>
+                            <th class="p-3 text-right font-semibold">12% Basic EPF</th>
+                            <th class="p-3 text-right font-semibold">₹1,800/mo EPF Cap</th>
+                            <th class="p-3 text-right font-semibold">12% EPF + 14% Employer NPS</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">Gross Salary (CTC − Employer PF)</td><td class="p-3 text-right">₹14,10,000</td><td class="p-3 text-right">₹14,78,400</td><td class="p-3 text-right">₹13,05,000</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Total EPF + NPS Retirement Contribution</td><td class="p-3 text-right">₹1,80,000/yr</td><td class="p-3 text-right">₹43,200/yr</td><td class="p-3 text-right">₹2,85,000/yr</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">New Regime Taxable Income</td><td class="p-3 text-right">₹13,35,000</td><td class="p-3 text-right">₹14,03,400</td><td class="p-3 text-right">₹12,30,000</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Income Tax + 4% Cess (FY 2026-27)</td><td class="p-3 text-right font-semibold text-rose-700">₹83,460</td><td class="p-3 text-right font-semibold text-rose-700">₹94,130</td><td class="p-3 text-right font-semibold text-emerald-700">₹31,200 (Saves ₹52,260)</td></tr>
+                        <tr class="bg-blue-50/50"><td class="p-3 font-bold text-slate-900">Monthly Bank In-Hand Credit</td><td class="p-3 text-right font-bold text-blue-700">₹1,02,845/mo</td><td class="p-3 text-right font-bold text-emerald-700">₹1,13,356/mo</td><td class="p-3 text-right font-bold text-slate-800">₹98,450/mo</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Monthly 50/30/20 Cash-Flow &amp; Wealth Blueprint for ₹1,02,845/mo</h3>
             <ul class="list-disc pl-5 space-y-1.5">
-                <li>Forgetting that Employer EPF (12% of Basic) and Gratuity sit inside headline CTC, reducing Gross Pay.</li>
-                <li>Confusing New Regime ₹12.75L zero-tax salaried threshold with Old Regime (which caps 87A rebate at ₹5L taxable income).</li>
-                <li>Including variable performance bonus as fixed monthly take-home pay.</li>
+                <li><strong>Core Essentials (50% = ₹51,422/mo):</strong> Rent/EMI, groceries, utilities, and commute.</li>
+                <li><strong>Lifestyle &amp; Discretionary (30% = ₹30,854/mo):</strong> Dining, travel, subscriptions, and family upgrades.</li>
+                <li><strong>Wealth Creation (20% = ₹20,569/mo):</strong> Investing ₹20,569/month in a 12% equity SIP builds <strong>₹1.04 Cr in 15 years</strong>—even before salary increments.</li>
+                <li><strong>Old vs New Regime Breakeven at ₹15 LPA:</strong> Under the Old Regime (with ₹50,000 standard deduction), you need roughly <strong>₹5,20,000+</strong> in combined HRA, 80C, 80D, and home-loan deductions just to match your New Regime tax of ₹83,460.</li>
+                <li><strong>10-Year EPF vs Capped-EPF + SIP Trade-Off:</strong> Leaving EPF uncapped builds <strong>₹28.02 Lakh</strong> in 10 years at 8.25% tax-free interest. Capping EPF builds ₹6.72 Lakh in EPF, while investing the ₹10,511/mo cash difference in a 12% SIP adds ~₹24.42 Lakh (pre-tax).</li>
             </ul>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Actionable Strategy &amp; Common Mistakes at ₹15 LPA</h3>
+            <p><strong>Recommended Next Move:</strong> To beat the New Regime at ₹15 LPA, your Old Regime deductions (80C + 80D + HRA + Home Loan 24b) must exceed ~₹4.85 Lakh—hard to reach without both a home loan and high metro rent. Instead, using Employer NPS 80CCD(2) up to 14% of Basic (₹1.05L) cuts New Regime tax by ~₹16,380/yr.</p>
+            <p><strong>Avoid This Mistake:</strong> Choosing the Old Regime out of habit just because you invest ₹1.5L in 80C and pay ₹25,000 for health insurance—at ₹15 LPA that still costs ~₹70,000+ MORE tax than the FY 2026-27 New Regime.</p>
+            <div class="not-prose mt-5 p-4 bg-blue-50/70 border border-blue-200 rounded-xl text-xs sm:text-sm text-slate-700">
+                <strong>2026 Research Context:</strong> See how salary increments, tax brackets, and real purchasing power behave across Indian metros in our <a href="/blog/2026-india-salary-inflation-tax-study/" class="text-blue-700 font-bold underline hover:text-blue-800">2026 India Salary, Inflation &amp; Tax Purchasing Power Study →</a>
+            </div>
         </article>
 
         <!-- FAQs Section -->
@@ -677,6 +721,8 @@
     <script src="/js/global.js" defer></script>
     <script src="/js/search.js" defer></script>
     <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     <div id="footer">
 <!-- @footer:start -->
 <footer class="bg-slate-50 border-t border-slate-200 mt-16">

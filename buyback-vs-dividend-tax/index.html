@@ -16,12 +16,13 @@
     <meta name="description" content="Calculate the exact tax implications of participating in a stock buyback vs receiving a dividend under the new Income Tax rules (effective Oct 2026).">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-08-28">
+    <meta name="last-modified" content="2026-12-13">
     <link rel="canonical" href="https://arthcalculator.in/buyback-vs-dividend-tax/">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     
     <link rel="icon" href="/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="/favicon.png">
@@ -30,7 +31,7 @@
     <meta property="og:description" content="Calculate the exact tax implications of participating in a stock buyback vs receiving a dividend.">
     <meta property="og:url" content="https://arthcalculator.in/buyback-vs-dividend-tax/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/tax.jpg">
     <!-- Breadcrumb Schema -->
     
     <!-- Breadcrumb Schema -->
@@ -155,7 +156,8 @@
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
@@ -169,6 +171,7 @@
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/tax.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <!-- WebPage, Organization & HowTo Schema -->
@@ -234,6 +237,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -273,9 +277,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -320,7 +334,7 @@
 </div>
     
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         
         <!-- Breadcrumb -->
         <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
@@ -534,7 +548,22 @@
                 Tendering shares in a buyback generates capital losses equal to your buy cost. Utilize these losses to set off LTCG/STCG from equity fund redemptions!
             </p>
         </div>
-</article>
+
+            <h3 class="text-lg font-bold text-slate-900 mt-6 mb-3">Share Buyback vs Dividend Tax Treatment (2026 Rules)</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose my-4">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr><th class="p-3 font-semibold">Tax Parameter</th><th class="p-3 font-semibold">Share Buyback (Post-Oct 2024/2026)</th><th class="p-3 font-semibold">Cash Dividend</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-bold text-slate-800">Gross Payout Taxability</td><td class="p-3">Entire gross buyback proceeds taxed as <strong>Deemed Dividend (Income from Other Sources)</strong> at slab rate</td><td class="p-3">Taxed at individual <strong>Income Tax Slab Rate</strong> + 4% Cess</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Cost of Acquisition</td><td class="p-3">NOT deducted from dividend income; becomes a <strong>Capital Loss</strong> (STCL/LTCL)</td><td class="p-3">Original shareholding cost remains unchanged</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">TDS Deduction</td><td class="p-3">10% TDS under Sec 194 (if proceeds exceed threshold)</td><td class="p-3">10% TDS under Sec 194 above ₹5,000/yr (₹10,000 revised limit)</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Loss Offset Benefit</td><td class="p-3">Capital loss can offset other STCG/LTCG (carry forward up to 8 AYs)</td><td class="p-3">No capital loss created</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
 
     <div class="mb-16" id="faqs">
     <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
@@ -811,6 +840,8 @@
     <script src="/js/global.js" defer></script>
 <script src="/js/search.js" defer></script>
 <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     
     <div id="footer">
 <!-- @footer:start -->

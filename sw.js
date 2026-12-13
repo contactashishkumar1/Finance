@@ -1,4 +1,4 @@
-const CACHE_VERSION = "arth-v2";
+const CACHE_VERSION = "arth-v3";
 const CORE_ASSETS = [
   "/",
   "/calculators/",
@@ -8,7 +8,9 @@ const CORE_ASSETS = [
   "/js/related-tools.js",
   "/js/calculator-actions.js",
   "/js/calculator-pro.js",
+  "/js/embed-widget.js",
   "/data/search-index.json",
+  "/data/related-index.json",
   "/favicon-192.png",
   "/favicon.png",
   "/404.html"

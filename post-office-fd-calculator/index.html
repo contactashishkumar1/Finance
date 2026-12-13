@@ -22,7 +22,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <link rel="stylesheet" href="/css/style.min.css">
 
     <meta property="og:type" content="website">
@@ -30,8 +31,9 @@
     <meta property="og:description" content="Calculate Post Office FD (Time Deposit / TD) maturity returns and quarterly compounding interest across 1–5 year tenures at up to 7.5% p.a.">
     <meta property="og:url" content="https://arthcalculator.in/post-office-fd-calculator/">
     <meta property="og:site_name" content="ArthCalculator">
-    <meta property="og:image" content="https://arthcalculator.in/logo.png">
+    <meta property="og:image" content="https://arthcalculator.in/og/govt-schemes.jpg">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://arthcalculator.in/og/govt-schemes.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
     <script type="application/ld+json">
@@ -54,7 +56,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Post Office FD FD Calculator",
+      "name": "Post Office FD Calculator",
       "item": "https://arthcalculator.in/post-office-fd-calculator/"
     }
   ]
@@ -64,7 +66,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Post Office FD FD Calculator",
+  "name": "Post Office FD Calculator",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
   "url": "https://arthcalculator.in/post-office-fd-calculator/",
@@ -82,7 +84,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How is Post Office FD FD interest compounded?",
+      "name": "How is Post Office FD interest compounded?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Indian cumulative bank Fixed Deposits compound quarterly using A = P × (1 + R/400)^(4n), which generates a slightly higher effective annual yield than the nominal rate."
@@ -90,7 +92,7 @@
     },
     {
       "@type": "Question",
-      "name": "What is the maturity of ₹5 Lakh in Post Office FD FD for 5 years?",
+      "name": "What is the maturity of ₹5 Lakh in Post Office FD for 5 years?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "At an indicative 7.5% p.a., ₹5,00,000 grows to ₹724,974 in 5 years, generating ₹224,974 in cumulative interest."
@@ -179,7 +181,7 @@
     },
     {
       "@type": "HowTo",
-      "name": "How to Use the Post Office FD FD Calculator",
+      "name": "How to Use the Post Office FD Calculator",
       "description": "Calculate Post Office FD (Time Deposit / TD) maturity returns and quarterly compounding interest across 1–5 year tenures at up to 7.5% p.a.",
       "step": [
         {
@@ -218,6 +220,7 @@
 <body class="text-slate-800 antialiased selection:bg-blue-200 min-h-screen">
     <div id="navbar">
 <!-- @navbar:start -->
+<a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
 <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
   <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
     <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
@@ -257,9 +260,19 @@
         </div>
 
         <a href="/about/" class="nav-link">About</a>
+
+        <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
+          <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-4 h-4 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
       </div>
 
-      <div class="flex items-center gap-2 md:hidden">
+      <div class="flex items-center gap-1.5 md:hidden">
+        <button type="button" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" class="p-2 text-slate-500 hover:text-blue-600 transition">
+          <svg class="w-5 h-5 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+          <svg class="w-5 h-5 theme-icon-sun hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        </button>
+
         <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </button>
@@ -315,7 +328,7 @@
                     <a href="/calculators/" class="hover:text-blue-600 transition-colors">Calculators</a>
                     <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
                 </li>
-                <li class="text-blue-600 font-bold">Post Office FD FD Calculator</li>
+                <li class="text-blue-600 font-bold">Post Office FD Calculator</li>
             </ol>
         </nav>
 
@@ -326,7 +339,7 @@
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 border border-emerald-200 rounded-full text-emerald-700 text-xs font-semibold">✓ Free &amp; Instant</span>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-slate-100 border border-slate-200 rounded-full text-slate-600 text-xs font-medium">Updated: Dec 2026</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Post Office FD FD <span class="text-blue-600">Returns Calculator (2026)</span></h1>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">Post Office FD <span class="text-blue-600">Returns Calculator (2026)</span></h1>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Calculate exact Post Office FD Fixed Deposit maturity amount and quarterly compounding interest. Toggle Senior Citizen +0.00% rates and check Section 194A TDS impact.</p>
         </header>
 
@@ -348,17 +361,17 @@
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="depInp" class="text-xs font-semibold text-slate-700">Deposit Amount (₹)</label><input type="number" inputmode="decimal" id="depInp" value="500000" min="1000" step="10000" class="w-36 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="depRng" min="10000" max="10000000" step="10000" value="500000" class="w-full cursor-pointer">
+                    <input type="range" id="depRng" min="10000" max="10000000" step="10000" value="500000" class="w-full cursor-pointer" aria-label="Deposit Amount (₹) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="rateInp" class="text-xs font-semibold text-slate-700">Interest Rate (% p.a.)</label><input type="number" inputmode="decimal" id="rateInp" value="7.5" min="2" max="15" step="0.05" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="rateRng" min="3" max="12" step="0.05" value="7.5" class="w-full cursor-pointer">
+                    <input type="range" id="rateRng" min="3" max="12" step="0.05" value="7.5" class="w-full cursor-pointer" aria-label="Interest Rate (% p.a.) slider">
                 </div>
 
                 <div>
                     <div class="flex justify-between mb-1.5"><label for="yrsInp" class="text-xs font-semibold text-slate-700">Tenure (Years)</label><input type="number" inputmode="decimal" id="yrsInp" value="5" min="0.5" max="10" step="0.5" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
-                    <input type="range" id="yrsRng" min="1" max="10" step="0.5" value="5" class="w-full cursor-pointer">
+                    <input type="range" id="yrsRng" min="1" max="10" step="0.5" value="5" class="w-full cursor-pointer" aria-label="Tenure (Years) slider">
                 </div>
 
                 <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600"><input type="checkbox" id="senChk" class="hidden">Post Office Time Deposit carries a uniform government-notified rate for all age groups.</div>
@@ -366,7 +379,7 @@
 
             <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
                 <div class="bg-blue-600 text-white rounded-2xl p-6 sm:p-7 card-shadow">
-                    <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-1">Post Office FD FD Maturity Amount</p>
+                    <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-1">Post Office FD Maturity Amount</p>
                     <h2 id="primaryResult" class="text-3xl sm:text-4xl font-black text-white mb-4">₹724,974</h2>
 
                     <div class="grid grid-cols-3 gap-3 border-t border-blue-500/50 pt-4 text-sm mb-4">
@@ -411,15 +424,31 @@
 
         <!-- Educational Content (Mandatory) -->
         <article class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-10 prose prose-slate max-w-none text-sm sm:text-base">
-            <h2 class="text-2xl font-bold text-slate-900 mb-4">Post Office FD FD Compounding &amp; TDS Rules</h2>
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">Post Office FD Compounding &amp; TDS Rules</h2>
             <p>Post Office Time Deposit (POTD / TD) is backed by the Government of India with 1, 2, 3, and 5-year tenures, where interest compounds quarterly (5-year POTD carries the 7.5% benchmark rate and qualifies for 80C under Old Regime).</p>
-            <p>Cumulative Indian bank FDs (and Post Office Time Deposits) compound quarterly using <strong>A = P × (1 + r/400)^(4 × Years)</strong>. A ₹5,00,000 Post Office FD FD for 5 years at an indicative 7.5% grows to <strong>₹724,974</strong> (₹224,974 total interest).</p>
+            <p>Cumulative Indian bank FDs (and Post Office Time Deposits) compound quarterly using <strong>A = P × (1 + r/400)^(4 × Years)</strong>. A ₹5,00,000 Post Office FD for 5 years at an indicative 7.5% grows to <strong>₹724,974</strong> (₹224,974 total interest).</p>
             <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">Important FD Tax &amp; DICGC Rules</h3>
             <ul class="list-disc pl-5 space-y-1.5">
                 <li><strong>DICGC Insurance:</strong> Scheduled bank deposits (principal + interest) are insured up to ₹5 Lakh per depositor per bank.</li>
                 <li><strong>TDS &amp; Slab Tax:</strong> Interest is fully taxable at your income tax slab; check Section 194A withholding thresholds before locking large deposits.</li>
                 <li><strong>5-Year Tax Saver Lock-In:</strong> Section 80C tax-saver FDs apply only under the Old Tax Regime and carry a strict 5-year lock-in.</li>
             </ul>
+        
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">Post Office (POTD) FD Penalty, TDS (Section 194A) &amp; Post-Tax Reality</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose mb-5">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr><th class="p-3 font-semibold">Post Office (POTD) Deposit Rule</th><th class="p-3 font-semibold">2026 Details (₹5L × 5-Yr Benchmark)</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-bold text-slate-800">5-Yr Maturity (Regular @ 7.50%)</td><td class="p-3 font-bold text-blue-700">₹7,24,974 (Pre-tax interest: ₹2,24,974)</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Senior Citizen Spread &amp; Maturity</td><td class="p-3">Equal sovereign interest rate for both Regular & Senior Citizens (no extra 0.50% senior spread on POTD, unlike SCSS) → <strong>₹7,24,974</strong></td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Post-Tax Maturity (30% + 4% Cess Slab)</td><td class="p-3 font-semibold text-rose-700">₹6,54,782 (Effective post-tax yield ~5.16% p.a.)</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Premature Closure Rule</td><td class="p-3">Strict lock-in rules: no premature closure before 6 months; 6–12 months pays only 4% Post Office Savings rate; >1 yr attracts 2% rate deduction.</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Safety &amp; TDS Threshold</td><td class="p-3">100% Government of India sovereign guarantee (zero ₹5L DICGC limit cap); 5-Year Time Deposit also qualifies under Section 80C (Old Regime). TDS u/s 194A triggers at ₹50,000/yr interest (₹1,00,000/yr for senior citizens; submit Form 15G/15H if total income is below taxable limit).</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </article>
 
         <!-- FAQs Section -->
@@ -428,14 +457,14 @@
             <div class="space-y-3">
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
                     <summary class="flex items-center justify-between font-bold text-slate-800 cursor-pointer text-sm sm:text-base">
-                        <span>How is Post Office FD FD interest compounded?</span>
+                        <span>How is Post Office FD interest compounded?</span>
                         <svg class="w-5 h-5 text-slate-400 shrink-0 ml-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </summary>
                     <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">Indian cumulative bank Fixed Deposits compound quarterly using A = P × (1 + R/400)^(4n), which generates a slightly higher effective annual yield than the nominal rate.</p>
                 </details>
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
                     <summary class="flex items-center justify-between font-bold text-slate-800 cursor-pointer text-sm sm:text-base">
-                        <span>What is the maturity of ₹5 Lakh in Post Office FD FD for 5 years?</span>
+                        <span>What is the maturity of ₹5 Lakh in Post Office FD for 5 years?</span>
                         <svg class="w-5 h-5 text-slate-400 shrink-0 ml-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </summary>
                     <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">At an indicative 7.5% p.a., ₹5,00,000 grows to ₹724,974 in 5 years, generating ₹224,974 in cumulative interest.</p>
@@ -665,6 +694,8 @@
     <script src="/js/global.js" defer></script>
     <script src="/js/search.js" defer></script>
     <script src="/js/calculator-actions.js" defer></script>
+<script src="/js/calculator-pro.js" defer></script>
+<script src="/js/embed-widget.js" defer></script>
     <div id="footer">
 <!-- @footer:start -->
 <footer class="bg-slate-50 border-t border-slate-200 mt-16">

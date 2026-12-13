@@ -1,0 +1,39 @@
+name: ArthCalculator CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Tailwind dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify Tailwind CSS is in sync
+        run: |
+          npx tailwindcss -i ./input.css -o /tmp/ci-style.min.css --minify
+          cmp -s /tmp/ci-style.min.css ./css/style.min.css || (echo "css/style.min.css is out of date. Run npm run build:css" && exit 1)
+
+      - name: Check JS syntax
+        run: |
+          for f in js/*.js sw.js tailwind.config.js; do
+            node --check "$f"
+          done
+
+      - name: Run site-wide SEO, Schema, Link & Accessibility audit
+        run: python3 scripts/verify-site.py
+
+      - name: Run headless Chrome E2E behavioral smoke tests
+        run: node scripts/e2e-smoke.mjs

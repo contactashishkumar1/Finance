@@ -24,18 +24,6 @@
 
         document.documentElement.classList.add('arth-embed-mode');
 
-        var hideSelectors = [
-            '#navbar',
-            '#footer',
-            '#arthcalculatorLinkingHub',
-            'header',
-            'main > section',
-            'main > article',
-            'main > div:not(:has(.lg\\:grid-cols-12)):not(.lg\\:grid-cols-12)',
-            'body > section',
-            'body > div > section'
-        ];
-
         // Hide chrome and educational prose cleanly via DOM + fallback stylesheet
         var style = document.createElement('style');
         style.textContent = [
@@ -49,7 +37,7 @@
 
         // Hide non-calculator top banners inside <main>
         var main = document.querySelector('main');
-        var grid = main ? main.querySelector('.grid.lg\\:grid-cols-12, .grid.grid-cols-1') : null;
+        var grid = main ? main.querySelector('#calculator, .grid.lg\\:grid-cols-12, .grid.md\\:grid-cols-2, .grid.grid-cols-1') : null;
         if (main && grid) {
             Array.from(main.children).forEach(function (child) {
                 if (child !== grid && !child.contains(grid)) {
@@ -190,13 +178,14 @@
         if (!printBtn || !printBtn.parentElement) return;
         if (document.getElementById('arthEmbedTriggerBtn')) return;
 
+        printBtn.parentElement.classList.add('flex-wrap');
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.id = 'arthEmbedTriggerBtn';
         var isDark = printBtn.className.indexOf('text-white') !== -1;
         btn.className = isDark
-            ? 'flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-3 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl transition-colors'
-            : 'flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl border border-blue-200 transition-colors';
+            ? 'flex-1 min-w-[90px] inline-flex items-center justify-center gap-1 py-2.5 px-3 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl transition-colors'
+            : 'flex-1 min-w-[90px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl border border-blue-200 transition-colors';
         btn.innerHTML = '<span>&lt;/&gt; Embed</span>';
         btn.title = 'Embed this calculator on your website or blog';
         btn.addEventListener('click', openEmbedModal);
