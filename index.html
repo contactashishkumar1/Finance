@@ -24,6 +24,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
     <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#2563eb">
 
     <!-- Open Graph Tags -->
@@ -179,15 +180,100 @@
 <body class="text-slate-800 antialiased">
 
     <!-- Navigation Bar Container (Dynamic Fetch) -->
-    <div id="navbar"></div>
+    <div id="navbar">
+<!-- @navbar:start -->
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+  <div class="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-12">
+    <div class="flex justify-between items-center h-[72px] gap-8 lg:gap-12 xl:gap-16">
+
+      <a href="/" class="flex items-center gap-2.5 text-blue-600 font-bold text-lg hover:opacity-80 transition shrink-0">
+        <img src="/favicon.png" alt="ArthCalculator Logo" class="h-7 w-auto object-contain" width="28" height="28" style="height: 28px; width: auto;">
+        <span class="tracking-tight">ArthCalculator</span>
+      </a>
+
+      <div class="hidden md:flex relative w-full max-w-[260px] lg:max-w-[300px] xl:max-w-[360px] transition-all">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-blue-500">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </div>
+        <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
+      </div>
+
+      <div class="hidden md:flex items-center space-x-8 xl:space-x-10 text-sm font-medium text-slate-600 shrink-0">
+        <a href="/calculators/" class="nav-link">All Calculators</a>
+        <a href="/blog/" class="nav-link">Financial Guides</a>
+        <a href="/money-transfer/" class="nav-link">Money Transfer</a>
+        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        
+        <div class="relative group" id="popularCalcDropdown">
+          <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
+            Popular Calculators
+            <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          
+          <div id="popularCalcMenu" class="absolute top-full right-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right scale-95 group-hover:scale-100 z-50">
+            <div class="py-2 flex flex-col">
+              <a href="/sip/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">SIP Calculator</a>
+              <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
+              <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
+              <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/about/" class="nav-link">About</a>
+      </div>
+
+      <div class="flex items-center gap-2 md:hidden">
+        <button id="mobileSearchTrigger" class="p-2 text-slate-500 hover:text-blue-600 transition" aria-label="Search Tools">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </button>
+
+        <button id="menuBtn"
+          class="text-slate-700 hover:text-blue-600 transition p-2 focus:outline-none"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white shadow-inner">
+    <div class="flex flex-col p-5 space-y-4 text-sm font-medium text-slate-700">
+      <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+      <a href="/calculators/" class="hover:text-blue-600 transition-colors">All Calculators</a>
+      <a href="/blog/" class="hover:text-blue-600 transition-colors">Financial Guides</a>
+      <a href="/money-transfer/" class="hover:text-blue-600 transition-colors">Money Transfer</a>
+      <a href="/financial-goal-planner/" class="hover:text-blue-600 transition-colors">Goal Planner</a>
+      
+      <div class="pt-3 pb-2 border-t border-slate-100">
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 pl-1">Popular Calculators</div>
+        <div class="flex flex-col space-y-3 pl-3">
+          <a href="/sip/" class="hover:text-blue-600 text-slate-600 transition-colors">SIP Calculator</a>
+          <a href="/emi/" class="hover:text-blue-600 text-slate-600 transition-colors">EMI Calculator</a>
+          <a href="/income-tax/" class="hover:text-blue-600 text-slate-600 transition-colors">Income Tax Calculator</a>
+          <a href="/ppf/" class="hover:text-blue-600 text-slate-600 transition-colors">PPF Calculator</a>
+        </div>
+      </div>
+      
+      <a href="/about/" class="hover:text-blue-600 border-t border-slate-100 pt-4 transition-colors">About</a>
+    </div>
+  </div>
+</nav>
+<!-- @navbar:end -->
+</div>
 
     <!-- Hero Section -->
-    <header class="bg-white border-b border-slate-200 pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <header class="bg-white border-b border-slate-200 pt-8 pb-10 sm:pt-14 sm:pb-14">
         <div class="max-w-4xl mx-auto px-4 text-center">
 
             <!-- Authority & Freshness Badge -->
             <div
-                class="mb-5 inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-4 py-1.5 rounded-full text-blue-700 text-xs font-bold uppercase tracking-wider shadow-sm">
+                class="mb-4 inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-3.5 py-1 rounded-full text-blue-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider shadow-sm">
                 <span class="relative flex h-2 w-2">
                     <span
                         class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
@@ -196,18 +282,18 @@
                 411 Verified Financial Calculators • Updated for FY 2026-27 🚀
             </div>
 
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold gradient-text leading-[1.15] mb-4 pb-1">
+            <h1 class="text-3xl sm:text-5xl md:text-[52px] font-extrabold gradient-text leading-[1.14] mb-3 pb-1">
                 Financial Calculators India: Investment, Loan & Tax Tools
             </h1>
-            <p class="text-slate-600 text-sm sm:text-lg font-medium mb-8 leading-relaxed max-w-2xl mx-auto">
+            <p class="text-slate-600 text-sm sm:text-base font-medium mb-6 leading-relaxed max-w-2xl mx-auto">
                 Accurate planning tools for SIP, Income Tax, EMI, EPF, and Business Valuation—built on official Indian
                 financial protocols and verified mathematical formulas.
             </p>
 
             <!-- Hero Interactive Search Trigger Bar -->
-            <div class="max-w-2xl mx-auto mb-8">
+            <div class="max-w-2xl mx-auto mb-6">
                 <div id="heroSearchTrigger" data-search-trigger="true"
-                    class="w-full bg-slate-50 hover:bg-white border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-3.5 sm:p-4 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center justify-between text-left group">
+                    class="w-full bg-slate-50 hover:bg-white border-2 border-slate-200 hover:border-blue-500 rounded-2xl p-3 sm:p-3.5 shadow-sm hover:shadow-md transition-all cursor-pointer flex items-center justify-between text-left group">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="text-blue-600 text-lg sm:text-xl">
                             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -250,253 +336,153 @@
                     <a href="/gst/"
                         class="bg-slate-100 hover:bg-blue-50 hover:text-blue-600 text-slate-600 px-2.5 py-1 rounded-lg transition-colors font-medium">GST</a>
                 </div>
+
+                <!-- Recently Used Tools (populated from localStorage via js/global.js) -->
+                <div id="recentToolsBar" class="hidden flex flex-wrap items-center justify-center gap-2 mt-2.5 text-xs"></div>
             </div>
 
             <!-- Primary CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
                 <a href="/sip/" aria-label="Open SIP Calculator"
-                    class="w-full sm:w-auto px-7 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-md hover:shadow-lg text-center text-sm">
+                    class="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-md hover:shadow-lg text-center text-sm">
                     Start with SIP Calculator 🚀
                 </a>
                 <a href="/calculators/" aria-label="View All Calculators"
-                    class="w-full sm:w-auto px-7 py-3.5 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 font-bold rounded-xl transition-all text-center text-sm shadow-sm">
+                    class="w-full sm:w-auto px-6 py-3 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 font-bold rounded-xl transition-all text-center text-sm shadow-sm">
                     Explore All 411 Tools 📂
                 </a>
                 <a href="/blog/" aria-label="Read Financial Guides"
-                    class="w-full sm:w-auto px-7 py-3.5 bg-slate-50 border border-slate-200 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 text-slate-700 font-bold rounded-xl transition-all text-center text-sm">
+                    class="w-full sm:w-auto px-6 py-3 bg-slate-50 border border-slate-200 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 text-slate-700 font-bold rounded-xl transition-all text-center text-sm">
                     Read Financial Guides 📚
                 </a>
-            </div>
-
-            <!-- SEO Intro Paragraph -->
-            <div
-                class="mt-14 pt-8 border-t border-slate-100 text-slate-600 text-xs sm:text-sm leading-relaxed max-w-3xl mx-auto space-y-3">
-                <p>ArthCalculator is a free, independent personal finance platform offering <strong>411 practical calculators and planning tools</strong> for India and global markets. Whether you are calculating your monthly take-home salary, comparing Old vs New Tax Regimes, estimating mutual fund SIP returns, or planning loan prepayments, our tools give you clear numbers with zero guesswork.</p>
-                <p>Every calculator is updated for Financial Year 2026-27, following the latest Union Budget tax slabs, CBDT rules, and RBI banking guidelines.</p>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-14 space-y-20">
+    <main class="max-w-6xl mx-auto px-4 py-10 sm:py-12 space-y-12 sm:space-y-14">
 
-        <!-- Featured Financial Guides -->
-        <section id="featured-guides">
-            <div class="text-center mb-10">
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 uppercase tracking-tight">Featured
-                    Financial Guides</h2>
-                <p class="text-slate-500 text-xs sm:text-sm">Deep dives into the strategies that actually build wealth.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-2 gap-6">
-                <a href="/blog/ultimate-guide-to-fire/"
-                    class="group block bg-white border border-slate-200 rounded-2xl p-7 hover:border-blue-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                    <span
-                        class="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-3">Financial
-                        Independence</span>
-                    <h3
-                        class="font-extrabold text-xl sm:text-2xl text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
-                        The Ultimate Guide to FIRE in India</h3>
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Calculate the exact corpus you need to
-                        retire early. We break down the 4% rule, safe withdrawal rates, and inflation adjustments.</p>
-                </a>
-                <a href="/blog/home-loan-prepayment-vs-sip-investment/"
-                    class="group block bg-white border border-slate-200 rounded-2xl p-7 hover:border-blue-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                    <span
-                        class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-3">Debt
-                        Management</span>
-                    <h3
-                        class="font-extrabold text-xl sm:text-2xl text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
-                        Home Loan Prepayment vs SIP</h3>
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Solve the ultimate financial debate.
-                        Should you prepay your 8.5% home loan or invest in a 12% mutual fund SIP? We do the exact math.
-                    </p>
-                </a>
-            </div>
-            <div class="mt-6 text-center">
-                <a href="/blog/"
-                    class="inline-flex items-center gap-1.5 text-blue-600 font-bold hover:text-blue-700 text-sm transition">
-                    View All Financial Guides
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </a>
-            </div>
-        </section>
+        <!-- Interactive Quick-Calc Preview Widget -->
+        <section id="quick-calc" aria-label="Quick Calculator Preview">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+                    <div>
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full mb-1">Interactive Quick Estimate</span>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Calculate Numbers Instantly</h2>
+                    </div>
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto" role="tablist" aria-label="Quick Calculator Switcher">
+                        <button type="button" role="tab" aria-selected="true" id="qcTabSip" data-qc-tab="sip" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition-all cursor-pointer">SIP Returns</button>
+                        <button type="button" role="tab" aria-selected="false" id="qcTabEmi" data-qc-tab="emi" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-transparent text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Loan EMI</button>
+                        <button type="button" role="tab" aria-selected="false" id="qcTabTax" data-qc-tab="tax" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-transparent text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Income Tax</button>
+                    </div>
+                </div>
 
-        <!-- Browse by 11 Category Silos Section -->
-        <section id="categories">
-            <div class="text-center mb-10">
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 uppercase tracking-tight">Browse by
-                    Category</h2>
-                <p class="text-slate-500 text-xs sm:text-sm">Find precision calculators organized by financial domain across 17 specialized hubs.</p>
-            </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-5">
-                <!-- 1. Income Tax -->
-                <a href="/calculators/#tax"
-                    class="p-5 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📑</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
-                        Income Tax</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">53 Tools • New/Old, 87A, 80CCD</p>
-                </a>
+                <!-- Tab Panel: SIP -->
+                <div id="qcPanelSip" class="grid md:grid-cols-12 gap-5 items-center">
+                    <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label for="qcSipAmt" class="block text-xs font-semibold text-slate-600 mb-1">Monthly SIP (₹)</label>
+                            <input type="number" id="qcSipAmt" value="10000" min="500" max="10000000" step="500" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="qcSipRate" class="block text-xs font-semibold text-slate-600 mb-1">Expected Return (%)</label>
+                            <input type="number" id="qcSipRate" value="12" min="1" max="30" step="0.5" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="qcSipYears" class="block text-xs font-semibold text-slate-600 mb-1">Duration (Years)</label>
+                            <input type="number" id="qcSipYears" value="10" min="1" max="40" step="1" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-semibold text-slate-500">Projected Corpus</span>
+                            <span id="qcSipTotal" class="text-xl sm:text-2xl font-extrabold text-slate-900">₹23,23,391</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs pt-2.5 border-t border-slate-200 mb-3">
+                            <div>
+                                <span class="text-slate-500 block">Invested</span>
+                                <strong id="qcSipInvested" class="text-slate-800">₹12,00,000</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Wealth Gained</span>
+                                <strong id="qcSipGain" class="text-emerald-700">+₹11,23,391</strong>
+                            </div>
+                        </div>
+                        <a href="/sip/" class="block w-full text-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">Open Full SIP Calculator &amp; Charts →</a>
+                    </div>
+                </div>
 
-                <!-- 2. Capital Gains -->
-                <a href="/calculators/#capital-gains"
-                    class="p-5 bg-white border border-slate-200 hover:border-amber-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📊</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-600 transition-colors">
-                        Capital Gains</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">18 Tools • STCG, LTCG, 54EC</p>
-                </a>
+                <!-- Tab Panel: Loan EMI -->
+                <div id="qcPanelEmi" class="hidden grid md:grid-cols-12 gap-5 items-center">
+                    <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label for="qcEmiPrincipal" class="block text-xs font-semibold text-slate-600 mb-1">Loan Amount (₹)</label>
+                            <input type="number" id="qcEmiPrincipal" value="2500000" min="10000" max="500000000" step="50000" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="qcEmiRate" class="block text-xs font-semibold text-slate-600 mb-1">Interest Rate (% p.a.)</label>
+                            <input type="number" id="qcEmiRate" value="8.75" min="1" max="30" step="0.1" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="qcEmiYears" class="block text-xs font-semibold text-slate-600 mb-1">Tenure (Years)</label>
+                            <input type="number" id="qcEmiYears" value="20" min="1" max="35" step="1" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-semibold text-slate-500">Monthly EMI</span>
+                            <span id="qcEmiMonthly" class="text-xl sm:text-2xl font-extrabold text-slate-900">₹22,093</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs pt-2.5 border-t border-slate-200 mb-3">
+                            <div>
+                                <span class="text-slate-500 block">Total Interest</span>
+                                <strong id="qcEmiInterest" class="text-rose-700">₹28,02,264</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Total Payable</span>
+                                <strong id="qcEmiTotal" class="text-slate-800">₹53,02,264</strong>
+                            </div>
+                        </div>
+                        <a href="/emi/" class="block w-full text-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">Open Full EMI Schedule &amp; Prepayment →</a>
+                    </div>
+                </div>
 
-                <!-- 3. Salary & CTC -->
-                <a href="/calculators/#salary"
-                    class="p-5 bg-white border border-slate-200 hover:border-blue-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💼</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
-                        Salary & CTC</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">29 Tools • 8th Pay, CTC, Gratuity</p>
-                </a>
-
-                <!-- 4. Home & Loans -->
-                <a href="/calculators/#loans"
-                    class="p-5 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏠</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
-                        Home & Loans</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">43 Tools • EMI, LAP, Refinance</p>
-                </a>
-
-                <!-- 5. Credit Cards & Debt -->
-                <a href="/calculators/#credit-cards"
-                    class="p-5 bg-white border border-slate-200 hover:border-rose-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💳</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-rose-600 transition-colors">
-                        Credit Cards & Debt</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">10 Tools • Payoff, Utilization</p>
-                </a>
-
-                <!-- 6. Govt Savings & NPS -->
-                <a href="/calculators/#govtschemes"
-                    class="p-5 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏛️</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
-                        Govt Savings & NPS</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">18 Tools • PPF, NPS, SSY, SCSS</p>
-                </a>
-
-                <!-- 7. Bank FDs & Deposits -->
-                <a href="/calculators/#deposits"
-                    class="p-5 bg-white border border-slate-200 hover:border-teal-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏦</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-teal-600 transition-colors">
-                        Bank FDs & Deposits</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">15 Tools • FD, Bonds, Arbitrage</p>
-                </a>
-
-                <!-- 8. SIP & Mutual Funds -->
-                <a href="/calculators/#mutual-funds"
-                    class="p-5 bg-white border border-slate-200 hover:border-cyan-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📈</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-cyan-600 transition-colors">
-                        SIP & Mutual Funds</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">20 Tools • SIP, DCA, ULIP</p>
-                </a>
-
-                <!-- 9. Stocks & Valuation -->
-                <a href="/calculators/#stocks"
-                    class="p-5 bg-white border border-slate-200 hover:border-blue-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📊</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
-                        Stocks & Valuation</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">27 Tools • Graham, DRIP, DCF</p>
-                </a>
-
-                <!-- 10. F&O & Trading -->
-                <a href="/calculators/#trading"
-                    class="p-5 bg-white border border-slate-200 hover:border-purple-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">⚡</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-purple-600 transition-colors">
-                        F&O & Trading</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">28 Tools • MTF, DeFi IL, Options</p>
-                </a>
-
-                <!-- 11. GST & Invoicing -->
-                <a href="/calculators/#gst"
-                    class="p-5 bg-white border border-slate-200 hover:border-sky-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🧾</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
-                        GST & Invoicing</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">8 Tools • GST, ITC Set-off, RCM</p>
-                </a>
-
-                <!-- 12. Business & Profit -->
-                <a href="/calculators/#business"
-                    class="p-5 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💼</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
-                        Business & Profit</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">30 Tools • ROAS, EOQ, Customs</p>
-                </a>
-
-                <!-- 13. Corporate Finance -->
-                <a href="/calculators/#corporate-finance"
-                    class="p-5 bg-white border border-slate-200 hover:border-slate-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏢</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-slate-800 transition-colors">
-                        Corporate Finance</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">22 Tools • Cap Table, SaaS NDR</p>
-                </a>
-
-                <!-- 14. Retirement & FIRE -->
-                <a href="/calculators/#retirement"
-                    class="p-5 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🔥</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-orange-600 transition-colors">
-                        Retirement & FIRE</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">15 Tools • 401(k), Coast FIRE</p>
-                </a>
-
-                <!-- 15. Life Goals & Wealth -->
-                <a href="/calculators/#wealth-planning"
-                    class="p-5 bg-white border border-slate-200 hover:border-violet-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🎯</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-violet-600 transition-colors">
-                        Life Goals & Wealth</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">47 Tools • Gold, IDV, Electricity</p>
-                </a>
-
-                <!-- 16. Real Estate -->
-                <a href="/calculators/#realestate"
-                    class="p-5 bg-white border border-slate-200 hover:border-amber-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏗️</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-600 transition-colors">
-                        Real Estate</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">21 Tools • Stamp Duty, Carpet Area</p>
-                </a>
-
-                <!-- 17. EV & Solar -->
-                <a href="/calculators/#ev"
-                    class="p-5 bg-white border border-slate-200 hover:border-lime-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">☀️</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-lime-600 transition-colors">
-                        EV & Solar</h3>
-                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">7 Tools • EV vs Petrol, Solar ROI</p>
-                </a>
-
-                <!-- 18. Master Directory Card -->
-                <a href="/calculators/"
-                    class="p-5 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:border-blue-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
-                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🚀</div>
-                    <h3 class="text-xs sm:text-sm font-bold text-blue-900 transition-colors">Master Directory</h3>
-                    <p class="text-blue-600 text-[10px] sm:text-xs mt-1 font-semibold">Explore All 411 Tools →</p>
-                </a>
+                <!-- Tab Panel: Income Tax FY 2026-27 -->
+                <div id="qcPanelTax" class="hidden grid md:grid-cols-12 gap-5 items-center">
+                    <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="qcTaxSalary" class="block text-xs font-semibold text-slate-600 mb-1">Annual Gross Salary (₹)</label>
+                            <input type="number" id="qcTaxSalary" value="1500000" min="0" max="500000000" step="50000" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="qcTaxNps" class="block text-xs font-semibold text-slate-600 mb-1">Employer NPS u/s 80CCD(2) (₹)</label>
+                            <input type="number" id="qcTaxNps" value="0" min="0" max="5000000" step="10000" class="w-full px-3 py-2 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-500 focus:bg-white">
+                        </div>
+                        <p class="sm:col-span-2 text-[11px] text-slate-500">New Tax Regime (FY 2026-27): Includes ₹75,000 Standard Deduction &amp; ₹12L Section 87A tax-free rebate with marginal relief.</p>
+                    </div>
+                    <div class="md:col-span-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-semibold text-slate-500">New Regime Tax</span>
+                            <span id="qcTaxTotal" class="text-xl sm:text-2xl font-extrabold text-slate-900">₹97,500</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs pt-2.5 border-t border-slate-200 mb-3">
+                            <div>
+                                <span class="text-slate-500 block">Effective Tax Rate</span>
+                                <strong id="qcTaxRate" class="text-slate-800">6.50%</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Est. Monthly Post-Tax</span>
+                                <strong id="qcTaxMonthly" class="text-emerald-700">₹1,16,875</strong>
+                            </div>
+                        </div>
+                        <a href="/income-tax/" class="block w-full text-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">Compare Old vs New Regime →</a>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- Popular Financial Calculators Section -->
         <section id="popular">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-3">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-3">
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1 flex items-center gap-2">
                         <span>Popular Financial Calculators</span>
@@ -743,19 +729,198 @@
             </div>
         </section>
 
-        <!-- New & High-Demand Calculators Showcase -->
+        <!-- Browse by 11 Category Silos Section -->
+        <section id="categories">
+            <div class="text-center mb-10">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 uppercase tracking-tight">Browse by
+                    Category</h2>
+                <p class="text-slate-500 text-xs sm:text-sm">Find precision calculators organized by financial domain across 17 specialized hubs.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 sm:gap-5">
+                <!-- 1. Income Tax -->
+                <a href="/calculators/#tax"
+                    class="p-5 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📑</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
+                        Income Tax</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">53 Tools • New/Old, 87A, 80CCD</p>
+                </a>
+
+                <!-- 2. Capital Gains -->
+                <a href="/calculators/#capital-gains"
+                    class="p-5 bg-white border border-slate-200 hover:border-amber-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📊</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-600 transition-colors">
+                        Capital Gains</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">18 Tools • STCG, LTCG, 54EC</p>
+                </a>
+
+                <!-- 3. Salary & CTC -->
+                <a href="/calculators/#salary"
+                    class="p-5 bg-white border border-slate-200 hover:border-blue-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💼</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
+                        Salary & CTC</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">29 Tools • 8th Pay, CTC, Gratuity</p>
+                </a>
+
+                <!-- 4. Home & Loans -->
+                <a href="/calculators/#loans"
+                    class="p-5 bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏠</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
+                        Home & Loans</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">43 Tools • EMI, LAP, Refinance</p>
+                </a>
+
+                <!-- 5. Credit Cards & Debt -->
+                <a href="/calculators/#credit-cards"
+                    class="p-5 bg-white border border-slate-200 hover:border-rose-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💳</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-rose-600 transition-colors">
+                        Credit Cards & Debt</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">10 Tools • Payoff, Utilization</p>
+                </a>
+
+                <!-- 6. Govt Savings & NPS -->
+                <a href="/calculators/#govtschemes"
+                    class="p-5 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏛️</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
+                        Govt Savings & NPS</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">18 Tools • PPF, NPS, SSY, SCSS</p>
+                </a>
+
+                <!-- 7. Bank FDs & Deposits -->
+                <a href="/calculators/#deposits"
+                    class="p-5 bg-white border border-slate-200 hover:border-teal-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏦</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-teal-600 transition-colors">
+                        Bank FDs & Deposits</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">15 Tools • FD, Bonds, Arbitrage</p>
+                </a>
+
+                <!-- 8. SIP & Mutual Funds -->
+                <a href="/calculators/#mutual-funds"
+                    class="p-5 bg-white border border-slate-200 hover:border-cyan-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📈</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-cyan-600 transition-colors">
+                        SIP & Mutual Funds</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">20 Tools • SIP, DCA, ULIP</p>
+                </a>
+
+                <!-- 9. Stocks & Valuation -->
+                <a href="/calculators/#stocks"
+                    class="p-5 bg-white border border-slate-200 hover:border-blue-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">📊</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
+                        Stocks & Valuation</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">27 Tools • Graham, DRIP, DCF</p>
+                </a>
+
+                <!-- 10. F&O & Trading -->
+                <a href="/calculators/#trading"
+                    class="p-5 bg-white border border-slate-200 hover:border-purple-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">⚡</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-purple-600 transition-colors">
+                        F&O & Trading</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">28 Tools • MTF, DeFi IL, Options</p>
+                </a>
+
+                <!-- 11. GST & Invoicing -->
+                <a href="/calculators/#gst"
+                    class="p-5 bg-white border border-slate-200 hover:border-sky-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🧾</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
+                        GST & Invoicing</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">8 Tools • GST, ITC Set-off, RCM</p>
+                </a>
+
+                <!-- 12. Business & Profit -->
+                <a href="/calculators/#business"
+                    class="p-5 bg-white border border-slate-200 hover:border-emerald-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">💼</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-600 transition-colors">
+                        Business & Profit</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">30 Tools • ROAS, EOQ, Customs</p>
+                </a>
+
+                <!-- 13. Corporate Finance -->
+                <a href="/calculators/#corporate-finance"
+                    class="p-5 bg-white border border-slate-200 hover:border-slate-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏢</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-slate-800 transition-colors">
+                        Corporate Finance</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">22 Tools • Cap Table, SaaS NDR</p>
+                </a>
+
+                <!-- 14. Retirement & FIRE -->
+                <a href="/calculators/#retirement"
+                    class="p-5 bg-white border border-slate-200 hover:border-orange-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🔥</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-orange-600 transition-colors">
+                        Retirement & FIRE</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">15 Tools • NPS, FIRE, Coast FIRE</p>
+                </a>
+
+                <!-- 15. Life Goals & Wealth -->
+                <a href="/calculators/#wealth-planning"
+                    class="p-5 bg-white border border-slate-200 hover:border-violet-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🎯</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-violet-600 transition-colors">
+                        Life Goals & Wealth</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">47 Tools • Gold, IDV, Electricity</p>
+                </a>
+
+                <!-- 16. Real Estate -->
+                <a href="/calculators/#realestate"
+                    class="p-5 bg-white border border-slate-200 hover:border-amber-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🏗️</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-600 transition-colors">
+                        Real Estate</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">21 Tools • Stamp Duty, Carpet Area</p>
+                </a>
+
+                <!-- 17. EV & Solar -->
+                <a href="/calculators/#ev"
+                    class="p-5 bg-white border border-slate-200 hover:border-lime-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">☀️</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-lime-600 transition-colors">
+                        EV & Solar</h3>
+                    <p class="text-slate-400 text-[10px] sm:text-xs mt-1">7 Tools • EV vs Petrol, Solar ROI</p>
+                </a>
+
+                <!-- 18. Master Directory Card -->
+                <a href="/calculators/"
+                    class="p-5 bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 hover:border-blue-400 rounded-2xl text-center group hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">🚀</div>
+                    <h3 class="text-xs sm:text-sm font-bold text-blue-900 transition-colors">Master Directory</h3>
+                    <p class="text-blue-600 text-[10px] sm:text-xs mt-1 font-semibold">Explore All 411 Tools →</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Newly Launched Calculators Showcase (India vs Global Tabs) -->
         <section id="new-tools">
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-3">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1 flex items-center gap-2">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-1 flex flex-wrap items-center gap-2">
                         <span>Newly Launched Calculators</span>
                         <span class="text-xs font-extrabold uppercase tracking-wider bg-blue-100 text-blue-700 px-2.5 py-1 rounded-full">100 New Tools</span>
                     </h2>
-                    <p class="text-slate-500 text-xs sm:text-sm">Fresh India &amp; Global calculators added for FY 2026-27 across tax, banking, business &amp; investing.</p>
+                    <p class="text-slate-500 text-xs sm:text-sm">Fresh FY 2026-27 releases separated cleanly by India and International market standards.</p>
                 </div>
-                <a href="/calculators/" class="text-blue-600 font-bold text-xs sm:text-sm hover:underline">Browse all 411 tools →</a>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200" role="tablist" aria-label="Newly Launched Market Filter">
+                        <button type="button" role="tab" aria-selected="true" id="newTabIndia" data-new-tab="india" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-sm transition-all cursor-pointer">🇮🇳 India FY 2026-27</button>
+                        <button type="button" role="tab" aria-selected="false" id="newTabGlobal" data-new-tab="global" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-transparent text-slate-600 hover:text-slate-900 transition-all cursor-pointer">🌐 Global Markets</button>
+                    </div>
+                    <a href="/calculators/" class="text-blue-600 font-bold text-xs sm:text-sm hover:underline">Browse all 411 tools →</a>
+                </div>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 text-xs">
+
+            <!-- Panel: India FY 2026-27 Tools (Default Visible) -->
+            <div id="newPanelIndia" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 text-xs">
                 <a href="/8th-pay-commission-salary-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🏛️ 8th Pay Commission Salary</a>
                 <a href="/section-80ccd-nps-tax-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🛡️ Section 80CCD(1B)/(2) NPS</a>
                 <a href="/gold-jewellery-price-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🪙 Gold Jewellery Making &amp; GST</a>
@@ -766,19 +931,12 @@
                 <a href="/customs-duty-calculator-india/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🚢 India Customs Duty &amp; IGST</a>
                 <a href="/roas-break-even-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">📈 E-Com Break-Even ROAS</a>
                 <a href="/car-insurance-idv-ncb-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🚘 Car Insurance IDV &amp; NCB</a>
-                <a href="/us-income-tax-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇺🇸 US Federal Tax &amp; FICA</a>
                 <a href="/coast-fire-barista-fire-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🌴 Coast &amp; Barista FIRE</a>
-            
                 <a href="/fd-premature-withdrawal-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🏦 FD Premature Withdrawal</a>
                 <a href="/nps-vatsalya-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">👶 NPS Vatsalya Minor Plan</a>
                 <a href="/msme-delayed-payment-interest-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">⚖️ MSME Sec 16 Interest</a>
                 <a href="/home-loan-sip-offset-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🏡 Home Loan + SIP Offset</a>
-                <a href="/piti-mortgage-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🏠 PITI Mortgage & PMI</a>
-                <a href="/us-capital-gains-tax-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇺🇸 US Cap Gains & NIIT</a>
-                <a href="/uk-stamp-duty-sdlt-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇬🇧 UK Stamp Duty (SDLT)</a>
-                <a href="/singapore-cpf-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇸🇬 Singapore CPF (2026)</a>
-            
-                <a href="/black-scholes-options-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">⚡ Black-Scholes & Greeks</a>
+                <a href="/black-scholes-options-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">⚡ Black-Scholes &amp; Greeks</a>
                 <a href="/kelly-criterion-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🎯 Kelly Position Size</a>
                 <a href="/cash-on-cash-return-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🏘️ Rental Cash-on-Cash</a>
                 <a href="/cod-rto-loss-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">📦 D2C COD RTO Loss</a>
@@ -787,6 +945,69 @@
                 <a href="/safe-note-conversion-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🚀 YC SAFE Conversion</a>
                 <a href="/sequence-of-returns-risk-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">📉 Sequence Risk Test</a>
             </div>
+
+            <!-- Panel: Global Markets Tools -->
+            <div id="newPanelGlobal" class="hidden space-y-4">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 text-xs">
+                    <a href="/us-income-tax-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇺🇸 US Federal Tax &amp; FICA</a>
+                    <a href="/piti-mortgage-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🏠 PITI Mortgage &amp; PMI</a>
+                    <a href="/us-capital-gains-tax-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇺🇸 US Cap Gains &amp; NIIT</a>
+                    <a href="/uk-stamp-duty-sdlt-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇬🇧 UK Stamp Duty (SDLT)</a>
+                    <a href="/singapore-cpf-calculator/" class="p-4 bg-white border border-slate-200 hover:border-blue-400 rounded-xl font-bold text-slate-800 hover:text-blue-600 transition-all card-shadow">🇸🇬 Singapore CPF (2026)</a>
+                </div>
+                <p class="text-xs text-slate-500">Exploring US, UK, Canada, Singapore, or UAE calculators? <a href="/calculators/" class="text-blue-600 font-bold hover:underline">Filter by 🌐 Global (26) in the Master Directory →</a></p>
+            </div>
+        </section>
+
+        <!-- Featured Financial Guides -->
+        <section id="featured-guides">
+            <div class="text-center mb-8">
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 uppercase tracking-tight">Featured
+                    Financial Guides</h2>
+                <p class="text-slate-500 text-xs sm:text-sm">Deep dives into the strategies that actually build wealth.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <a href="/blog/ultimate-guide-to-fire/"
+                    class="group block bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 hover:border-blue-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                    <span
+                        class="inline-block bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mb-3">Financial
+                        Independence</span>
+                    <h3
+                        class="font-extrabold text-xl sm:text-2xl text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">
+                        The Ultimate Guide to FIRE in India</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Calculate the exact corpus you need to
+                        retire early. We break down the 4% rule, safe withdrawal rates, and inflation adjustments.</p>
+                </a>
+                <a href="/blog/home-loan-prepayment-vs-sip-investment/"
+                    class="group block bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 hover:border-blue-400 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                    <span
+                        class="inline-block bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full mb-3">Debt
+                        Management</span>
+                    <h3
+                        class="font-extrabold text-xl sm:text-2xl text-slate-900 mb-2 group-hover:text-indigo-600 transition-colors">
+                        Home Loan Prepayment vs SIP</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Solve the ultimate financial debate.
+                        Should you prepay your 8.5% home loan or invest in a 12% mutual fund SIP? We do the exact math.
+                    </p>
+                </a>
+            </div>
+            <div class="mt-5 text-center">
+                <a href="/blog/"
+                    class="inline-flex items-center gap-1.5 text-blue-600 font-bold hover:text-blue-700 text-sm transition">
+                    View All Financial Guides
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- About ArthCalculator Platform Overview -->
+        <section class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 text-slate-600 text-xs sm:text-sm leading-relaxed max-w-4xl mx-auto space-y-2.5 text-center">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Built for Precision Personal Finance Across India</h2>
+            <p>ArthCalculator is a free, independent personal finance platform offering <strong>411 practical calculators and planning tools</strong> for India and global markets. Whether you are calculating your monthly take-home salary, comparing Old vs New Tax Regimes, estimating mutual fund SIP returns, or planning loan prepayments, our tools give you clear numbers with zero guesswork.</p>
+            <p>Every calculator is updated for Financial Year 2026-27, following the latest Union Budget tax slabs, CBDT rules, and RBI banking guidelines.</p>
         </section>
 
         <!-- Frequently Asked Questions (SEO FAQ Section) -->
@@ -927,7 +1148,7 @@
         <!-- Quick Directory Links Block -->
         <section id="directory-preview" class="border-t border-slate-100 pt-12">
             <div class="text-center mb-10">
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Explore 300+ Financial Calculators by Domain</h2>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Explore 411 Financial Calculators by Domain</h2>
                 <p class="text-slate-500 text-xs sm:text-sm max-w-2xl mx-auto">Free, verified tools to help you plan taxes, calculate loan EMIs, estimate mutual fund returns, and manage business finances.</p>
             </div>
 
@@ -1127,26 +1348,262 @@
     </main>
 
     <!-- Global JS Search & Navbar/Footer Fetch -->
-    <script src="/js/search.js" defer></script>
-    <div id="footer"></div>
+    <script src="/js/global.js" defer></script>
+<script src="/js/search.js" defer></script>
+    <div id="footer">
+<!-- @footer:start -->
+<footer class="bg-slate-50 border-t border-slate-200 mt-16">
 
+<div class="max-w-6xl mx-auto px-4 py-12">
+
+<div class="grid md:grid-cols-4 gap-8">
+
+<!-- Brand -->
+<div>
+<h3 class="text-lg font-bold text-slate-800 mb-3">
+ArthCalculator
+</h3>
+<p class="text-sm text-slate-500 leading-relaxed">
+ArthCalculator provides free financial calculators, educational finance guides, and international money transfer resources to help users make informed financial decisions through accurate calculations and practical explanations.
+</p>
+</div>
+
+<!-- Popular Calculators -->
+<div>
+<h4 class="text-sm font-semibold text-slate-700 mb-4">
+Popular Calculators
+</h4>
+<div class="flex flex-col space-y-2 text-sm text-slate-500">
+<a href="/sip/" class="hover:text-blue-600">SIP Calculator</a>
+<a href="/income-tax/" class="hover:text-blue-600">Income Tax Calculator</a>
+<a href="/emi/" class="hover:text-blue-600">EMI Calculator</a>
+<a href="/ppf/" class="hover:text-blue-600">PPF Calculator</a>
+<a href="/epf/" class="hover:text-blue-600">EPF Calculator</a>
+</div>
+</div>
+
+<!-- Guides & Education -->
+<div>
+<h4 class="text-sm font-semibold text-slate-700 mb-4">
+Guides & Education
+</h4>
+<div class="flex flex-col space-y-2 text-sm text-slate-500">
+<a href="/blog/" class="hover:text-blue-600 font-medium">All Financial Guides</a>
+<a href="/blog/compound-interest-guide/" class="hover:text-blue-600">Compound Interest Guide</a>
+<a href="/blog/sip-vs-lumpsum/" class="hover:text-blue-600">SIP vs Lumpsum</a>
+<a href="/blog/rule-of-72/" class="hover:text-blue-600">Rule of 72 Explained</a>
+<a href="/blog/ultimate-guide-to-fire/" class="hover:text-blue-600">Ultimate FIRE Guide</a>
+</div>
+</div>
+
+<!-- Remittance -->
+<div>
+<h4 class="text-sm font-semibold text-slate-700 mb-4">
+International Money Transfer
+</h4>
+<div class="flex flex-col space-y-2 text-sm text-slate-500">
+<a href="/money-transfer/" class="hover:text-blue-600 font-medium">Money Transfer Hub</a>
+<a href="/money-transfer/provider-reviews/" class="hover:text-blue-600">Provider Reviews</a>
+<a href="/money-transfer/provider-comparisons/" class="hover:text-blue-600">Provider Comparisons</a>
+<a href="/money-transfer/exchange-rates/" class="hover:text-blue-600">Exchange Rate Guides</a>
+</div>
+</div>
+
+</div>
+
+<!-- Disclaimer text -->
+<div class="border-t border-slate-200 mt-10 pt-6 text-xs text-slate-400 text-center max-w-4xl mx-auto leading-relaxed">
+    <strong>Disclaimer:</strong> ArthCalculator is an independent platform and is not affiliated, associated, authorized, endorsed by, or in any way officially connected with the Government of India, the Reserve Bank of India (RBI), or any other bank, financial institution, or government agency. The calculators provided here are for informational and educational purposes only. Actual financial results may vary based on interest rates, taxes, and financial institution policies. Always consult a qualified financial advisor before making financial decisions.
+</div>
+
+<!-- Legal & Copyright -->
+<div class="flex flex-col sm:flex-row justify-center items-center gap-4 text-xs text-slate-500 mt-6 pb-4">
+<div class="flex space-x-4">
+<a href="/" class="hover:text-blue-600">Home</a>
+<a href="/privacy-policy/" class="hover:text-blue-600">Privacy Policy</a>
+<a href="/disclaimer/" class="hover:text-blue-600">Disclaimer</a>
+<a href="/about/" class="hover:text-blue-600">About</a>
+</div>
+<span class="hidden sm:inline text-slate-300">|</span>
+<span>© 2026 ArthCalculator. Independent Financial Education, Calculators & International Money Transfer Resources.</span>
+</div>
+
+</div>
+
+</footer>
+<!-- @footer:end -->
+</div>
+
+    
     <script>
-        fetch("/navbar.html")
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById("navbar").innerHTML = data;
-                const btn = document.getElementById("menuBtn");
-                const menu = document.getElementById("mobileMenu");
-                if (btn) { btn.addEventListener("click", () => { const isOpen = menu.classList.toggle("hidden") === false;
-   btn.setAttribute("aria-expanded", String(isOpen));
-   btn.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu"); }); }
-            });
+        (function () {
+            const fmtINR = (v) => '₹' + Math.round(v).toLocaleString('en-IN');
+            const ACTIVE_BTN = ['bg-blue-600', 'text-white', 'shadow-sm'];
+            const IDLE_BTN = ['bg-transparent', 'text-slate-600', 'hover:text-slate-900'];
 
-        fetch("/footer.html")
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById("footer").innerHTML = data;
+            function setTabPair(buttons, activeVal, attrName, panelsByVal) {
+                buttons.forEach(btn => {
+                    const isMatch = btn.getAttribute(attrName) === activeVal;
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                    if (isMatch) {
+                        IDLE_BTN.forEach(c => btn.classList.remove(c));
+                        ACTIVE_BTN.forEach(c => btn.classList.add(c));
+                    } else {
+                        ACTIVE_BTN.forEach(c => btn.classList.remove(c));
+                        IDLE_BTN.forEach(c => btn.classList.add(c));
+                    }
+                });
+                Object.keys(panelsByVal).forEach(key => {
+                    const el = panelsByVal[key];
+                    if (el) el.classList.toggle('hidden', key !== activeVal);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                // Quick-Calc Tab Switcher
+                const qcButtons = document.querySelectorAll('[data-qc-tab]');
+                const qcPanels = {
+                    sip: document.getElementById('qcPanelSip'),
+                    emi: document.getElementById('qcPanelEmi'),
+                    tax: document.getElementById('qcPanelTax')
+                };
+                qcButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        setTabPair(qcButtons, btn.getAttribute('data-qc-tab'), 'data-qc-tab', qcPanels);
+                    });
+                });
+
+                // Live SIP Math (Annuity-Due Monthly Compounding)
+                function calcQuickSip() {
+                    const p = Math.max(0, Number(document.getElementById('qcSipAmt')?.value) || 0);
+                    const r = Math.min(50, Math.max(0, Number(document.getElementById('qcSipRate')?.value) || 0));
+                    const y = Math.min(50, Math.max(1, Number(document.getElementById('qcSipYears')?.value) || 1));
+                    const months = Math.round(y * 12);
+                    const i = (r / 100) / 12;
+                    let bal = 0;
+                    for (let m = 0; m < months; m++) {
+                        bal = (bal + p) * (1 + i);
+                    }
+                    const invested = p * months;
+                    const gain = Math.max(0, bal - invested);
+                    document.getElementById('qcSipTotal').textContent = fmtINR(bal);
+                    document.getElementById('qcSipInvested').textContent = fmtINR(invested);
+                    document.getElementById('qcSipGain').textContent = '+' + fmtINR(gain);
+                }
+
+                // Live EMI Math
+                function calcQuickEmi() {
+                    const p = Math.max(0, Number(document.getElementById('qcEmiPrincipal')?.value) || 0);
+                    const r = Math.min(50, Math.max(0, Number(document.getElementById('qcEmiRate')?.value) || 0));
+                    const y = Math.min(40, Math.max(1, Number(document.getElementById('qcEmiYears')?.value) || 1));
+                    const n = Math.round(y * 12);
+                    const i = (r / 100) / 12;
+                    let emi = 0;
+                    if (p > 0 && n > 0) {
+                        if (i === 0) {
+                            emi = p / n;
+                        } else {
+                            const f = Math.pow(1 + i, n);
+                            emi = (p * i * f) / (f - 1);
+                        }
+                    }
+                    const total = emi * n;
+                    const interest = Math.max(0, total - p);
+                    document.getElementById('qcEmiMonthly').textContent = fmtINR(emi);
+                    document.getElementById('qcEmiInterest').textContent = fmtINR(interest);
+                    document.getElementById('qcEmiTotal').textContent = fmtINR(total);
+                }
+
+                // Live Income Tax FY 2026-27 (New Regime — Salaried)
+                function computeNewRegimeSlabTax(taxable) {
+                    const slabs = [
+                        [400000, 0],
+                        [400000, 0.05],
+                        [400000, 0.10],
+                        [400000, 0.15],
+                        [400000, 0.20],
+                        [400000, 0.25],
+                        [Infinity, 0.30]
+                    ];
+                    let rem = Math.max(0, taxable);
+                    let tax = 0;
+                    for (const [span, rate] of slabs) {
+                        if (rem <= 0) break;
+                        const slice = Math.min(rem, span);
+                        tax += slice * rate;
+                        rem -= slice;
+                    }
+                    return tax;
+                }
+
+                function calcQuickTax() {
+                    const gross = Math.max(0, Number(document.getElementById('qcTaxSalary')?.value) || 0);
+                    const nps = Math.max(0, Number(document.getElementById('qcTaxNps')?.value) || 0);
+                    const stdDed = Math.min(gross, 75000);
+                    const taxable = Math.max(0, gross - stdDed - nps);
+
+                    let basicTax = computeNewRegimeSlabTax(taxable);
+                    if (taxable <= 1200000) {
+                        basicTax = 0;
+                    } else if (basicTax > taxable - 1200000) {
+                        basicTax = taxable - 1200000;
+                    }
+
+                    // Surcharge with marginal relief for New Regime (max 25%)
+                    let surcharge = 0;
+                    if (taxable > 5000000) {
+                        const tiers = [
+                            [20000000, 0.25, 0.15],
+                            [10000000, 0.15, 0.10],
+                            [5000000, 0.10, 0]
+                        ];
+                        for (const [thresh, rate, prevRate] of tiers) {
+                            if (taxable > thresh) {
+                                const rawSur = basicTax * rate;
+                                const taxAtThresh = computeNewRegimeSlabTax(thresh) * (1 + prevRate);
+                                const excessIncome = taxable - thresh;
+                                surcharge = Math.min(rawSur, Math.max(0, (taxAtThresh + excessIncome) - basicTax));
+                                break;
+                            }
+                        }
+                    }
+
+                    const totalTax = (basicTax + surcharge) * 1.04;
+                    const effRate = gross > 0 ? (totalTax / gross) * 100 : 0;
+                    const monthlyPostTax = Math.max(0, (gross - totalTax) / 12);
+
+                    document.getElementById('qcTaxTotal').textContent = fmtINR(totalTax);
+                    document.getElementById('qcTaxRate').textContent = effRate.toFixed(2) + '%';
+                    document.getElementById('qcTaxMonthly').textContent = fmtINR(monthlyPostTax);
+                }
+
+                ['qcSipAmt', 'qcSipRate', 'qcSipYears'].forEach(id => {
+                    document.getElementById(id)?.addEventListener('input', calcQuickSip);
+                });
+                ['qcEmiPrincipal', 'qcEmiRate', 'qcEmiYears'].forEach(id => {
+                    document.getElementById(id)?.addEventListener('input', calcQuickEmi);
+                });
+                ['qcTaxSalary', 'qcTaxNps'].forEach(id => {
+                    document.getElementById(id)?.addEventListener('input', calcQuickTax);
+                });
+
+                calcQuickSip();
+                calcQuickEmi();
+                calcQuickTax();
+
+                // Newly Launched Region Tab Switcher
+                const newButtons = document.querySelectorAll('[data-new-tab]');
+                const newPanels = {
+                    india: document.getElementById('newPanelIndia'),
+                    global: document.getElementById('newPanelGlobal')
+                };
+                newButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        setTabPair(newButtons, btn.getAttribute('data-new-tab'), 'data-new-tab', newPanels);
+                    });
+                });
             });
+        })();
     </script>
 </body>
 

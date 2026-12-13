@@ -160,7 +160,9 @@
         triggerRecalculation();
     };
 
-    // Helper: Trigger recalculation safely
+    // Helper: Trigger recalculation safely (coalesced across rapid slider/input events)
+    let insightsTimer = null;
+    let recalcTimer = null;
     function triggerRecalculation() {
         const knownFns = [
             'calculate', 'updateCalculations', 'calculateEMI', 'runCalculations',
@@ -186,7 +188,13 @@
                 calcBtn.click();
             }
         }
-        setTimeout(updateDynamicInsights, 100);
+        if (insightsTimer) clearTimeout(insightsTimer);
+        insightsTimer = setTimeout(updateDynamicInsights, 100);
+    }
+
+    function scheduleRecalculation() {
+        if (recalcTimer) clearTimeout(recalcTimer);
+        recalcTimer = setTimeout(triggerRecalculation, 24);
     }
 
     // 3. LIVE REACTIVE RECALCULATION
@@ -197,12 +205,8 @@
             if (el._liveBound) return;
             el._liveBound = true;
 
-            const handleUpdate = () => {
-                triggerRecalculation();
-            };
-
-            el.addEventListener('input', handleUpdate);
-            el.addEventListener('change', handleUpdate);
+            el.addEventListener('input', scheduleRecalculation);
+            el.addEventListener('change', scheduleRecalculation);
         });
     }
 
