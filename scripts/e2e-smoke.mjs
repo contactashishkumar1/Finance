@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import http from "node:http";
-import { spawn } from "node:child_process";
+import { spawn, execSync } from "node:child_process";
 import os from "node:os";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -36,6 +36,12 @@ function findChrome() {
   ].filter(Boolean);
   for (const c of candidates) {
     if (fs.existsSync(c)) return c;
+  }
+  for (const cmd of ["google-chrome", "chromium", "chromium-browser"]) {
+    try {
+      const p = execSync(`command -v ${cmd}`, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+      if (p) return p;
+    } catch (_) {}
   }
   return null;
 }
@@ -119,31 +125,50 @@ async function run() {
   const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "arth-e2e-"));
   const port = 9333 + Math.floor(Math.random() * 500);
 
+  const chromeStderr = [];
   const chromeProc = spawn(chromeBin, [
     "--headless=new",
     "--disable-gpu",
     "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--remote-allow-origins=*",
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${userDataDir}`,
     "about:blank"
-  ], { stdio: "ignore" });
+  ], { stdio: ["ignore", "ignore", "pipe"] });
+  chromeProc.stderr.on("data", (d) => chromeStderr.push(d.toString()));
+
+  let earlyExit = null;
+  chromeProc.on("exit", (code, sig) => {
+    earlyExit = `code=${code} sig=${sig}`;
+  });
 
   let cdp = null;
   try {
     let wsUrl = null;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 100; i++) {
+      if (earlyExit) break;
       try {
         const resp = await fetch(`http://127.0.0.1:${port}/json/list`);
         const pages = await resp.json();
-        const page = pages.find((p) => p.type === "page");
-        if (page) {
+        let page = pages.find((p) => p.type === "page");
+        if (!page) {
+          const newResp = await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" });
+          if (newResp.ok) page = await newResp.json();
+        }
+        if (page && page.webSocketDebuggerUrl) {
           wsUrl = page.webSocketDebuggerUrl;
           break;
         }
       } catch (_) {}
       await new Promise((r) => setTimeout(r, 150));
     }
-    if (!wsUrl) throw new Error("Failed to connect to Chrome DevTools");
+    if (!wsUrl) {
+      throw new Error(`Failed to connect to Chrome DevTools (bin=${chromeBin}, earlyExit=${earlyExit}, stderr=${chromeStderr.join("").slice(-500)})`);
+    }
 
     cdp = new CdpClient(wsUrl);
     await cdp.connect();
