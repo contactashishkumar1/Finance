@@ -356,7 +356,7 @@
 
         if (totalPayment && totalInterest && netLoan && totalInterest.textContent !== '₹0') {
             box.dataset.autoInsight = 'true';
-            box.innerHTML = `<p>💡 <strong>Smart Debt Insight:</strong> On your current loan, total interest is <strong>${totalInterest.textContent}</strong>. Prepaying just 5% of your principal annually can save up to <strong>35% of total interest</strong> and reduce your tenure by years.</p>`;
+            box.innerHTML = `<p>💡 <strong>Debt Note:</strong> On your current loan, total interest comes to <strong>${totalInterest.textContent}</strong>. Prepaying just 5% of your principal each year can cut total interest by up to <strong>35%</strong> and shorten the tenure by years.</p>`;
             return;
         }
 
@@ -367,7 +367,7 @@
 
         if (maturity && wealthGain && invested && wealthGain.textContent !== '₹0') {
             box.dataset.autoInsight = 'true';
-            box.innerHTML = `<p>💡 <strong>Compounding Insight:</strong> Your estimated wealth gain is <strong>${wealthGain.textContent}</strong> on an investment of <strong>${invested.textContent}</strong>. Staying invested for the full tenure maximizes the exponential effect of compound interest.</p>`;
+            box.innerHTML = `<p>💡 <strong>Compounding Note:</strong> Your estimated gain is <strong>${wealthGain.textContent}</strong> on an investment of <strong>${invested.textContent}</strong>. Staying invested through the full tenure lets compound interest do most of the heavy lifting later on.</p>`;
             return;
         }
 
@@ -377,14 +377,14 @@
 
         if (mainTax && effRate && mainTax.textContent !== '₹0') {
             box.dataset.autoInsight = 'true';
-            box.innerHTML = `<p>💡 <strong>Tax Optimization Insight:</strong> Your estimated tax payable is <strong>${mainTax.textContent}</strong> with an effective tax rate of <strong>${effRate.textContent}</strong>. Compare Old vs New regime deductions to maximize your take-home pay.</p>`;
+            box.innerHTML = `<p>💡 <strong>Tax Summary:</strong> Your estimated tax payable is <strong>${mainTax.textContent}</strong> at an effective rate of <strong>${effRate.textContent}</strong>. Check both the Old and New regimes to see which leaves you with higher take-home pay.</p>`;
             return;
         }
 
         // 4. Default general financial takeaway if box is empty
         if (!box.innerHTML.trim()) {
             box.dataset.autoInsight = 'true';
-            box.innerHTML = `<p>💡 <strong>Financial Pro-Tip:</strong> Review key assumptions annually to account for inflation, interest rate fluctuations, and changing tax laws.</p>`;
+            box.innerHTML = `<p>💡 <strong>Quick Reminder:</strong> Revisit your assumptions once a year as inflation, interest rates, and tax rules change.</p>`;
         }
     }
 

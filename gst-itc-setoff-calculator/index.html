@@ -34,138 +34,181 @@
 
     <!-- Breadcrumb Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
     {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://arthcalculator.in/"},
-        {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://arthcalculator.in/calculators/"},
-        {"@type": "ListItem", "position": 3, "name": "GST ITC Set-Off Calculator", "item": "https://arthcalculator.in/gst-itc-setoff-calculator/"}
-      ]
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://arthcalculator.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Calculators",
+      "item": "https://arthcalculator.in/calculators/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GST ITC Set-Off Calculator",
+      "item": "https://arthcalculator.in/gst-itc-setoff-calculator/"
     }
-    </script>
+  ]
+}
+</script>
 
     <!-- SoftwareApplication Schema -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "GST Input Tax Credit (ITC) Set-Off Calculator",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All",
-      "url": "https://arthcalculator.in/gst-itc-setoff-calculator/",
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}
-    }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GST Input Tax Credit (ITC) Set-Off Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "url": "https://arthcalculator.in/gst-itc-setoff-calculator/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  }
+}
+</script>
 
     <!-- FAQPage Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the mandatory GST ITC set-off order under Rule 88A?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Under Section 49A and Rule 88A, Input Tax Credit of IGST must be completely exhausted first—starting against Output IGST, then in any proportion against Output CGST and Output SGST—before using CGST ITC or SGST ITC."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can CGST ITC be used to pay SGST liability or vice versa?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Cross-utilization between CGST ITC and SGST liability (or SGST ITC against CGST liability) is strictly prohibited under GST law. Both can only adjust against their respective head first and then against remaining Output IGST."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why should remaining IGST ITC be split strategically between CGST and SGST?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Because CGST and SGST credits cannot offset each other, optimizing where excess IGST ITC goes—by covering whichever ledger has a larger shortfall after its own ITC—prevents paying unnecessary cash in one ledger while excess credit sits idle in the other."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can Reverse Charge Mechanism (RCM) tax be paid using ITC?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Under Section 49(4), GST liability under Reverse Charge Mechanism (RCM) must be paid 100% through the Electronic Cash Ledger in GSTR-3B. Once paid in cash, eligible RCM tax can be claimed as ITC in the same month."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does GSTR-3B auto-populate optimal IGST ITC adjustment?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The GST portal auto-populates a suggested set-off sequence in Table 6.1, which frequently prioritizes CGST before SGST rather than optimizing for unequal CGST/SGST credit balances. Taxpayers are allowed to edit those fields before filing GSTR-3B."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the 1% Cash Payment Rule (Rule 86B)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "For taxpayers whose taxable value of supply (excluding exempt & zero-rated) exceeds ₹50 Lakh in a month, Rule 86B restricts ITC usage to 99% of output tax liability—requiring at least 1% payment via cash ledger unless exempted."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does unused ITC expire if not utilized this month?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Unused Electronic Credit Ledger balances in IGST, CGST, or SGST carry forward indefinitely to future tax periods (unless reversed under Rule 42/43 or blocked under Section 17(5))."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What if I want to verify late fees or RCM liability separately?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Notice that late fees and interest must always be paid via cash ledger (never ITC). You can calculate GSTR-3B late fees or RCM on services using our dedicated GST RCM and GST Late Fee calculators."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "What is the mandatory GST ITC set-off order under Rule 88A?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under Section 49A and Rule 88A, Input Tax Credit of IGST must be completely exhausted first—starting against Output IGST, then in any proportion against Output CGST and Output SGST—before using CGST ITC or SGST ITC."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can CGST ITC be used to pay SGST liability or vice versa?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Cross-utilization between CGST ITC and SGST liability (or SGST ITC against CGST liability) is strictly prohibited under GST law. Both can only adjust against their respective head first and then against remaining Output IGST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should remaining IGST ITC be split strategically between CGST and SGST?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because CGST and SGST credits cannot offset each other, optimizing where excess IGST ITC goes—by covering whichever ledger has a larger shortfall after its own ITC—prevents paying unnecessary cash in one ledger while excess credit sits idle in the other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Reverse Charge Mechanism (RCM) tax be paid using ITC?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Under Section 49(4), GST liability under Reverse Charge Mechanism (RCM) must be paid 100% through the Electronic Cash Ledger in GSTR-3B. Once paid in cash, eligible RCM tax can be claimed as ITC in the same month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does GSTR-3B auto-populate optimal IGST ITC adjustment?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The GST portal auto-populates a suggested set-off sequence in Table 6.1, which frequently prioritizes CGST before SGST rather than optimizing for unequal CGST/SGST credit balances. Taxpayers are allowed to edit those fields before filing GSTR-3B."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 1% Cash Payment Rule (Rule 86B)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For taxpayers whose taxable value of supply (excluding exempt & zero-rated) exceeds ₹50 Lakh in a month, Rule 86B restricts ITC usage to 99% of output tax liability—requiring at least 1% payment via cash ledger unless exempted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does unused ITC expire if not utilized this month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Unused Electronic Credit Ledger balances in IGST, CGST, or SGST carry forward indefinitely to future tax periods (unless reversed under Rule 42/43 or blocked under Section 17(5))."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I want to verify late fees or RCM liability separately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Notice that late fees and interest must always be paid via cash ledger (never ITC). You can calculate GSTR-3B late fees or RCM on services using our dedicated GST RCM and GST Late Fee calculators."
+      }
     }
-    </script>
+  ]
+}
+</script>
 
     <!-- WebPage, Organization & HowTo Schema -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "Organization",
+      "@id": "https://arthcalculator.in/#organization",
+      "name": "ArthCalculator",
+      "url": "https://arthcalculator.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://arthcalculator.in/logo.png"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://arthcalculator.in/gst-itc-setoff-calculator/#webpage",
+      "url": "https://arthcalculator.in/gst-itc-setoff-calculator/",
+      "name": "GST Input Tax Credit (ITC) Set-Off Calculator India 2026: Rule 88A Cash Challan",
+      "description": "Calculate GST Input Tax Credit (ITC) set-off for IGST, CGST, and SGST under Rule 88A.",
+      "inLanguage": "en-IN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "ArthCalculator",
+        "url": "https://arthcalculator.in/"
+      },
+      "publisher": {
+        "@id": "https://arthcalculator.in/#organization"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Compute GST ITC Set-Off in GSTR-3B",
+      "step": [
         {
-          "@type": "Organization",
-          "@id": "https://arthcalculator.in/#organization",
-          "name": "ArthCalculator",
-          "url": "https://arthcalculator.in/",
-          "logo": {"@type": "ImageObject", "url": "https://arthcalculator.in/logo.png"}
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Enter Output GST Liability",
+          "text": "Input monthly Output IGST, CGST, and SGST liabilities from GSTR-1 / sales register."
         },
         {
-          "@type": "WebPage",
-          "@id": "https://arthcalculator.in/gst-itc-setoff-calculator/#webpage",
-          "url": "https://arthcalculator.in/gst-itc-setoff-calculator/",
-          "name": "GST Input Tax Credit (ITC) Set-Off Calculator India 2026: Rule 88A Cash Challan",
-          "description": "Calculate GST Input Tax Credit (ITC) set-off for IGST, CGST, and SGST under Rule 88A.",
-          "inLanguage": "en-IN",
-          "isPartOf": {"@type": "WebSite", "name": "ArthCalculator", "url": "https://arthcalculator.in/"},
-          "publisher": {"@id": "https://arthcalculator.in/#organization"}
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Enter Electronic Credit Ledger ITC",
+          "text": "Input eligible IGST, CGST, and SGST Input Tax Credit available from GSTR-2B plus opening credit."
         },
         {
-          "@type": "HowTo",
-          "name": "How to Compute GST ITC Set-Off in GSTR-3B",
-          "step": [
-            {"@type": "HowToStep", "position": 1, "name": "Enter Output GST Liability", "text": "Input monthly Output IGST, CGST, and SGST liabilities from GSTR-1 / sales register."},
-            {"@type": "HowToStep", "position": 2, "name": "Enter Electronic Credit Ledger ITC", "text": "Input eligible IGST, CGST, and SGST Input Tax Credit available from GSTR-2B plus opening credit."},
-            {"@type": "HowToStep", "position": 3, "name": "Select Rule 88A Utilization Mode", "text": "Choose Cash-Optimal split or portal default to compute net cash challan and closing ITC carry-forward."}
-          ]
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Select Rule 88A Utilization Mode",
+          "text": "Choose Cash-Optimal split or portal default to compute net cash challan and closing ITC carry-forward."
         }
       ]
     }
-    </script>
+  ]
+}
+</script>
 
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -484,7 +527,7 @@
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can CGST ITC be used to pay SGST liability or vice versa?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">No. CGST ITC cannot settle SGST liability, and SGST ITC cannot settle CGST liability under GST Act provisions.</div></details>
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why should remaining IGST ITC be split strategically between CGST and SGST?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Because CGST and SGST credits can't cross-adjust, matching excess IGST ITC against net deficits in CGST and SGST prevents idle credit accumulation alongside avoidable cash challans.</div></details>
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can Reverse Charge Mechanism (RCM) tax be paid using ITC?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">No. RCM liabilities must always be paid via the Electronic Cash Ledger first; eligible RCM tax can subsequently be claimed as ITC.</div></details>
-                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does GSTR-3B auto-populate optimal IGST ITC adjustment?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">The GST portal suggests a default order that often drains CGST before balancing SGST; taxpayers can manually edit Table 6.1 values to optimize cash.</div></details>
+                    <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does GSTR-3B auto-populate optimal IGST ITC adjustment?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">The GST portal's default adjustment can drain CGST before balancing SGST, though taxpayers can edit Table 6.1 manually to preserve cash.</div></details>
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the 1% Cash Payment Rule (Rule 86B)?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">When monthly taxable turnover exceeds ₹50 Lakh, Rule 86B limits ITC utilization to 99% of output tax unless an exemption (e.g., ₹1L+ income tax paid, exporter refund) applies.</div></details>
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does unused ITC expire if not utilized this month?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Unused balances in IGST, CGST, or SGST carry forward indefinitely in your Electronic Credit Ledger until utilized or reversed.</div></details>
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can late fees or GST interest be paid via ITC?</span><svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">No. Interest, late fees, and penalties under GST can only be settled via Electronic Cash Ledger challan (PMT-06).</div></details>
@@ -506,7 +549,7 @@
                             </span>
                             Related Financial Calculators
                         </h2>
-                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Contextual calculators matched specifically to your current planning workflow.</p>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Other calculators that pair well with this one.</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -647,7 +690,7 @@
                             <span class="p-1.5 bg-amber-50 text-amber-600 rounded-lg inline-flex items-center justify-center">⭐</span>
                             Popular Tools Directory
                         </h2>
-                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Our most-used financial calculators across tax, investments, loans, and salary.</p>
+                        <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
                         Explore All 411 Tools
@@ -659,7 +702,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <a href="/income-tax/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">📑</span><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-100">Tax</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-amber-700 transition-colors mb-1">Income Tax Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Compare New vs Old Tax Regime, Section 87A rebate and slab taxes for FY 2026-27.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-amber-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/in-hand-salary/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💵</span><span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">Salary</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors mb-1">In-Hand Salary Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate monthly take-home pay after EPF, Professional Tax, and Income Tax deductions.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
-                    <a href="/step-up-sip/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-cyan-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💸</span><span class="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-100">Mutual Funds</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-cyan-700 transition-colors mb-1">Step-Up SIP Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate how an annual 5% to 15% top-up accelerates your compounding wealth to ₹1 Cr+.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-cyan-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
+                    <a href="/step-up-sip/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-cyan-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💸</span><span class="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-100">Mutual Funds</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-cyan-700 transition-colors mb-1">Step-Up SIP Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">See how raising your SIP by 5% to 15% each year grows your long-term corpus.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-cyan-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/home-loan/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">🏠</span><span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">Loans</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors mb-1">Home Loan EMI Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Plan housing loan repayments with exact monthly EMI, amortization, and total interest split.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-indigo-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/ppf/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">🏛️</span><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-100">Govt Scheme</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-amber-700 transition-colors mb-1">PPF Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate Public Provident Fund maturity amount, tax-free interest, and 15-year corpus.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-amber-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/gst/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💼</span><span class="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">Business</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-slate-800 transition-colors mb-1">GST Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate inclusive and exclusive GST amounts for 5%, 12%, 18%, 28% slabs with CGST/SGST.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-slate-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
@@ -685,7 +728,7 @@
 ArthCalculator
 </h3>
 <p class="text-sm text-slate-500 leading-relaxed">
-ArthCalculator provides free financial calculators, educational finance guides, and international money transfer resources to help users make informed financial decisions through accurate calculations and practical explanations.
+ArthCalculator provides free financial calculators, plain-English money guides, and international transfer tools to help you check numbers clearly before making a decision.
 </p>
 </div>
 
