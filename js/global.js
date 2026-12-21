@@ -2,31 +2,70 @@
   function applyTheme(theme) {
     const isDark = theme === "dark";
     document.documentElement.classList.toggle("dark", isDark);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#0a0c10" : "#2563eb");
     document.querySelectorAll('[data-theme-toggle="1"]').forEach((btn) => {
       btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
       const moon = btn.querySelector(".theme-icon-moon");
       const sun = btn.querySelector(".theme-icon-sun");
       if (moon) moon.classList.toggle("hidden", isDark);
       if (sun) sun.classList.toggle("hidden", !isDark);
     });
+    try {
+      window.dispatchEvent(new CustomEvent("arth:themechange", { detail: { theme: isDark ? "dark" : "light" } }));
+    } catch (_) {}
   }
 
+  function getSavedTheme() {
+    try {
+      return localStorage.getItem("arth_theme") === "dark" ? "dark" : "light";
+    } catch (_) {
+      return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    }
+  }
+
+  function toggleTheme() {
+    const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    try { localStorage.setItem("arth_theme", next); } catch (_) {}
+    applyTheme(next);
+  }
+
+  // Apply saved theme immediately before DOMContentLoaded
   try {
     if (localStorage.getItem("arth_theme") === "dark") {
       document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
     }
   } catch (_) {}
 
+  // Single delegated listener so clicking desktop/mobile toggle (or its inner SVG) always works
+  if (!window.__arthThemeListenerBound) {
+    window.__arthThemeListenerBound = true;
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle="1"]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      toggleTheme();
+    });
+    // Keep icons & theme synced on bfcache back/forward navigation
+    window.addEventListener("pageshow", () => {
+      applyTheme(getSavedTheme());
+    });
+    // Keep multiple tabs in sync
+    window.addEventListener("storage", (e) => {
+      if (e.key === "arth_theme") {
+        applyTheme(e.newValue === "dark" ? "dark" : "light");
+      }
+    });
+  }
+
   function bindNavbarInteractions() {
-    applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    applyTheme(getSavedTheme());
     document.querySelectorAll('[data-theme-toggle="1"]').forEach((tBtn) => {
-      if (tBtn.dataset.themeBound) return;
       tBtn.dataset.themeBound = "1";
-      tBtn.addEventListener("click", () => {
-        const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
-        try { localStorage.setItem("arth_theme", next); } catch (_) {}
-        applyTheme(next);
-      });
     });
 
     const btn = document.getElementById("menuBtn");
