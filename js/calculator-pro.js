@@ -105,8 +105,20 @@
         return wrap;
     }
 
+    function getChartPalette() {
+        const isDark = document.documentElement.classList.contains("dark");
+        return {
+            isDark,
+            borderColor: isDark ? "#171b24" : "#ffffff",
+            legendColor: isDark ? "#a8b0be" : "#475569",
+            tickColor: isDark ? "#8b94a5" : "#64748b",
+            gridColor: isDark ? "rgba(255, 255, 255, 0.07)" : "#e2e8f0"
+        };
+    }
+
     function applyCharts(cfg) {
         if (!window.Chart || !cfg) return;
+        const pal = getChartPalette();
         const hasDonut = cfg.donut && Array.isArray(cfg.donut.values) && cfg.donut.values.some(v => Number(v) > 0);
         const hasSeries = cfg.series && Array.isArray(cfg.series.labels) && cfg.series.labels.length > 0;
         if (!hasDonut && !hasSeries) return;
@@ -121,12 +133,14 @@
             if (titleEl) titleEl.textContent = cfg.donut.title || "Breakdown";
             const ctx = document.getElementById("arthProDonutCanvas").getContext("2d");
             const cleanVals = cfg.donut.values.map(v => Math.max(0, Math.round(Number(v) || 0)));
-            const colors = cfg.donut.colors || ["#2563eb", "#10b981", "#f59e0b", "#ef4444"];
+            const colors = cfg.donut.colors || ["#3b82f6", "#10b981", "#f59e0b", "#ef4444"];
 
             if (donutInstance) {
                 donutInstance.data.labels = cfg.donut.labels;
                 donutInstance.data.datasets[0].data = cleanVals;
                 donutInstance.data.datasets[0].backgroundColor = colors;
+                donutInstance.data.datasets[0].borderColor = pal.borderColor;
+                donutInstance.options.plugins.legend.labels.color = pal.legendColor;
                 donutInstance.update("none");
             } else {
                 donutInstance = new window.Chart(ctx, {
@@ -137,7 +151,7 @@
                             data: cleanVals,
                             backgroundColor: colors,
                             borderWidth: 2,
-                            borderColor: "#ffffff",
+                            borderColor: pal.borderColor,
                             hoverOffset: 4
                         }]
                     },
@@ -153,7 +167,7 @@
                                     boxHeight: 10,
                                     padding: 12,
                                     font: { family: "Inter, sans-serif", size: 11, weight: "600" },
-                                    color: "#475569"
+                                    color: pal.legendColor
                                 }
                             },
                             tooltip: {
@@ -182,8 +196,8 @@
             const datasets = cfg.series.datasets.map(ds => ({
                 label: ds.label,
                 data: ds.data.map(v => Math.round(Number(v) || 0)),
-                backgroundColor: ds.color || "#2563eb",
-                borderColor: ds.color || "#2563eb",
+                backgroundColor: ds.color || "#3b82f6",
+                borderColor: ds.color || "#3b82f6",
                 borderRadius: cfg.series.stacked ? 3 : 4,
                 maxBarThickness: 28
             }));
@@ -193,7 +207,11 @@
                 seriesInstance.data.labels = cfg.series.labels;
                 seriesInstance.data.datasets = datasets;
                 seriesInstance.options.scales.x.stacked = stacked;
+                seriesInstance.options.scales.x.ticks.color = pal.tickColor;
                 seriesInstance.options.scales.y.stacked = stacked;
+                seriesInstance.options.scales.y.ticks.color = pal.tickColor;
+                seriesInstance.options.scales.y.grid.color = pal.gridColor;
+                seriesInstance.options.plugins.legend.labels.color = pal.legendColor;
                 seriesInstance.update("none");
             } else {
                 seriesInstance = new window.Chart(ctx, {
@@ -213,17 +231,17 @@
                                 ticks: {
                                     maxTicksLimit: 8,
                                     font: { family: "Inter, sans-serif", size: 10 },
-                                    color: "#64748b"
+                                    color: pal.tickColor
                                 }
                             },
                             y: {
                                 stacked: stacked,
                                 border: { display: false },
-                                grid: { color: "#e2e8f0" },
+                                grid: { color: pal.gridColor },
                                 ticks: {
                                     maxTicksLimit: 5,
                                     font: { family: "Inter, sans-serif", size: 10 },
-                                    color: "#64748b",
+                                    color: pal.tickColor,
                                     callback: (val) => formatInrCompact(val)
                                 }
                             }
@@ -236,7 +254,7 @@
                                     boxHeight: 10,
                                     padding: 12,
                                     font: { family: "Inter, sans-serif", size: 11, weight: "600" },
-                                    color: "#475569"
+                                    color: pal.legendColor
                                 }
                             },
                             tooltip: {
@@ -433,6 +451,9 @@
     function initPro() {
         enhanceActionBar();
         restoreUrlState();
+        window.addEventListener("arth:themechange", () => {
+            if (window.Chart && pendingConfig) applyCharts(pendingConfig);
+        });
     }
 
     if (document.readyState === "loading") {

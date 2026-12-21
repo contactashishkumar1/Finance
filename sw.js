@@ -1,4 +1,4 @@
-const CACHE_VERSION = "arth-v3";
+const CACHE_VERSION = "arth-v5";
 const CORE_ASSETS = [
   "/",
   "/calculators/",
