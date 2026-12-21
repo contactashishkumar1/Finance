@@ -1000,7 +1000,7 @@ International Money Transfer
                 elements.barLabel1.textContent = "Present Value";
                 elements.barLabel2.textContent = "Growth Earned";
                 
-                const pvRatio = (pv / resultVal) * 100;
+                const pvRatio = resultVal > 0 ? (pv / resultVal) * 100 : 0;
                 elements.bar1.style.width = `${pvRatio}%`;
                 elements.bar2.style.width = `${100 - pvRatio}%`;
             } else {
@@ -1013,7 +1013,7 @@ International Money Transfer
                 elements.barLabel1.textContent = "Present Value";
                 elements.barLabel2.textContent = "Future Erosion";
 
-                const pvRatio = (resultVal / fv_input) * 100;
+                const pvRatio = fv_input > 0 ? (resultVal / fv_input) * 100 : 0;
                 elements.bar1.style.width = `${pvRatio}%`;
                 elements.bar2.style.width = `${100 - pvRatio}%`;
             }

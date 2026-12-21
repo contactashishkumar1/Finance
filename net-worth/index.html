@@ -912,7 +912,7 @@ International Money Transfer
             'homeLoan', 'carLoan', 'cardDebt', 'otherLoan'
         ];
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(val))); }
+        function formatInr(val) { const r = Math.round(val); return (r < 0 ? "-₹" : "₹") + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.abs(r)); }
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
@@ -955,7 +955,7 @@ International Money Transfer
         function setupSync(id) {
             const input = document.getElementById(id + 'Input');
             const range = document.getElementById(id + 'Range');
-            input.addEventListener('change', () => { range.value = input.value; updateCalculations(); });
+            input.addEventListener('input', () => { range.value = input.value; updateCalculations(); });
             range.addEventListener('input', () => { input.value = range.value; updateCalculations(); });
         }
 

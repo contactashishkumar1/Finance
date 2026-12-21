@@ -927,7 +927,8 @@ International Money Transfer
     };
 
     function formatINR(val) {
-        return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
+        const r = Math.round(Number(val) || 0);
+        return (r < 0 ? "-" : "") + "₹" + new Intl.NumberFormat('en-IN').format(Math.abs(r));
     }
 
     function updateCalculations() {

@@ -976,6 +976,9 @@ International Money Transfer
                 const r = rate / 12 / 100;
                 emi = P * r * (Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1));
                 totalInterest = Math.max(0, (emi * months) - P);
+            } else if (P > 0 && months > 0) {
+                emi = P / months;
+                totalInterest = 0;
             }
 
             elements.monthlyEmiVal.textContent = formatIndian(emi);

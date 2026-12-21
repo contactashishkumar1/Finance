@@ -949,7 +949,8 @@ International Money Transfer
         };
 
         function formatIndian(val) {
-            return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
+            const r = Math.round(val);
+            return (r < 0 ? "-₹" : "₹") + new Intl.NumberFormat('en-IN').format(Math.abs(r));
         }
 
         function calculateSTP() {
@@ -1021,10 +1022,11 @@ International Money Transfer
             elements.monthsVal.textContent = `${months} Months`;
             elements.totalValueDisp.textContent = formatIndian(stpTotalValue);
             elements.investmentDisp.textContent = formatIndian(principal);
-            elements.gainsDisp.textContent = "+ " + formatIndian(stpTotalValue - principal);
+            const stpGain = stpTotalValue - principal;
+            elements.gainsDisp.textContent = (stpGain >= 0 ? "+ " : "") + formatIndian(stpGain);
             
             elements.bankScenarioVal.textContent = formatIndian(bankTotalValue);
-            elements.extraWealthVal.textContent = "+ " + formatIndian(extraWealth);
+            elements.extraWealthVal.textContent = (extraWealth >= 0 ? "+ " : "") + formatIndian(extraWealth);
         }
 
         function setupSync(input, range, triggerCalc) {

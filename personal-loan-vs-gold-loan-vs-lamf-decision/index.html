@@ -641,7 +641,9 @@ International Money Transfer
         const ids = ["amt","months","plRate","plFee","goldRate","lamfRate"];
         let lastSummary = "";
         function loanInt(P, rYr, m) {
+            if (P <= 0 || m <= 0) return 0;
             const r = rYr / 12;
+            if (r <= 0) return 0;
             const emi = P * r * Math.pow(1 + r, m) / (Math.pow(1 + r, m) - 1);
             return Math.max(0, emi * m - P);
         }

@@ -1120,7 +1120,7 @@ International Money Transfer
                 
                 row.innerHTML = `
                     <td class="px-3 py-3 border-b border-slate-100 font-medium text-slate-700">₹${Math.round(testRev).toLocaleString('en-IN')}</td>
-                    <td class="px-3 py-3 border-b border-slate-100 text-right ${testProfit >= 0 ? 'text-emerald-600' : 'text-red-500'}">₹${Math.round(testProfit).toLocaleString('en-IN')}</td>
+                    <td class="px-3 py-3 border-b border-slate-100 text-right ${testProfit >= 0 ? 'text-emerald-600' : 'text-red-500'}">${testProfit < 0 ? '-' : ''}₹${Math.abs(Math.round(testProfit)).toLocaleString('en-IN')}</td>
                     <td class="px-3 py-3 border-b border-slate-100 text-right text-indigo-600 font-bold">${testMargin.toFixed(2)}%</td>
                     <td class="px-3 py-3 border-b border-slate-100 text-right font-black text-slate-800">${testMarkup.toFixed(2)}%</td>
                 `;

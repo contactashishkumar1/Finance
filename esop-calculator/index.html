@@ -1030,7 +1030,10 @@ International Money Transfer
             insight += `Your estimated LTCG tax (after ₹1.25L exemption) is <strong>${formatINR(ltcgTax)}</strong>.`;
         }
         elements.insightText.innerHTML = insight;
-        elements.verdictText.textContent = `Potential to generate ${((netWealthPostTax/(options*strike))*100).toFixed(0)}% ROI on your exercise cost.`;
+        const exerciseTotal = options * strike;
+        elements.verdictText.textContent = exerciseTotal > 0
+            ? `Potential to generate ${((netWealthPostTax / exerciseTotal) * 100).toFixed(0)}% ROI on your exercise cost.`
+            : `Zero exercise cost (RSU / ₹0 strike) — pure perquisite & capital gain wealth.`;
     }
 
     function setupSync(input, range) {

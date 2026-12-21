@@ -542,7 +542,7 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-6">ESOP Taxation in 2026: Two-Stage Impact</h2>
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-6">
                     <p>In India, employee stock options face a "double taxation" hurdle. The first trigger is the <strong>Exercise Point</strong>, where the Income Tax department treats the difference between the strike price and the current Fair Market Value (FMV) as "Salary Income." This perquisite is added to your income and taxed at your marginal slab (up to 35.8%).</p>
-                    <p>The second trigger is the <strong>Sale Point</strong>. Once you sell the shares, any appreciation from the exercise-FMV is taxed under Capital Gains. Under the 2026 budget, the first ₹1.25 Lakh of annual Long-Term Capital Gains (LTCG) is exempt, while the remainder is taxed at a flat 12.5%.</p>
+                    <p>The second trigger is the <strong>Sale Point</strong>. Once you sell the shares, any appreciation from the exercise-FMV is taxed under Capital Gains. Under Section 112 (post-Budget 2024/FY 2026-27 rules), unlisted startup ESOPs held over 24 months are taxed at a flat <strong>12.5% LTCG</strong> with <strong>no ₹1.25 Lakh exemption</strong> (the ₹1.25L exemption under Sec 112A applies only to STT-paid listed equity shares).</p>
                 </div>
             </section>
 
@@ -920,10 +920,10 @@ International Money Transfer
         // 3. Capital Gains Math
         const capitalGainValue = Math.max(0, exitValueGross - (shares * currentFmv));
         
-        // LTCG Rules 2026: 12.5% rate with 1.25L exemption
+        // LTCG Rules (Sec 112 for unlisted ESOPs): flat 12.5% with NO ₹1.25L exemption
         let gainTax = 0;
         if (holdYrs >= 2) { // Long Term for unlisted
-            gainTax = Math.max(0, (capitalGainValue - 125000) * 0.125);
+            gainTax = capitalGainValue * 0.125;
         } else { // Short Term for unlisted
             gainTax = capitalGainValue * taxSlab;
         }

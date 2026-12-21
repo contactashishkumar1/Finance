@@ -41,7 +41,7 @@
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arthcalculator.in/"},{"@type":"ListItem","position":2,"name":"Money Transfer","item":"https://arthcalculator.in/money-transfer/"},{"@type":"ListItem","position":3,"name":"Calculators","item":"https://arthcalculator.in/money-transfer/calculators/"},{"@type":"ListItem","position":4,"name":"RBI LRS TCS Foreign Remittance Calculator","item":"https://arthcalculator.in/money-transfer/calculators/lrs-tcs-remittance/"}]}
     </script>
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is TCS on foreign remittance under Section 206C(1G)?","acceptedAnswer":{"@type":"Answer","text":"TCS is an advance tax collected by authorized dealer banks when an Indian resident remits funds overseas under the RBI Liberalised Remittance Scheme (LRS)."}},{"@type":"Question","name":"Can I claim a refund for 20% TCS paid on foreign investments?","acceptedAnswer":{"@type":"Answer","text":"Yes. TCS is fully refundable or adjustable against your total income tax liability when you file your annual Income Tax Return (ITR)."}},{"@type":"Question","name":"Does the \u20b97 Lakh threshold reset every year?","acceptedAnswer":{"@type":"Answer","text":"Yes. The \u20b97,00,000 exemption limit resets on April 1 at the beginning of each Indian financial year."}},{"@type":"Question","name":"What happens if I remit money through multiple different banks?","acceptedAnswer":{"@type":"Answer","text":"Banks track your cumulative remittances using your PAN through the RBI LRS reporting portal. All remittances across all banks count toward your \u20b97 Lakh threshold."}},{"@type":"Question","name":"Is there TCS on international credit card transactions?","acceptedAnswer":{"@type":"Answer","text":"As per current Ministry of Finance notifications, international credit card spending overseas during foreign travel is currently excluded from LRS and does not attract TCS."}},{"@type":"Question","name":"How do I prove my education remittance is funded by a loan to get 0.5% TCS?","acceptedAnswer":{"@type":"Answer","text":"You must provide your bank with a loan sanction letter and disbursement document from a specified banking or financial institution defined under Section 80E."}},{"@type":"Question","name":"What is the TCS rate if the remitter does not provide a PAN card?","acceptedAnswer":{"@type":"Answer","text":"If the remitter does not furnish a valid PAN, the bank is legally required to collect TCS at the maximum rate of 20% regardless of the purpose or threshold."}},{"@type":"Question","name":"Is TCS applicable on business commercial import payments?","acceptedAnswer":{"@type":"Answer","text":"No. Section 206C(1G) applies exclusively to individual remittances under the LRS scheme. Commercial import trade payments do not attract LRS TCS."}}]}
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is TCS on foreign remittance under Section 206C(1G)?","acceptedAnswer":{"@type":"Answer","text":"TCS is an advance tax collected by authorized dealer banks when an Indian resident remits funds overseas under the RBI Liberalised Remittance Scheme (LRS)."}},{"@type":"Question","name":"Can I claim a refund for 20% TCS paid on foreign investments?","acceptedAnswer":{"@type":"Answer","text":"Yes. TCS is fully refundable or adjustable against your total income tax liability when you file your annual Income Tax Return (ITR)."}},{"@type":"Question","name":"Does the \u20b910 Lakh threshold reset every year?","acceptedAnswer":{"@type":"Answer","text":"Yes. The \u20b910,00,000 exemption limit (raised from \u20b97,00,000 in Budget 2025) resets on April 1 at the beginning of each Indian financial year."}},{"@type":"Question","name":"What happens if I remit money through multiple different banks?","acceptedAnswer":{"@type":"Answer","text":"Banks track your cumulative remittances using your PAN through the RBI LRS reporting portal. All remittances across all banks count toward your \u20b910 Lakh threshold."}},{"@type":"Question","name":"Is there TCS on international credit card transactions?","acceptedAnswer":{"@type":"Answer","text":"As per current Ministry of Finance notifications, international credit card spending overseas during foreign travel is currently excluded from LRS and does not attract TCS."}},{"@type":"Question","name":"How do I prove my education remittance is funded by a loan to get 0% TCS?","acceptedAnswer":{"@type":"Answer","text":"Education remittances funded by a loan from a specified financial institution under Section 80E attract 0% TCS (exempted in Budget 2025). You must submit the loan sanction letter and disbursement document to your bank."}},{"@type":"Question","name":"What is the TCS rate if the remitter does not provide a PAN card?","acceptedAnswer":{"@type":"Answer","text":"If the remitter does not furnish a valid PAN, the bank is legally required to collect TCS at the maximum rate of 20% regardless of the purpose or threshold."}},{"@type":"Question","name":"Is TCS applicable on business commercial import payments?","acceptedAnswer":{"@type":"Answer","text":"No. Section 206C(1G) applies exclusively to individual remittances under the LRS scheme. Commercial import trade payments do not attract LRS TCS."}}]}
     </script>
 
     <link rel="stylesheet" href="/css/style.min.css">
@@ -221,10 +221,10 @@
                             <div>
                                 <label for="remitPurpose" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Remittance Purpose (LRS Category)</label>
                                 <select id="remitPurpose" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
-                                    <option value="edu_loan">Education (Funded via Loan from Financial Institution) - 0.5%</option>
-                                    <option value="edu_self">Education (Self-Funded / Living Expenses) - 5.0%</option>
-                                    <option value="medical">Medical Treatment Overseas - 5.0%</option>
-                                    <option value="tour">Overseas Tour Package - 5.0% (Up to ₹7L) / 20.0% (Above ₹7L)</option>
+                                    <option value="edu_loan">Education (Funded via Loan u/s 80E) - 0%</option>
+                                    <option value="edu_self">Education (Self-Funded / Living Expenses) - 2.0%</option>
+                                    <option value="medical">Medical Treatment Overseas - 2.0%</option>
+                                    <option value="tour">Overseas Tour Package - 2.0% (Flat from ₹1)</option>
                                     <option value="other" selected>Investments, Real Estate, Gifts, Maintenance - 20.0%</option>
                                 </select>
                             </div>
@@ -244,7 +244,7 @@
                                     <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 font-bold text-sm">₹</span>
                                     <input type="number" inputmode="numeric" id="priorRemit" value="0" min="0" step="10000" class="w-full pl-9 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all">
                                 </div>
-                                <span class="text-[11px] text-slate-500 mt-1 block">TCS ₹7 Lakh exemption applies cumulatively across all bank accounts per FY.</span>
+                                <span class="text-[11px] text-slate-500 mt-1 block">TCS ₹10 Lakh exemption applies cumulatively across all bank accounts per FY.</span>
                             </div>
                         </div>
 
@@ -260,7 +260,7 @@
                                 <div class="space-y-3 text-xs border-t border-slate-700/80 pt-4">
                                     <div class="flex justify-between">
                                         <span class="text-slate-400">Exempt Base Amount:</span>
-                                        <span class="font-bold text-slate-200" id="resExempt">₹7,00,000</span>
+                                        <span class="font-bold text-slate-200" id="resExempt">₹10,00,000</span>
                                     </div>
                                     <div class="flex justify-between">
                                         <span class="text-slate-400">Taxable Remittance Base:</span>
@@ -349,29 +349,29 @@
                     <table class="w-full text-left border-collapse min-w-[650px]">
                         <thead>
                             <tr class="bg-slate-50 border-b-2 border-slate-200 text-xs font-extrabold text-slate-700 uppercase tracking-wider">
-<th class="p-4">Remittance Purpose</th><th class="p-4">Threshold Limit</th><th class="p-4">TCS Rate up to ₹7 Lakhs</th><th class="p-4">TCS Rate above ₹7 Lakhs</th><th class="p-4">PAN Mandate</th>
+<th class="p-4">Remittance Purpose</th><th class="p-4">Threshold Limit</th><th class="p-4">TCS Rate up to ₹10 Lakhs</th><th class="p-4">TCS Rate above ₹10 Lakhs</th><th class="p-4">PAN Mandate</th>
                             </tr>
                         </thead>
                         <tbody class="text-xs sm:text-sm divide-y divide-slate-100">
 
                                         <tr class="border-b border-slate-100 hover:bg-slate-50">
-                                            <td class="p-4 font-bold text-slate-900">Education (Loan from Financial Inst.)</td><td class="p-4 text-emerald-700 font-bold">₹7,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">0.5%</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
+                                            <td class="p-4 font-bold text-slate-900">Education (Loan from Financial Inst.)</td><td class="p-4 text-emerald-700 font-bold">Exempt (Sec 80E)</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
                                         </tr>
 
                                         <tr class="border-b border-slate-100 hover:bg-slate-50">
-                                            <td class="p-4 font-bold text-slate-900">Education (Self-Funded / Savings)</td><td class="p-4 text-emerald-700 font-bold">₹7,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">5.0%</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
+                                            <td class="p-4 font-bold text-slate-900">Education (Self-Funded / Savings)</td><td class="p-4 text-emerald-700 font-bold">₹10,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">2.0% (Budget 2026)</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
                                         </tr>
 
                                         <tr class="border-b border-slate-100 hover:bg-slate-50">
-                                            <td class="p-4 font-bold text-slate-900">Medical Treatment Abroad</td><td class="p-4 text-emerald-700 font-bold">₹7,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">5.0%</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
+                                            <td class="p-4 font-bold text-slate-900">Medical Treatment Abroad</td><td class="p-4 text-emerald-700 font-bold">₹10,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">2.0% (Budget 2026)</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
                                         </tr>
 
                                         <tr class="border-b border-slate-100 hover:bg-slate-50">
-                                            <td class="p-4 font-bold text-slate-900">Overseas Tour Program Package</td><td class="p-4 text-emerald-700 font-bold">No Exemption Threshold</td><td class="p-4 text-slate-700">5.0%</td><td class="p-4 text-slate-700">20.0%</td><td class="p-4 text-slate-700">Mandatory</td>
+                                            <td class="p-4 font-bold text-slate-900">Overseas Tour Program Package</td><td class="p-4 text-emerald-700 font-bold">No Exemption Threshold</td><td class="p-4 text-slate-700">2.0% (Budget 2026)</td><td class="p-4 text-slate-700">2.0% (Budget 2026)</td><td class="p-4 text-slate-700">Mandatory</td>
                                         </tr>
 
                                         <tr class="border-b border-slate-100 hover:bg-slate-50">
-                                            <td class="p-4 font-bold text-slate-900">Investments, Real Estate, Gifts, Others</td><td class="p-4 text-emerald-700 font-bold">₹7,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">20.0%</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
+                                            <td class="p-4 font-bold text-slate-900">Investments, Real Estate, Gifts, Others</td><td class="p-4 text-emerald-700 font-bold">₹10,00,000 per FY</td><td class="p-4 text-slate-700">NIL (0%)</td><td class="p-4 text-slate-700">20.0%</td><td class="p-4 text-slate-700">Mandatory (20% if No PAN)</td>
                                         </tr>
 
                         </tbody>
@@ -385,15 +385,15 @@
                 <section class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 card-shadow">
                     <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">LRS TCS Rate Matrix under Section 206C(1G)</h2>
                     <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-4">
-                        <p>The Finance Act established clear tax brackets for outward remittances under the Liberalised Remittance Scheme: (1) Education funded by an education loan from an approved financial institution: 0.5% on amounts exceeding ₹7 Lakhs; (2) Self-funded Education or Overseas Medical Treatment: 5% on amounts exceeding ₹7 Lakhs; (3) Overseas Tour Packages: 5% on amounts up to ₹7 Lakhs, and 20% on amounts exceeding ₹7 Lakhs; (4) Any other purpose (Foreign Stocks, Real Estate, Family Maintenance, Gifts): 20% on amounts exceeding ₹7 Lakhs.</p>
+                        <p>Union Budget 2025 &amp; Budget 2026 updated the TCS brackets under the Liberalised Remittance Scheme (effective April 1, 2026): (1) Education funded by an education loan from an approved financial institution (Sec 80E): 0% TCS (exempt); (2) Self-funded Education or Overseas Medical Treatment: 2% on amounts exceeding ₹10 Lakhs; (3) Overseas Tour Packages: flat 2% from ₹1 (no threshold); (4) Any other purpose (Foreign Stocks, Real Estate, Family Maintenance, Gifts): 20% on amounts exceeding ₹10 Lakhs.</p>
                     </div>
                 </section>
 
-                <!-- How the ₹7 Lakh Cumulative Exemption Operates -->
+                <!-- How the ₹10 Lakh Cumulative Exemption Operates -->
                 <section class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 card-shadow">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">How the ₹7 Lakh Cumulative Exemption Operates</h2>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">How the ₹10 Lakh Cumulative Exemption Operates</h2>
                     <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-4">
-                        <p>The ₹7,00,000 threshold applies on a cumulative basis across all remittances made in a single financial year (April 1 to March 31). If you remit ₹4 Lakhs via HDFC Bank in May and ₹5 Lakhs via ICICI Bank in August, the second bank will verify your PAN history and apply TCS on the ₹2 Lakh excess above ₹7 Lakhs.</p>
+                        <p>The ₹10,00,000 threshold applies on a cumulative basis across all remittances made in a single financial year (April 1 to March 31). If you remit ₹6 Lakhs via HDFC Bank in May and ₹6 Lakhs via ICICI Bank in August, the second bank will verify your PAN history and apply TCS on the ₹2 Lakh excess above ₹10 Lakhs.</p>
                     </div>
                 </section>
 
@@ -451,11 +451,11 @@
 
                         <details class="group border border-slate-200 rounded-xl overflow-hidden bg-white">
                             <summary class="flex justify-between items-center p-4 cursor-pointer hover:bg-slate-50 transition-colors font-semibold text-slate-800 text-sm">
-                                <span>Does the ₹7 Lakh threshold reset every year?</span>
+                                <span>Does the ₹10 Lakh threshold reset every year?</span>
                                 <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </summary>
                             <div class="p-4 pt-0 text-slate-600 text-xs border-t border-slate-100 mt-2 leading-relaxed">
-                                Yes. The ₹7,00,000 exemption limit resets on April 1 at the beginning of each Indian financial year.
+                                Yes. The ₹10,00,000 exemption limit (raised from ₹7,00,000 in Budget 2025) resets on April 1 at the beginning of each Indian financial year.
                             </div>
                         </details>
 
@@ -465,7 +465,7 @@
                                 <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </summary>
                             <div class="p-4 pt-0 text-slate-600 text-xs border-t border-slate-100 mt-2 leading-relaxed">
-                                Banks track your cumulative remittances using your PAN through the RBI LRS reporting portal. All remittances across all banks count toward your ₹7 Lakh threshold.
+                                Banks track your cumulative remittances using your PAN through the RBI LRS reporting portal. All remittances across all banks count toward your ₹10 Lakh threshold.
                             </div>
                         </details>
 
@@ -481,7 +481,7 @@
 
                         <details class="group border border-slate-200 rounded-xl overflow-hidden bg-white">
                             <summary class="flex justify-between items-center p-4 cursor-pointer hover:bg-slate-50 transition-colors font-semibold text-slate-800 text-sm">
-                                <span>How do I prove my education remittance is funded by a loan to get 0.5% TCS?</span>
+                                <span>How do I prove my education remittance is funded by a loan to get 0% TCS?</span>
                                 <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </summary>
                             <div class="p-4 pt-0 text-slate-600 text-xs border-t border-slate-100 mt-2 leading-relaxed">
@@ -709,7 +709,7 @@ International Money Transfer
             const amount = parseFloat(document.getElementById('remitAmount').value) || 0;
             const prior = parseFloat(document.getElementById('priorRemit').value) || 0;
 
-            const THRESHOLD = 700000; // ₹7 Lakhs
+            const THRESHOLD = 1000000; // ₹10 Lakhs (Budget 2025, Sec 206C(1G))
             const totalCumulative = prior + amount;
 
             let tcs = 0;
@@ -718,39 +718,28 @@ International Money Transfer
             let rateText = '';
 
             if (purpose === 'tour') {
-                if (totalCumulative <= THRESHOLD) {
-                    tcs = amount * 0.05;
-                    rateText = '5% on total tour package (Under ₹7L)';
-                    exemptBase = 0;
-                    taxableBase = amount;
-                } else if (prior >= THRESHOLD) {
-                    tcs = amount * 0.20;
-                    rateText = '20% (Threshold of ₹7L already exhausted)';
-                    exemptBase = 0;
-                    taxableBase = amount;
-                } else {
-                    const under7L = THRESHOLD - prior;
-                    const over7L = amount - under7L;
-                    tcs = (under7L * 0.05) + (over7L * 0.20);
-                    rateText = '5% on first ₹' + under7L.toLocaleString('en-IN') + ' + 20% on remaining ₹' + over7L.toLocaleString('en-IN');
-                    exemptBase = 0;
-                    taxableBase = amount;
-                }
+                // Union Budget 2026 (effective April 1, 2026): flat 2% from ₹1 (no threshold)
+                tcs = amount * 0.02;
+                rateText = '2.0% flat on overseas tour package (Budget 2026)';
+                exemptBase = 0;
+                taxableBase = amount;
             } else {
-                if (totalCumulative <= THRESHOLD) {
+                if (purpose === 'edu_loan') {
                     tcs = 0;
                     exemptBase = amount;
                     taxableBase = 0;
-                    rateText = '0% (Within ₹7 Lakh annual exempt threshold)';
+                    rateText = '0% (Exempt — Education loan from specified institution under Sec 80E)';
+                } else if (totalCumulative <= THRESHOLD) {
+                    tcs = 0;
+                    exemptBase = amount;
+                    taxableBase = 0;
+                    rateText = '0% (Within ₹10 Lakh annual exempt threshold)';
                 } else if (prior >= THRESHOLD) {
                     exemptBase = 0;
                     taxableBase = amount;
-                    if (purpose === 'edu_loan') {
-                        tcs = amount * 0.005;
-                        rateText = '0.5% (Education loan from financial institution)';
-                    } else if (purpose === 'edu_self' || purpose === 'medical') {
-                        tcs = amount * 0.05;
-                        rateText = '5.0% (Education / Medical self-funded)';
+                    if (purpose === 'edu_self' || purpose === 'medical') {
+                        tcs = amount * 0.02;
+                        rateText = '2.0% (Education / Medical self-funded, Budget 2026)';
                     } else {
                         tcs = amount * 0.20;
                         rateText = '20.0% (Investments, gifts, maintenance, other)';
@@ -758,15 +747,12 @@ International Money Transfer
                 } else {
                     exemptBase = THRESHOLD - prior;
                     taxableBase = amount - exemptBase;
-                    if (purpose === 'edu_loan') {
-                        tcs = taxableBase * 0.005;
-                        rateText = '0.5% on excess over ₹7 Lakhs';
-                    } else if (purpose === 'edu_self' || purpose === 'medical') {
-                        tcs = taxableBase * 0.05;
-                        rateText = '5.0% on excess over ₹7 Lakhs';
+                    if (purpose === 'edu_self' || purpose === 'medical') {
+                        tcs = taxableBase * 0.02;
+                        rateText = '2.0% on excess over ₹10 Lakhs (Budget 2026)';
                     } else {
                         tcs = taxableBase * 0.20;
-                        rateText = '20.0% on excess over ₹7 Lakhs';
+                        rateText = '20.0% on excess over ₹10 Lakhs';
                     }
                 }
             }

@@ -1119,7 +1119,7 @@ International Money Transfer
         function updateCalculations() {
             const P = parseFloat(elements.monthlyInput.value) || 0;
             const stepUpPercent = parseFloat(elements.stepUpInput.value) || 0;
-            const annualRate = parseFloat(elements.rateInput.value) / 100;
+            const annualRate = (parseFloat(elements.rateInput.value) || 0) / 100;
             const years = parseFloat(elements.yearsInput.value) || 0;
             const monthlyRate = annualRate / 12;
 

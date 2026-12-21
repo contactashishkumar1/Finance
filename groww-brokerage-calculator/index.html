@@ -103,7 +103,7 @@
       "name": "How much are Groww Options and Futures charges?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Groww charges a flat ₹20 per executed order for Equity/Index Options and up to ₹20 per order for Futures, plus 0.1% STT on option sell premium and 0.02% STT on futures sell."
+        "text": "Groww charges a flat ₹20 per executed order for Equity/Index Options and up to ₹20 per order for Futures, plus 0.15% STT on option sell premium and 0.05% STT on futures sell (effective April 1, 2026)."
       }
     },
     {
@@ -436,8 +436,8 @@
                     <tbody class="divide-y divide-slate-100">
                         <tr><td class="p-3 font-semibold text-slate-800">Equity Delivery</td><td class="p-3 font-bold text-blue-600">0.1% or ₹20 (min ₹5)</td><td class="p-3">0.1% Buy &amp; Sell</td><td class="p-3">0.00297%</td><td class="p-3">0.015%</td></tr>
                         <tr><td class="p-3 font-semibold text-slate-800">Equity Intraday</td><td class="p-3 font-bold text-blue-600">0.05% or ₹20/order</td><td class="p-3">0.025% Sell side</td><td class="p-3">0.00297%</td><td class="p-3">0.003%</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">F&amp;O Options</td><td class="p-3 font-bold text-blue-600">Flat ₹20 / order</td><td class="p-3">0.1% Sell premium</td><td class="p-3">0.03503% premium</td><td class="p-3">0.003%</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">F&amp;O Futures</td><td class="p-3 font-bold text-blue-600">Max ₹20 / order</td><td class="p-3">0.02% Sell side</td><td class="p-3">0.00173%</td><td class="p-3">0.002%</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">F&amp;O Options</td><td class="p-3 font-bold text-blue-600">Flat ₹20 / order</td><td class="p-3">0.15% Sell premium</td><td class="p-3">0.03503% premium</td><td class="p-3">0.003%</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">F&amp;O Futures</td><td class="p-3 font-bold text-blue-600">Max ₹20 / order</td><td class="p-3">0.05% Sell side</td><td class="p-3">0.00173%</td><td class="p-3">0.002%</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -536,7 +536,7 @@
                         <span>How much are Groww Options and Futures charges?</span>
                         <svg class="w-5 h-5 text-slate-400 shrink-0 ml-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </summary>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">Groww charges a flat ₹20 per executed order for Equity/Index Options and up to ₹20 per order for Futures, plus 0.1% STT on option sell premium and 0.02% STT on futures sell.</p>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">Groww charges a flat ₹20 per executed order for Equity/Index Options and up to ₹20 per order for Futures, plus 0.15% STT on option sell premium and 0.05% STT on futures sell (effective April 1, 2026).</p>
                 </details>
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
                     <summary class="flex items-center justify-between font-bold text-slate-800 cursor-pointer text-sm sm:text-base">
@@ -885,14 +885,14 @@ International Money Transfer
             } else if (seg === 'options') {
                 bBuy = bv > 0 ? 20 : 0;
                 bSell = sv > 0 ? 20 : 0;
-                stt = Math.round(sv * 0.001);
+                stt = Math.round(sv * 0.0015);
                 exch = turn * 0.0003503;
                 stamp = Math.round(bv * 0.00003);
             } else {
                 const pct = 0.0;
                 bBuy = bv > 0 ? (pct > 0 ? Math.min(20, bv * pct) : 20) : 0;
                 bSell = sv > 0 ? (pct > 0 ? Math.min(20, sv * pct) : 20) : 0;
-                stt = Math.round(sv * 0.0002);
+                stt = Math.round(sv * 0.0005);
                 exch = turn * 0.0000173;
                 stamp = Math.round(bv * 0.00002);
             }

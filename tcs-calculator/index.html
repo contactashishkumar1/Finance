@@ -392,13 +392,13 @@
                         <label class="text-xs font-bold text-slate-400 uppercase block mb-3">TCS Nature of Transaction</label>
                         <select id="tcsCategory" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all bg-white text-slate-700">
                             <optgroup label="Liberalised Remittance Scheme (LRS)">
-                                <option value="lrs_edu_loan" data-rate="5" data-threshold="1000000">LRS: Education (including Education Loan) - 5%</option>
-                                <option value="lrs_edu_med" data-rate="5" data-threshold="1000000">LRS: Education / Medical - 5%</option>
-                                <option value="lrs_others" data-rate="20" data-threshold="1000000">LRS: Others (Investment/Maintenance) - 20%</option>
+                                <option value="lrs_edu_loan" data-rate="0" data-threshold="0">LRS: Education (via Sec 80E Loan) - 0%</option>
+                                <option value="lrs_edu_med" data-rate="2" data-threshold="1000000">LRS: Education (Self) / Medical - 2% (&gt;₹10L)</option>
+                                <option value="lrs_others" data-rate="20" data-threshold="1000000">LRS: Others (Investment/Maintenance) - 20% (&gt;₹10L)</option>
                             </optgroup>
                             <optgroup label="Travel & Luxury">
-                                <option value="overseas_tour" data-rate="5" data-tier2="20" data-threshold="1000000">Overseas Tour Program Package - 5% / 20%</option>
-                                <option value="luxury_car" data-rate="1" data-threshold="1000000">Purchase of Motor Vehicle (> ₹10L) - 1%</option>
+                                <option value="overseas_tour" data-rate="2" data-threshold="0">Overseas Tour Program Package - 2% (Flat)</option>
+                                <option value="luxury_car" data-rate="1" data-threshold="1000000">Purchase of Motor Vehicle (&gt; ₹10L) - 1%</option>
                             </optgroup>
                             <optgroup label="Business & Goods">
                                 <option value="scrap" data-rate="1" data-threshold="0">Sale of Scrap - 1%</option>
@@ -1002,13 +1002,20 @@ International Money Transfer
             let appliedRateText = "";
 
             if (elements.catSel.value === 'overseas_tour') {
-                const lowerTier = Math.min(amount, threshold);
-                const upperTier = Math.max(0, amount - threshold);
-                tcsAmount = (lowerTier * baseRate + upperTier * tier2Rate) / 100;
-                appliedRateText = `${baseRate}% up to ₹10L; ${tier2Rate}% above`;
-            } else if (elements.catSel.value === 'luxury_car') {
+                // Union Budget 2026 (effective April 1, 2026): flat 2% from ₹1
                 tcsAmount = (amount * baseRate) / 100;
-                appliedRateText = baseRate + "% on full vehicle value";
+                appliedRateText = `${baseRate}% flat from ₹1 (Budget 2026)`;
+            } else if (elements.catSel.value === 'luxury_car') {
+                if (amount > threshold) {
+                    tcsAmount = (amount * baseRate) / 100;
+                    appliedRateText = baseRate + "% on full vehicle value (> ₹10L)";
+                } else {
+                    tcsAmount = 0;
+                    appliedRateText = "0% (Within ₹10L threshold)";
+                }
+            } else if (baseRate === 0) {
+                tcsAmount = 0;
+                appliedRateText = "0% (Exempt u/s 80E Loan)";
             } else if (amount <= threshold) {
                 tcsAmount = 0;
                 appliedRateText = "0% (Within threshold)";

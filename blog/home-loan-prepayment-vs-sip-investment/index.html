@@ -835,7 +835,7 @@ International Money Transfer
 <!-- @blogminicalcjs:start -->
 <script>
 (function(){
-  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const fmt = n => (n < 0 ? '-₹' : '₹') + Math.round(Math.abs(n)).toLocaleString('en-IN');
   function fv(m, rAnn, y){
     const n=y*12, rm=rAnn/1200;
     return rm>0 ? m*((Math.pow(1+rm,n)-1)/rm)*(1+rm) : m*n;

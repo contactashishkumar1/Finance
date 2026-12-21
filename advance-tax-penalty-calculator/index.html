@@ -1247,7 +1247,10 @@ International Money Transfer
                     const dueD = new Date(dueStr);
                     const actD = new Date(actStr);
                     if (actD > dueD) {
-                        const months234A = getMonthDifference(dueD, actD);
+                        // Start counting from the day AFTER the filing due date (e.g., Jul 31 -> Aug 1 is 1 month, Aug 31 is 1 month, Sep 1 is 2 months)
+                        const start234A = new Date(dueD);
+                        start234A.setDate(start234A.getDate() + 1);
+                        const months234A = Math.max(1, (actD.getFullYear() - start234A.getFullYear()) * 12 + (actD.getMonth() - start234A.getMonth()) + 1);
                         // Penalty on Assessed Tax - Advance Tax
                         const shortfall234A = roundedAssessedTax - totalAdvanceTaxPaid;
                         if (shortfall234A > 0) {

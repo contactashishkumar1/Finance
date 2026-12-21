@@ -528,9 +528,9 @@
                             </tr>
                         </thead>
                         <tbody class="text-sm text-slate-600 divide-y divide-slate-50">
-                            <tr><td class="p-4 font-medium">Education (via Bank Loan)</td><td class="p-4">Nil</td><td class="p-4 text-emerald-600 font-bold">0.5%</td></tr>
-                            <tr><td class="p-4 font-medium">Education (Self) / Medical</td><td class="p-4">Nil</td><td class="p-4 text-blue-600 font-bold">5%</td></tr>
-                            <tr><td class="p-4 font-medium">Overseas Tour Package</td><td class="p-4 text-amber-600 font-bold">5%</td><td class="p-4 text-rose-600 font-bold">20%</td></tr>
+                            <tr><td class="p-4 font-medium">Education (via Bank Loan)</td><td class="p-4">Nil</td><td class="p-4 text-emerald-600 font-bold">Nil (0%)</td></tr>
+                            <tr><td class="p-4 font-medium">Education (Self) / Medical</td><td class="p-4">Nil</td><td class="p-4 text-blue-600 font-bold">2%</td></tr>
+                            <tr><td class="p-4 font-medium">Overseas Tour Package</td><td class="p-4 text-amber-600 font-bold">2%</td><td class="p-4 text-amber-600 font-bold">2%</td></tr>
                             <tr><td class="p-4 font-medium">Others (Investments/Gifts)</td><td class="p-4">Nil</td><td class="p-4 text-rose-600 font-bold">20%</td></tr>
                         </tbody>
                     </table>
@@ -541,7 +541,7 @@
                 <h2 class="text-xl font-bold mb-4">Strategy: How to avoid the 20% TCS Trap</h2>
                 <div class="prose prose-indigo max-w-none text-white/90 text-sm sm:text-base leading-relaxed space-y-4 text-pretty">
                     <p>The 20% TCS on foreign investments and gifts can significantly impact your investable capital. The ₹10 Lakh LRS threshold is <em>per individual</em>; keep bank accounts KYC-verified and document each person’s source of funds.</p>
-                    <p>Another 2026-ready tip: For overseas education, using a bank loan (Sec 80E) not only gives you a tax deduction but also drops your TCS rate from 5% to a negligible 0.5%.</p>
+                    <p>Another 2026-ready tip (Union Budget 2026, effective April 1, 2026): For overseas education, using a bank loan (Sec 80E) not only gives you a tax deduction but also reduces your TCS rate from 2% to 0% (Nil).</p>
                 </div>
             </section>
 
@@ -883,23 +883,15 @@ International Money Transfer
         let tcs = 0;
         const threshold = 1000000; // Statutory ₹10 Lakh threshold under Sec 206C(1G)
 
-        // TCS Logic under Section 206C(1G)
+        // TCS Logic under Section 206C(1G) — Union Budget 2026 (effective April 1, 2026)
         if (purpose === 'tour') {
-            // Overseas tour packages: 5% up to 7L, 20% on amount exceeding 7L
-            if (totalAmount <= threshold) {
-                tcs = currentAmount * 0.05;
-            } else if (prevAmount >= threshold) {
-                tcs = currentAmount * 0.20;
-            } else {
-                const partAt5 = threshold - prevAmount;
-                const partAt20 = currentAmount - partAt5;
-                tcs = (partAt5 * 0.05) + (partAt20 * 0.20);
-            }
+            // Overseas tour packages: flat 2% from ₹1 (no threshold)
+            tcs = currentAmount * 0.02;
         } else {
-            // Education, medical, investments and gifts under LRS.
+            // Education, medical, investments and gifts under LRS (₹10L threshold).
             let rate = 0.20; // Default (Investments / Gifts)
-            if (purpose === 'eduLoan') rate = 0.005; // 0.5% above 7L
-            else if (purpose === 'eduSelf' || purpose === 'medical') rate = 0.05; // 5% above 7L
+            if (purpose === 'eduLoan') rate = 0.0; // Nil (0%) for Sec 80E education loan
+            else if (purpose === 'eduSelf' || purpose === 'medical') rate = 0.02; // 2% above ₹10L (Budget 2026)
 
             if (totalAmount > threshold) {
                 const taxablePart = Math.min(currentAmount, totalAmount - threshold);

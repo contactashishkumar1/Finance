@@ -688,8 +688,8 @@ International Money Transfer
             const prepayIntSaved = Math.max(0, int0 - int1);
             const prepayTaxLost = Math.max(0, tax0 - tax1);
             const monthsSaved = Math.max(0, n - mPre);
-            // Total wealth created by prepay path (net of tax lost, plus freed EMI invested)
-            const prepayTotalBenefit = prepayIntSaved - prepayTaxLost + Math.max(0, cashSavedAfterLoan - (monthsSaved * (emi + extra)));
+            // Exact apples-to-apples net benefit from deploying `extra` (both paths spend the same `emi + extra` every month)
+            const prepayTotalBenefit = Math.max(0, cashSavedAfterLoan - (n * extra) - prepayTaxLost);
             const prepayEndCorpus = prepayTotalBenefit + n * extra;
 
             // SIP path (invest extraMo for n months, pay regular loan)

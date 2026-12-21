@@ -1234,7 +1234,7 @@ International Money Transfer
                 
                 if (isNaN(FV)) FV = 0;
 
-                const fvExisting = currentGoal === 'emergency' ? existing : existing * Math.pow(1 + (returnRate / 100), years);
+                const fvExisting = currentGoal === 'emergency' ? existing : existing * Math.pow(1 + (returnRate / 12 / 100), years * 12);
                 const netGoal = Math.max(0, FV - fvExisting);
                 const rMonthly = returnRate / 12 / 100;
                 let requiredSip = 0;
@@ -1283,7 +1283,7 @@ International Money Transfer
                 const rLabEl = document.getElementById('returnsLabel');
                 if (rLabEl) rLabEl.textContent = "Gain: " + formatCompact(wealthGain);
 
-                const pPerc = FV > 0 ? (totalInvested / FV) * 100 : 50;
+                const pPerc = FV > 0 ? ((totalInvested + existing) / FV) * 100 : 50;
                 const iBarEl = document.getElementById('investedBar');
                 if (iBarEl) iBarEl.style.width = Math.min(100, pPerc) + "%";
 

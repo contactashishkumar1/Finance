@@ -919,7 +919,10 @@ International Money Transfer
             calculate();
         }
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(val)); }
+        function formatInr(val) {
+            const n = Number(val) || 0;
+            return (n < 0 ? "-" : "") + "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Math.abs(n)));
+        }
 
         function calculate() {
             const cost = parseFloat(elements.costInp.value) || 0;

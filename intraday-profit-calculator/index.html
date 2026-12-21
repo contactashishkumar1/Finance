@@ -923,7 +923,7 @@ International Money Transfer
             copyBtn: document.getElementById('copyBtn')
         };
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(val)); }
+        function formatInr(val) { const n = Number(val) || 0; return (n < 0 ? "-" : "") + "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Math.abs(n))); }
 
         function calculate() {
             const buy = parseFloat(elements.buyPrice.value) || 0;
@@ -943,8 +943,8 @@ International Money Transfer
             const totalBrokerage = Number((buyBrok + sellBrok).toFixed(2));
             const stt = Math.round(sellValue * 0.00025);
             const txCharges = turnover * 0.0000297;
-            const gst = (totalBrokerage + txCharges) * 0.18;
-            const sebi = Math.round(turnover) * 0.000001;
+            const sebi = turnover * 0.000001;
+            const gst = (totalBrokerage + txCharges + sebi) * 0.18;
             const stamp = buyValue * 0.00003;
 
             const totalCharges = totalBrokerage + stt + txCharges + gst + sebi + stamp;

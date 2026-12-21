@@ -766,7 +766,7 @@ International Money Transfer
 </div>
 
     <script>
-        const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+        const fmt = n => { const r = Math.round(n); return (r < 0 ? '-' : '') + '₹' + Math.abs(r).toLocaleString('en-IN'); };
         function calculate() {
             const evP = Math.max(0, parseFloat(document.getElementById('evPrice').value) || 0);
             const petP = Math.max(0, parseFloat(document.getElementById('petPrice').value) || 0);

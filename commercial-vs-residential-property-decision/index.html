@@ -757,9 +757,17 @@ International Money Transfer
         let lastSummary = "";
 
         function emi(P, rAnn, yrs) {
-            if (P <= 0) return 0;
+            if (P <= 0 || yrs <= 0) return 0;
             const r = rAnn / 1200, n = yrs * 12;
+            if (r <= 0) return P / n;
             return P * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
+        }
+
+        function remainingPrincipal(P, rAnn, totalYrs, elapsedYrs) {
+            if (P <= 0 || elapsedYrs >= totalYrs) return 0;
+            const r = rAnn / 1200, n = totalYrs * 12, k = Math.max(0, elapsedYrs * 12);
+            if (r <= 0) return P * ((n - k) / n);
+            return P * (Math.pow(1+r, n) - Math.pow(1+r, k)) / (Math.pow(1+r, n) - 1);
         }
 
         function calc() {
@@ -791,11 +799,13 @@ International Money Transfer
                 const rGross = rValY * rY * (1 - rV);
                 cRentNet += cGross * (1 - 0.7 * tax);
                 rRentNet += rGross * (1 - 0.7 * tax);
-                cPaid += cEmiYr;
-                rPaid += rEmiYr;
+                if (y <= 15) {
+                    cPaid += cEmiYr;
+                    rPaid += rEmiYr;
+                }
             }
-            const cRem = Math.max(0, 15 - yrs) * cEmiYr * 0.55;
-            const rRem = Math.max(0, 15 - yrs) * rEmiYr * 0.55;
+            const cRem = remainingPrincipal(loan, cR, 15, yrs);
+            const rRem = remainingPrincipal(loan, rR, 15, yrs);
             const cEnd = price * Math.pow(1 + cA, yrs);
             const rEnd = price * Math.pow(1 + rA, yrs);
             const cLtcg = Math.max(0, cEnd - price) * 0.125 * 1.04;

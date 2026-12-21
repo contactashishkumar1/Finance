@@ -949,10 +949,21 @@ International Money Transfer
             targetDate.setMonth(targetDate.getMonth() + remainingMonths);
             elements.completionDateDisp.textContent = targetDate.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
 
-            // Insights Box
-            const interestSavedMock = (isPrepay ? pAmt * 0.8 : P * 0.1); 
+            // Exact future interest saved by a 2% extra principal prepayment today (vs no prepay from current month)
+            const simRemainingInt = (startBal) => {
+                let b = Math.max(0, startBal), totI = 0, step = 0;
+                while (b > 0.01 && step < nTotal * 2) {
+                    const iM = b * r;
+                    const pM = Math.min(b, Math.max(0, emi - iM));
+                    if (pM <= 0 && r > 0) break;
+                    totI += iM; b -= pM; step++;
+                }
+                return totI;
+            };
+            const samplePrepay = Math.round(P * 0.02);
+            const exactSaved = Math.max(0, simRemainingInt(currentBalance) - simRemainingInt(currentBalance - samplePrepay));
             elements.insightsBox.innerHTML = `
-                <p>💡 <strong>Tip:</strong> You have repaid <strong>${((P-currentBalance)/P*100).toFixed(1)}%</strong> of your principal. Prepaying just <strong>${formatInr(P * 0.02)}</strong> extra today could save you over <strong>${formatInr(interestSavedMock)}</strong> in future interest.</p>
+                <p>💡 <strong>Tip:</strong> You have repaid <strong>${((P-currentBalance)/P*100).toFixed(1)}%</strong> of your principal. Prepaying just <strong>${formatInr(samplePrepay)}</strong> extra today saves <strong>${formatInr(exactSaved)}</strong> in future interest.</p>
                 <a href="/loan-prepayment/" class="inline-block mt-3 text-blue-600 font-bold hover:underline">Try Loan Prepayment Calculator →</a>
             `;
 

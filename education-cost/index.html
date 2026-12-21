@@ -909,7 +909,7 @@ International Money Transfer
             const futureCost = CC * Math.pow(1 + iAnnual, years);
 
             // 2. Future Value of Current Savings (Lumpsum)
-            const fvSavings = currentSavings * Math.pow(1 + rAnnualDecimal, years);
+            const fvSavings = currentSavings * Math.pow(1 + (rAnnualDecimal / 12), years * 12);
 
             // 3. Shortfall
             const shortfall = Math.max(0, futureCost - fvSavings);

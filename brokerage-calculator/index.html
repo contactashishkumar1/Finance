@@ -138,7 +138,7 @@
       "name": "Do charges differ for options trading?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, F&O (Futures & Options) trading has a completely different charge structure. Brokerage is usually a flat ₹20 per executed order, and STT is applied differently (e.g., 0.125% on the premium for options)."
+        "text": "Yes, F&O (Futures & Options) trading has a completely different charge structure. Brokerage is usually a flat ₹20 per executed order, and STT is applied differently (e.g., 0.15% on the premium for options (effective April 1, 2026))."
       }
     },
     {
@@ -686,7 +686,7 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Is delivery trade really free?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">The "Brokerage" component is zero for many brokers. However, you still pay STT (0.1%), Stamp Duty, and DP charges which go to the government and the depository.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Which trade type is cheaper?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Intraday has lower STT (0.025%) but charges brokerage on both buy/sell. Delivery has no brokerage but higher STT (0.1%). Use the calculator above to compare specific amounts.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">How to reduce trading charges?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">You can reduce charges by choosing a discount broker, avoiding overtrading, and trading in larger position sizes to minimize the impact of flat per-order fees.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Do charges differ for options trading?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Yes, F&O (Futures & Options) trading has a completely different charge structure. Brokerage is usually a flat ₹20 per executed order, and STT is applied differently (e.g., 0.125% on the premium for options).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Do charges differ for options trading?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Yes, F&O (Futures & Options) trading has a completely different charge structure. Brokerage is usually a flat ₹20 per executed order, and STT is applied differently (e.g., 0.15% on the premium for options (effective April 1, 2026)).</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the break-even point in trading?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">The break-even point is the exact price your stock needs to reach for your gross profit to cover all brokerage, STT, and exchange taxes, leaving your net profit at exactly zero.</div></details>
                 </div>
             </section>
@@ -1003,7 +1003,7 @@ International Money Transfer
             custom: { intraday: 20, delivery: 0, dp: 15.93 }
         };
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(val)); }
+        function formatInr(val) { const n = Number(val) || 0; return (n < 0 ? "-" : "") + "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(Math.abs(n))); }
 
         function handleBrokerChange() {
             const broker = elements.brokerSelect.value;
@@ -1060,8 +1060,8 @@ International Money Transfer
             }
 
             const txCharges = turnover * 0.0000297;
-            const gst = (brokerage + txCharges) * 0.18;
-            const sebi = Math.round(turnover) * 0.000001;
+            const sebi = turnover * 0.000001;
+            const gst = (brokerage + txCharges + sebi) * 0.18;
 
             let stamp = 0;
             if (type === 'intraday') {

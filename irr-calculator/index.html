@@ -952,7 +952,7 @@ International Money Transfer
             return (low + high) / 2;
         }
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(val))); }
+        function formatInr(val) { const r = Math.round(Number(val) || 0); return (r < 0 ? "-₹" : "₹") + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.abs(r))); }
 
         function calculate() {
             const investment = parseFloat(elements.investInp.value) || 0;

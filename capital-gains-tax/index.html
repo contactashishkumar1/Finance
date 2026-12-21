@@ -1049,7 +1049,7 @@ International Money Transfer
             calcBtn: document.getElementById('calcBtn')
         };
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(val))); }
+        function formatInr(val) { const r = Math.round(val); return (r < 0 ? "-₹" : "₹") + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.abs(r))); }
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         async function copyResults() {

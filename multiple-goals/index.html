@@ -1047,9 +1047,10 @@ International Money Transfer
         }
 
         function calculateSipForGoal(fv, years, roi) {
-            if (fv <= 0 || years <= 0 || roi <= 0) return 0;
-            const i = (roi / 12) / 100;
+            if (fv <= 0 || years <= 0) return 0;
             const n = years * 12;
+            if (roi <= 0) return fv / n;
+            const i = (roi / 12) / 100;
             // SIP formula: SIP = FV / [ ((1+i)^n - 1) / i * (1+i) ]
             return fv / (((Math.pow(1 + i, n) - 1) / i) * (1 + i));
         }

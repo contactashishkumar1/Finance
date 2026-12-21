@@ -939,10 +939,18 @@ International Money Transfer
         const totalPaymentRed = emiRed * n;
         const totalInterestRed = totalPaymentRed - P;
 
-        // 3. True Effective Rate of Flat (Approx IRR)
-        // Fix 1: Use years (t) instead of months (n)
-        const t = years; 
-        const effectiveReducingFromFlat = flatRateAnn * ((2 * t) / (t + 1));
+        // 3. Exact Effective Reducing Rate (APR) of Flat Rate Loan via binary search
+        let effectiveReducingFromFlat = 0;
+        if (P > 0 && n > 0 && flatRateAnn > 0) {
+            let lo = 0, hi = 2.0; // annual rate bounds (0% to 200%)
+            for (let i = 0; i < 60; i++) {
+                const mid = (lo + hi) / 2;
+                const rm = mid / 12;
+                const testEmi = P * rm * Math.pow(1 + rm, n) / (Math.pow(1 + rm, n) - 1);
+                if (testEmi < emiFlat) lo = mid; else hi = mid;
+            }
+            effectiveReducingFromFlat = ((lo + hi) / 2) * 100;
+        }
 
         // UI Updates
         elements.flatEmi.textContent = formatINR(emiFlat);

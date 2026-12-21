@@ -127,7 +127,7 @@
       "name": "What is the TDS rate on brokerage under Section 194H in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The TDS rate under Section 194H was reduced from 5% to 2% (applicable where payer is liable to deduct TDS and commission exceeds ₹15,000/year)."
+        "text": "The TDS rate under Section 194H was reduced from 5% to 2% (applicable where payer is liable to deduct TDS and commission exceeds ₹20,000/year, raised from ₹15,000 in Union Budget 2025)."
       }
     },
     {
@@ -376,7 +376,7 @@
 
                 <div class="space-y-2.5 pt-1 text-xs font-semibold text-slate-700">
                     <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" id="gstChk" class="w-4 h-4 text-blue-600 rounded"><span>Add 18% GST (RERA-registered agency invoice)</span></label>
-                    <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" id="tdsChk" class="w-4 h-4 text-blue-600 rounded"><span>Deduct 2% TDS u/s 194H (If applicable &gt; ₹15k/yr)</span></label>
+                    <label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" id="tdsChk" class="w-4 h-4 text-blue-600 rounded"><span>Deduct 2% TDS u/s 194H (If applicable &gt; ₹20k/yr)</span></label>
                 </div>
             </div>
 
@@ -514,7 +514,7 @@
                         <span>What is the TDS rate on brokerage under Section 194H in 2026?</span>
                         <svg class="w-5 h-5 text-slate-400 shrink-0 ml-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </summary>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">The TDS rate under Section 194H was reduced from 5% to 2% (applicable where payer is liable to deduct TDS and commission exceeds ₹15,000/year).</p>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">The TDS rate under Section 194H was reduced from 5% to 2% (applicable where payer is liable to deduct TDS and commission exceeds ₹20,000/year, raised from ₹15,000 in Union Budget 2025).</p>
                 </details>
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
                     <summary class="flex items-center justify-between font-bold text-slate-800 cursor-pointer text-sm sm:text-base">
@@ -815,7 +815,7 @@ International Money Transfer
             const rate = Math.max(0, parseFloat(rateInp.value) || 0);
             const base = deal * (rate / 100);
             const gst = gstChk.checked ? base * 0.18 : 0;
-            const tds = (tdsChk.checked && base > 15000) ? base * 0.02 : 0;
+            const tds = (tdsChk.checked && base > 20000) ? base * 0.02 : 0;
             const total = base + gst;
             const net = total - tds;
 

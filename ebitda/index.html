@@ -1050,14 +1050,16 @@ International Money Transfer
         };
 
         function formatIndian(val, withDenom = true) {
+            const sign = val < 0 ? "-" : "";
+            const absVal = Math.abs(val);
             const absFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-            const absoluteValue = absFormatter.format(val);
+            const absoluteValue = absFormatter.format(absVal);
             let indianDenom = "";
             if (withDenom) {
-                if (val >= 10000000) indianDenom = ` (${(val / 10000000).toFixed(2)} Cr)`;
-                else if (val >= 100000) indianDenom = ` (${(val / 100000).toFixed(2)} L)`;
+                if (absVal >= 10000000) indianDenom = ` (${sign}${(absVal / 10000000).toFixed(2)} Cr)`;
+                else if (absVal >= 100000) indianDenom = ` (${sign}${(absVal / 100000).toFixed(2)} L)`;
             }
-            return "₹" + absoluteValue + indianDenom;
+            return sign + "₹" + absoluteValue + indianDenom;
         }
 
         function formatCompact(val) {
@@ -1100,13 +1102,14 @@ International Money Transfer
 
         function renderTable(ebitda, ebit, ni, interest, taxes, da) {
             elements.table.innerHTML = '';
+            const pctOf = v => ebitda !== 0 ? (v / ebitda) * 100 : 0;
             const data = [
-                { name: 'EBITDA', val: ebitda, pct: 100, desc: 'Operational Baseline' },
-                { name: 'Depreciation & Amortization', val: -da, pct: (da/ebitda)*100, desc: 'Asset Usage Cost' },
-                { name: 'EBIT', val: ebit, pct: (ebit/ebitda)*100, desc: 'Operating Earnings' },
-                { name: 'Interest', val: -interest, pct: (interest/ebitda)*100, desc: 'Debt Service Cost' },
-                { name: 'Taxes', val: -taxes, pct: (taxes/ebitda)*100, desc: 'Statutory Obligation' },
-                { name: 'Net Income', val: ni, pct: (ni/ebitda)*100, desc: 'The Bottom Line' }
+                { name: 'EBITDA', val: ebitda, pct: ebitda !== 0 ? 100 : 0, desc: 'Operational Baseline' },
+                { name: 'Depreciation & Amortization', val: -da, pct: pctOf(da), desc: 'Asset Usage Cost' },
+                { name: 'EBIT', val: ebit, pct: pctOf(ebit), desc: 'Operating Earnings' },
+                { name: 'Interest', val: -interest, pct: pctOf(interest), desc: 'Debt Service Cost' },
+                { name: 'Taxes', val: -taxes, pct: pctOf(taxes), desc: 'Statutory Obligation' },
+                { name: 'Net Income', val: ni, pct: pctOf(ni), desc: 'The Bottom Line' }
             ];
 
             data.forEach(item => {

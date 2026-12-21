@@ -915,7 +915,7 @@ International Money Transfer
 
             const diff = corpNetMaturity - bankNetMaturity;
 
-            elements.extraReturnVal.textContent = "+₹" + new Intl.NumberFormat('en-IN').format(Math.round(diff));
+            elements.extraReturnVal.textContent = (diff >= 0 ? "+₹" : "-₹") + new Intl.NumberFormat('en-IN').format(Math.abs(Math.round(diff)));
             elements.corpMaturityVal.textContent = formatIndian(corpNetMaturity);
             elements.bankMaturityVal.textContent = formatIndian(bankNetMaturity);
         }

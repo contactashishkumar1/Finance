@@ -905,6 +905,9 @@ International Money Transfer
             } else if (profitPct < 6.0 && netProfit < 0) {
                 auditRequired = true;
                 reason = "REQUIRED (Net Loss < 6%)";
+            } else if (turnover > 0 && profitPct < 6.0) {
+                auditRequired = true;
+                reason = "CHECK AUDIT (Profit < 6% under Sec 44AD*)";
             }
 
             if (auditRequired) {

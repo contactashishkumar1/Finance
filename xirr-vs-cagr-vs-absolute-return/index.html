@@ -952,7 +952,7 @@ International Money Transfer
                     const years = days / 365.25;
                     npv += cf * Math.pow(1 + mid, years);
                 }
-                if(npv > 0) { high = mid; } else { low = mid; }
+                if(npv > 0) { low = mid; } else { high = mid; }
             }
             return (low+high)/2;
         }
@@ -991,12 +991,12 @@ International Money Transfer
             elements.totalProfitDisp.textContent = profit >= 0 ? formatIndian(profit) : "- " + formatIndian(Math.abs(profit));
 
             // Absolute Return
-            const abs = (profit / totalInvested) * 100;
+            const abs = totalInvested > 0 ? (profit / totalInvested) * 100 : 0;
             elements.absReturn.textContent = abs.toFixed(2) + "%";
 
             // CAGR (Formula: (FV/PV)^(1/n) - 1)
             // Here PV is treated as Total Invested on day 1 (which is the flaw we are demonstrating)
-            const cagr = (Math.pow(final / totalInvested, 1 / years) - 1) * 100;
+            const cagr = totalInvested > 0 && final >= 0 ? (Math.pow(final / totalInvested, 1 / years) - 1) * 100 : 0;
             elements.cagrReturn.textContent = cagr.toFixed(2) + "%";
 
             // XIRR

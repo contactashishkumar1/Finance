@@ -902,7 +902,7 @@ International Money Transfer
             const taxableInterest = Math.max(0, totalInterest - allowedDeduction);
             const taxSaved = allowedDeduction * slabRate;
 
-            const form15hEligible = totalInterest <= 50000 ? 'Eligible for Form 15H (Zero TDS)' : 'TDS Applicable (Submit 15H if Total Tax is Nil)';
+            const form15hEligible = totalInterest <= 100000 ? 'Eligible — Below ₹1L Senior Bank TDS Limit (Sec 194A)' : 'TDS Applicable above ₹1L (Submit Form 15H if Total Tax is Nil)';
 
             lastResult = { isSenior, totalInterest, allowedDeduction, taxableInterest, taxSaved, form15hEligible };
 

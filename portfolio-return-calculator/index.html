@@ -873,7 +873,7 @@ International Money Transfer
         let rowCount = 0;
         let investmentRows = [];
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(val))); }
+        function formatInr(val) { const r = Math.round(val); return (r < 0 ? "-₹" : "₹") + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.abs(r)); }
 
         function addRow(name = '', invested = 0, current = 0, years = 1) {
             if (investmentRows.length >= 15) return;
@@ -949,8 +949,8 @@ International Money Transfer
 
             const totalProfit = totalValue - totalInvested;
             const portfolioReturn = totalInvested > 0 ? (totalProfit / totalInvested) * 100 : 0;
-            const weightedYears = totalInvested > 0 ? weightedYearsSum / totalInvested : 1;
-            const portfolioCAGR = (totalInvested > 0 && totalValue > 0) ? (Math.pow((totalValue / totalInvested), (1 / weightedYears)) - 1) * 100 : 0;
+            const weightedYears = totalInvested > 0 ? weightedYearsSum / totalInvested : 0;
+            const portfolioCAGR = (totalInvested > 0 && totalValue > 0 && weightedYears > 0) ? (Math.pow((totalValue / totalInvested), (1 / weightedYears)) - 1) * 100 : 0;
 
             // UI Text
             document.getElementById('totalReturnDisp').textContent = portfolioReturn.toFixed(2) + "%";

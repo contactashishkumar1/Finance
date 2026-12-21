@@ -972,7 +972,9 @@ International Money Transfer
             insight = `<strong>Operational Note:</strong> Since your actual expenses (<strong>${formatINR(totalActualExp)}</strong>) exceed 50% of your revenue, the presumptive scheme is not beneficial. Ensure you keep all digital receipts for audit purposes.`;
         }
         elements.insightText.innerHTML = insight;
-        elements.profitVerdict.textContent = `You retain ${((netBusinessProfit/rev)*100).toFixed(1)}% of your gross turnover.`;
+        elements.profitVerdict.textContent = rev > 0
+            ? `You retain ${((netBusinessProfit/rev)*100).toFixed(1)}% of your gross turnover.`
+            : `Enter gross revenue to calculate retention rate.`;
     }
 
     function exportReport() {
