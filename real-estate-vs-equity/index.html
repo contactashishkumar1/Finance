@@ -946,7 +946,7 @@ International Money Transfer
                 elements.wealthDiffSummary.textContent = `Real Estate generates ${formatIndian(Math.abs(diff))} more net wealth over ${years} years.`;
             }
 
-            const netEqRate = Math.pow(netEqCorpus / capital, 1 / years) - 1;
+            const netEqRate = (capital > 0 && years > 0 && netEqCorpus > 0) ? Math.pow(netEqCorpus / capital, 1 / years) - 1 : 0;
             elements.netEqCagrDisp.textContent = (netEqRate * 100).toFixed(1) + "% p.a.";
         }
 

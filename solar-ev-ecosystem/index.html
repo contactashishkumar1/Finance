@@ -929,7 +929,7 @@ International Money Transfer
         }
 
         const netProfit = totalSavings10Yr - totalInvest;
-        const paybackYrs = totalInvest / (totalSavingsMo * 12);
+        const paybackYrs = totalSavingsMo > 0 ? totalInvest / (totalSavingsMo * 12) : 0;
 
         // 3. Grid Independence Score
         // Avg daily home load: 1kW solar yields 4 units.
@@ -942,7 +942,7 @@ International Money Transfer
         // UI Updates
         elements.totalProfitDisplay.textContent = formatINR(netProfit);
         elements.monthlySavingsDisplay.textContent = formatINR(totalSavingsMo);
-        elements.paybackText.textContent = `Payback Period: ${paybackYrs.toFixed(1)} Years`;
+        elements.paybackText.textContent = totalSavingsMo > 0 ? `Payback Period: ${paybackYrs.toFixed(1)} Years` : `Payback Period: —`;
         elements.independenceScore.textContent = `${independence}/100`;
 
         if (independence >= 100) {
@@ -953,7 +953,7 @@ International Money Transfer
 
         const progress = Math.min(100, (paybackYrs / 10) * 100);
         elements.progressPayback.style.width = progress + "%";
-        elements.timelineText.textContent = `Reaching profit zone in Year ${Math.ceil(paybackYrs)}.`;
+        elements.timelineText.textContent = totalSavingsMo > 0 ? `Reaching profit zone in Year ${Math.ceil(paybackYrs)}.` : `Enter positive savings to estimate payback year.`;
 
         // Table
         const rows = [

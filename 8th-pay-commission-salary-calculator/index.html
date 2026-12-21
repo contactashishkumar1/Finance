@@ -919,7 +919,8 @@ International Money Transfer
         };
 
         function fmtINR(v) {
-            return '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(v));
+            const rv = Math.round(v);
+            return (rv < 0 ? '-' : '') + '₹' + new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.abs(rv));
         }
 
         function getBaseTA(levelStr, taMode) {

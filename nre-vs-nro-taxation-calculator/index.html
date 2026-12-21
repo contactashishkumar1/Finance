@@ -922,7 +922,7 @@ International Money Transfer
             const netMaturity = grossMaturity - tdsDeducted;
             const netInterest = grossInterest - tdsDeducted;
             
-            const effectiveYield = (netInterest / (deposit * n)) * 100;
+            const effectiveYield = (deposit > 0 && n > 0) ? (netInterest / (deposit * n)) * 100 : 0;
 
             elements.netMaturityVal.textContent = formatIndian(netMaturity);
             elements.grossInterestVal.textContent = formatIndian(grossInterest);

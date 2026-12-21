@@ -350,7 +350,7 @@
                 </ol>
             </nav>
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight pb-1 mb-2">Section 80G Donation Tax Deduction Calculator</h1>
-            <p class="text-slate-500 text-sm font-medium mb-3">FY 2026-27 (AY 2027-28) · Old Tax Regime Only · Cash ≤ ₹2,000 Excluded</p>
+            <p class="text-slate-500 text-sm font-medium mb-3">FY 2026-27 (AY 2027-28) · Old Tax Regime Only · Cash &gt; ₹2,000 Excluded</p>
             <p class="text-slate-500 text-xs sm:text-base max-w-3xl leading-relaxed">Calculate exactly how much tax you save by donating to eligible charitable organizations. Covers PM Relief Fund, government relief funds, registered trusts — with accurate qualifying limit check.</p>
             <div class="flex flex-wrap gap-4 mt-5">
                 <a href="#calculator" class="text-amber-600 text-xs sm:text-sm font-semibold hover:underline">▼ Calculate Now</a>
@@ -913,7 +913,7 @@ International Money Transfer
             const slab = parseInt(document.querySelector('input[name="slab"]:checked').value);
             const hasCash = document.getElementById('cashDonation').checked;
             const cashAmt = hasCash ? (parseInt(document.getElementById('cashAmt').value) || 0) : 0;
-            const ineligibleCash = Math.max(0, cashAmt - 2000);
+            const ineligibleCash = cashAmt > 2000 ? cashAmt : 0;
             const eligibleDonation = Math.max(0, donation - ineligibleCash);
 
             const qualifyingLimit = limit === 'yes' ? agti * 0.10 : Infinity;

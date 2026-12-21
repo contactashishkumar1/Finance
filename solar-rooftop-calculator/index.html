@@ -981,7 +981,7 @@ International Money Transfer
 
         // 3. Financial Metrics
         const annualSavings = monthlySavings * 12;
-        const paybackYrs = netCost / annualSavings;
+        const paybackYrs = annualSavings > 0 ? netCost / annualSavings : 0;
 
         const lifeSpan = 25;
         const maintCost = grossCost * 0.15; // 15% life-cycle maintenance Fix
@@ -991,7 +991,7 @@ International Money Transfer
 
         // UI Updates
         elements.areaLabel.textContent = `${area} Sq Ft`;
-        elements.paybackDisplay.textContent = `${paybackYrs.toFixed(1)} Years`;
+        elements.paybackDisplay.textContent = annualSavings > 0 ? `${paybackYrs.toFixed(1)} Years` : `—`;
         elements.totalProfitDisplay.textContent = formatINR(totalProfit);
         elements.carbonDisplay.textContent = `${Math.round(carbonSaved)} Trees`;
 
@@ -1026,10 +1026,12 @@ International Money Transfer
             insight = `High efficiency choice! You qualify for a <strong>${formatINR(subsidy)}</strong> direct subsidy. `;
         }
         
-        if (paybackYrs < 4.5) {
+        if (annualSavings <= 0) {
+            insight += `Enter a positive electricity bill or system size to estimate payback.`;
+        } else if (paybackYrs < 4.5) {
             insight += `This investment pays for itself faster than a premium car loan!`;
         } else {
-            insight += `At ${((annualSavings/netCost)*100).toFixed(0)}% ROI, this is significantly safer and higher-yielding than most equities.`;
+            insight += `At ${(netCost > 0 ? (annualSavings/netCost)*100 : 0).toFixed(0)}% ROI, this is significantly safer and higher-yielding than most equities.`;
         }
         elements.subsidyInsight.innerHTML = insight;
     }

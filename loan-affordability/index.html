@@ -977,9 +977,11 @@ International Money Transfer
             let safeLoan = 0;
             if (safeEmiAvailable > 0 && r > 0) {
                 safeLoan = safeEmiAvailable * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
+            } else if (safeEmiAvailable > 0) {
+                safeLoan = safeEmiAvailable * n;
             }
 
-            const currentDTI = ((existingEmi + affordableNewEmi) / income) * 100;
+            const currentDTI = income > 0 ? ((existingEmi + affordableNewEmi) / income) * 100 : 0;
 
             // UI Display
             elements.maxLoanDisp.textContent = formatInr(maxLoan);

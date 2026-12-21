@@ -639,13 +639,14 @@ International Money Transfer
 
             const loan = Math.max(0, grand - cash);
             const r = rYr / 12, n = ly * 12;
-            const emi = loan > 0 ? loan * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1) : 0;
+            const emi = (loan > 0 && n > 0) ? (r <= 0 ? loan / n : loan * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1)) : 0;
             const grandTotalCost = cash + emi * n;
             const loanInt = Math.max(0, emi * n - loan);
 
             // 10-yr opportunity cost of choosing grand vs downsized
             const cashSavedUpfront = Math.max(0, cash - small);
-            const extraWealth10 = cashSavedUpfront * Math.pow(1 + ir, 10) + (emi > 0 ? emi * ((Math.pow(1+ir/12, n)-1)/(ir/12)) * Math.pow(1+ir, Math.max(0, 10-ly)) : 0);
+            const emiFvAtEnd = ir <= 0 ? emi * n : emi * ((Math.pow(1+ir/12, n)-1)/(ir/12));
+            const extraWealth10 = cashSavedUpfront * Math.pow(1 + ir, 10) + (emi > 0 ? emiFvAtEnd * Math.pow(1+ir, Math.max(0, 10-ly)) : 0);
 
             document.getElementById("decisionVerdictTitle").textContent = `Downsizing builds ${ArthDecision.formatINR(extraWealth10, {compact:true})} in 10 yrs`;
             document.getElementById("decisionVerdictSub").textContent = loan > 0

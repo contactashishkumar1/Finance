@@ -127,7 +127,7 @@
       "name": "Will TDS be deducted monthly or quarterly on FD payouts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If total annual interest exceeds ₹40,000 (₹50,000 for seniors), banks deduct 10% TDS proportionally on each interest payout/credit unless Form 15G/15H is submitted."
+        "text": "If total annual interest exceeds ₹50,000 (₹1,00,000 for seniors), banks deduct 10% TDS proportionally on each interest payout/credit unless Form 15G/15H is submitted."
       }
     },
     {
@@ -462,7 +462,7 @@
                         <span>Will TDS be deducted monthly or quarterly on FD payouts?</span>
                         <svg class="w-5 h-5 text-slate-400 shrink-0 ml-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </summary>
-                    <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">If total annual interest exceeds ₹40,000 (₹50,000 for seniors), banks deduct 10% TDS proportionally on each interest payout/credit unless Form 15G/15H is submitted.</p>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-3 leading-relaxed">If total annual interest exceeds ₹50,000 (₹1,00,000 for seniors), banks deduct 10% TDS proportionally on each interest payout/credit unless Form 15G/15H is submitted.</p>
                 </details>
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
                     <summary class="flex items-center justify-between font-bold text-slate-800 cursor-pointer text-sm sm:text-base">
@@ -757,7 +757,7 @@ International Money Transfer
             const moPay = p * moRate;
             const qtrPay = p * (r / 400);
             const annPay = moPay * 12;
-            const thresh = document.getElementById('senChk').checked ? 50000 : 40000;
+            const thresh = document.getElementById('senChk').checked ? 100000 : 50000;
             const tds = annPay > thresh ? moPay * 0.90 : moPay;
             document.getElementById('primaryResult').textContent = fmt(moPay) + '/mo';
             document.getElementById('effR').textContent = r.toFixed(2) + '%';

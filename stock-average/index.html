@@ -869,7 +869,7 @@ International Money Transfer
             { price: 80, qty: 10 }
         ];
 
-        function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(val)); }
+        function formatInr(val) { const n = Number(val) || 0; return (n < 0 ? "-" : "") + "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(Math.abs(n))); }
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function renderRows() {

@@ -1092,7 +1092,7 @@ International Money Transfer
         function renderTable(purchase, costs, market, monthlyRent, totalYears) {
             elements.table.innerHTML = '';
             const totalInvestment = purchase + costs;
-            const annualAppreciationRate = (Math.pow(market / purchase, 1 / totalYears) - 1);
+            const annualAppreciationRate = (purchase > 0 && market > 0) ? (Math.pow(market / purchase, 1 / totalYears) - 1) : 0;
 
             for (let y = 1; y <= totalYears; y++) {
                 const yearVal = purchase * Math.pow(1 + annualAppreciationRate, y);

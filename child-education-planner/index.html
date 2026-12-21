@@ -951,7 +951,7 @@ International Money Transfer
         elements.wealthGained.textContent = formatINR(wealthFromReturns + (grownSavings - currentSavings));
 
         // Progress Readiness
-        const readiness = Math.min(100, (grownSavings / futureCost) * 100);
+        const readiness = futureCost > 0 ? Math.min(100, (grownSavings / futureCost) * 100) : 0;
         elements.progressSavings.style.width = readiness + "%";
         elements.readinessLabel.textContent = `${readiness.toFixed(1)}% Funded`;
 

@@ -970,7 +970,7 @@ International Money Transfer
         elements.netLabel.textContent = `Pay: ${formatINR(monthlyNet)}`;
         elements.deductionLabel.textContent = `PF+PT: ${formatINR((employerPFAnnual + employeePFAnnual + ptAnnual)/12)}`;
 
-        const netRatio = (annualNet / ctc) * 100;
+        const netRatio = ctc > 0 ? (annualNet / ctc) * 100 : 0;
         const dedRatio = 100 - netRatio;
         elements.netBar.style.width = `${netRatio}%`;
         elements.deductionBar.style.width = `${dedRatio}%`;

@@ -978,7 +978,7 @@ International Money Transfer
 
         // Bars
         const pool = totalOfficeOutflow + totalRemoteOutflow;
-        const remoteWeight = Math.round((totalRemoteOutflow / pool) * 100);
+        const remoteWeight = pool > 0 ? Math.round((totalRemoteOutflow / pool) * 100) : 50;
         elements.remoteBar.style.width = remoteWeight + "%";
         elements.remoteBar.textContent = remoteWeight + "%";
         elements.officeBar.style.width = (100 - remoteWeight) + "%";

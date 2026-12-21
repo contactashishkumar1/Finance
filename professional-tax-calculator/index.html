@@ -124,7 +124,7 @@
       "name": "5. Are women exempted from Professional Tax in Maharashtra?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, women earning up to ₹10,000 per month are exempted from paying Professional Tax in Maharashtra."
+        "text": "Yes, women earning up to ₹25,000 per month are exempted from paying Professional Tax in Maharashtra."
       }
     },
     {
@@ -562,7 +562,7 @@
                         PT = State Slab Rate (Based on Gross Monthly Salary)
                     </div>
                     <div class="text-sm text-slate-600 space-y-2 mb-6 text-xs sm:text-sm">
-                        <p><strong>Maharashtra:</strong> ₹200/mo (₹300 in Feb). Women < ₹10k/mo are exempt.</p>
+                        <p><strong>Maharashtra:</strong> ₹200/mo (₹300 in Feb). Women ≤ ₹25k/mo are exempt.</p>
                         <p><strong>Karnataka:</strong> ₹200/mo for salaries above ₹25,000.</p>
                         <p><strong>Telangana:</strong> ₹150/mo for ₹15k-20k, ₹200/mo for >₹20k.</p>
                     </div>
@@ -699,7 +699,7 @@
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            Yes, women earning up to ₹10,000 per month are exempted from paying Professional Tax in Maharashtra.
+                            Yes, women earning up to ₹25,000 per month are exempted from paying Professional Tax in Maharashtra.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
@@ -1041,7 +1041,7 @@ International Money Transfer
             let pt = 0;
             switch(state) {
                 case 'MH':
-                    if (gender === 'female' && salary <= 10000) return 0;
+                    if (gender === 'female' && salary <= 25000) return 0;
                     if (salary <= 7500) return 0;
                     if (salary > 7500 && salary <= 10000) return 175;
                     if (salary > 10000) {
@@ -1095,7 +1095,7 @@ International Money Transfer
 
                 const pt = getPT(state, salary, gender, month);
                 let annual = pt * 12;
-                if(state === 'MH' && salary > 10000) {
+                if(state === 'MH' && pt > 0 && salary > 10000) {
                     annual = 2500; 
                 }
 

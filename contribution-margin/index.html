@@ -850,7 +850,8 @@ International Money Transfer
     };
 
     function formatINR(val) {
-        return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
+        const r = Math.round(Number(val) || 0);
+        return (r < 0 ? "-" : "") + "₹" + new Intl.NumberFormat('en-IN').format(Math.abs(r));
     }
 
     function calculateMargin() {
@@ -897,7 +898,12 @@ International Money Transfer
         // Insights
         let insight = "";
         if (profit < 0) {
-            insight = `You are currently operating at a loss of <strong>${formatINR(Math.abs(profit))}</strong>. To break even, you need to sell <strong>${Math.ceil(fCost / (contributionPerUnit || 1))}</strong> more units or increase price.`;
+            if (contributionPerUnit <= 0) {
+                insight = `You are currently operating at a loss of <strong>${formatINR(Math.abs(profit))}</strong>. Because unit contribution margin is <strong>${formatINR(contributionPerUnit)}</strong> (selling at or below variable cost), selling more units increases losses — raise price or cut variable cost per unit first.`;
+            } else {
+                const extraUnits = Math.ceil(Math.abs(profit) / contributionPerUnit);
+                insight = `You are currently operating at a loss of <strong>${formatINR(Math.abs(profit))}</strong>. To break even, you need to sell <strong>${extraUnits.toLocaleString('en-IN')}</strong> more units or increase price.`;
+            }
             elements.summaryNotice.textContent = "Operating at a loss.";
         } else if (marginRatio < 20) {
             insight = `Your margin ratio is thin (<strong>${Math.round(marginRatio)}%</strong>). Even small increases in material costs could push you into a loss.`;

@@ -900,7 +900,7 @@ International Money Transfer
 <!-- @blogminicalcjs:start -->
 <script>
 (function(){
-  const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const fmt = n => (n < 0 ? '-₹' : '₹') + Math.round(Math.abs(n)).toLocaleString('en-IN');
   function calc(){
     const m = parseFloat(document.getElementById('bm_srd_m').value)||0;
     const rs = parseFloat(document.getElementById('bm_srd_rs').value)||0;

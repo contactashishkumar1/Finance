@@ -954,13 +954,15 @@ International Money Transfer
         };
 
         function formatIndian(val) {
-            const absVal = Math.round(val);
+            const rounded = Math.round(val);
+            const sign = rounded < 0 ? "-" : "";
+            const absVal = Math.abs(rounded);
             if (absVal >= 10000000) {
-                return "₹" + (new Intl.NumberFormat('en-IN').format(absVal)) + " (" + (absVal / 10000000).toFixed(2) + " Cr)";
+                return sign + "₹" + (new Intl.NumberFormat('en-IN').format(absVal)) + " (" + sign + (absVal / 10000000).toFixed(2) + " Cr)";
             } else if (absVal >= 100000) {
-                return "₹" + (new Intl.NumberFormat('en-IN').format(absVal)) + " (" + (absVal / 100000).toFixed(2) + " L)";
+                return sign + "₹" + (new Intl.NumberFormat('en-IN').format(absVal)) + " (" + sign + (absVal / 100000).toFixed(2) + " L)";
             }
-            return "₹" + (new Intl.NumberFormat('en-IN').format(absVal));
+            return sign + "₹" + (new Intl.NumberFormat('en-IN').format(absVal));
         }
 
         function formatCompact(val) {

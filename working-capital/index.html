@@ -1031,8 +1031,9 @@ International Money Transfer
         };
 
         function formatIndian(val) {
+            const r = Math.round(val);
             const formatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-            return "₹" + formatter.format(val);
+            return (r < 0 ? "-₹" : "₹") + formatter.format(Math.abs(r));
         }
 
         function formatCompact(val) {

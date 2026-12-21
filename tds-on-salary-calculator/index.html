@@ -985,9 +985,11 @@ International Money Transfer
             if(income > 400000) { tax += (income - 400000) * 0.05; }
             
             let rebate = 0;
-            // Rebate 87A — ₹60,000 (income ≤ ₹12 Lakhs)
+            // Rebate 87A — ₹60,000 (income ≤ ₹12 Lakhs) + marginal relief above ₹12L
             if(originalIncome <= 1200000 && tax > 0) {
                 rebate = Math.min(tax, 60000);
+            } else if(originalIncome > 1200000 && tax > (originalIncome - 1200000)) {
+                rebate = tax - (originalIncome - 1200000);
             }
             return { tax: tax, rebate: rebate };
         }

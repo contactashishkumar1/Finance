@@ -966,7 +966,7 @@ International Money Transfer
         elements.inflationLabel.textContent = (inflation * 100).toFixed(1) + "%";
 
         // Refinement 2: Visual Progress Bar Labeling
-        const basePct = Math.round((p / futureCost) * 100);
+        const basePct = futureCost > 0 ? Math.round((p / futureCost) * 100) : 0;
         const futurePct = 100 - basePct;
         
         elements.baseBar.style.width = basePct + "%";
@@ -999,7 +999,7 @@ International Money Transfer
         }
         
         elements.insightText.innerHTML = insight;
-        elements.verdictText.textContent = `Inflation adds ${((inflationTax / p) * 100).toFixed(0)}% to your cost by ${rawTargetYear}.`;
+        elements.verdictText.textContent = p > 0 ? `Inflation adds ${((inflationTax / p) * 100).toFixed(0)}% to your cost by ${rawTargetYear}.` : `Enter a current wedding budget to estimate inflation impact.`;
     }
 
     function setupSync(input, range) {

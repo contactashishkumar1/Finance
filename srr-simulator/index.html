@@ -1004,7 +1004,7 @@ International Money Transfer
         }
 
         // Safety Score
-        const withdrawalRate = (monthlyPension * 12 / initialCorpus) * 100;
+        const withdrawalRate = initialCorpus > 0 ? (monthlyPension * 12 / initialCorpus) * 100 : 0;
         let score = 100 - (withdrawalRate * 10) - (y => (bFailed ? (simTotalYears - yearSurvivedB) * 5 : 0))(0);
         score = Math.round(Math.max(0, Math.min(100, score)));
         elements.safetyScore.textContent = `${score}/100`;

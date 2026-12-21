@@ -923,10 +923,15 @@ International Money Transfer
             let emi = 0;
             let totalInterest = 0;
 
-            if (P > 0 && rate > 0 && months > 0) {
-                const r = rate / 12 / 100;
-                emi = P * r * (Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1));
-                totalInterest = Math.max(0, (emi * months) - P);
+            if (P > 0 && months > 0) {
+                if (rate > 0) {
+                    const r = rate / 12 / 100;
+                    emi = P * r * (Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1));
+                    totalInterest = Math.max(0, (emi * months) - P);
+                } else {
+                    emi = P / months;
+                    totalInterest = 0;
+                }
             }
 
             const taxSaved = totalInterest * (taxRate / 100);

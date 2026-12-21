@@ -870,8 +870,10 @@ International Money Transfer
 
         function calculate() {
             const P = parseFloat(balanceInput.value) || 0;
-            const cRate = parseFloat(currRateInput.value) || 13.5;
-            const nRate = parseFloat(newRateInput.value) || 9.5;
+            const _cr = parseFloat(currRateInput.value);
+            const cRate = isNaN(_cr) ? 13.5 : Math.max(0, _cr);
+            const _nr = parseFloat(newRateInput.value);
+            const nRate = isNaN(_nr) ? 9.5 : Math.max(0, _nr);
             const yrs = parseInt(tenureInput.value) || 10;
 
             const currEmi = calcEmi(P, cRate, yrs);

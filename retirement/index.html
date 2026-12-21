@@ -914,13 +914,13 @@ International Money Transfer
             const corpusNeeded = futureMonthlyExpense * 12 * 25; 
             elements.corpusNeededDisp.textContent = formatInr(corpusNeeded);
 
-            // 3. Projected Savings at Retirement
-            // Part A: Growth of existing savings
-            const futureExistingSavings = existingSavings * Math.pow(1 + returns, yearsToRetire);
-            
-            // Part B: Growth of Monthly SIP
+            // 3. Projected Savings at Retirement (monthly compounding to match SIP & chart)
             const monthlyRate = returns / 12;
             const totalMonths = yearsToRetire * 12;
+            // Part A: Growth of existing savings
+            const futureExistingSavings = existingSavings * Math.pow(1 + monthlyRate, totalMonths);
+            
+            // Part B: Growth of Monthly SIP
             let futureSIPSavings = 0;
             if (monthlyRate > 0) {
                 futureSIPSavings = monthlySIP * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate);

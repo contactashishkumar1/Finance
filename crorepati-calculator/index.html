@@ -931,8 +931,8 @@ International Money Transfer
             const rMonthly = annualReturn / 12 / 100;
             const nMonths = years * 12;
 
-            // 1. Future Value of Lumpsum (Current Savings)
-            const fvLumpsum = currentSavings * Math.pow(1 + (annualReturn / 100), years);
+            // 1. Future Value of Lumpsum (Current Savings) — monthly compounding to match loop & chart
+            const fvLumpsum = currentSavings * Math.pow(1 + rMonthly, nMonths);
 
             // 2. Future Value of SIP
             let fvSIP = 0;

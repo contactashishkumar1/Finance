@@ -977,11 +977,11 @@ International Money Transfer
             
             // Annualized Effective Rate calculation
             // A = P(1+r/100)^t => (A/P)^(1/t) - 1
-            let effectiveRate = (Math.pow(postTaxMaturity / principal, 1 / years) - 1) * 100;
+            let effectiveRate = (principal > 0 && years > 0) ? (Math.pow(postTaxMaturity / principal, 1 / years) - 1) * 100 : 0;
 
             // DOM Updates
             elements.netInterestVal.textContent = formatIndian(postTaxInterest);
-            elements.effectiveRateVal.textContent = isNaN(effectiveRate) ? "0%" : effectiveRate.toFixed(2) + "% p.a.";
+            elements.effectiveRateVal.textContent = (!isFinite(effectiveRate) || isNaN(effectiveRate)) ? "0%" : effectiveRate.toFixed(2) + "% p.a.";
             elements.taxPaidVal.textContent = formatIndian(taxPayable);
             elements.maturityVal.textContent = formatIndian(postTaxMaturity);
             

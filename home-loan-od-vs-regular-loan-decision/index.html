@@ -662,8 +662,8 @@ International Money Transfer
                 ? `HL Overdraft saves ${ArthDecision.formatINR(annualSave)}/yr`
                 : `Regular Loan + FD saves ${ArthDecision.formatINR(Math.abs(annualSave))}/yr`;
             document.getElementById("decisionVerdictSub").textContent = odWins
-                ? `Your ${ArthDecision.formatINR(cash, {compact:true})} parked cash exceeds the breakeven threshold of ${ArthDecision.formatINR(minCash, {compact:true})}, turning the ${(sp*100).toFixed(2)}% OD premium into net tax-free savings.`
-                : `With only ${ArthDecision.formatINR(cash, {compact:true})} parked, you fall short of the ${ArthDecision.formatINR(minCash, {compact:true})} breakeven balance needed to justify a ${(sp*100).toFixed(2)}% higher OD rate.`;
+                ? `Your ${ArthDecision.formatINR(cash, {compact:true})} parked cash exceeds the breakeven threshold of ${isFinite(minCash) ? ArthDecision.formatINR(minCash, {compact:true}) : 'N/A'}, turning the ${(sp*100).toFixed(2)}% OD premium into net tax-free savings.`
+                : `With only ${ArthDecision.formatINR(cash, {compact:true})} parked, you fall short of the ${isFinite(minCash) ? ArthDecision.formatINR(minCash, {compact:true}) : 'N/A'} breakeven balance needed to justify a ${(sp*100).toFixed(2)}% higher OD rate.`;
             document.getElementById("decisionMetrics").innerHTML = `
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Min Cash to Break Even</p><p class="text-lg font-extrabold text-amber-700">${isFinite(minCash) ? ArthDecision.formatINR(minCash, {compact:true}) : 'N/A'}</p></div>
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Post-Tax FD Yield</p><p class="text-lg font-extrabold text-slate-800">${(fdPostTax*100).toFixed(2)}%</p></div>
@@ -677,7 +677,7 @@ International Money Transfer
                 <tr><td class="p-3 font-medium text-slate-900">Home Loan Overdraft (${(odRate*100).toFixed(2)}%)</td><td class="p-3 text-right">${ArthDecision.formatINR(odNetCost)}</td><td class="p-3 text-right ${odWins ? 'text-emerald-700 font-bold' : ''}">${odWins ? '+' : ''}${ArthDecision.formatINR(annualSave)}/yr</td></tr>
                 <tr><td class="p-3 font-medium text-slate-900">Regular Loan + Taxed FD</td><td class="p-3 text-right">${ArthDecision.formatINR(regNetCost)}</td><td class="p-3 text-right ${!odWins ? 'text-emerald-700 font-bold' : ''}">${!odWins ? '+' : ''}${ArthDecision.formatINR(-annualSave)}/yr</td></tr>
             `;
-            lastSummary = `HL-OD vs Regular (${ArthDecision.formatINR(L, {compact:true})}): ${odWins ? "HL-OD" : "Regular + FD"} saves ${ArthDecision.formatINR(Math.abs(annualSave))}/yr. Breakeven cash: ${ArthDecision.formatINR(minCash, {compact:true})}.`;
+            lastSummary = `HL-OD vs Regular (${ArthDecision.formatINR(L, {compact:true})}): ${odWins ? "HL-OD" : "Regular + FD"} saves ${ArthDecision.formatINR(Math.abs(annualSave))}/yr. Breakeven cash: ${isFinite(minCash) ? ArthDecision.formatINR(minCash, {compact:true}) : 'N/A'}.`;
         }
         ArthDecision.bindDecisionTool({ slug: "home-loan-od-vs-regular-loan-decision", title: "HL Overdraft vs Regular Loan", inputIds: ids, defaults: presets[0].values, presets, presetContainerId: "decisionPresets", savedContainerId: "decisionSavedList", onCalculate: calc, getSummary: () => lastSummary });
         

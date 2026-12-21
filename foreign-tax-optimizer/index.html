@@ -1291,7 +1291,9 @@ International Money Transfer
 
         elements.insightText.innerHTML = insight;
 
-        elements.verdictText.textContent = adaEligible ? `Retain ${((contractorNet/gross)*100).toFixed(1)}% of your gross foreign earnings.` : '44ADA eligibility required.';
+        elements.verdictText.textContent = adaEligible
+            ? (gross > 0 ? `Retain ${((contractorNet/gross)*100).toFixed(1)}% of your gross foreign earnings.` : 'Enter gross foreign earnings to calculate take-home.')
+            : '44ADA eligibility required.';
 
     }
 
