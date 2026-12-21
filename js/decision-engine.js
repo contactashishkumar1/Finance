@@ -197,7 +197,7 @@
       if (!box) return;
       const list = loadSaved(slug);
       if (!list.length) {
-        box.innerHTML = `<p class="text-xs text-slate-500">No saved scenarios yet. Adjust inputs and click <strong>Save Scenario</strong> to compare up to 5 options locally in your browser.</p>`;
+        box.innerHTML = `<p class="text-xs text-slate-500">No saved scenarios yet. Adjust inputs and click <strong>Save Scenario</strong> to compare up to 5 options.</p>`;
         return;
       }
       box.innerHTML = list
@@ -276,14 +276,19 @@
         const vals = collectInputs(inputIds);
         const summary = getSummary ? getSummary() : "Saved scenario";
         const curr = loadSaved(slug);
+        const maxNum = curr.reduce((m, item) => {
+          const match = /^Scenario (\d+)\b/.exec(item && item.label || "");
+          return match ? Math.max(m, Number(match[1])) : m;
+        }, 0);
+        const nextNum = maxNum + 1;
         curr.unshift({
-          label: `Scenario ${curr.length + 1} (${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })})`,
+          label: `Scenario ${nextNum} (${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })})`,
           summary,
           values: vals
         });
         saveList(slug, curr);
         renderSaved();
-        toast("Scenario saved locally");
+        toast("Scenario saved");
       });
     }
 
