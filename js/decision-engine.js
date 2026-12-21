@@ -1,0 +1,332 @@
+/**
+ * ArthCalculator Decision Engine (js/decision-engine.js)
+ * Shared interactive helper for all Life & Financial Decision Makers.
+ * Zero external dependencies, dark-mode compatible, URL-state & localStorage ready.
+ */
+(function () {
+  "use strict";
+
+  function formatINR(num, opts) {
+    const n = Number(num) || 0;
+    const sign = n < 0 ? "-" : "";
+    const abs = Math.abs(n);
+    if (opts && opts.compact) {
+      if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)} Cr`;
+      if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)} L`;
+      if (abs >= 1e3) return `${sign}₹${(abs / 1e3).toFixed(1)}K`;
+    }
+    return `${sign}₹${Math.round(abs).toLocaleString("en-IN")}`;
+  }
+
+  function formatNum(num, decimals) {
+    const n = Number(num) || 0;
+    return n.toLocaleString("en-IN", {
+      minimumFractionDigits: decimals || 0,
+      maximumFractionDigits: decimals || 0
+    });
+  }
+
+  function readUrlParams() {
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const out = {};
+      sp.forEach((v, k) => {
+        out[k] = v;
+      });
+      return out;
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function buildShareUrl(params) {
+    const url = new URL(window.location.href.split("?")[0]);
+    Object.keys(params || {}).forEach((k) => {
+      const v = params[k];
+      if (v !== undefined && v !== null && v !== "") {
+        url.searchParams.set(k, String(v));
+      }
+    });
+    return url.toString();
+  }
+
+  function applyInputMap(map) {
+    if (!map) return;
+    Object.keys(map).forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.type === "checkbox") {
+        el.checked = map[id] === true || map[id] === "true" || map[id] === "1";
+      } else {
+        el.value = String(map[id]);
+      }
+    });
+  }
+
+  function collectInputs(ids) {
+    const out = {};
+    (ids || []).forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      out[id] = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value;
+    });
+    return out;
+  }
+
+  function renderBars(containerId, items) {
+    const el = document.getElementById(containerId);
+    if (!el || !Array.isArray(items) || !items.length) return;
+    const maxVal = Math.max(...items.map((x) => Math.max(0, Number(x.value) || 0)), 1);
+    el.innerHTML = items
+      .map((item) => {
+        const val = Math.max(0, Number(item.value) || 0);
+        const pct = Math.max(4, Math.min(100, (val / maxVal) * 100));
+        const barColor = item.winner
+          ? "bg-teal-600"
+          : item.tone === "amber"
+          ? "bg-amber-500"
+          : item.tone === "indigo"
+          ? "bg-indigo-600"
+          : item.tone === "rose"
+          ? "bg-rose-500"
+          : "bg-slate-400";
+        const badge = item.winner
+          ? `<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800">Best</span>`
+          : "";
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="font-semibold text-slate-800">${item.label}${badge}</span>
+              <span class="font-bold text-slate-900 tabular-nums">${item.display || formatINR(val)}</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${pct.toFixed(1)}%"></div>
+            </div>
+            ${item.note ? `<p class="text-[11px] text-slate-500">${item.note}</p>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function storageKey(slug) {
+    return `arth_decision_saved_${slug}`;
+  }
+
+  function loadSaved(slug) {
+    try {
+      const raw = localStorage.getItem(storageKey(slug));
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveList(slug, list) {
+    try {
+      localStorage.setItem(storageKey(slug), JSON.stringify(list.slice(0, 5)));
+    } catch (_) {}
+  }
+
+  function toast(msg) {
+    const existing = document.getElementById("arthDecisionToast");
+    if (existing) existing.remove();
+    const div = document.createElement("div");
+    div.id = "arthDecisionToast";
+    div.className =
+      "fixed bottom-5 right-5 z-[110] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg";
+    div.textContent = msg;
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 2200);
+  }
+
+  function bindDecisionTool(cfg) {
+    const {
+      slug,
+      title,
+      inputIds,
+      defaults,
+      presets,
+      presetContainerId,
+      savedContainerId,
+      onCalculate,
+      getSummary
+    } = cfg;
+
+    function runCalc() {
+      const result = onCalculate();
+      return result;
+    }
+
+    // Bind preset pills
+    if (presets && presets.length && presetContainerId) {
+      const box = document.getElementById(presetContainerId);
+      if (box) {
+        box.innerHTML = presets
+          .map(
+            (p, idx) => `
+              <button type="button" data-preset-idx="${idx}"
+                class="decision-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-600 hover:text-white hover:border-teal-600 transition cursor-pointer">
+                ${p.label}
+              </button>`
+          )
+          .join("");
+        box.querySelectorAll(".decision-preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-preset-idx"));
+            const preset = presets[idx];
+            if (!preset) return;
+            box.querySelectorAll(".decision-preset-btn").forEach((b) => {
+              b.classList.remove("bg-teal-600", "text-white", "border-teal-600");
+              b.classList.add("bg-teal-50", "text-teal-800", "border-teal-200");
+            });
+            btn.classList.remove("bg-teal-50", "text-teal-800", "border-teal-200");
+            btn.classList.add("bg-teal-600", "text-white", "border-teal-600");
+            applyInputMap(preset.values);
+            runCalc();
+          });
+        });
+      }
+    }
+
+    // Saved scenarios renderer
+    function renderSaved() {
+      if (!savedContainerId) return;
+      const box = document.getElementById(savedContainerId);
+      if (!box) return;
+      const list = loadSaved(slug);
+      if (!list.length) {
+        box.innerHTML = `<p class="text-xs text-slate-500">No saved scenarios yet. Adjust inputs and click <strong>Save Scenario</strong> to compare up to 5 options locally in your browser.</p>`;
+        return;
+      }
+      box.innerHTML = list
+        .map(
+          (item, idx) => `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0">
+                <p class="font-bold text-slate-800 truncate">${item.label}</p>
+                <p class="text-slate-600 truncate">${item.summary}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-load-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold hover:bg-teal-700 cursor-pointer">Load</button>
+                <button type="button" data-del-idx="${idx}" aria-label="Delete scenario" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 cursor-pointer">&times;</button>
+              </div>
+            </div>`
+        )
+        .join("");
+      box.querySelectorAll("[data-load-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = loadSaved(slug)[Number(btn.getAttribute("data-load-idx"))];
+          if (item && item.values) {
+            applyInputMap(item.values);
+            runCalc();
+            toast("Scenario loaded");
+          }
+        });
+      });
+      box.querySelectorAll("[data-del-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const curr = loadSaved(slug);
+          curr.splice(Number(btn.getAttribute("data-del-idx")), 1);
+          saveList(slug, curr);
+          renderSaved();
+        });
+      });
+    }
+
+    // Bind input listeners
+    (inputIds || []).forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", runCalc);
+      el.addEventListener("change", runCalc);
+    });
+
+    // Action buttons
+    const waBtn = document.getElementById("decisionWhatsAppBtn");
+    if (waBtn) {
+      waBtn.addEventListener("click", () => {
+        const vals = collectInputs(inputIds);
+        const shareUrl = buildShareUrl(vals);
+        const summary = getSummary ? getSummary() : title;
+        const text = `${title}\n${summary}\n\nTry this scenario:\n${shareUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    const copyBtn = document.getElementById("decisionCopyBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const vals = collectInputs(inputIds);
+        const shareUrl = buildShareUrl(vals);
+        const summary = getSummary ? getSummary() : title;
+        const payload = `${title} — ${summary}\n${shareUrl}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(() => toast("Result & link copied!")).catch(() => toast("Copy failed — copy URL from bar"));
+        } else {
+          toast("Copy URL from address bar");
+        }
+      });
+    }
+
+    const saveBtn = document.getElementById("decisionSaveBtn");
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const vals = collectInputs(inputIds);
+        const summary = getSummary ? getSummary() : "Saved scenario";
+        const curr = loadSaved(slug);
+        curr.unshift({
+          label: `Scenario ${curr.length + 1} (${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })})`,
+          summary,
+          values: vals
+        });
+        saveList(slug, curr);
+        renderSaved();
+        toast("Scenario saved locally");
+      });
+    }
+
+    const resetBtn = document.getElementById("decisionResetBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (defaults) applyInputMap(defaults);
+        runCalc();
+        toast("Reset to defaults");
+      });
+    }
+
+    const printBtn = document.getElementById("decisionPrintBtn");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+
+    // Apply URL query overrides first, then defaults if none
+    const urlParams = readUrlParams();
+    const mapped = {};
+    let hasUrl = false;
+    (inputIds || []).forEach((id) => {
+      if (urlParams[id] !== undefined) {
+        mapped[id] = urlParams[id];
+        hasUrl = true;
+      }
+    });
+    if (hasUrl) {
+      applyInputMap(mapped);
+    } else if (defaults) {
+      applyInputMap(defaults);
+    }
+
+    renderSaved();
+    runCalc();
+  }
+
+  window.ArthDecision = {
+    formatINR,
+    formatNum,
+    renderBars,
+    bindDecisionTool,
+    applyInputMap,
+    collectInputs
+  };
+})();
