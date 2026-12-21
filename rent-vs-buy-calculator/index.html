@@ -17,7 +17,7 @@
     <meta property="og:site_name" content="ArthCalculator">
     <meta name="description" content="Compare financial outcome of buying a home with home loan vs renting and investing down payment in SIP over 15-30 years instantly free.">
     <meta name="author" content="ArthCalculator">
-    <meta name="last-modified" content="2026-12-13">
+    <meta name="last-modified" content="2026-12-21">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://arthcalculator.in/rent-vs-buy-calculator/">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -570,7 +570,27 @@
                 </div>
             </section>
 
-            <!-- FAQ Section -->
+            <!-- sprint2-excel-formulas -->
+<section class="max-w-4xl mx-auto px-4 mb-10">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Build a Rent vs Buy Calculator in Excel (Key Formulas + CSV Export)</h2>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">Want a spreadsheet copy? Click <strong>Export CSV</strong> in this calculator's action bar to open the full year-by-year comparison straight in Microsoft Excel or Google Sheets. Or recreate the exact model with these 4 formulas:</p>
+        <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse text-left">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric</th><th class="p-3 font-semibold">Excel / Google Sheets Formula</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-600">
+                    <tr><td class="p-3 font-medium text-slate-900">Monthly Home Loan EMI</td><td class="p-3"><code>=PMT(rate/12, years*12, -loan_amount)</code></td></tr>
+                    <tr><td class="p-3 font-medium text-slate-900">Future Home Value</td><td class="p-3"><code>=home_price * (1 + appreciation)^years</code></td></tr>
+                    <tr><td class="p-3 font-medium text-slate-900">Total Rent Paid (Growing)</td><td class="p-3"><code>=annual_rent * ((1+g)^years - 1) / g</code></td></tr>
+                    <tr><td class="p-3 font-medium text-slate-900">Down Payment Invested in SIP/MF</td><td class="p-3"><code>=FV(return/12, years*12, -monthly_diff, -down_payment)</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+<!-- FAQ Section -->
             
         <div class="mt-8">
             <h3 class="text-lg font-bold text-slate-800 mb-3">Rent vs Buy 15-Year Financial Comparison Framework</h3>
@@ -612,7 +632,16 @@
         </div>
     </main>
 
-    <div id="arthcalculatorLinkingHub" data-prerendered="true">
+    <!-- s4-sibling-links -->
+<section class="max-w-4xl mx-auto px-4 mt-6 mb-6">
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-bold text-slate-700 mb-2">Related Calculators</p>
+        <div class="flex flex-wrap gap-2">
+            <a href="/real-estate-vs-equity/" class="inline-flex items-center px-3 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition">Real Estate vs Equity Comparison Calculator</a>
+        </div>
+    </div>
+</section>
+<div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-2 text-left">
