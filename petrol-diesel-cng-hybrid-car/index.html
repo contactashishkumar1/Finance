@@ -38,6 +38,10 @@
     <link rel="stylesheet" href="/css/style.min.css">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); }
+    </style>
 
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Petrol vs Diesel vs CNG vs Hybrid Car TCO Calculator", "description": "Compare 5-year and 8-year total cost of ownership across Petrol, Diesel, CNG & Strong Hybrid cars in India by daily km, mileage & fuel price.", "url": "https://arthcalculator.in/petrol-diesel-cng-hybrid-car/", "dateModified": "2026-12-21", "inLanguage": "en-IN", "isPartOf": {"@type": "WebSite", "name": "ArthCalculator", "url": "https://arthcalculator.in/"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Petrol vs Diesel vs CNG vs Strong Hybrid Car", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "url": "https://arthcalculator.in/petrol-diesel-cng-hybrid-car/", "description": "Compare 5-year and 8-year total cost of ownership across Petrol, Diesel, CNG & Strong Hybrid cars in India by daily km, mileage & fuel price.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
@@ -46,7 +50,7 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many km per day justifies a Strong Hybrid over Petrol in India?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 45–65 km/day (or ~18,000–24,000 km/year) in urban stop-go traffic is needed to break even on a ₹3L–₹4.5L Hybrid price premium within 5–6 years—unless your state waives road tax on Hybrids."}}, {"@type": "Question", "name": "Is CNG cheaper than Diesel per km in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes in most Indian cities. At ₹80/kg and 23 km/kg, CNG costs ~₹3.48/km vs ~₹5.00/km for Diesel (₹90/L at 18 km/l) and ~₹7.29/km for Petrol (₹102/L at 14 km/l)."}}, {"@type": "Question", "name": "Should I buy a Diesel car in Delhi NCR?", "acceptedAnswer": {"@type": "Answer", "text": "Usually no if you plan to keep the car beyond 7–8 years, because NGT/Supreme Court directives cap diesel registration life at 10 years in NCR—hurting both usability and resale value."}}, {"@type": "Question", "name": "Does Diesel have higher maintenance cost than Petrol?", "acceptedAnswer": {"@type": "Answer", "text": "Slightly—diesel oil grades, fuel filters, DPF regeneration care, and slightly higher insurance typically add ₹3,000–₹6,000/year over an equivalent petrol engine."}}, {"@type": "Question", "name": "What about CNG cylinder hydro-testing cost?", "acceptedAnswer": {"@type": "Answer", "text": "CNG tanks require mandatory hydro-testing every 3 years (~₹1,500–₹2,500) plus spark plug and filter care."}}, {"@type": "Question", "name": "Do state road tax subsidies change Strong Hybrid math?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. States like Uttar Pradesh have periodically offered registration/road-tax exemptions on strong hybrids—immediately slashing the upfront gap by ₹1.5L–₹3L and cutting breakeven time in half."}}, {"@type": "Question", "name": "How accurate are ARAI mileage figures?", "acceptedAnswer": {"@type": "Answer", "text": "ARAI claims run 20%–35% higher than real Indian city traffic. This calculator defaults to realistic city-mixed figures—adjust them to match real owner reports."}}, {"@type": "Question", "name": "Is an EV cheaper than all four of these options?", "acceptedAnswer": {"@type": "Answer", "text": "If you have home charging and drive 35+ km/day, EVs usually deliver the lowest fuel cost (~₹1–₹1.5/km). Compare directly using our EV vs Petrol Calculator."}}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to use the Petrol vs Diesel vs CNG vs Strong Hybrid Car", "description": "Compare 5-year and 8-year total cost of ownership across Petrol, Diesel, CNG & Strong Hybrid cars in India by daily km, mileage & fuel price.", "step": [{"@type": "HowToStep", "position": 1, "name": "Pick your daily driving distance and holding period", "text": "Start from presets like 25 km/day hatchback or 60 km/day SUV. Low usage favors Petrol; high usage rewards CNG, Diesel, or Hybrid."}, {"@type": "HowToStep", "position": 2, "name": "Review on-road prices & real-world fuel efficiency", "text": "Adjust Indian city fuel prices (Petrol, Diesel, CNG per kg) and real city/highway mileage instead of ARAI claims."}, {"@type": "HowToStep", "position": 3, "name": "Check 5/8-year TCO and ₹/km running cost", "text": "Compare total ownership outlay including purchase premium, fuel, servicing, and resale difference."}]}</script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
+<body class="text-slate-800 antialiased min-h-screen">
     <div id="navbar">
 <!-- @navbar:start -->
 <a href="#main-content" id="skipToMainLink" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-bold focus:shadow-lg">Skip to main content</a>
@@ -147,114 +151,126 @@
 <!-- @navbar:end -->
 </div>
 
-    <!-- Decision Maker Hero -->
-    <header class="bg-gradient-to-br from-slate-900 via-emerald-900 to-slate-900 text-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-            <nav aria-label="Breadcrumb" class="text-xs text-teal-100/80 mb-4 flex flex-wrap items-center gap-1.5">
-                <a href="/" class="hover:text-white transition">Home</a>
-                <span>/</span>
-                <a href="/financial-decisions/" class="hover:text-white transition">Financial Decisions</a>
-                <span>/</span>
-                <span class="text-white font-medium">Petrol vs Diesel vs CNG vs Strong Hybrid Car</span>
+    <!-- Header & Breadcrumbs (matches ArthCalculator site-wide standard) -->
+    <header class="bg-white border-b border-slate-200 py-6 sm:py-10 mb-6 sm:mb-8 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex mb-4 text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-wider justify-center md:justify-start" aria-label="Breadcrumb">
+                <ol class="flex flex-wrap items-center justify-center md:justify-start list-none p-0 gap-y-1">
+                    <li class="flex items-center">
+                        <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="flex items-center">
+                        <a href="/financial-decisions/" class="hover:text-blue-600 transition-colors">Financial Decisions</a>
+                        <svg class="w-3 h-3 mx-2" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"></path></svg>
+                    </li>
+                    <li class="text-blue-600 font-bold">Petrol vs Diesel vs CNG vs Strong Hybrid Car</li>
+                </ol>
             </nav>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-300/30 text-teal-100 text-xs font-bold uppercase tracking-wider mb-3">
-                <span>Decision Maker</span> &bull; <span>Auto &amp; Mobility</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-4xl">Petrol vs Diesel vs CNG vs Strong Hybrid Car</h1>
-            <p class="mt-3 text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">Not ready for an EV yet? Find the exact cheapest fuel powertrain for your daily commute—including on-road price gap, real mileage, service, and NCR diesel rules.</p>
-            <div class="mt-5 flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-teal-50 border border-white/20">FY 2026-27 Ready</span>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-teal-50 border border-white/20">India Rules Verified</span>
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-teal-50 border border-white/20">Save &amp; Compare Scenarios</span>
-                <span class="text-xs text-teal-100/80 sm:ml-2">Last verified: December 2026</span>
+
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-4">
+                <div class="max-w-3xl text-pretty">
+                    <h1 class="text-xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-[1.2] pb-1">Petrol vs Diesel vs CNG vs Strong Hybrid Car</h1>
+                    <p class="text-slate-500 text-sm sm:text-base leading-relaxed mt-1">Not ready for an EV yet? Find the exact cheapest fuel powertrain for your daily commute—including on-road price gap, real mileage, service, and NCR diesel rules.</p>
+                    <div class="mt-3 flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <span class="bg-slate-50 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-full border border-slate-200">FY 2026-27 Ready</span>
+                        <span class="bg-slate-50 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-full border border-slate-200">India Rules Verified</span>
+                        <span class="bg-slate-50 text-slate-600 text-[11px] font-medium px-2.5 py-1 rounded-full border border-slate-200">Save &amp; Compare Scenarios</span>
+                        <span class="text-[11px] text-slate-400 md:ml-1">Last verified: December 2026</span>
+                    </div>
+                </div>
+                <div class="hidden md:block shrink-0 mt-1">
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider border border-emerald-100 shadow-sm">Auto &amp; Mobility</span>
+                </div>
             </div>
         </div>
     </header>
 
-    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 space-y-10 pb-10">
         <!-- Quick Scenario Presets -->
-        <section aria-label="Scenario Presets" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm">
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 shrink-0">Try Real Scenarios:</span>
-                <div id="decisionPresets" class="flex flex-wrap gap-2"></div>
-            </div>
+        <section aria-label="Scenario Presets" class="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0">Quick Presets:</span>
+            <div id="decisionPresets" class="flex flex-wrap gap-2"></div>
         </section>
 
         <!-- Interactive Decision Engine -->
-        <section aria-label="Interactive Decision Calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section aria-label="Interactive Decision Calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             <!-- Inputs -->
-            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-                <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Your Scenario Inputs</h2>
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 card-shadow space-y-4">
+                <h2 class="text-md sm:text-lg font-semibold text-slate-700 border-b border-slate-100 pb-3 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    Your Scenario Inputs
+                </h2>
                 
         <div class="grid grid-cols-2 gap-3">
             <div>
                     <label for="dailyKm" class="block text-xs font-semibold text-slate-700 mb-1">Daily Driving (km/day)</label>
-                    <input id="dailyKm" type="number" value="40" step="5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="dailyKm" type="number" value="40" step="5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="years" class="block text-xs font-semibold text-slate-700 mb-1">Ownership Period (Years)</label>
-                    <input id="years" type="number" value="6" step="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="years" type="number" value="6" step="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="pPrice" class="block text-xs font-semibold text-slate-700 mb-1">Petrol On-Road (₹)</label>
-                    <input id="pPrice" type="number" value="1200000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="pPrice" type="number" value="1200000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="dPrice" class="block text-xs font-semibold text-slate-700 mb-1">Diesel On-Road (₹)</label>
-                    <input id="dPrice" type="number" value="1380000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="dPrice" type="number" value="1380000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="cPrice" class="block text-xs font-semibold text-slate-700 mb-1">CNG On-Road (₹)</label>
-                    <input id="cPrice" type="number" value="1300000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="cPrice" type="number" value="1300000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="hPrice" class="block text-xs font-semibold text-slate-700 mb-1">Strong Hybrid On-Road (₹)</label>
-                    <input id="hPrice" type="number" value="1650000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="hPrice" type="number" value="1650000" step="50000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="pMil" class="block text-xs font-semibold text-slate-700 mb-1">Petrol Mileage (km/l)</label>
-                    <input id="pMil" type="number" value="14" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="pMil" type="number" value="14" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="dMil" class="block text-xs font-semibold text-slate-700 mb-1">Diesel Mileage (km/l)</label>
-                    <input id="dMil" type="number" value="18" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="dMil" type="number" value="18" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="cMil" class="block text-xs font-semibold text-slate-700 mb-1">CNG Mileage (km/kg)</label>
-                    <input id="cMil" type="number" value="23" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="cMil" type="number" value="23" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="hMil" class="block text-xs font-semibold text-slate-700 mb-1">Hybrid Mileage (km/l)</label>
-                    <input id="hMil" type="number" value="23" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="hMil" type="number" value="23" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="petrolRate" class="block text-xs font-semibold text-slate-700 mb-1">Petrol (₹/L)</label>
-                    <input id="petrolRate" type="number" value="102" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="petrolRate" type="number" value="102" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="dieselRate" class="block text-xs font-semibold text-slate-700 mb-1">Diesel (₹/L)</label>
-                    <input id="dieselRate" type="number" value="90" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="dieselRate" type="number" value="90" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="cngRate" class="block text-xs font-semibold text-slate-700 mb-1">CNG (₹/kg)</label>
-                    <input id="cngRate" type="number" value="80" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white">
+                    <input id="cngRate" type="number" value="80" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="ncrRule" class="block text-xs font-semibold text-slate-700 mb-1">City Diesel Rule</label>
-                    <select id="ncrRule" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-teal-600 focus:bg-white"><option value="normal" selected>Normal (15-yr life)</option><option value="ncr">Delhi NCR (10-yr diesel penalty)</option></select>
+                    <select id="ncrRule" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white"><option value="normal" selected>Normal (15-yr life)</option><option value="ncr">Delhi NCR (10-yr diesel penalty)</option></select>
                     
                 </div>
         </div>
@@ -267,21 +283,24 @@
 
             <!-- Results -->
             <div class="lg:col-span-7 space-y-5">
-                <div id="decisionVerdictCard" class="bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 rounded-2xl p-5 sm:p-6 shadow-sm">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700 mb-1">Recommended Verdict</p>
+                <div id="decisionVerdictCard" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 card-shadow">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended Verdict</p>
+                        <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-emerald-200">Best Option</span>
+                    </div>
                     <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Calculating...</div>
-                    <p id="decisionVerdictSub" class="text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+                    <p id="decisionVerdictSub" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
                     <div id="decisionMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5"></div>
                 </div>
 
                 <!-- Visual Bars -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 card-shadow">
                     <h3 class="text-sm font-bold text-slate-800 mb-4">Side-by-Side Comparison</h3>
                     <div id="decisionBars" class="space-y-4"></div>
                 </div>
 
                 <!-- Breakdown Table -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 card-shadow">
                     <h3 class="text-sm font-bold text-slate-800 mb-3">Detailed Numbers Breakdown</h3>
                     <div class="overflow-x-auto">
                         <table id="decisionBreakdownTable" class="w-full text-xs sm:text-sm border-collapse text-left">
@@ -294,14 +313,14 @@
                 </div>
 
                 <!-- Share & Save Action Bar -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4">
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 card-shadow space-y-4">
                     <div class="flex flex-wrap gap-2">
                         <button type="button" id="decisionWhatsAppBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">Share on WhatsApp</button>
-                        <button type="button" id="decisionCopyBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">Copy Result &amp; Link</button>
-                        <button type="button" id="decisionSaveBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition cursor-pointer">Save Scenario</button>
+                        <button type="button" id="decisionCopyBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 transition cursor-pointer">Copy Result &amp; Link</button>
+                        <button type="button" id="decisionSaveBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition cursor-pointer">Save Scenario</button>
                     </div>
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Saved Scenarios (Stored Locally)</p>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Saved Scenarios (Stored Locally)</p>
                         <div id="decisionSavedList" class="space-y-2"></div>
                     </div>
                 </div>
@@ -323,7 +342,7 @@
                         <tr><td class="p-3 font-medium text-slate-900">Under 25 km/day</td><td class="p-3 font-semibold text-indigo-700">Petrol</td><td class="p-3">Lowest upfront cost; takes 8+ years to recover Diesel/Hybrid premium</td></tr>
                         <tr><td class="p-3 font-medium text-slate-900">30 – 60 km/day (City)</td><td class="p-3 font-semibold text-emerald-700">CNG (or EV)</td><td class="p-3">Cheapest fuel ₹/km (~₹3.5/km); watch boot space &amp; CNG queue times</td></tr>
                         <tr><td class="p-3 font-medium text-slate-900">50+ km/day (Highway SUV)</td><td class="p-3 font-semibold text-amber-700">Diesel</td><td class="p-3">Strong torque &amp; highway efficiency; avoid in Delhi NCR (10-yr cap)</td></tr>
-                        <tr><td class="p-3 font-medium text-slate-900">40+ km/day (Bumper-to-Bumper)</td><td class="p-3 font-semibold text-teal-700">Strong Hybrid</td><td class="p-3">Zero range anxiety + automatic smoothness; high upfront gap (~₹3L–₹5L)</td></tr>
+                        <tr><td class="p-3 font-medium text-slate-900">40+ km/day (Bumper-to-Bumper)</td><td class="p-3 font-semibold text-blue-700">Strong Hybrid</td><td class="p-3">Zero range anxiety + automatic smoothness; high upfront gap (~₹3L–₹5L)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -334,7 +353,7 @@
                 <li><strong>Delhi NCR 10-year diesel rule:</strong> Resale drops sharply after Year 7–8 in NCR, effectively raising true TCO by ₹1L–₹2L.</li>
                 <li><strong>CNG dual-cylinder vs single-cylinder:</strong> Boot space matters if you take regular highway family trips.</li>
                 <li><strong>Diesel DPF clogging:</strong> Short 5–10 km stop-go city commutes frequently trigger DPF warnings in BS6 Phase 2 diesels.</li>
-                <li><strong>Want Electric too?</strong> Compare against EV right after using our flagship <a href="/ev-vs-petrol/" class="text-teal-700 font-semibold hover:underline">EV vs Petrol Calculator</a>.</li>
+                <li><strong>Want Electric too?</strong> Compare against EV right after using our flagship <a href="/ev-vs-petrol/" class="text-blue-700 font-semibold hover:underline">EV vs Petrol Calculator</a>.</li>
             </ul>
         </section>
     
@@ -347,7 +366,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>How many km per day justifies a Strong Hybrid over Petrol in India?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         Typically 45–65 km/day (or ~18,000–24,000 km/year) in urban stop-go traffic is needed to break even on a ₹3L–₹4.5L Hybrid price premium within 5–6 years—unless your state waives road tax on Hybrids.
@@ -356,7 +375,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>Is CNG cheaper than Diesel per km in 2026?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         Yes in most Indian cities. At ₹80/kg and 23 km/kg, CNG costs ~₹3.48/km vs ~₹5.00/km for Diesel (₹90/L at 18 km/l) and ~₹7.29/km for Petrol (₹102/L at 14 km/l).
@@ -365,7 +384,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>Should I buy a Diesel car in Delhi NCR?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         Usually no if you plan to keep the car beyond 7–8 years, because NGT/Supreme Court directives cap diesel registration life at 10 years in NCR—hurting both usability and resale value.
@@ -374,7 +393,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>Does Diesel have higher maintenance cost than Petrol?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         Slightly—diesel oil grades, fuel filters, DPF regeneration care, and slightly higher insurance typically add ₹3,000–₹6,000/year over an equivalent petrol engine.
@@ -383,7 +402,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>What about CNG cylinder hydro-testing cost?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         CNG tanks require mandatory hydro-testing every 3 years (~₹1,500–₹2,500) plus spark plug and filter care.
@@ -392,7 +411,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>Do state road tax subsidies change Strong Hybrid math?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         Yes. States like Uttar Pradesh have periodically offered registration/road-tax exemptions on strong hybrids—immediately slashing the upfront gap by ₹1.5L–₹3L and cutting breakeven time in half.
@@ -401,7 +420,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>How accurate are ARAI mileage figures?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         ARAI claims run 20%–35% higher than real Indian city traffic. This calculator defaults to realistic city-mixed figures—adjust them to match real owner reports.
@@ -410,7 +429,7 @@
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
                     <summary class="flex items-center justify-between gap-4 p-4 sm:p-5 cursor-pointer font-semibold text-sm sm:text-base text-slate-900 hover:bg-slate-50 transition">
                         <span>Is an EV cheaper than all four of these options?</span>
-                        <span class="text-teal-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
+                        <span class="text-blue-600 font-bold text-lg shrink-0 group-open:rotate-45 transition-transform">+</span>
                     </summary>
                     <div class="px-4 sm:px-5 pb-4 sm:pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
                         If you have home charging and drive 35+ km/day, EVs usually deliver the lowest fuel cost (~₹1–₹1.5/km). Compare directly using our EV vs Petrol Calculator.
@@ -420,46 +439,46 @@
         </section>
 
         <!-- Related Calculators & Decision Makers -->
-        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 card-shadow">
             <div class="flex items-center justify-between gap-4 mb-4">
                 <h2 class="text-lg sm:text-xl font-bold text-slate-900">Related Decision Makers &amp; Calculators</h2>
-                <a href="/financial-decisions/" class="text-xs font-bold text-teal-700 hover:underline shrink-0">View All Decisions &rarr;</a>
+                <a href="/financial-decisions/" class="text-xs font-bold text-blue-600 hover:underline shrink-0">View All Decisions &rarr;</a>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                <a href="/ev-vs-petrol/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">EV vs Petrol Calculator &rarr;</p>
+                <a href="/ev-vs-petrol/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">EV vs Petrol Calculator &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Compare Electric Car TCO &amp; breakeven km.</p>
                 </a>
-                <a href="/new-car-vs-used-car-decision/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">New vs Used Car Decision &rarr;</p>
+                <a href="/new-car-vs-used-car-decision/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">New vs Used Car Decision &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Weigh depreciation vs used-loan interest.</p>
                 </a>
-                <a href="/car-lease-vs-buy/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">Corporate Car Lease vs Buy &rarr;</p>
+                <a href="/car-lease-vs-buy/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">Corporate Car Lease vs Buy &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Check tax-shield savings on office lease.</p>
                 </a>
-                <a href="/20-4-10-car-affordability-calculator/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">20/4/10 Car Affordability &rarr;</p>
+                <a href="/20-4-10-car-affordability-calculator/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">20/4/10 Car Affordability &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Verify safe car budget for your salary.</p>
                 </a>
-                <a href="/car-loan/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">Car Loan EMI Calculator &rarr;</p>
+                <a href="/car-loan/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">Car Loan EMI Calculator &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Calculate monthly auto loan EMI.</p>
                 </a>
-                <a href="/car-insurance-idv-ncb-calculator/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">Car Insurance IDV &amp; NCB &rarr;</p>
+                <a href="/car-insurance-idv-ncb-calculator/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">Car Insurance IDV &amp; NCB &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Estimate renewal premium &amp; NCB impact.</p>
                 </a>
-                <a href="/electric-scooter-vs-petrol-scooter-calculator/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">EV vs Petrol Scooter &rarr;</p>
+                <a href="/electric-scooter-vs-petrol-scooter-calculator/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">EV vs Petrol Scooter &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Compare two-wheeler running costs.</p>
                 </a>
-                <a href="/solar-ev-ecosystem/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">Solar + EV Ecosystem &rarr;</p>
+                <a href="/solar-ev-ecosystem/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">Solar + EV Ecosystem &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Zero out EV charging cost with rooftop solar.</p>
                 </a>
-                <a href="/ev-battery-fund-planner/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 hover:bg-teal-50/50 transition group">
-                    <p class="text-sm font-bold text-slate-800 group-hover:text-teal-700">EV Battery Fund Planner &rarr;</p>
+                <a href="/ev-battery-fund-planner/" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-400 hover:bg-blue-50/50 transition group">
+                    <p class="text-sm font-bold text-slate-800 group-hover:text-blue-700">EV Battery Fund Planner &rarr;</p>
                     <p class="text-xs text-slate-500 mt-1">Plan ahead for long-term battery replacement.</p>
                 </a>
             </div>
@@ -763,7 +782,7 @@ International Money Transfer
             const items = [
                 { key: "Petrol", price: pP, fuel: pPerKm * totKm, svc: pSvc, res: pRes, perKm: pPerKm, tone: "indigo" },
                 { key: "Diesel", price: dP, fuel: dPerKm * totKm, svc: dSvc, res: dRes, perKm: dPerKm, tone: "amber" },
-                { key: "CNG", price: cP, fuel: cPerKm * totKm, svc: cSvc, res: cRes, perKm: cPerKm, tone: "teal" },
+                { key: "CNG", price: cP, fuel: cPerKm * totKm, svc: cSvc, res: cRes, perKm: cPerKm, tone: "blue" },
                 { key: "Hybrid", price: hP, fuel: hPerKm * totKm, svc: hSvc, res: hRes, perKm: hPerKm, tone: "rose" }
             ].map(x => ({ ...x, tco: x.price + x.fuel + x.svc - x.res }));
             const sorted = [...items].sort((a,b) => a.tco - b.tco);
@@ -772,9 +791,9 @@ International Money Transfer
             document.getElementById("decisionVerdictTitle").textContent = `${win.key} wins over ${yrs} yrs — saves ${ArthDecision.formatINR(runner.tco - win.tco, { compact: true })}`;
             document.getElementById("decisionVerdictSub").textContent = `Total driving: ${ArthDecision.formatNum(totKm)} km. Net TCO = On-Road Price + Fuel + Maintenance − Estimated Resale Value${ncr ? " (NCR 10-yr diesel resale penalty applied)" : ""}.`;
             document.getElementById("decisionMetrics").innerHTML = `
-                <div class="bg-white/80 rounded-xl p-3 border border-teal-100"><p class="text-[11px] text-slate-500">Lowest Fuel ₹/km</p><p class="text-lg font-extrabold text-teal-700">₹${cPerKm.toFixed(2)}/km (CNG)</p></div>
-                <div class="bg-white/80 rounded-xl p-3 border border-teal-100"><p class="text-[11px] text-slate-500">Petrol ₹/km</p><p class="text-lg font-extrabold text-slate-900">₹${pPerKm.toFixed(2)}/km</p></div>
-                <div class="bg-white/80 rounded-xl p-3 border border-teal-100"><p class="text-[11px] text-slate-500">Winner Net TCO</p><p class="text-lg font-extrabold text-emerald-700">${ArthDecision.formatINR(win.tco, { compact: true })}</p></div>
+                <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Lowest Fuel ₹/km</p><p class="text-lg font-extrabold text-blue-700">₹${cPerKm.toFixed(2)}/km (CNG)</p></div>
+                <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Petrol ₹/km</p><p class="text-lg font-extrabold text-slate-900">₹${pPerKm.toFixed(2)}/km</p></div>
+                <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Winner Net TCO</p><p class="text-lg font-extrabold text-emerald-700">${ArthDecision.formatINR(win.tco, { compact: true })}</p></div>
             `;
             ArthDecision.renderBars("decisionBars", items.map(x => ({
                 label: `${x.key} (₹${x.perKm.toFixed(2)}/km fuel)`,
@@ -788,7 +807,7 @@ International Money Transfer
                 <tr><td class="p-3 font-medium text-slate-900">Fuel Cost (${ArthDecision.formatNum(totKm)} km)</td>${items.map(x=>`<td class="p-3 text-right">${ArthDecision.formatINR(x.fuel)}</td>`).join("")}</tr>
                 <tr><td class="p-3 font-medium text-slate-900">Maintenance (${yrs} yrs)</td>${items.map(x=>`<td class="p-3 text-right">${ArthDecision.formatINR(x.svc)}</td>`).join("")}</tr>
                 <tr><td class="p-3 font-medium text-slate-900">Less: Est. Resale</td>${items.map(x=>`<td class="p-3 text-right text-emerald-700">−${ArthDecision.formatINR(x.res)}</td>`).join("")}</tr>
-                <tr class="bg-slate-50 font-bold text-slate-900"><td class="p-3">Net ${yrs}-Year TCO</td>${items.map(x=>`<td class="p-3 text-right ${x.key===win.key?'text-teal-700':''}">${ArthDecision.formatINR(x.tco)}</td>`).join("")}</tr>
+                <tr class="bg-slate-50 font-bold text-slate-900"><td class="p-3">Net ${yrs}-Year TCO</td>${items.map(x=>`<td class="p-3 text-right ${x.key===win.key?'text-blue-700':''}">${ArthDecision.formatINR(x.tco)}</td>`).join("")}</tr>
             `;
             lastSummary = `${win.key} is cheapest over ${yrs} yrs (${km} km/day) at ${ArthDecision.formatINR(win.tco, {compact:true})} net TCO.`;
         }

@@ -82,16 +82,16 @@
         const val = Math.max(0, Number(item.value) || 0);
         const pct = Math.max(4, Math.min(100, (val / maxVal) * 100));
         const barColor = item.winner
-          ? "bg-teal-600"
+          ? "bg-blue-600"
           : item.tone === "amber"
           ? "bg-amber-500"
           : item.tone === "indigo"
-          ? "bg-indigo-600"
+          ? "bg-indigo-500"
           : item.tone === "rose"
           ? "bg-rose-500"
           : "bg-slate-400";
         const badge = item.winner
-          ? `<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-100 text-teal-800">Best</span>`
+          ? `<span class="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase tracking-wide">Best Option</span>`
           : "";
         return `
           <div class="space-y-1.5">
@@ -167,7 +167,7 @@
           .map(
             (p, idx) => `
               <button type="button" data-preset-idx="${idx}"
-                class="decision-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-600 hover:text-white hover:border-teal-600 transition cursor-pointer">
+                class="decision-preset-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-400 transition cursor-pointer">
                 ${p.label}
               </button>`
           )
@@ -178,11 +178,11 @@
             const preset = presets[idx];
             if (!preset) return;
             box.querySelectorAll(".decision-preset-btn").forEach((b) => {
-              b.classList.remove("bg-teal-600", "text-white", "border-teal-600");
-              b.classList.add("bg-teal-50", "text-teal-800", "border-teal-200");
+              b.classList.remove("bg-blue-50", "text-blue-700", "border-blue-500");
+              b.classList.add("bg-slate-50", "text-slate-700", "border-slate-200");
             });
-            btn.classList.remove("bg-teal-50", "text-teal-800", "border-teal-200");
-            btn.classList.add("bg-teal-600", "text-white", "border-teal-600");
+            btn.classList.remove("bg-slate-50", "text-slate-700", "border-slate-200");
+            btn.classList.add("bg-blue-50", "text-blue-700", "border-blue-500");
             applyInputMap(preset.values);
             runCalc();
           });
@@ -209,7 +209,7 @@
                 <p class="text-slate-600 truncate">${item.summary}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-load-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-semibold hover:bg-teal-700 cursor-pointer">Load</button>
+                <button type="button" data-load-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 cursor-pointer">Load</button>
                 <button type="button" data-del-idx="${idx}" aria-label="Delete scenario" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 cursor-pointer">&times;</button>
               </div>
             </div>`
