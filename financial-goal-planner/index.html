@@ -197,6 +197,7 @@
         
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .spinner { width: 1.2rem; height: 1.2rem; border: 3px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: #fff; animation: spin 0.6s linear infinite; display: inline-block; }
+        .spinner.hidden { display: none; }
     </style>
 
     <!-- Twitter / X Card -->
@@ -437,25 +438,25 @@
                         <!-- JS Swaps this -->
                     </div>
 
-                    <div class="mt-8 pt-8 border-t border-slate-100 space-y-6">
+                    <div class="mt-6 pt-6 border-t border-slate-100 space-y-6">
                         <div>
                             <div class="flex justify-between items-center mb-3">
-                                <label class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Annual Step-up SIP (%)</label>
-                                <input type="number" inputmode="decimal" id="stepUpInput" value="10" step="any" class="w-16 px-2 py-1 border rounded text-right font-bold text-xs focus:ring-2 focus:ring-blue-500">
+                                <label class="text-sm font-medium text-slate-600">Annual Step-up SIP (%)</label>
+                                <input type="number" inputmode="decimal" id="stepUpInput" value="10" step="any" class="w-20 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500">
                             </div>
                             <input type="range" id="stepUpRange" min="0" max="50" step="1" value="10" class="w-full" aria-label="Annual Step-up SIP (%) slider">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3 text-pretty">
-                                <label class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Existing Savings (₹)</label>
-                                <input type="number" inputmode="decimal" id="existingInput" value="0" step="any" class="w-24 px-2 py-1 border rounded text-right font-bold text-xs focus:ring-2 focus:ring-blue-500">
+                                <label class="text-sm font-medium text-slate-600">Existing Savings (₹)</label>
+                                <input type="number" inputmode="decimal" id="existingInput" value="0" step="any" class="w-28 px-3 py-2 border rounded-lg text-right font-bold text-sm focus:ring-2 focus:ring-blue-500">
                             </div>
                             <input type="range" id="existingRange" min="0" max="10000000" step="10000" value="0" class="w-full" aria-label="Existing Savings (₹) slider">
                         </div>
                     </div>
 
                     <div class="mt-6 flex gap-2">
-                        <button type="button" id="calcBtn" onclick="calculate()" class="flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <button type="button" id="calcBtn" onclick="calculate(true)" class="flex-1 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
                             <span id="btnText">Update Plan</span>
                             <span id="btnSpinner" class="spinner hidden"></span>
                         </button>
@@ -800,7 +801,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/child-education-planner/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎓</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Child Education Cost 2040 Projector (SIP Goal Planner)</h4>
                         </div>
@@ -816,7 +817,7 @@
                 </a>
                 <a href="/goal-priority/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Goal Priority Planner</h4>
                         </div>
@@ -832,7 +833,7 @@
                 </a>
                 <a href="/multiple-goals/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Multiple Goal Planner</h4>
                         </div>
@@ -848,7 +849,7 @@
                 </a>
                 <a href="/budget-planner/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👤</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Budget Planner</h4>
                         </div>
@@ -864,7 +865,7 @@
                 </a>
                 <a href="/goal-step-up/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Goal Step Up SIP Calculator</h4>
                         </div>
@@ -880,7 +881,7 @@
                 </a>
                 <a href="/savings-goal/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Savings Goal Calculator</h4>
                         </div>
@@ -896,7 +897,7 @@
                 </a>
                 <a href="/time-to-financial-freedom/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Time to Financial Freedom Calculator</h4>
                         </div>
@@ -912,7 +913,7 @@
                 </a>
                 <a href="/vacation-goal/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">✈️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Vacation Goal Calculator</h4>
                         </div>
@@ -947,7 +948,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     <a href="/income-tax/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">📑</span><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-100">Tax</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-amber-700 transition-colors mb-1">Income Tax Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Compare New vs Old Tax Regime, Section 87A rebate and slab taxes for FY 2026-27.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-amber-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/in-hand-salary/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💵</span><span class="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">Salary</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors mb-1">In-Hand Salary Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate monthly take-home pay after EPF, Professional Tax, and Income Tax deductions.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
-                    <a href="/step-up-sip/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-cyan-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💸</span><span class="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-100">Mutual Funds</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-cyan-700 transition-colors mb-1">Step-Up SIP Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">See how raising your SIP by 5% to 15% each year grows your long-term corpus.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-cyan-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
+                    <a href="/step-up-sip/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-cyan-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">📈</span><span class="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-100">Mutual Funds</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-cyan-700 transition-colors mb-1">Step-Up SIP Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">See how raising your SIP by 5% to 15% each year grows your long-term corpus.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-cyan-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/home-loan/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">🏠</span><span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-100">Loans</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-indigo-600 transition-colors mb-1">Home Loan EMI Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Plan housing loan repayments with exact monthly EMI, amortization, and total interest split.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-indigo-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/ppf/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-amber-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">🏛️</span><span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-100">Govt Scheme</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-amber-700 transition-colors mb-1">PPF Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate Public Provident Fund maturity amount, tax-free interest, and 15-year corpus.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-amber-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
                     <a href="/gst/" class="bg-white p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between min-h-[105px]"><div><div class="flex items-center justify-between mb-2"><span class="text-xl">💼</span><span class="text-[10px] font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">Business</span></div><h3 class="text-sm font-bold text-slate-800 group-hover:text-slate-800 transition-colors mb-1">GST Calculator</h3><p class="text-xs text-slate-500 leading-relaxed line-clamp-2">Calculate inclusive and exclusive GST amounts for 5%, 12%, 18%, 28% slabs with CGST/SGST.</p></div><div class="pt-2.5 mt-2 border-t border-slate-100 flex items-center justify-between"><span class="text-[11px] font-bold text-slate-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Calculate Now →</span></div></a>
@@ -1117,7 +1118,7 @@ International Money Transfer
         };
 
         const faqs = [
-            { q: "What is financial goal planning?", a: "Financial goal planning is Identifying of specific milestones and calculating the exact investment needed to reach them, factoring in inflation. Track your assets with our <a href='/net-worth/' class='underline'>Net Worth Calculator</a>." },
+            { q: "What is financial goal planning?", a: "Financial goal planning is identifying specific milestones and calculating the exact investment needed to reach them, factoring in inflation. Track your assets with our <a href='/net-worth/' class='underline'>Net Worth Calculator</a>." },
             { q: "How much SIP is needed for ₹1 crore?", a: "To reach ₹1 Crore in 15 years with a 15% return, you need an SIP of ₹15,000 per month. Use our <a href='/sip/' class='underline'>SIP Calculator</a> to adjust for different timeframes." },
             { q: "What is the 25x rule in retirement?", a: "The 25x rule states you need a corpus equal to 25 times your annual expenses to retire comfortably. Use our <a href='/fire-calculator/' class='underline'>FIRE Calculator</a> for early retirement strategies." },
             { q: "How does inflation affect my goals?", a: "Inflation erodes purchasing power. A ₹10 Lakh wedding today will cost ₹26 Lakh in 10 years at 10% inflation. Use our <a href='/inflation/' class='underline text-pretty text-pretty'>Inflation Calculator</a> to check your future costs." },
@@ -1151,11 +1152,16 @@ International Money Transfer
             }
         }
 
-        function calculate() {
+        function calculate(showSpinner = false) {
             const btnText = document.getElementById('btnText'), spinner = document.getElementById('btnSpinner');
-            if (btnText && spinner) {
+            if (window._fgpTimer) clearTimeout(window._fgpTimer);
+            if (showSpinner && btnText && spinner) {
                 btnText.classList.add('opacity-50'); spinner.classList.remove('hidden');
-                setTimeout(() => { try { runMath(); } catch(e) { console.error(e); } finally { btnText.classList.remove('opacity-50'); spinner.classList.add('hidden'); } }, 100);
+                window._fgpTimer = setTimeout(() => { try { runMath(); } catch(e) { console.error(e); } finally { btnText.classList.remove('opacity-50'); spinner.classList.add('hidden'); } }, 120);
+            } else {
+                if (btnText) btnText.classList.remove('opacity-50');
+                if (spinner) spinner.classList.add('hidden');
+                try { runMath(); } catch(e) { console.error(e); }
             }
         }
 
@@ -1165,16 +1171,17 @@ International Money Transfer
         function animateNumber(id, endValue) {
             const el = document.getElementById(id);
             if (!el) return;
-            const duration = 500, startValue = 0;
+            if (window._fgpAnimId) cancelAnimationFrame(window._fgpAnimId);
+            const duration = 350, startValue = 0;
             let startTimestamp = null;
             const step = (timestamp) => {
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
                 const current = Math.floor(progress * (endValue - startValue) + startValue);
-                el.textContent = formatInr(current);
-                if (progress < 1) window.requestAnimationFrame(step);
+                el.textContent = formatInr(progress < 1 ? current : endValue);
+                if (progress < 1) window._fgpAnimId = window.requestAnimationFrame(step);
             };
-            window.requestAnimationFrame(step);
+            window._fgpAnimId = window.requestAnimationFrame(step);
         }
 
         function runMath() {
@@ -1183,7 +1190,6 @@ International Money Transfer
                 let returnRate = parseFloat(document.getElementById('retRate')?.value) || 0;
                 if (returnRate <= 0) returnRate = 1;
                 if (returnRate > 25) returnRate = 25;
-                if (currentGoal === 'emergency') { returnRate = 2; }
 
                 const stepUp = (parseFloat(document.getElementById('stepUpInput')?.value) || 0) / 100;
                 const existing = parseFloat(document.getElementById('existingInput')?.value) || 0;
@@ -1295,13 +1301,13 @@ International Money Transfer
                 if (advice) advice.textContent = years < 5 ? "Short time period increases your monthly burden." : "Healthy time horizon reduces monthly SIP load.";
                 
                 if (ratio < 0.3) { 
-                    if(card) card.className = "bg-emerald-900 p-6 sm:p-8 rounded-2xl text-white transition-all"; 
+                    if(card) card.className = "bg-emerald-900 p-6 sm:p-8 rounded-2xl text-white transition-colors duration-500 flex flex-col md:flex-row justify-between items-center gap-4 text-pretty"; 
                     if(label) label.textContent = "Easy Goal"; if(badge) badge.textContent = "Comfortable"; 
                 } else if (ratio < 0.8) { 
-                    if(card) card.className = "bg-blue-900 p-6 sm:p-8 rounded-2xl text-white transition-all"; 
+                    if(card) card.className = "bg-blue-900 p-6 sm:p-8 rounded-2xl text-white transition-colors duration-500 flex flex-col md:flex-row justify-between items-center gap-4 text-pretty"; 
                     if(label) label.textContent = "Disciplined Effort"; if(badge) badge.textContent = "Moderate"; 
                 } else { 
-                    if(card) card.className = "bg-orange-900 p-6 sm:p-8 rounded-2xl text-white transition-all"; 
+                    if(card) card.className = "bg-orange-900 p-6 sm:p-8 rounded-2xl text-white transition-colors duration-500 flex flex-col md:flex-row justify-between items-center gap-4 text-pretty"; 
                     if(label) label.textContent = "⚠️ High Effort"; if(badge) badge.textContent = "Aggressive"; 
                     if(advice) advice.textContent = "Consider extending the time period."; 
                 }
@@ -1316,23 +1322,19 @@ International Money Transfer
 
         function setupDynamicSync() {
             document.querySelectorAll('#dynamicInputs input').forEach(input => {
-                input.addEventListener('input', calculate);
+                if (input.type === 'radio') return;
                 const id = input.id;
                 if (id && !id.includes('Range')) {
                     const range = document.getElementById(id + 'Range');
                     if (range) {
                         input.addEventListener('input', () => { range.value = input.value; calculate(); });
                         range.addEventListener('input', () => { input.value = range.value; calculate(); });
+                    } else {
+                        input.addEventListener('input', () => calculate());
                     }
                 }
             });
-            document.querySelectorAll('input[name="retRule"]').forEach(r => r.addEventListener('change', calculate));
-            const rR = document.getElementById('retRate');
-            const rRR = document.getElementById('retRateRange');
-            if (rR && rRR) {
-                rR.addEventListener('input', () => { rRR.value = rR.value; calculate(); });
-                rRR.addEventListener('input', () => { rR.value = rRR.value; calculate(); });
-            }
+            document.querySelectorAll('input[name="retRule"]').forEach(r => r.addEventListener('change', () => calculate()));
         }
 
         function applyExample(type) {
