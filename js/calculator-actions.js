@@ -548,7 +548,7 @@
             if (!host) {
                 host = document.createElement('div');
                 host.id = 'arthToastHost';
-                host.className = 'fixed bottom-5 right-5 z-[200] flex flex-col gap-2 pointer-events-none max-w-xs';
+                host.className = 'fixed bottom-5 right-5 z-[110] flex flex-col gap-2 pointer-events-none max-w-xs';
                 document.body.appendChild(host);
             }
             const el = document.createElement('div');

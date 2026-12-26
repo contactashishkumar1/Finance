@@ -782,8 +782,8 @@ International Money Transfer
             document.getElementById('allInVal').textContent = fmt(p + tot);
             document.getElementById('effPctVal').textContent = p > 0 ? ((tot / p) * 100).toFixed(2) + '%' : '0%';
             const tdsLine = p >= 5000000
-                ? `<div class="mt-2 pt-2 border-t border-blue-200/80 text-xs text-slate-700"><strong>Section 194-IA TDS (≥ ₹50L):</strong> Deduct <strong>${fmt(p * 0.01)}</strong> (1%) from seller payout &amp; deposit via Form 26QB. <em>(Not an extra registry fee—adjusted against sale price.)</em></div>`
-                : `<div class="mt-2 pt-2 border-t border-blue-200/80 text-xs text-slate-600"><strong>Section 194-IA TDS:</strong> Not applicable (property value below ₹50 Lakh threshold).</div>`;
+                ? `<div class="mt-2 pt-2 border-t border-blue-200 text-xs text-slate-700"><strong>Section 194-IA TDS (≥ ₹50L):</strong> Deduct <strong>${fmt(p * 0.01)}</strong> (1%) from seller payout &amp; deposit via Form 26QB. <em>(Not an extra registry fee—adjusted against sale price.)</em></div>`
+                : `<div class="mt-2 pt-2 border-t border-blue-200 text-xs text-slate-600"><strong>Section 194-IA TDS:</strong> Not applicable (property value below ₹50 Lakh threshold).</div>`;
             document.getElementById('insightsBox').innerHTML = `<strong>Maharashtra Note:</strong> Rate applied is <strong>${rate}%</strong> (${base}% Stamp Duty + ${metro}% Metro Cess)${buyer === 'joint' ? ' — Joint M+F does not qualify for the sole-female 1% rebate' : ''}. Registration is 1% capped at ₹30,000.${tdsLine}`;
         }
         function applyVal(v) { document.getElementById('propInp').value = v; document.getElementById('propRng').value = v; calculate(); }
