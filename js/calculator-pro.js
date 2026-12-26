@@ -365,6 +365,145 @@
         return changed;
     }
 
+    function getSlugKey() {
+        return (window.location.pathname.replace(/^\/+|\/+$/g, "") || "home").replace(/[^a-z0-9-_]+/gi, "-");
+    }
+
+    function getToolTitle() {
+        const h1 = document.querySelector("h1");
+        return (h1 ? h1.innerText : document.title.split("|")[0]).replace(/\s+/g, " ").trim();
+    }
+
+    function getPrimarySummaryText() {
+        const card = findResultCard();
+        if (!card) return "";
+        const el = card.querySelector("[data-copy-primary], #primaryVal, #maturityValue, #mainTaxDisplay, #monthlyEmiVal, #emiValDisp, #netProfitDisp, #cagrValue, #resNetSavings, #resTotal, .text-4xl, .text-3xl");
+        if (!el) return "";
+        const val = (el.innerText || "").replace(/\s+/g, " ").trim();
+        return val && val.length <= 45 ? val : "";
+    }
+
+    function collectStateMap() {
+        const out = {};
+        getStateFields().forEach(el => {
+            if (el.type === "checkbox" || el.type === "radio") {
+                out[el.id] = el.checked ? "1" : "0";
+            } else if (el.value !== "") {
+                out[el.id] = el.value;
+            }
+        });
+        return out;
+    }
+
+    function applyStateMap(map) {
+        if (!map) return;
+        Object.keys(map).forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.type === "checkbox" || el.type === "radio") {
+                el.checked = map[id] === "1" || map[id] === "true";
+            } else {
+                el.value = String(map[id]);
+            }
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        const calcBtn = document.getElementById("calcBtn") || document.getElementById("calculateBtn") || document.getElementById("btnCalculate");
+        if (calcBtn) setTimeout(() => calcBtn.click(), 0);
+    }
+
+    function savedKey() {
+        return `arth_calc_saved_${getSlugKey()}`;
+    }
+
+    function loadSavedScenarios() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem(savedKey()) || "[]");
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function writeSavedScenarios(list) {
+        try {
+            localStorage.setItem(savedKey(), JSON.stringify(list.slice(0, 5)));
+        } catch (_) {}
+    }
+
+    function showProToast(msg) {
+        if (window.ArthUI && typeof window.ArthUI.toast === "function") {
+            window.ArthUI.toast(msg, "success");
+            return;
+        }
+        const existing = document.getElementById("arthProToast");
+        if (existing) existing.remove();
+        const t = document.createElement("div");
+        t.id = "arthProToast";
+        t.className = "fixed bottom-5 right-5 z-[110] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg";
+        t.textContent = msg;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2200);
+    }
+
+    function renderSavedDrawer(bar) {
+        const list = loadSavedScenarios();
+        let drawer = document.getElementById("arthProSavedDrawer");
+        if (list.length === 0) {
+            if (drawer) drawer.classList.add("hidden");
+            return;
+        }
+        if (!drawer) {
+            drawer = document.createElement("div");
+            drawer.id = "arthProSavedDrawer";
+            drawer.className = "mt-3 pt-3 border-t border-slate-200/80 space-y-2 no-print";
+            bar.insertAdjacentElement("afterend", drawer);
+        }
+        drawer.classList.remove("hidden");
+        drawer.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                <span>Saved Scenarios (${list.length}/5)</span>
+                <button type="button" id="arthProClearSavedBtn" class="text-[11px] font-semibold text-rose-600 hover:underline normal-case cursor-pointer">Clear all</button>
+            </div>
+            <div class="space-y-1.5">
+                ${list.map((it, idx) => `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-800 truncate">${String(it.label || "Scenario").replace(/[<>&"]/g, "")}</div>
+                            <div class="text-slate-600 truncate">${String(it.summary || "").replace(/[<>&"]/g, "")}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-pro-load="${idx}" class="px-2 py-1 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 cursor-pointer">Load</button>
+                            <button type="button" data-pro-del="${idx}" aria-label="Delete saved scenario" class="px-1.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-rose-600 cursor-pointer">&times;</button>
+                        </div>
+                    </div>`).join("")}
+            </div>`;
+        const clr = drawer.querySelector("#arthProClearSavedBtn");
+        if (clr) {
+            clr.addEventListener("click", () => {
+                writeSavedScenarios([]);
+                renderSavedDrawer(bar);
+            });
+        }
+        drawer.querySelectorAll("[data-pro-load]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const it = loadSavedScenarios()[Number(btn.getAttribute("data-pro-load"))];
+                if (it && it.values) {
+                    applyStateMap(it.values);
+                    showProToast("Scenario loaded");
+                }
+            });
+        });
+        drawer.querySelectorAll("[data-pro-del]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const curr = loadSavedScenarios();
+                curr.splice(Number(btn.getAttribute("data-pro-del")), 1);
+                writeSavedScenarios(curr);
+                renderSavedDrawer(bar);
+            });
+        });
+    }
+
     function enhanceActionBar() {
         const copyBtn = document.getElementById("copySummaryBtn");
         if (!copyBtn) return;
@@ -377,7 +516,7 @@
             const csvBtn = document.createElement("button");
             csvBtn.type = "button";
             csvBtn.id = "arthProCsvBtn";
-            csvBtn.className = "flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors";
+            csvBtn.className = "flex-1 min-w-[96px] inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors cursor-pointer";
             csvBtn.innerHTML = `
                 <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 <span>Export CSV</span>`;
@@ -389,12 +528,12 @@
 
         if (bar.dataset.arthProEnhanced === "1") return;
         bar.dataset.arthProEnhanced = "1";
-        bar.classList.add("flex-wrap");
+        bar.classList.add("flex-wrap", "gap-2");
 
         const shareBtn = document.createElement("button");
         shareBtn.type = "button";
         shareBtn.id = "arthProShareBtn";
-        shareBtn.className = "flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl border border-blue-200 transition-colors";
+        shareBtn.className = "flex-1 min-w-[96px] inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-semibold rounded-xl border border-blue-200 transition-colors cursor-pointer";
         shareBtn.innerHTML = `
             <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
             <span id="arthProShareText">Share Link</span>`;
@@ -427,6 +566,48 @@
             }
         });
         bar.appendChild(shareBtn);
+
+        // WhatsApp Share (matches Decision Makers UX)
+        const waBtn = document.createElement("button");
+        waBtn.type = "button";
+        waBtn.id = "arthProWaBtn";
+        waBtn.className = "flex-1 min-w-[96px] inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-xl border border-emerald-200 transition-colors cursor-pointer";
+        waBtn.innerHTML = `<span>WhatsApp</span>`;
+        waBtn.title = "Share this calculation on WhatsApp";
+        waBtn.addEventListener("click", () => {
+            const shareUrl = serializeUrlState();
+            const summary = getPrimarySummaryText();
+            const text = `${getToolTitle()}${summary ? `\nResult: ${summary}` : ""}\n\nOpen with my numbers:\n${shareUrl}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+        });
+        bar.appendChild(waBtn);
+
+        // Save Scenario (compare up to 5)
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        saveBtn.id = "arthProSaveBtn";
+        saveBtn.className = "flex-1 min-w-[96px] inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors cursor-pointer";
+        saveBtn.innerHTML = `<span>Save</span>`;
+        saveBtn.title = "Save and compare up to 5 scenarios";
+        saveBtn.addEventListener("click", () => {
+            const curr = loadSavedScenarios();
+            const maxNum = curr.reduce((m, it) => {
+                const match = /^Scenario (\d+)\b/.exec(it && it.label || "");
+                return match ? Math.max(m, Number(match[1])) : m;
+            }, 0);
+            const summary = getPrimarySummaryText() || "Saved calculation";
+            curr.unshift({
+                label: `Scenario ${maxNum + 1} (${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })})`,
+                summary,
+                values: collectStateMap()
+            });
+            writeSavedScenarios(curr);
+            renderSavedDrawer(bar);
+            showProToast("Scenario saved for comparison");
+        });
+        bar.appendChild(saveBtn);
+
+        renderSavedDrawer(bar);
     }
 
     window.ArthPro = {
@@ -448,9 +629,81 @@
         exportCsv: exportBestCsv
     };
 
+    function parseInrText(txt) {
+        if (!txt) return 0;
+        const clean = String(txt).replace(/,/g, "").trim();
+        const m = clean.match(/₹\s*([\d.]+)\s*(cr|crore|l|lakh|lac|k)?/i);
+        if (!m) return 0;
+        let num = parseFloat(m[1]);
+        if (!isFinite(num) || num <= 0) return 0;
+        const unit = (m[2] || "").toLowerCase();
+        if (unit === "cr" || unit === "crore") num *= 1e7;
+        else if (unit === "l" || unit === "lakh" || unit === "lac") num *= 1e5;
+        else if (unit === "k") num *= 1e3;
+        return num;
+    }
+
+    function renderAutoSplitBar() {
+        const card = findResultCard();
+        if (!card) return;
+        // Skip if calculator already renders a visual chart/canvas/bar
+        if (card.querySelector("#arthProCharts:not(.hidden), canvas, [role='progressbar'], #arthAutoSplitBar")) return;
+
+        const textPairs = [
+            { aLabel: "Principal", bLabel: "Total Interest", aRe: /^(principal|loan amount)$/i, bRe: /^(total interest|interest payable|interest)$/i, aCol: "bg-blue-600", bCol: "bg-amber-500" },
+            { aLabel: "Invested", bLabel: "Estimated Gain", aRe: /^(total invested|invested|investment|amount invested)$/i, bRe: /^(wealth gain|wealth gained|estimated returns|total interest|interest earned|est\.?\s*returns?)$/i, aCol: "bg-blue-600", bCol: "bg-emerald-500" },
+            { aLabel: "Take-Home", bLabel: "Taxes & Deductions", aRe: /^(net|in-hand|take-home|post-tax)/i, bRe: /^(total tax|tax payable|taxes|income tax)/i, aCol: "bg-emerald-500", bCol: "bg-rose-500" }
+        ];
+
+        const rows = Array.from(card.querySelectorAll(".flex.justify-between, .grid > div"));
+        const metrics = [];
+        rows.forEach(r => {
+            if (r.closest(".no-print") || r.closest("#insightsBox")) return;
+            const kids = Array.from(r.children).filter(c => c.innerText && c.innerText.trim());
+            if (kids.length !== 2) return;
+            const lbl = kids[0].innerText.replace(/\s+/g, " ").trim().replace(/[:：]$/, "");
+            const val = parseInrText(kids[1].innerText);
+            if (lbl && val > 0 && lbl.length < 30) {
+                metrics.push({ lbl, val });
+            }
+        });
+        if (metrics.length < 2) return;
+
+        let chosen = null;
+        for (const p of textPairs) {
+            const a = metrics.find(m => p.aRe.test(m.lbl));
+            const b = metrics.find(m => p.bRe.test(m.lbl));
+            if (a && b && a.val > 0 && b.val > 0) {
+                chosen = { a, b, ...p };
+                break;
+            }
+        }
+        if (!chosen) return;
+        const tot = chosen.a.val + chosen.b.val;
+        const pctA = Math.max(4, Math.min(96, Math.round((chosen.a.val / tot) * 100)));
+        const pctB = 100 - pctA;
+
+        const box = document.createElement("div");
+        box.id = "arthAutoSplitBar";
+        box.className = "mt-4 mb-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 no-print";
+        box.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-600 mb-2">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${chosen.aCol}"></span>${chosen.aLabel}: <strong>${pctA}%</strong></span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full ${chosen.bCol}"></span>${chosen.bLabel}: <strong>${pctB}%</strong></span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-200">
+                <div class="${chosen.aCol} h-full transition-all duration-300" style="width:${pctA}%"></div>
+                <div class="${chosen.bCol} h-full transition-all duration-300" style="width:${pctB}%"></div>
+            </div>`;
+        const anchor = card.querySelector("#insightsBox") || card.querySelector(".no-print");
+        if (anchor && anchor.parentElement === card) card.insertBefore(box, anchor);
+        else card.appendChild(box);
+    }
+
     function initPro() {
         enhanceActionBar();
         restoreUrlState();
+        setTimeout(renderAutoSplitBar, 250);
         window.addEventListener("arth:themechange", () => {
             if (window.Chart && pendingConfig) applyCharts(pendingConfig);
         });

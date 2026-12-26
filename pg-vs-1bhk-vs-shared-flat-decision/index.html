@@ -70,12 +70,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -89,11 +89,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -206,98 +208,98 @@
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-slate-500">Comparison Horizon &amp; Money Rate</div>
             <div>
                     <label for="horizonYrs" class="block text-xs font-semibold text-slate-700 mb-1">Expected Stay Duration (Years)</label>
-                    <input id="horizonYrs" type="number" value="3" step="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="horizonYrs" type="number" inputmode="decimal" value="3" step="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="oppRate" class="block text-xs font-semibold text-slate-700 mb-1">Deposit / Savings Return (% p.a.)</label>
-                    <input id="oppRate" type="number" value="10" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="oppRate" type="number" inputmode="decimal" value="10" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">Opportunity cost of locked cash &amp; monthly savings.</p>
                 </div>
 
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-blue-700 pt-2 border-t border-slate-100">Option A: PG / Co-Living (Single/Double)</div>
             <div>
                     <label for="pgRent" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Rent (incl. basic food) (₹)</label>
-                    <input id="pgRent" type="number" value="17000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="pgRent" type="number" inputmode="decimal" value="17000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="pgDep" class="block text-xs font-semibold text-slate-700 mb-1">Refundable Deposit (₹)</label>
-                    <input id="pgDep" type="number" value="34000" step="5000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="pgDep" type="number" inputmode="decimal" value="34000" step="5000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="pgExtra" class="block text-xs font-semibold text-slate-700 mb-1">Extra Food / AC / Laundry (₹/mo)</label>
-                    <input id="pgExtra" type="number" value="2500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="pgExtra" type="number" inputmode="decimal" value="2500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="pgCommute" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Commute (₹/mo)</label>
-                    <input id="pgCommute" type="number" value="2500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="pgCommute" type="number" inputmode="decimal" value="2500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
 
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-indigo-700 pt-2 border-t border-slate-100">Option B: Shared 2BHK (Your Share)</div>
             <div>
                     <label for="shRent" class="block text-xs font-semibold text-slate-700 mb-1">Your Rent + Maint Share (₹/mo)</label>
-                    <input id="shRent" type="number" value="21000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="shRent" type="number" inputmode="decimal" value="21000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="shDep" class="block text-xs font-semibold text-slate-700 mb-1">Your Security Deposit (₹)</label>
-                    <input id="shDep" type="number" value="90000" step="10000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="shDep" type="number" inputmode="decimal" value="90000" step="10000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="shUtil" class="block text-xs font-semibold text-slate-700 mb-1">Power + WiFi + Water Share (₹/mo)</label>
-                    <input id="shUtil" type="number" value="2500" step="250" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="shUtil" type="number" inputmode="decimal" value="2500" step="250" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="shHelp" class="block text-xs font-semibold text-slate-700 mb-1">Cook + Maid + Groceries (₹/mo)</label>
-                    <input id="shHelp" type="number" value="5500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="shHelp" type="number" inputmode="decimal" value="5500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="shBrok" class="block text-xs font-semibold text-slate-700 mb-1">One-Time Brokerage / Setup (₹)</label>
-                    <input id="shBrok" type="number" value="21000" step="2000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="shBrok" type="number" inputmode="decimal" value="21000" step="2000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="shCommute" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Commute (₹/mo)</label>
-                    <input id="shCommute" type="number" value="2000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="shCommute" type="number" inputmode="decimal" value="2000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
 
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-slate-700 pt-2 border-t border-slate-100">Option C: Solo 1BHK Flat</div>
             <div>
                     <label for="bhkRent" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Rent + Maint (₹/mo)</label>
-                    <input id="bhkRent" type="number" value="32000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="bhkRent" type="number" inputmode="decimal" value="32000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="bhkDep" class="block text-xs font-semibold text-slate-700 mb-1">Security Deposit (₹)</label>
-                    <input id="bhkDep" type="number" value="180000" step="10000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="bhkDep" type="number" inputmode="decimal" value="180000" step="10000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="bhkUtil" class="block text-xs font-semibold text-slate-700 mb-1">Power + WiFi + Water (₹/mo)</label>
-                    <input id="bhkUtil" type="number" value="3800" step="250" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="bhkUtil" type="number" inputmode="decimal" value="3800" step="250" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="bhkHelp" class="block text-xs font-semibold text-slate-700 mb-1">Cook + Maid + Groceries (₹/mo)</label>
-                    <input id="bhkHelp" type="number" value="8500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="bhkHelp" type="number" inputmode="decimal" value="8500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="bhkBrok" class="block text-xs font-semibold text-slate-700 mb-1">One-Time Brokerage / Setup (₹)</label>
-                    <input id="bhkBrok" type="number" value="38000" step="2000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="bhkBrok" type="number" inputmode="decimal" value="38000" step="2000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="bhkCommute" class="block text-xs font-semibold text-slate-700 mb-1">Monthly Commute (₹/mo)</label>
-                    <input id="bhkCommute" type="number" value="2500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="bhkCommute" type="number" inputmode="decimal" value="2500" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
         </div>
@@ -315,7 +317,7 @@
                         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended Verdict</p>
                         <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-emerald-200">Best Option</span>
                     </div>
-                    <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Calculating...</div>
+                    <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug" aria-live="polite">Calculating...</div>
                     <p id="decisionVerdictSub" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
                     <div id="decisionMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5"></div>
                 </div>
@@ -413,26 +415,26 @@
 
         <!-- FAQs -->
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the PG / Co-Living vs 1BHK Solo vs Shared 2BHK Flat</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Expected Stay Duration (Years)</strong> and <strong>Deposit / Savings Return (% p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Monthly Rent (incl. basic food) (₹)</strong> and <strong>Refundable Deposit (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the PG / Co-Living vs 1BHK Solo vs Shared 2BHK Flat</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Expected Stay Duration (Years)</strong> and <strong>Deposit / Savings Return (% p.a.)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Monthly Rent (incl. basic food) (₹)</strong> and <strong>Refundable Deposit (₹)</strong> using your current or expected figures.</li>
+      <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+  </section>
 
     <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
@@ -578,7 +580,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/home-renovate-vs-upgrade-sell-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🛠️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Renovate Home vs Sell & Upgrade to Larger Flat</h4>
                         </div>
@@ -594,7 +596,7 @@
                 </a>
                 <a href="/commercial-vs-residential-property-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏬</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Commercial vs Residential Property ROI</h4>
                         </div>
@@ -610,7 +612,7 @@
                 </a>
                 <a href="/sell-old-house-vs-rent-out-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🔑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Sell Old House & Invest vs Keep & Rent Out</h4>
                         </div>
@@ -626,7 +628,7 @@
                 </a>
                 <a href="/under-construction-vs-ready-flat/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏗️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Under-Construction vs Ready vs Resale Flat</h4>
                         </div>
@@ -642,7 +644,7 @@
                 </a>
                 <a href="/plot-construction-vs-apartment/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🧱</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Plot + Construction vs Apartment Flat</h4>
                         </div>
@@ -658,7 +660,7 @@
                 </a>
                 <a href="/commercial-property-rental-yield/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏢</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Commercial Property Rental Yield Calculator</h4>
                         </div>
@@ -674,7 +676,7 @@
                 </a>
                 <a href="/house-construction-material/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏗️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Construction Material Calculator</h4>
                         </div>
@@ -690,7 +692,7 @@
                 </a>
                 <a href="/home-construction-cost/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏗️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Home Construction Cost Calculator</h4>
                         </div>
@@ -716,7 +718,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

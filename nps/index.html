@@ -265,12 +265,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -284,11 +284,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -389,18 +391,18 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Current Age</label>
+                            <label for="currentAge" class="text-xs font-medium text-slate-600 block mb-1">Current Age</label>
                             <input type="number" inputmode="numeric" id="currentAge" value="30" class="w-full px-3 py-2 border rounded-lg font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Retirement Age</label>
+                            <label for="retirementAge" class="text-xs font-medium text-slate-600 block mb-1">Retirement Age</label>
                             <input type="number" inputmode="numeric" id="retirementAge" value="60" class="w-full px-3 py-2 border rounded-lg font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Monthly Contribution (₹)</label>
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Monthly Contribution (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="10000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="monthlyRange" min="0" max="500000" step="2500" value="10000" class="w-full" aria-label="Monthly Contribution (₹) slider">
@@ -408,7 +410,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Expected Returns (%)</label>
+                            <label for="returnInput" class="text-sm font-medium text-slate-600">Expected Returns (%)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="10" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="returnRange" min="1" max="25" step="0.1" value="10" class="w-full" aria-label="Expected Returns (%) slider">
@@ -416,7 +418,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Annuity Return Rate (%)</label>
+                            <label for="annuityRateInput" class="text-sm font-medium text-slate-600">Annuity Return Rate (%)</label>
                             <input type="number" inputmode="decimal" id="annuityRateInput" value="6" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="annuityRateRange" min="1" max="20" step="0.1" value="6" class="w-full" aria-label="Annuity Return Rate (%) slider">
@@ -424,7 +426,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Existing NPS Balance (₹)</label>
+                            <label for="existingInput" class="text-sm font-medium text-slate-600">Existing NPS Balance (₹)</label>
                             <input type="number" inputmode="decimal" id="existingInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="existingRange" min="0" max="10000000" step="50000" value="0" class="w-full" aria-label="Existing NPS Balance (₹) slider">
@@ -593,26 +595,26 @@
     
 
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your NPS Projection</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter your monthly Tier-1 contribution</strong>, current age, retirement age (default 60), and any existing NPS balance.</li>
-            <li><strong>Adjust expected return %</strong> realistically (9%–11% for Aggressive LC75/Equity-heavy mix, 7%–9% for Moderate/Conservative).</li>
-            <li><strong>Check the split at age 60:</strong> up to 60% lump sum (tax-free) vs at least 40% mandatory annuity (monthly pension is taxed at slab rate).</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">NPS Equity Allocation</th><th class="p-3 font-semibold">Best For</th><th class="p-3 font-semibold">Expected Long-Term Return</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">75% Equity (Aggressive / E-75)</td><td class="p-3 font-bold text-emerald-700">15+ yrs left</td><td class="p-3 text-slate-700">Higher volatility, typically ~10%–11.5% historically.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">50% Equity (Moderate / LC50)</td><td class="p-3 font-bold text-amber-700">7 – 15 yrs left</td><td class="p-3 text-slate-700">Balanced debt cushion, typically ~8.5%–10%.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">25% Equity or Less (Conservative)</td><td class="p-3 font-bold text-blue-700">Under 7 yrs left</td><td class="p-3 text-slate-700">Protects corpus near retirement, typically ~7%–8.5%.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Corporate Employer NPS under Sec 80CCD(2) gives a tax deduction of up to 14% of Basic in the New Regime (10% in Old).</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your NPS Projection</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter your monthly Tier-1 contribution</strong>, current age, retirement age (default 60), and any existing NPS balance.</li>
+      <li><strong>Adjust expected return %</strong> realistically (9%–11% for Aggressive LC75/Equity-heavy mix, 7%–9% for Moderate/Conservative).</li>
+      <li><strong>Check the split at age 60:</strong> up to 60% lump sum (tax-free) vs at least 40% mandatory annuity (monthly pension is taxed at slab rate).</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">NPS Equity Allocation</th><th class="p-3 font-semibold">Best For</th><th class="p-3 font-semibold">Expected Long-Term Return</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">75% Equity (Aggressive / E-75)</td><td class="p-3 font-bold text-emerald-700">15+ yrs left</td><td class="p-3 text-slate-700">Higher volatility, typically ~10%–11.5% historically.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">50% Equity (Moderate / LC50)</td><td class="p-3 font-bold text-amber-700">7 – 15 yrs left</td><td class="p-3 text-slate-700">Balanced debt cushion, typically ~8.5%–10%.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">25% Equity or Less (Conservative)</td><td class="p-3 font-bold text-blue-700">Under 7 yrs left</td><td class="p-3 text-slate-700">Protects corpus near retirement, typically ~7%–8.5%.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Corporate Employer NPS under Sec 80CCD(2) gives a tax deduction of up to 14% of Basic in the New Regime (10% in Old).</div>
+  </section>
 
     <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
@@ -661,7 +663,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/nps-tier-1-vs-tier-2/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">NPS Tier 1 vs Tier 2 Calculator</h4>
                         </div>
@@ -677,7 +679,7 @@
                 </a>
                 <a href="/nps-optimizer-2026/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">NPS Tier I vs Tier II Optimizer</h4>
                         </div>
@@ -693,7 +695,7 @@
                 </a>
                 <a href="/nps-vs-epf-vs-ppf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">NPS vs EPF vs PPF Calculator</h4>
                         </div>
@@ -709,7 +711,7 @@
                 </a>
                 <a href="/nps-vatsalya-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👶</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">NPS Vatsalya Calculator</h4>
                         </div>
@@ -725,7 +727,7 @@
                 </a>
                 <a href="/ups-vs-nps-pension-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">UPS vs NPS Pension Decision Maker</h4>
                         </div>
@@ -741,7 +743,7 @@
                 </a>
                 <a href="/ups-unified-pension-scheme-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">UPS Unified Pension Scheme Calculator</h4>
                         </div>
@@ -799,7 +801,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

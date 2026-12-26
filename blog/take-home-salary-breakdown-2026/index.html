@@ -167,12 +167,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -186,11 +186,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -628,6 +630,22 @@
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <a href="/in-hand-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">In-Hand Salary Calculator</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
                 <a href="/8-lpa-in-hand-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
@@ -740,22 +758,6 @@
                         </span>
                     </div>
                 </a>
-                <a href="/12-lpa-in-hand-salary/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">12 LPA In-Hand Salary Calculator</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
                 </div>
             </section>
             <section class="bg-gradient-to-b from-white to-slate-50/60 p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-12 relative overflow-hidden max-w-6xl mx-auto">
@@ -768,7 +770,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

@@ -249,12 +249,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -268,11 +268,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -372,13 +374,13 @@
                     </h2>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Ex-Showroom Price (₹)</label>
+                        <label for="carPrice" class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Ex-Showroom Price (₹)</label>
                         <input type="number" inputmode="decimal" id="carPrice" value="1500000" min="100000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 text-pretty">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-8 text-pretty">
                         <div>
-                            <label class="text-xs font-medium text-slate-500 uppercase block mb-2 text-pretty">Tenure (Months)</label>
+                            <label for="tenure" class="text-xs font-medium text-slate-500 uppercase block mb-2 text-pretty">Tenure (Months)</label>
                             <select id="tenure" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold bg-white outline-none">
                                 <option value="36">36 Months</option>
                                 <option value="48" selected>48 Months</option>
@@ -386,7 +388,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-500 uppercase block mb-2 text-pretty">Income Tax Slab</label>
+                            <label for="taxSlab" class="text-xs font-medium text-slate-500 uppercase block mb-2 text-pretty">Income Tax Slab</label>
                             <select id="taxSlab" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold bg-white outline-none">
                                 <option value="0.20">20% (Mid)</option>
                                 <option value="0.312" selected>31.2% (High)</option>
@@ -400,16 +402,16 @@
                         <h3 class="text-xs font-bold text-blue-700 uppercase mb-4 tracking-wider text-pretty">Corporate Lease Details</h3>
                         <div class="space-y-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Monthly Rental (₹ Inc. GST)</label>
+                                <label for="leaseRental" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Monthly Rental (₹ Inc. GST)</label>
                                 <input type="number" inputmode="decimal" id="leaseRental" value="35000" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div class="grid grid-cols-2 gap-4 text-pretty">
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Residual Value (%)</label>
+                                    <label for="residualPct" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Residual Value (%)</label>
                                     <input type="number" inputmode="decimal" id="residualPct" value="25" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold" step="any">
                                 </div>
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Engine CC</label>
+                                    <label for="engineCC" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Engine CC</label>
                                     <select id="engineCC" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold bg-white">
                                         <option value="1800">< 1600 CC</option>
                                         <option value="2400" selected>> 1600 CC</option>
@@ -424,16 +426,16 @@
                         <h3 class="text-xs font-bold text-slate-500 uppercase mb-4 tracking-wider text-pretty">Loan / Buy Details</h3>
                         <div class="space-y-4 text-pretty">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Down Payment (₹)</label>
+                                <label for="downPayment" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Down Payment (₹)</label>
                                 <input type="number" inputmode="decimal" id="downPayment" value="300000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Loan Rate (%)</label>
+                                    <label for="loanRate" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Loan Rate (%)</label>
                                     <input type="number" inputmode="decimal" id="loanRate" value="8.5" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                                 </div>
                                 <div>
-                                    <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Annual Maint. (₹)</label>
+                                    <label for="annualMaint" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Annual Maint. (₹)</label>
                                     <input type="number" inputmode="decimal" id="annualMaint" value="40000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                                 </div>
                             </div>
@@ -614,26 +616,26 @@
             </section>
 
             <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Corporate Car Lease vs. Buy Calculator (2026 India Tax</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Ex-Showroom Price (₹)</strong> and <strong>Tenure (Months)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Income Tax Slab</strong> and <strong>Monthly Rental (₹ Inc. GST)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Corporate Car Lease vs. Buy Calculator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Ex-Showroom Price (₹)</strong> and <strong>Tenure (Months)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Income Tax Slab</strong> and <strong>Monthly Rental (₹ Inc. GST)</strong> based on your latest payslip or tax details.</li>
+      <li><strong>Check the net post-tax cost</strong> gap, holding horizon, and residual buyout terms in the table below.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Lease vs Buy Outcome</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Check Before Signing</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Lease net cost lower (post-tax)</td><td class="p-3 font-bold text-emerald-700">Favor Lease</td><td class="p-3 text-slate-700">Confirm employer tax policy, GST treatment, and end-of-lease buyout price.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Difference under 5% – 8%</td><td class="p-3 font-bold text-amber-700">Close Call</td><td class="p-3 text-slate-700">Buying wins if you keep the car 6+ years; leasing wins if you upgrade every 3–4 years.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Buy net cost clearly lower</td><td class="p-3 font-bold text-blue-700">Favor Loan / Cash Purchase</td><td class="p-3 text-slate-700">Compare residual resale value and avoid mileage or wear-and-tear penalties on leases.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+  </section>
 
     <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
@@ -702,7 +704,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/meal-card-flexi-benefit-optimizer/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🍽️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏦</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Meal Card (Pluxee/Sodexo) & Flexi Optimizer</h4>
                         </div>
@@ -718,7 +720,7 @@
                 </a>
                 <a href="/career-sabbatical-layoff-runway/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🛟</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Career Sabbatical & Layoff Runway Planner</h4>
                         </div>
@@ -734,7 +736,7 @@
                 </a>
                 <a href="/job-switch-offer-comparison/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Job Switch Offer A vs B Analyzer</h4>
                         </div>
@@ -750,7 +752,7 @@
                 </a>
                 <a href="/two-income-vs-one-income-family-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👨‍👩‍👧</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Dual Income vs Single Income Family Decision</h4>
                         </div>
@@ -798,7 +800,7 @@
                 </a>
                 <a href="/epf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF Calculator</h4>
                         </div>
@@ -814,7 +816,7 @@
                 </a>
                 <a href="/epf-vs-vpf-vs-ppf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF vs VPF vs PPF Comparison Calculator</h4>
                         </div>
@@ -840,7 +842,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

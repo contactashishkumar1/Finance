@@ -254,12 +254,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -273,11 +273,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -376,24 +378,24 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Last Drawn Salary (Basic + DA) (₹)</label>
+                        <label for="salaryInput" class="text-sm font-medium text-slate-600 block mb-2">Last Drawn Salary (Basic + DA) (₹)</label>
                         <input type="number" inputmode="decimal" id="salaryInput" value="50000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                         <p class="text-[10px] text-slate-400 mt-2">Exclude HRA, Bonus, and other allowances.</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div>
-                            <label class="text-sm font-medium text-slate-600 block mb-2">Years of Service</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600 block mb-2">Years of Service</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="10" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <div>
-                            <label class="text-sm font-medium text-slate-600 block mb-2">Additional Months</label>
+                            <label for="monthsInput" class="text-sm font-medium text-slate-600 block mb-2">Additional Months</label>
                             <input type="number" inputmode="numeric" id="monthsInput" value="0" min="0" max="11" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Is your employer covered under the Payment of Gratuity Act?</label>
+                        <label for="gratuityType" class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Is your employer covered under the Payment of Gratuity Act?</label>
                         <select id="gratuityType" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white text-sm">
                             <option value="act">Yes (Company has 10+ employees)</option>
                             <option value="nonact">No (Not covered under Act)</option>
@@ -417,7 +419,7 @@
 
             <!-- Right Side: Results -->
             <div class="lg:col-span-7 space-y-6 text-pretty">
-                <div id="resultCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                <div id="resultCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6" aria-live="polite">
                     <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
                         <div class="w-full">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Total Gratuity Amount</h2>
@@ -591,7 +593,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/gratuity-exemption-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Gratuity Exemption Calculator</h4>
                         </div>
@@ -623,7 +625,7 @@
                 </a>
                 <a href="/fnf-full-and-final-settlement-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Full & Final (F&F) Settlement Calculator</h4>
                         </div>
@@ -655,7 +657,7 @@
                 </a>
                 <a href="/car-lease-vs-buy/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🚗</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Corporate Car Lease vs Buy Calculator</h4>
                         </div>
@@ -687,7 +689,7 @@
                 </a>
                 <a href="/epf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF Calculator</h4>
                         </div>
@@ -703,7 +705,7 @@
                 </a>
                 <a href="/epf-vs-vpf-vs-ppf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF vs VPF vs PPF Comparison Calculator</h4>
                         </div>
@@ -729,7 +731,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -786,25 +788,36 @@
     
 
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Gratuity Payout</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Choose Covered vs Not Covered</strong> under the Payment of Gratuity Act (most companies with 10+ employees are covered; uses divisor 26).</li>
-            <li><strong>Enter your last drawn Monthly Basic + DA</strong> (excluding HRA/bonus) and completed years + extra months of continuous service.</li>
-            <li><strong>Check the 5-year rule:</strong> under 5 years of continuous service, gratuity is ₹0 (except death or permanent disability).</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Employment Type</th><th class="p-3 font-semibold">Tax-Free Ceiling</th><th class="p-3 font-semibold">Rounding Rule</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Covered (10+ staff, Private)</td><td class="p-3 font-bold text-emerald-700">₹20,00,000 Lifetime Cap</td><td class="p-3 text-slate-700">More than 6 extra months rounds up to the next full year (divisor 26).</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Not Covered (Private)</td><td class="p-3 font-bold text-amber-700">₹20,00,000 Lifetime Cap</td><td class="p-3 text-slate-700">Completed full years only — extra months ignored (divisor 30).</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Central / State Govt Employee</td><td class="p-3 font-bold text-blue-700">100% Tax-Exempt</td><td class="p-3 text-slate-700">Exempt under Sec 10(10)(i); ₹25L ceiling for central govt retirement gratuity.</td></tr>
-                </tbody>
-            </table>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Gratuity Payout</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Choose Covered vs Not Covered</strong> under the Payment of Gratuity Act (most companies with 10+ employees are covered; uses divisor 26).</li>
+      <li><strong>Enter your last drawn Monthly Basic + DA</strong> (excluding HRA/bonus) and completed years + extra months of continuous service.</li>
+      <li><strong>Check the 5-year rule:</strong> under 5 years of continuous service, gratuity is ₹0 (except death or permanent disability).</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Employment Type</th><th class="p-3 font-semibold">Tax-Free Ceiling</th><th class="p-3 font-semibold">Rounding Rule</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Covered (10+ staff, Private)</td><td class="p-3 font-bold text-emerald-700">₹20,00,000 Lifetime Cap</td><td class="p-3 text-slate-700">More than 6 extra months rounds up to the next full year (divisor 26).</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Not Covered (Private)</td><td class="p-3 font-bold text-amber-700">₹20,00,000 Lifetime Cap</td><td class="p-3 text-slate-700">Completed full years only — extra months ignored (divisor 30).</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Central / State Govt Employee</td><td class="p-3 font-bold text-blue-700">100% Tax-Exempt</td><td class="p-3 text-slate-700">Exempt under Sec 10(10)(i); ₹25L ceiling for central govt retirement gratuity.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Watch out:</strong> The ₹20L tax-free limit for private employees is a <em>lifetime</em> cumulative cap across all employers you work for.</div>
+  
+        <div id="arthWorkedExampleNext" class="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Worked Numerical Example</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Employee covered under the Gratuity Act with <strong>₹60,000 last Basic+DA</strong> and <strong>10 years 7 months</strong> service (rounds up to 11 yrs): (15 × ₹60,000 × 11) ÷ 26 = <strong>₹3,80,769</strong> (100% exempt within ₹20L cap).</p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-blue-50/50 border border-blue-100 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">What to Do Next</h3>
+                <div class="flex flex-wrap gap-2"><a href="/fnf-full-and-final-settlement-calculator/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Full &amp; Final Settlement →</a><a href="/leave-encashment-calculator/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Leave Encashment →</a><a href="/epf/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">EPF Balance →</a></div>
+            </div>
         </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Watch out:</strong> The ₹20L tax-free limit for private employees is a <em>lifetime</em> cumulative cap across all employers you work for.</div>
     </section>
 
     <section class="max-w-4xl mx-auto" id="faqs">
@@ -1073,5 +1086,6 @@ International Money Transfer
             runCalculations();
         });
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

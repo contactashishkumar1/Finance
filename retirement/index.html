@@ -265,12 +265,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -284,11 +284,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -389,18 +391,18 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Current Age</label>
+                            <label for="currentAge" class="text-xs font-medium text-slate-600 block mb-1">Current Age</label>
                             <input type="number" inputmode="numeric" id="currentAge" value="30" class="w-full px-3 py-2 border rounded-lg font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Retirement Age</label>
+                            <label for="retirementAge" class="text-xs font-medium text-slate-600 block mb-1">Retirement Age</label>
                             <input type="number" inputmode="numeric" id="retirementAge" value="60" class="w-full px-3 py-2 border rounded-lg font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Monthly Expenses Today (₹)</label>
+                            <label for="expenseInput" class="text-sm font-medium text-slate-600">Monthly Expenses Today (₹)</label>
                             <input type="number" inputmode="decimal" id="expenseInput" value="50000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="expenseRange" min="5000" max="500000" step="1000" value="50000" class="w-full" aria-label="Monthly Expenses Today (₹) slider">
@@ -408,7 +410,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Expected Inflation (%)</label>
+                            <label for="inflationInput" class="text-sm font-medium text-slate-600">Expected Inflation (%)</label>
                             <input type="number" inputmode="decimal" id="inflationInput" value="6" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="inflationRange" min="1" max="15" step="0.1" value="6" class="w-full" aria-label="Expected Inflation (%) slider">
@@ -416,7 +418,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Investment Returns (%)</label>
+                            <label for="returnInput" class="text-sm font-medium text-slate-600">Investment Returns (%)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="12" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="returnRange" min="1" max="25" step="0.1" value="12" class="w-full" aria-label="Investment Returns (%) slider">
@@ -424,7 +426,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Existing Savings (₹)</label>
+                            <label for="savingsInput" class="text-sm font-medium text-slate-600">Existing Savings (₹)</label>
                             <input type="number" inputmode="decimal" id="savingsInput" value="500000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="savingsRange" min="0" max="10000000" step="50000" value="500000" class="w-full" aria-label="Existing Savings (₹) slider">
@@ -432,7 +434,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Monthly SIP / Investment (₹)</label>
+                            <label for="sipInput" class="text-sm font-medium text-slate-600">Monthly SIP / Investment (₹)</label>
                             <input type="number" inputmode="decimal" id="sipInput" value="15000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="sipRange" min="0" max="200000" step="500" value="15000" class="w-full" aria-label="Monthly SIP / Investment (₹) slider">
@@ -583,26 +585,26 @@
     
 
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Retirement Corpus</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Current Age, Retirement Age, and Today's Monthly Expense</strong> — exclude EMIs that will finish before retirement, but keep healthcare realistic.</li>
-            <li><strong>Set Expected Inflation (6%–7% India)</strong> and post-retirement return conservative enough (7%–8%) to avoid running out late in life.</li>
-            <li><strong>Plug in existing retirement savings</strong> (EPF + PPF + NPS + equity) and read whether your current trajectory shows a Surplus or a monthly SIP Shortfall.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Gap vs Target Corpus</th><th class="p-3 font-semibold">Status</th><th class="p-3 font-semibold">Highest-Impact Lever</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Projected ≥ 100% of Target</td><td class="p-3 font-bold text-emerald-700">On Track</td><td class="p-3 text-slate-700">Keep reviewing annually as lifestyle and inflation shift.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">70% – 99% of Target</td><td class="p-3 font-bold text-amber-700">Closeable Gap</td><td class="p-3 text-slate-700">Adding a 10% annual Step-Up SIP usually bridges this without pain.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Under 70% of Target</td><td class="p-3 font-bold text-rose-700">Needs Action</td><td class="p-3 text-slate-700">Combine higher monthly SIP + pushing retirement age by 2–3 yrs + moderating lifestyle inflation.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reality check:</strong> Medical inflation in India often runs 10%–14% — keep a dedicated health insurance policy separate from your retirement corpus.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Retirement Corpus</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Current Age, Retirement Age, and Today's Monthly Expense</strong> — exclude EMIs that will finish before retirement, but keep healthcare realistic.</li>
+      <li><strong>Set Expected Inflation (6%–7% India)</strong> and post-retirement return conservative enough (7%–8%) to avoid running out late in life.</li>
+      <li><strong>Plug in existing retirement savings</strong> (EPF + PPF + NPS + equity) and read whether your current trajectory shows a Surplus or a monthly SIP Shortfall.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Gap vs Target Corpus</th><th class="p-3 font-semibold">Status</th><th class="p-3 font-semibold">Highest-Impact Lever</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Projected ≥ 100% of Target</td><td class="p-3 font-bold text-emerald-700">On Track</td><td class="p-3 text-slate-700">Keep reviewing annually as lifestyle and inflation shift.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">70% – 99% of Target</td><td class="p-3 font-bold text-amber-700">Closeable Gap</td><td class="p-3 text-slate-700">Adding a 10% annual Step-Up SIP usually bridges this without pain.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Under 70% of Target</td><td class="p-3 font-bold text-rose-700">Needs Action</td><td class="p-3 text-slate-700">Combine higher monthly SIP + pushing retirement age by 2–3 yrs + moderating lifestyle inflation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reality check:</strong> Medical inflation in India often runs 10%–14% — keep a dedicated health insurance policy separate from your retirement corpus.</div>
+  </section>
 
     <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
@@ -641,7 +643,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/early-retirement/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Early Retirement Planner</h4>
                         </div>
@@ -673,7 +675,7 @@
                 </a>
                 <a href="/retirement-income-swp-vs-annuity-scss/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">SWP vs Annuity vs SCSS + POMIS Income</h4>
                         </div>
@@ -689,7 +691,7 @@
                 </a>
                 <a href="/early-retirement-fire-readiness-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🔥</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Can I Retire Early? Indian FIRE Readiness Test</h4>
                         </div>
@@ -705,7 +707,7 @@
                 </a>
                 <a href="/401k-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">401(k) Retirement & Match Calculator</h4>
                         </div>
@@ -721,7 +723,7 @@
                 </a>
                 <a href="/roth-vs-traditional-ira-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Roth IRA vs Traditional IRA Calculator</h4>
                         </div>
@@ -737,7 +739,7 @@
                 </a>
                 <a href="/annuity-payout-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Annuity Payout</h4>
                         </div>
@@ -753,7 +755,7 @@
                 </a>
                 <a href="/coast-fire-barista-fire-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🌴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Coast & Barista FIRE</h4>
                         </div>
@@ -779,7 +781,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

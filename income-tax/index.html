@@ -254,12 +254,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -273,11 +273,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -456,7 +458,7 @@
 
             <!-- Right Side: Results -->
             <div class="lg:col-span-7 space-y-6">
-                <div id="resultCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                <div id="resultCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6" aria-live="polite">
                     <div class="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
                         <div class="w-full">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Estimated Tax Payable</h2>
@@ -700,26 +702,37 @@
 
         <!-- FAQ Section -->
             <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your FY 2026-27 Income Tax Result</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter your annual Gross Salary or income</strong> plus any side/other income (FD interest, rental income, freelance receipts).</li>
-            <li><strong>Pick your age bracket and add Old Regime deductions</strong> (80C up to ₹1.5L, 80D, HRA exemption, home loan interest Sec 24) — skip these if you don't claim them.</li>
-            <li><strong>Add Employer NPS (80CCD(2)) if applicable:</strong> this works under both regimes (up to 14% of Basic in New Regime, 10% in Old for private sector).</li>
-            <li><strong>Compare the headline rupee gap</strong> and check the slab table for Section 87A rebate, marginal relief, surcharge, and 4% cess.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Tax Situation</th><th class="p-3 font-semibold">Better Regime Usually</th><th class="p-3 font-semibold">What to Check Next</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Gross salary up to ₹12.75L (no heavy deductions)</td><td class="p-3 font-bold text-emerald-700">New Regime (₹0 tax)</td><td class="p-3 text-slate-700">₹75,000 standard deduction + 87A rebate wipes out slab tax completely.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Total deductions under ₹4L – ₹4.5L</td><td class="p-3 font-bold text-emerald-700">New Regime</td><td class="p-3 text-slate-700">Lower slabs usually beat partial 80C + 80D claims.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">HRA + 80C + 80D + Home Loan ≥ ₹5L–₹8L</td><td class="p-3 font-bold text-amber-700">Compare Both Carefully</td><td class="p-3 text-slate-700">Use the exact rupee difference here and check the <a href='/new-old-tax-breakeven/' class='text-blue-700 underline font-semibold'>Breakeven Calculator</a>.</td></tr>
-                </tbody>
-            </table>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your FY 2026-27 Income Tax Result</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter your annual Gross Salary or income</strong> plus any side/other income (FD interest, rental income, freelance receipts).</li>
+      <li><strong>Pick your age bracket and add Old Regime deductions</strong> (80C up to ₹1.5L, 80D, HRA exemption, home loan interest Sec 24) — skip these if you don't claim them.</li>
+      <li><strong>Add Employer NPS (80CCD(2)) if applicable:</strong> this works under both regimes (up to 14% of Basic in New Regime, 10% in Old for private sector).</li>
+      <li><strong>Compare the headline rupee gap</strong> and check the slab table for Section 87A rebate, marginal relief, surcharge, and 4% cess.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Tax Situation</th><th class="p-3 font-semibold">Better Regime Usually</th><th class="p-3 font-semibold">What to Check Next</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Gross salary up to ₹12.75L (no heavy deductions)</td><td class="p-3 font-bold text-emerald-700">New Regime (₹0 tax)</td><td class="p-3 text-slate-700">₹75,000 standard deduction + 87A rebate wipes out slab tax completely.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Total deductions under ₹4L – ₹4.5L</td><td class="p-3 font-bold text-emerald-700">New Regime</td><td class="p-3 text-slate-700">Lower slabs usually beat partial 80C + 80D claims.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">HRA + 80C + 80D + Home Loan ≥ ₹5L–₹8L</td><td class="p-3 font-bold text-amber-700">Compare Both Carefully</td><td class="p-3 text-slate-700">Use the exact rupee difference here and check the <a href='/new-old-tax-breakeven/' class='text-blue-700 underline font-semibold'>Breakeven Calculator</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Next step:</strong> If Old Regime barely wins, weigh the extra documentation burden. You can switch regimes every year if you only have salaried income.</div>
+  
+        <div id="arthWorkedExampleNext" class="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Worked Numerical Example</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">A salaried earner at <strong>₹15 Lakh gross</strong> (₹75K std. deduction, FY 2026-27 New Regime) pays <strong>₹97,500</strong> total tax (incl. 4% cess) — zero deductions needed. Under Old Regime, you need heavy 80C/80D/HRA/Sec 24 deductions just to match it.</p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-blue-50/50 border border-blue-100 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">What to Do Next</h3>
+                <div class="flex flex-wrap gap-2"><a href="/new-old-tax-breakeven/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Regime Breakeven →</a><a href="/in-hand-salary/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Monthly Take-Home →</a><a href="/advance-tax/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Advance Tax Schedule →</a></div>
+            </div>
         </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Next step:</strong> If Old Regime barely wins, weigh the extra documentation burden. You can switch regimes every year if you only have salaried income.</div>
     </section>
 
     <section class="max-w-4xl mx-auto" id="faqs">
@@ -804,7 +817,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/agriculture-income-tax-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🧾</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Agriculture Income Tax Calculator</h4>
                         </div>
@@ -852,7 +865,7 @@
                 </a>
                 <a href="/clubbing-of-income-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🧾</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Clubbing of Income Calculator</h4>
                         </div>
@@ -868,7 +881,7 @@
                 </a>
                 <a href="/advance-tax/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🧾</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Advance Tax Calculator</h4>
                         </div>
@@ -884,7 +897,7 @@
                 </a>
                 <a href="/advance-tax-penalty-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⏰</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Advance Tax Penalty Calculator</h4>
                         </div>
@@ -900,7 +913,7 @@
                 </a>
                 <a href="/crypto-tax-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🪙</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Crypto Tax Calculator</h4>
                         </div>
@@ -916,7 +929,7 @@
                 </a>
                 <a href="/foreign-tax-optimizer/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🌍</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Foreign Freelance Tax Calculator</h4>
                         </div>
@@ -942,7 +955,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1326,5 +1339,6 @@ International Money Transfer
             runCalculations();
         });
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

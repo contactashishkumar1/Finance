@@ -251,12 +251,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -270,11 +270,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -366,37 +368,37 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">Financial Statement Inputs</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Working Capital (Current Assets - Current Liabilities)</label>
+                    <label for="wcInput" class="font-semibold text-slate-700 text-xs block mb-1">Working Capital (Current Assets - Current Liabilities)</label>
                     <input type="number" inputmode="decimal" id="wcInput" value="30000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Retained Earnings (Cumulative)</label>
+                    <label for="reInput" class="font-semibold text-slate-700 text-xs block mb-1">Retained Earnings (Cumulative)</label>
                     <input type="number" inputmode="decimal" id="reInput" value="45000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">EBIT (Operating Profit)</label>
+                    <label for="ebitInput" class="font-semibold text-slate-700 text-xs block mb-1">EBIT (Operating Profit)</label>
                     <input type="number" inputmode="decimal" id="ebitInput" value="35000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Market Value of Equity (Market Cap)</label>
+                    <label for="mcapInput" class="font-semibold text-slate-700 text-xs block mb-1">Market Value of Equity (Market Cap)</label>
                     <input type="number" inputmode="decimal" id="mcapInput" value="180000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Total Sales / Revenue</label>
+                    <label for="salesInput" class="font-semibold text-slate-700 text-xs block mb-1">Total Sales / Revenue</label>
                     <input type="number" inputmode="decimal" id="salesInput" value="220000000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-2 border-t text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Total Assets</label>
+                        <label for="assetsInput" class="font-semibold text-slate-700 block mb-1">Total Assets</label>
                         <input type="number" inputmode="decimal" id="assetsInput" value="150000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Total Liabilities</label>
+                        <label for="liabInput" class="font-semibold text-slate-700 block mb-1">Total Liabilities</label>
                         <input type="number" inputmode="decimal" id="liabInput" value="60000000" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                     </div>
                 </div>
@@ -627,25 +629,36 @@
 
     <!-- Global JS Hooks for Linking & Search -->
     <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Altman Z-Score Calculator</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Retained Earnings (Cumulative)</strong> and <strong>EBIT (Operating Profit)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Market Value of Equity (Market Cap)</strong> and <strong>Total Sales / Revenue</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
-                </tbody>
-            </table>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Altman Z-Score Calculator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Retained Earnings (Cumulative)</strong> and <strong>EBIT (Operating Profit)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Market Value of Equity (Market Cap)</strong> and <strong>Total Sales / Revenue</strong> from the company's latest financial statement.</li>
+      <li><strong>Match your Z-Score against the</strong> classic Altman zones below (note: use the Z'-Score or Z''-Score variant for private or non-manufacturing firms, not banks).</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Altman Z-Score (Public Mfg.)</th><th class="p-3 font-semibold">Financial Zone</th><th class="p-3 font-semibold">Interpretation</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Above 2.99</td><td class="p-3 font-bold text-emerald-700">Safe Zone</td><td class="p-3 text-slate-700">Low near-term insolvency risk based on liquidity, leverage, and profitability.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">1.81 – 2.99</td><td class="p-3 font-bold text-amber-700">Grey Zone</td><td class="p-3 text-slate-700">Moderate caution—monitor debt trends, working capital, and operating margins.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Below 1.81</td><td class="p-3 font-bold text-rose-700">Distress Zone</td><td class="p-3 text-slate-700">Elevated bankruptcy/credit-stress risk; verify cash flows and debt covenants.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+  
+        <div id="arthWorkedExampleNext" class="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Worked Numerical Example</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">With <strong>Working Capital ₹3 Cr, Retained Earnings ₹4.5 Cr, EBIT ₹3.5 Cr, Market Cap ₹18 Cr, Sales ₹22 Cr, Total Assets ₹15 Cr, Liabilities ₹6 Cr</strong>: Z = 1.2(0.20) + 1.4(0.30) + 3.3(0.233) + 0.6(3.00) + 1.0(1.467) = <strong>4.70</strong> (Safe Zone &gt;2.99).</p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-blue-50/50 border border-blue-100 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">What to Do Next</h3>
+                <div class="flex flex-wrap gap-2"><a href="/piotroski-score-calculator/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Piotroski F-Score →</a><a href="/debt-to-equity/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Debt-to-Equity →</a><a href="/interest-coverage/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Interest Coverage →</a></div>
+            </div>
         </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
     </section>
 
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
@@ -699,7 +712,7 @@
                 </a>
                 <a href="/dcf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">DCF Stock Valuation</h4>
                         </div>
@@ -731,7 +744,7 @@
                 </a>
                 <a href="/dscr/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">DSCR Calculator</h4>
                         </div>
@@ -763,7 +776,7 @@
                 </a>
                 <a href="/ebitda/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EBITDA Calculator</h4>
                         </div>
@@ -805,7 +818,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -984,5 +997,6 @@ International Money Transfer
             calculateZScore();
         });
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

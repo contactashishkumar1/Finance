@@ -254,12 +254,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -273,11 +273,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -376,22 +378,22 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Basic Salary (Annual ₹)</label>
+                        <label for="basicSalary" class="text-sm font-medium text-slate-600 block mb-2">Basic Salary (Annual ₹)</label>
                         <input type="number" inputmode="decimal" id="basicSalary" value="800000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">HRA Received (Annual ₹)</label>
+                        <label for="hraReceived" class="text-sm font-medium text-slate-600 block mb-2">HRA Received (Annual ₹)</label>
                         <input type="number" inputmode="decimal" id="hraReceived" value="300000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Total Rent Paid (Annual ₹)</label>
+                        <label for="rentPaid" class="text-sm font-medium text-slate-600 block mb-2">Total Rent Paid (Annual ₹)</label>
                         <input type="number" inputmode="decimal" id="rentPaid" value="240000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">City Category</label>
+                        <label for="cityType" class="text-sm font-medium text-slate-600 block mb-2">City Category</label>
                         <select id="cityType" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
                             <option value="non-metro" selected>Non-Metro City</option>
                             <option value="metro">Metro (Delhi, Mumbai, Kolkata, Chennai)</option>
@@ -415,7 +417,7 @@
 
             <!-- Right Side: Results -->
             <div class="lg:col-span-7 space-y-6">
-                <div id="resultCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6">
+                <div id="resultCard" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow lg:sticky lg:top-6" aria-live="polite">
                     <div class="flex flex-col md:flex-row justify-between items-start mb-8 gap-4">
                         <div class="w-full text-pretty">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">HRA Tax Exemption Amount</h2>
@@ -598,25 +600,36 @@
 
             <!-- FAQ Section -->
             <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your HRA Exemption</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Basic Salary + DA</strong> (exclude bonuses and special allowance), actual HRA received on your payslip, and actual Rent Paid.</li>
-            <li><strong>Pick Metro (Delhi, Mumbai, Kolkata, Chennai) or Non-Metro</strong> — Metro uses 50% of Basic; Non-Metro uses 40%.</li>
-            <li><strong>Confirm your Tax Regime:</strong> your actual exemption is the <em>lowest</em> of the three statutory rules, and equals <strong>₹0 under the New Tax Regime</strong>.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Annual Rent Paid</th><th class="p-3 font-semibold">Documentation Needed</th><th class="p-3 font-semibold">Watch-Out</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Up to ₹1,00,000 / yr (~₹8,333/mo)</td><td class="p-3 font-bold text-emerald-700">Rent Receipts Only</td><td class="p-3 text-slate-700">No landlord PAN required for payroll submission.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">₹1,00,001 – ₹6,00,000 / yr</td><td class="p-3 font-bold text-amber-700">Receipts + Landlord PAN</td><td class="p-3 text-slate-700">Keep rent agreement &amp; bank transfer proofs in case of ITR notice.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Above ₹50,000 / month</td><td class="p-3 font-bold text-rose-700">5% / 2% TDS Rule (194-IB)</td><td class="p-3 text-slate-700">You must deduct TDS (2% effective Oct 2024) on rent paid above ₹50k/mo.</td></tr>
-                </tbody>
-            </table>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your HRA Exemption</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Basic Salary + DA</strong> (exclude bonuses and special allowance), actual HRA received on your payslip, and actual Rent Paid.</li>
+      <li><strong>Pick Metro (Delhi, Mumbai, Kolkata, Chennai) or Non-Metro</strong> — Metro uses 50% of Basic; Non-Metro uses 40%.</li>
+      <li><strong>Confirm your Tax Regime:</strong> your actual exemption is the <em>lowest</em> of the three statutory rules, and equals <strong>₹0 under the New Tax Regime</strong>.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Annual Rent Paid</th><th class="p-3 font-semibold">Documentation Needed</th><th class="p-3 font-semibold">Watch-Out</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Up to ₹1,00,000 / yr (~₹8,333/mo)</td><td class="p-3 font-bold text-emerald-700">Rent Receipts Only</td><td class="p-3 text-slate-700">No landlord PAN required for payroll submission.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">₹1,00,001 – ₹6,00,000 / yr</td><td class="p-3 font-bold text-amber-700">Receipts + Landlord PAN</td><td class="p-3 text-slate-700">Keep rent agreement &amp; bank transfer proofs in case of ITR notice.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Above ₹50,000 / month</td><td class="p-3 font-bold text-rose-700">5% / 2% TDS Rule (194-IB)</td><td class="p-3 text-slate-700">You must deduct TDS (2% effective Oct 2024) on rent paid above ₹50k/mo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Note:</strong> Rent paid to parents is allowed in the Old Regime if they actually own the house, you transfer rent via bank, and they report it in their ITR.</div>
+  
+        <div id="arthWorkedExampleNext" class="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Worked Numerical Example</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Metro city, <strong>Basic ₹8 L/yr, HRA ₹3 L/yr, Rent ₹2.4 L/yr</strong>: clauses are Actual HRA (₹3.0 L), 50% Basic (₹4.0 L), and Rent − 10% Basic (<strong>₹1.60 L</strong>). Exempt HRA is the lowest: <strong>₹1,60,000/yr</strong> (Old Regime only).</p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-blue-50/50 border border-blue-100 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">What to Do Next</h3>
+                <div class="flex flex-wrap gap-2"><a href="/income-tax/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Old vs New Regime →</a><a href="/tds-on-rent-calculator/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">194-IB Rent TDS (&gt;₹50K) →</a><a href="/in-hand-salary/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Net Take-Home →</a></div>
+            </div>
         </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Note:</strong> Rent paid to parents is allowed in the Old Regime if they actually own the house, you transfer rent via bank, and they report it in their ITR.</div>
     </section>
 
     <section class="max-w-4xl mx-auto" id="faqs">
@@ -728,7 +741,7 @@
                 </a>
                 <a href="/7th-pay-commission-da-hike-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">7th Pay Commission DA Hike Calculator</h4>
                         </div>
@@ -760,7 +773,7 @@
                 </a>
                 <a href="/car-lease-vs-buy/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🚗</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Corporate Car Lease vs Buy Calculator</h4>
                         </div>
@@ -792,7 +805,7 @@
                 </a>
                 <a href="/epf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF Calculator</h4>
                         </div>
@@ -808,7 +821,7 @@
                 </a>
                 <a href="/epf-vs-vpf-vs-ppf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF vs VPF vs PPF Comparison Calculator</h4>
                         </div>
@@ -824,7 +837,7 @@
                 </a>
                 <a href="/eps-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPS Pension Calculator</h4>
                         </div>
@@ -850,7 +863,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1054,5 +1067,6 @@ International Money Transfer
             runCalculations();
         });
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

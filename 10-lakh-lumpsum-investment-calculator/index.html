@@ -237,12 +237,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -256,11 +256,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -360,18 +362,18 @@
                     <button type="button" onclick="applyLump(1000000,15,20)" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-blue-100">₹10L / 20Y @15%</button>
                 </div>
                 <div>
-                    <div class="flex justify-between mb-1.5"><label for="amtInp" class="text-xs font-semibold text-slate-700">Investment Amount (₹)</label><input type="number" id="amtInp" value="1000000" min="10000" step="50000" class="w-36 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
+                    <div class="flex justify-between mb-1.5"><label for="amtInp" class="text-xs font-semibold text-slate-700">Investment Amount (₹)</label><input type="number" inputmode="decimal" id="amtInp" value="1000000" min="10000" step="50000" class="w-36 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
                     <input type="range" id="amtRng" min="50000" max="10000000" step="50000" value="1000000" class="w-full cursor-pointer" aria-label="Investment Amount (₹) slider">
                 </div>
                 <div>
-                    <div class="flex justify-between mb-1.5"><label for="rateInp" class="text-xs font-semibold text-slate-700">Expected Return (% p.a.)</label><input type="number" id="rateInp" value="12" min="1" max="30" step="0.5" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
+                    <div class="flex justify-between mb-1.5"><label for="rateInp" class="text-xs font-semibold text-slate-700">Expected Return (% p.a.)</label><input type="number" inputmode="decimal" id="rateInp" value="12" min="1" max="30" step="0.5" class="w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
                     <input type="range" id="rateRng" min="4" max="24" step="0.5" value="12" class="w-full cursor-pointer" aria-label="Expected Return (% p.a.) slider">
                 </div>
                 <div>
-                    <div class="flex justify-between mb-1.5"><label for="yrsInp" class="text-xs font-semibold text-slate-700">Duration (Years)</label><input type="number" id="yrsInp" value="10" min="1" max="35" step="1" class="w-20 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
+                    <div class="flex justify-between mb-1.5"><label for="yrsInp" class="text-xs font-semibold text-slate-700">Duration (Years)</label><input type="number" inputmode="decimal" id="yrsInp" value="10" min="1" max="35" step="1" class="w-20 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
                     <input type="range" id="yrsRng" min="1" max="30" step="1" value="10" class="w-full cursor-pointer" aria-label="Duration (Years) slider">
                 </div>
-                <div><label for="infInp" class="text-xs font-semibold text-slate-700 block mb-1">Inflation Assumption (% p.a.)</label><input type="number" id="infInp" value="5.5" min="0" max="12" step="0.5" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-sm"></div>
+                <div><label for="infInp" class="text-xs font-semibold text-slate-700 block mb-1">Inflation Assumption (% p.a.)</label><input type="number" inputmode="decimal" id="infInp" value="5.5" min="0" max="12" step="0.5" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg font-bold text-sm"></div>
             </div>
 
             <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 flex flex-col justify-between">
@@ -423,26 +425,26 @@
 
         <!-- FAQs Section -->
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ₹10 Lakh Lumpsum Investment Calculator</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Investment Amount (₹)</strong> and <strong>Expected Return (% p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Duration (Years)</strong> and <strong>Inflation Assumption (% p.a.)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ₹10 Lakh Lumpsum Investment Calculator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Investment Amount (₹)</strong> and <strong>Expected Return (% p.a.)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Duration (Years)</strong> and <strong>Inflation Assumption (% p.a.)</strong> using a realistic assumption or current quote.</li>
+      <li><strong>Match your time horizon and</strong> expected return against the guidance table below.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+  </section>
 
     <section class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-12" id="faqs">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
@@ -605,7 +607,7 @@
                 </a>
                 <a href="/sip-vs-stp-vs-lumpsum-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Lumpsum vs 6-Mo STP vs 12-Mo STP Decision</h4>
                         </div>
@@ -621,7 +623,7 @@
                 </a>
                 <a href="/lic-endowment-vs-term-sip/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📋</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">LIC Endowment vs Pure Term + Equity SIP</h4>
                         </div>
@@ -637,7 +639,7 @@
                 </a>
                 <a href="/ulip-vs-mutual-fund-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🛡️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">ULIP vs Mutual Fund + Term Plan Calculator</h4>
                         </div>
@@ -663,7 +665,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -804,5 +806,6 @@ International Money Transfer
         document.getElementById('infInp').addEventListener('input', calculate);
         window.addEventListener('DOMContentLoaded', calculate);
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

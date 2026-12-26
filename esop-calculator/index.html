@@ -250,12 +250,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -269,11 +269,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -375,16 +377,16 @@
                     <!-- Grant Details -->
                     <div class="space-y-4 mb-8 text-pretty">
                         <div>
-                            <label class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Total Options Granted</label>
+                            <label for="totalOptions" class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Total Options Granted</label>
                             <input type="number" inputmode="decimal" id="totalOptions" value="1000" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 text-pretty" step="any">
                         </div>
                         <div class="grid grid-cols-2 gap-4 text-pretty text-pretty">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Strike Price (₹)</label>
+                                <label for="strikePrice" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Strike Price (₹)</label>
                                 <input type="number" inputmode="decimal" id="strikePrice" value="10" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty" step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Current FMV (₹)</label>
+                                <label for="currentFmv" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty text-pretty">Current FMV (₹)</label>
                                 <input type="number" inputmode="decimal" id="currentFmv" value="150" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty" step="any">
                             </div>
                         </div>
@@ -394,11 +396,11 @@
                     <!-- Vesting Inputs -->
                     <div class="grid grid-cols-2 gap-4 mb-8 text-pretty text-pretty text-pretty">
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-2 text-pretty text-pretty">Vesting Period (Yrs)</label>
+                            <label for="vestingYears" class="text-xs font-medium text-slate-600 block mb-2 text-pretty text-pretty">Vesting Period (Yrs)</label>
                             <input type="number" inputmode="numeric" id="vestingYears" value="4" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-pretty">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-2 text-pretty text-pretty">Cliff Period (Yrs)</label>
+                            <label for="cliffYears" class="text-xs font-medium text-slate-600 block mb-2 text-pretty text-pretty">Cliff Period (Yrs)</label>
                             <input type="number" inputmode="numeric" id="cliffYears" value="1" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold text-pretty">
                         </div>
                     </div>
@@ -598,26 +600,26 @@
             </section>
 
             <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ESOP Value Calculator</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Total Options Granted</strong> and <strong>Strike Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Current FMV (₹)</strong> and <strong>Vesting Period (Yrs)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Equity Outcome Check</th><th class="p-3 font-semibold">What to Watch</th><th class="p-3 font-semibold">Key Question to Ask</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Post-dilution stake vs vesting</td><td class="p-3 font-bold text-emerald-700">Real Ownership %</td><td class="p-3 text-slate-700">Always model 1–2 future funding rounds (typically 15%–25% dilution each).</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Exercise price vs FMV (ESOP tax)</td><td class="p-3 font-bold text-amber-700">Perquisite Tax Risk</td><td class="p-3 text-slate-700">In India, (FMV − Exercise Price) is taxed as salary perquisite at exercise.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Liquidation preference / exit multiple</td><td class="p-3 font-bold text-rose-700">Paper vs Cash Value</td><td class="p-3 text-slate-700">Treat illiquid startup equity conservatively when planning household expenses.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reminder:</strong> Confirm your vesting schedule, cliff period, and post-termination exercise window before signing an offer.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ESOP Value Calculator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Total Options Granted</strong> and <strong>Strike Price (₹)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Current FMV (₹)</strong> and <strong>Vesting Period (Yrs)</strong> to match your actual timeframe.</li>
+      <li><strong>Verify dilution, vesting, and tax</strong> trigger details in the table below.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Equity Outcome Check</th><th class="p-3 font-semibold">What to Watch</th><th class="p-3 font-semibold">Key Question to Ask</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Post-dilution stake vs vesting</td><td class="p-3 font-bold text-emerald-700">Real Ownership %</td><td class="p-3 text-slate-700">Always model 1–2 future funding rounds (typically 15%–25% dilution each).</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Exercise price vs FMV (ESOP tax)</td><td class="p-3 font-bold text-amber-700">Perquisite Tax Risk</td><td class="p-3 text-slate-700">In India, (FMV − Exercise Price) is taxed as salary perquisite at exercise.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Liquidation preference / exit multiple</td><td class="p-3 font-bold text-rose-700">Paper vs Cash Value</td><td class="p-3 text-slate-700">Treat illiquid startup equity conservatively when planning household expenses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reminder:</strong> Confirm your vesting schedule, cliff period, and post-termination exercise window before signing an offer.</div>
+  </section>
 
     <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty text-pretty">Frequently Asked Questions on ESOPs</h2>
@@ -726,7 +728,7 @@
                 </a>
                 <a href="/esop-dilution-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">ESOP Dilution & Valuation Calculator</h4>
                         </div>
@@ -742,7 +744,7 @@
                 </a>
                 <a href="/esop-perquisite-tax-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📑</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🧾</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">ESOP Perquisite Tax Calculator</h4>
                         </div>
@@ -758,7 +760,7 @@
                 </a>
                 <a href="/job-switch-offer-comparison/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Job Switch Offer A vs B Analyzer</h4>
                         </div>
@@ -790,7 +792,7 @@
                 </a>
                 <a href="/car-lease-vs-buy/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🚗</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Corporate Car Lease vs Buy Calculator</h4>
                         </div>
@@ -822,7 +824,7 @@
                 </a>
                 <a href="/epf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EPF Calculator</h4>
                         </div>
@@ -848,7 +850,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

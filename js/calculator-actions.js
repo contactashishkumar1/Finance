@@ -478,17 +478,21 @@
         const maxAttr = parseFloat(primary.getAttribute('max'));
         const stepAttr = parseFloat(primary.getAttribute('step')) || 1;
 
-        function clampSnap(v) {
-            let x = v;
-            if (isFinite(minAttr)) x = Math.max(minAttr, x);
-            if (isFinite(maxAttr)) x = Math.min(maxAttr, x);
-            if (stepAttr >= 1) x = Math.round(x / stepAttr) * stepAttr;
+        function niceRoundAnchor(v, minA, maxA, stepA) {
+            if (!isFinite(v) || v <= 0) return v;
+            const mag = Math.pow(10, Math.floor(Math.log10(v)));
+            const norm = v / mag;
+            const nice = norm < 1.5 ? 1 : norm < 3.5 ? 2.5 : norm < 7.5 ? 5 : 10;
+            let x = nice * mag;
+            if (isFinite(minA)) x = Math.max(minA, x);
+            if (isFinite(maxA)) x = Math.min(maxA, x);
+            if (stepA >= 1) x = Math.round(x / stepA) * stepA;
             return x;
         }
 
-        const vLow = clampSnap(baseVal * 0.5);
-        const vMid = clampSnap(baseVal);
-        const vHigh = clampSnap(baseVal * 2);
+        const vLow = niceRoundAnchor(baseVal * 0.5, minAttr, maxAttr, stepAttr);
+        const vMid = niceRoundAnchor(baseVal, minAttr, maxAttr, stepAttr);
+        const vHigh = niceRoundAnchor(baseVal * 2, minAttr, maxAttr, stepAttr);
         if (vLow === vMid && vMid === vHigh) return;
 
         function fmtChip(v) {
@@ -506,9 +510,9 @@
         bar.innerHTML = '<span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Quick Presets:</span>';
 
         const specs = [
-            { label: `0.5× (${fmtChip(vLow)})`, val: vLow },
-            { label: `Default (${fmtChip(vMid)})`, val: vMid },
-            { label: `2× (${fmtChip(vHigh)})`, val: vHigh }
+            { label: fmtChip(vLow), val: vLow },
+            { label: fmtChip(vMid), val: vMid },
+            { label: fmtChip(vHigh), val: vHigh }
         ];
         const seen = new Set();
         specs.forEach((sp, idx) => {
@@ -699,6 +703,90 @@
         }, true);
     }
 
+    // 9. ACCESSIBILITY & TRANSPARENCY (aria-live results + FY 2026-27 Assumptions note)
+    function initAccessibilityEnhancements() {
+        const resultCard = document.getElementById('resultCard') ||
+            document.getElementById('resultsContainer') ||
+            document.getElementById('calculatorResults') ||
+            document.querySelector('[data-copy-primary="true"]')?.closest('.rounded-2xl, .card-shadow');
+        if (resultCard && !resultCard.hasAttribute('aria-live')) {
+            resultCard.setAttribute('aria-live', 'polite');
+        }
+        // Fallback label binding for any unlinked <label> wrapping a sibling single input/select
+        const main = document.querySelector('#calculator, main');
+        if (!main) return;
+        main.querySelectorAll('label:not([for])').forEach(lbl => {
+            if (lbl.querySelector('input, select, textarea')) return;
+            const parent = lbl.parentElement;
+            if (!parent) return;
+            const controls = parent.querySelectorAll('input:not([type="hidden"]):not([type="range"]), select');
+            if (controls.length === 1 && controls[0].id) {
+                lbl.setAttribute('for', controls[0].id);
+            }
+        });
+    }
+
+    function initAssumptionsStrip() {
+        if (document.getElementById('arthAssumptionsBox')) return;
+        const pathLow = (window.location.pathname || '').toLowerCase();
+        const isUsTool = /(401k|529-college|roth-vs-traditional|social-security|us-income-tax|us-self-employment)/.test(pathLow);
+        if (isUsTool) return;
+        const main = document.querySelector('main');
+        if (!main) return;
+        if (/assumptions\s*&|key assumptions|fy 2026-27 rates used/i.test(main.textContent || '')) return;
+
+        let bullets = null;
+        if (/(income-tax|in-hand-salary|ctc-to-in-hand|lpa-in-hand|80c|80d|87a|hra|salary-hike|bonus|advance-tax|44ad)/.test(pathLow)) {
+            bullets = [
+                'New Tax Regime (FY 2026-27 / AY 2027-28): ₹75,000 standard deduction (salaried) & Section 87A rebate up to ₹12L taxable income with marginal relief.',
+                'Health & Education Cess calculated at 4% on tax (+ surcharge where applicable).',
+                'Actual take-home may vary by company PF policy, state Professional Tax, and variable pay.'
+            ];
+        } else if (/(epf|ppf|ssy|sukanya|vpf|nps|ups)/.test(pathLow)) {
+            bullets = [
+                'Indicative benchmark rates: PPF 7.1% p.a., EPF 8.25% p.a. (notified annually by Govt/EPFO).',
+                'Small savings interest rates are reviewed quarterly by the Ministry of Finance.',
+                'Use your latest passbook rate if projecting historical or future contributions.'
+            ];
+        } else if (/(emi|home-loan|car-loan|personal-loan|loan-prepayment|mortgage|balance-transfer)/.test(pathLow)) {
+            bullets = [
+                'Uses standard monthly reducing-balance EMI compounding.',
+                'Excludes processing fees, stamp duty, insurance, and floating-rate resets unless entered explicitly.',
+                'Part-prepayments assume direct principal reduction without prepayment penalties (typical for floating-rate retail home loans).'
+            ];
+        } else if (/(capital-gain|ltcg|stcg|crypto-tax|equity-mf|dividend)/.test(pathLow)) {
+            bullets = [
+                'Reflects current post-Budget Indian capital gains & TDS provisions for FY 2026-27.',
+                'Excludes brokerage, STT, GST, and stamp duty unless entered explicitly.',
+                'Verify exact cost-of-acquisition and holding period rules against your broker AIS/Form 26AS before filing.'
+            ];
+        } else if (/(sip|lumpsum|swp|stp|cagr|xirr|mutual-fund|crorepati|fire|retirement)/.test(pathLow)) {
+            bullets = [
+                'Returns are compounded projections (not guaranteed market returns).',
+                'Check real purchasing power after ~6% assumed inflation and applicable LTCG/STCG tax at redemption.',
+                'Expense ratios and exit loads vary by fund house and direct vs regular plan.'
+            ];
+        }
+        if (!bullets) return;
+
+        const target = document.getElementById('resultCard') ||
+            document.getElementById('copySummaryBtn')?.closest('.card-shadow, .rounded-2xl');
+        if (!target || !target.parentElement) return;
+
+        const det = document.createElement('details');
+        det.id = 'arthAssumptionsBox';
+        det.className = 'mt-4 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-xs text-slate-600 no-print';
+        det.innerHTML = `
+            <summary class="flex items-center justify-between cursor-pointer font-semibold text-slate-700 select-none py-1">
+                <span>ℹ️ Assumptions &amp; FY 2026-27 rules used</span>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </summary>
+            <ul class="mt-2 space-y-1.5 pb-1 list-disc pl-4 leading-relaxed text-[11px] sm:text-xs">
+                ${bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>`;
+        target.insertAdjacentElement('afterend', det);
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => {
             initLiveCalculation();
@@ -706,7 +794,9 @@
             initFaqAccordionStyles();
             initAutoPresets();
             initCalcButtonFeedback();
+            initAccessibilityEnhancements();
             setTimeout(updateDynamicInsights, 300);
+            setTimeout(initAssumptionsStrip, 350);
         });
     } else {
         initLiveCalculation();
@@ -714,7 +804,9 @@
         initFaqAccordionStyles();
         initAutoPresets();
         initCalcButtonFeedback();
+        initAccessibilityEnhancements();
         setTimeout(updateDynamicInsights, 300);
+        setTimeout(initAssumptionsStrip, 350);
     }
 })();
 
