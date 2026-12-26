@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Only run when HTML, JS, input.css, or tailwind.config.js files are staged
+STAGED_RE='(\.html$|\.js$|^input\.css$|^tailwind\.config\.js$)'
+if ! git diff --cached --name-only --diff-filter=ACM | grep -Eq "$STAGED_RE"; then
+  exit 0
+fi
+
+# Ensure Tailwind dependencies are installed locally
+if [ ! -x "./node_modules/.bin/tailwindcss" ]; then
+  echo "✗ node_modules/.bin/tailwindcss not found. Run 'npm install' once so Tailwind CSS can stay in sync with CI." >&2
+  exit 1
+fi
+
+echo "→ Syncing css/style.min.css with Tailwind..."
+npx --no-install tailwindcss -i ./input.css -o ./css/style.min.css --minify >/dev/null
+
+# Verify custom rules from input.css are still present
+python3 - <<'EOF'
+import sys
+from pathlib import Path
+css = Path("css/style.min.css").read_text(encoding="utf-8")
+if "html.dark" not in css or ".nav-link" not in css:
+    print("✗ css/style.min.css is missing custom rules from input.css", file=sys.stderr)
+    sys.exit(1)
+EOF
+
+# Auto-stage css/style.min.css if the rebuild changed it
+if ! git diff --quiet -- css/style.min.css; then
+  git add css/style.min.css
+  echo "✓ Rebuilt and auto-staged css/style.min.css (matches CI)."
+else
+  echo "✓ css/style.min.css already in sync with CI."
+fi
