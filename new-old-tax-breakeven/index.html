@@ -1173,6 +1173,8 @@ International Money Transfer
 
             // Update New Regime card
             document.getElementById('newTaxable').textContent = fmt(taxableNew);
+            const newSdEl = document.getElementById('newStdDed');
+            if (newSdEl) newSdEl.textContent = '-' + fmt(stdNew);
             document.getElementById('newTaxBeforeRebate').textContent = fmt(newRes.taxBeforeRebate);
             document.getElementById('newRebate').textContent = newRes.rebate > 0 ? '-' + fmt(newRes.rebate) : '₹0';
             document.getElementById('newCess').textContent = fmt(newCess);
@@ -1225,27 +1227,27 @@ International Money Transfer
                 document.getElementById('oldRegimeCard').classList.remove('loser-opacity');
             }
 
-            // Breakeven analysis
+            // Breakeven analysis (fix false ₹10,00,000 result when New Regime tax is ₹0!)
             const userDedTotal = ded80c + dedHRA + ded80d + dedNPS + dedHL + dedOther;
-            // Find breakeven deduction numerically (binary search)
-            let lo = 0, hi = 1000000, breakevenDed = -1;
-            for (let i = 0; i < 50; i++) {
-                const mid = (lo + hi) / 2;
-                const tNew = calcNewRegimeTax(Math.max(0, salary - stdNew));
-                const cNew = (tNew.taxAfterRebate) * 1.04;
-                const tOld = calcOldRegimeTax(Math.max(0, salary - stdOld - mid));
-                const cOld = (tOld.taxAfterRebate) * 1.04;
-                if (cOld < cNew) hi = mid;
-                else { breakevenDed = mid; lo = mid; }
-            }
-
             const bCard = document.getElementById('breakevenCard');
             const bText = document.getElementById('breakevenText');
             bCard.classList.remove('hidden');
-            if (breakevenDed > 0) {
-                bText.innerHTML = `Old Regime becomes beneficial when your total deductions exceed <strong>${fmt(Math.round(breakevenDed))}</strong>. Your current deductions are <strong>${fmt(userDedTotal)}</strong> — ${userDedTotal >= breakevenDed ? '<strong>you are already there!</strong>' : `you need <strong>${fmt(Math.round(breakevenDed - userDedTotal))}</strong> more to switch.`}`;
+            if (newTotalTax === 0) {
+                bText.innerHTML = `<strong>New Regime tax is ₹0</strong> at this income level — no amount of Old Regime deductions can beat ₹0. Stick with the New Tax Regime.`;
             } else {
-                bText.textContent = 'The Old Regime is never beneficial at this income level regardless of deductions. Stick with the New Regime.';
+                let lo = 0, hi = Math.max(1000000, salary), breakevenDed = -1;
+                for (let i = 0; i < 60; i++) {
+                    const mid = (lo + hi) / 2;
+                    const tOld = calcOldRegimeTax(Math.max(0, salary - stdOld - mid));
+                    const cOld = tOld.taxAfterRebate * 1.04;
+                    if (cOld < newTotalTax) hi = mid;
+                    else { breakevenDed = mid; lo = mid; }
+                }
+                if (breakevenDed > 0 && breakevenDed < salary) {
+                    bText.innerHTML = `Old Regime becomes beneficial when your total deductions exceed <strong>${fmt(Math.round(breakevenDed))}</strong>. Your current deductions are <strong>${fmt(userDedTotal)}</strong> — ${userDedTotal >= breakevenDed ? '<strong>you are already there!</strong>' : `you need <strong>${fmt(Math.round(breakevenDed - userDedTotal))}</strong> more to switch.`}`;
+                } else {
+                    bText.textContent = 'The Old Regime is not beneficial at this income level regardless of deductions. Stick with the New Regime.';
+                }
             }
 
             // Visual bars
@@ -1267,7 +1269,9 @@ International Money Transfer
             const r = lastResults;
             if (!r.salary) return;
             const text = `New vs Old Tax Regime Comparison (ArthCalculator.in)\nSalary: ${fmt(r.salary)}\nNew Regime Tax: ${fmt(r.newTotalTax)}\nOld Regime Tax: ${fmt(r.oldTotalTax)}\nDifference: ${fmt(Math.abs(r.newTotalTax - r.oldTotalTax))}\nBetter: ${r.newTotalTax <= r.oldTotalTax ? 'New Regime' : 'Old Regime'}`;
-            navigator.clipboard.writeText(text).then(() => alert('Results copied!'));
+            navigator.clipboard.writeText(text).then(() => {
+                if (window.ArthUI) window.ArthUI.toast('Comparison copied!', 'success');
+            });
         }
 
         // ── Navbar / Footer fetch ──────────────────────────────────────────────

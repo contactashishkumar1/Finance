@@ -373,7 +373,7 @@
 
     <main id="main-content" class="max-w-6xl mx-auto px-4">
         <div class="mb-6 bg-blue-50/80 border border-blue-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
-            <span>Looking for Old vs New Tax Regime toggle, ₹1,800 EPF cap &amp; interactive CTC charts?</span>
+            <span>Compare <strong>Old vs New Tax Regime</strong>, toggle ₹1,800 EPF cap, or view charts?</span>
             <a href="/in-hand-salary/" class="font-bold text-blue-700 hover:underline whitespace-nowrap">Open Flagship In-Hand Salary Calculator →</a>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-16">
@@ -398,7 +398,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">Basic Salary (% of CTC)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="basicInput" value="50" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="basicInput" value="50" min="0" max="100" step="any" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -409,7 +409,7 @@
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
                             <label class="text-sm font-medium text-slate-600">HRA (% of Basic)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="hraInput" value="40" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="hraInput" value="40" min="0" max="100" step="any" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -537,8 +537,8 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <!-- Smart Financial Insights Box (hidden: using #insightText above) -->
+                    <div id="insightsBox" data-custom-insight="true" class="hidden"></div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -965,13 +965,13 @@ International Money Transfer
     }
 
     function updateCalculations() {
-        const ctc = parseFloat(elements.ctcInput.value) || 0;
-        const basicPct = parseFloat(elements.basicInput.value) || 0;
-        const hraPct = (parseFloat(elements.hraInput.value) || 0) / 100;
-        const monthlyOther = parseFloat(elements.otherInput.value) || 0;
-        const annualBonus = parseFloat(elements.bonusInput.value) || 0;
-        const epfRate = (parseFloat(elements.epfInput.value) || 0) / 100;
-        const ptMonthly = parseFloat(elements.ptInput.value) || 0;
+        const ctc = Math.max(0, parseFloat(elements.ctcInput.value) || 0);
+        const basicPct = Math.max(0, parseFloat(elements.basicInput.value) || 0);
+        const hraPct = Math.max(0, parseFloat(elements.hraInput.value) || 0) / 100;
+        const monthlyOther = Math.max(0, parseFloat(elements.otherInput.value) || 0);
+        const annualBonus = Math.max(0, parseFloat(elements.bonusInput.value) || 0);
+        const epfRate = Math.max(0, parseFloat(elements.epfInput.value) || 0) / 100;
+        const ptMonthly = Math.max(0, parseFloat(elements.ptInput.value) || 0);
 
         // Step 1: Basic
         const basicAnnual = (ctc * basicPct) / 100;
@@ -980,11 +980,12 @@ International Money Transfer
         // Step 3: Employer PF
         const employerPFAnnual = basicAnnual * epfRate;
         // Step 4: Gross Salary (Cash Component included in CTC)
-        const annualGross = ctc - employerPFAnnual;
+        const annualGross = Math.max(0, ctc - employerPFAnnual);
         
-        // Components within Gross (For Breakdown Table only)
+        // Components within Gross (strictly reconciled so parts sum to Gross!)
         const allowancesAnnual = monthlyOther * 12;
-        const otherAllowanceAnnual = Math.max(0, annualGross - basicAnnual - hraAnnual - annualBonus);
+        const bonusCapped = Math.min(annualBonus, Math.max(0, annualGross));
+        const otherAllowanceAnnual = Math.max(0, annualGross - basicAnnual - hraAnnual - allowancesAnnual - bonusCapped);
 
         // Employee Side Deductions
         const employeePFAnnual = basicAnnual * epfRate;
@@ -1000,50 +1001,59 @@ International Money Transfer
             slabTax = taxableIncome <= 1200000 ? 0 : Math.min(slabTax, taxableIncome - 1200000);
             annualTax = applyNewRegimeSurcharge(slabTax, taxableIncome) * 1.04; // Cess is applied after relief
         } else {
-            const manualRate = (parseFloat(elements.manualTaxRate.value) || 0) / 100;
-            annualTax = annualGross * manualRate;
+            const manualRate = Math.max(0, parseFloat(elements.manualTaxRate.value) || 0) / 100;
+            annualTax = Math.max(0, annualGross - 75000) * manualRate;
         }
 
         const totalDeductionsAnnual = employeePFAnnual + ptAnnual + annualTax;
-        const annualNet = annualGross - totalDeductionsAnnual;
-        const monthlyNet = annualNet / 12;
+        const annualNet = Math.max(0, annualGross - totalDeductionsAnnual);
+        // Monthly in-hand excluding annual variable bonus (so users see true regular paycheck!)
+        const monthlyFixedNet = Math.max(0, (annualNet - bonusCapped) / 12);
+        const monthlyBlendedNet = annualNet / 12;
 
         // UI Updates
-        elements.monthlyResult.textContent = formatINR(monthlyNet);
+        elements.monthlyResult.textContent = formatINR(monthlyBlendedNet);
         elements.annualResult.textContent = formatINR(annualNet);
         elements.grossMobile.textContent = formatINR(annualGross / 12);
         elements.deductionsMobile.textContent = formatINR(totalDeductionsAnnual / 12);
         
-        elements.netLabel.textContent = `Take Home: ${formatINR(monthlyNet)}`;
+        elements.netLabel.textContent = `Take Home: ${formatINR(monthlyBlendedNet)}`;
         elements.deductionLabel.textContent = `Ded: ${formatINR(totalDeductionsAnnual / 12)}`;
 
-        const netRatio = Math.max(0, Math.min(100, (annualNet / ctc) * 100));
-        const dedRatio = 100 - netRatio;
+        const netRatio = ctc > 0 ? Math.max(0, Math.min(100, (annualNet / ctc) * 100)) : 0;
+        const dedRatio = ctc > 0 ? 100 - netRatio : 0;
         elements.netBar.style.width = `${netRatio}%`;
         elements.deductionBar.style.width = `${dedRatio}%`;
 
         // Insights
-        const taxImpactPct = (annualTax / annualGross) * 100 || 0;
-        const pfSavingPct = (employeePFAnnual / annualGross) * 100 || 0;
+        const taxImpactPct = annualGross > 0 ? (annualTax / annualGross) * 100 : 0;
+        const pfSavingPct = annualGross > 0 ? (employeePFAnnual / annualGross) * 100 : 0;
+        const bonusNote = bonusCapped > 0
+            ? ` Excluding your <strong>${formatINR(bonusCapped)}</strong> annual bonus, your regular monthly paycheck is ~<strong>${formatINR(monthlyFixedNet)}/mo</strong>.`
+            : '';
         let suggestion = "Your salary structure looks well-balanced.";
-        if (taxImpactPct > 18) suggestion = "You are paying 18% in tax. Consider tax-saving options under appropriate regimes.";
-        else if (annualTax > 0) suggestion = "Review New vs Old regime to further lower tax liability.";
+        if (taxImpactPct > 18) suggestion = "You are paying over 18% in tax. Compare Old vs New Regime on our Flagship In-Hand Calculator.";
+        else if (annualTax > 0) suggestion = "Review New vs Old regime to see if deductions lower your tax.";
 
-        elements.insightText.innerHTML = `Tax impact: <strong>${taxImpactPct.toFixed(1)}%</strong>. PF Savings: <strong>${pfSavingPct.toFixed(1)}%</strong> of Gross. ${suggestion}`;
+        elements.insightText.innerHTML = `Tax impact: <strong>${taxImpactPct.toFixed(1)}%</strong>. Employee PF: <strong>${pfSavingPct.toFixed(1)}%</strong> of Gross.${bonusNote} ${suggestion}`;
 
-        // Table
+        // Table (all earnings rows sum cleanly to Gross Salary!)
         const rows = [
             ["Basic Salary", formatINR(basicAnnual/12), formatINR(basicAnnual)],
             ["HRA", formatINR(hraAnnual/12), formatINR(hraAnnual)],
-            ["Allowances & Bonus", formatINR((allowancesAnnual + annualBonus)/12), formatINR(allowancesAnnual + annualBonus)],
-            ["Special Allowance", formatINR(otherAllowanceAnnual/12), formatINR(otherAllowanceAnnual)],
+            ["Monthly Allowances", formatINR(monthlyOther), formatINR(allowancesAnnual)],
+            ["Annual Bonus (Variable)", formatINR(bonusCapped/12) + " avg", formatINR(bonusCapped)],
+            ["Special / Balancing Allowance", formatINR(otherAllowanceAnnual/12), formatINR(otherAllowanceAnnual)],
             ["Employer PF (CTC Component)", formatINR(employerPFAnnual/12), formatINR(employerPFAnnual)],
             ["Gross Salary (A)", "<strong>" + formatINR(annualGross/12) + "</strong>", "<strong>" + formatINR(annualGross) + "</strong>"],
             ["Employee PF Contribution", formatINR(employeePFAnnual/12), formatINR(employeePFAnnual)],
             ["Professional Tax", formatINR(ptMonthly), formatINR(ptAnnual)],
-            ["Income Tax", formatINR(annualTax/12), formatINR(annualTax)],
-            ["Net In-Hand Salary", "<strong>" + formatINR(monthlyNet) + "</strong>", "<strong>" + formatINR(annualNet) + "</strong>"]
+            ["Income Tax (incl. 4% Cess)", formatINR(annualTax/12), formatINR(annualTax)],
+            ["Net In-Hand (incl. Bonus avg)", "<strong>" + formatINR(monthlyBlendedNet) + "</strong>", "<strong>" + formatINR(annualNet) + "</strong>"]
         ];
+        if (bonusCapped > 0) {
+            rows.push(["Fixed Monthly Pay (excl. Bonus)", "<strong>" + formatINR(monthlyFixedNet) + "</strong>", "<strong>" + formatINR(Math.max(0, annualNet - bonusCapped)) + "</strong>"]);
+        }
 
         elements.breakdownTable.innerHTML = rows.map(r => `
             <tr class="hover:bg-slate-50 transition-colors border-b border-slate-100">

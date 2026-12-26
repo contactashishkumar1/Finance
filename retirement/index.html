@@ -910,7 +910,7 @@ International Money Transfer
             const futureMonthlyExpense = monthlyExpense * Math.pow(1 + inflation, yearsToRetire);
             elements.futureExpenseText.textContent = formatInr(futureMonthlyExpense);
 
-            // 2. Calculate required retirement corpus (Assuming 25 years post-retirement lifestyle)
+            // 2. Calculate required retirement corpus (25x annual future expense = 4% SWR)
             const corpusNeeded = futureMonthlyExpense * 12 * 25; 
             elements.corpusNeededDisp.textContent = formatInr(corpusNeeded);
 
@@ -934,16 +934,16 @@ International Money Transfer
 
             elements.totalSavingsDisp.textContent = formatInr(totalSavingsAtRetirement);
             
-            // 4. Monthly Pension Available (Assuming 6% p.a withdrawal from corpus)
-            const monthlyPension = (totalSavingsAtRetirement * 0.06) / 12;
+            // 4. Monthly Pension Available at the SAME 4% SWR used for Corpus Needed (eliminates contradiction!)
+            const monthlyPension = (totalSavingsAtRetirement * 0.04) / 12;
             elements.monthlyPensionDisp.textContent = formatInr(monthlyPension);
 
-            // Update Progress Bar
+            // Update Progress Bar (guard against 0/0 NaN turning bar 100% green!)
             elements.investedLabel.textContent = "Invested: " + formatCompact(totalInvested);
             elements.growthLabel.textContent = "Growth: " + formatCompact(totalGrowth);
-            const investedPerc = (totalInvested / totalSavingsAtRetirement) * 100 || 0;
+            const investedPerc = totalSavingsAtRetirement > 0 ? (totalInvested / totalSavingsAtRetirement) * 100 : 0;
             elements.investedBar.style.width = investedPerc + "%";
-            elements.growthBar.style.width = (100 - investedPerc) + "%";
+            elements.growthBar.style.width = (totalSavingsAtRetirement > 0 ? (100 - investedPerc) : 0) + "%";
 
             // Insights
             if (window.ArthPro) {
@@ -963,12 +963,13 @@ International Money Transfer
                     series: yrLabels.length > 0 ? { title: 'Corpus Growth Until Retirement', labels: yrLabels, datasets: [{ label: 'Invested', data: yrInv, color: '#3b82f6' }, { label: 'Growth', data: yrGain, color: '#10b981' }], stacked: true } : undefined
                 });
             }
+            elements.insightsBox.dataset.customInsight = 'true';
             const shortfall = corpusNeeded - totalSavingsAtRetirement;
             if (shortfall > 0) {
-                elements.insightsBox.innerHTML = `⚠️ <strong>Gap Found:</strong> You are likely to fall short by <strong>${formatInr(shortfall)}</strong>. Consider increasing your monthly investment.`;
+                elements.insightsBox.innerHTML = `⚠️ <strong>Gap Found:</strong> Using the 4% safe withdrawal rule (25× annual expenses), you are short by <strong>${formatInr(shortfall)}</strong>. At 4% SWR, your projected corpus supports <strong>${formatInr(monthlyPension)}/mo</strong> vs <strong>${formatInr(futureMonthlyExpense)}/mo</strong> needed.`;
                 elements.insightsBox.className = "bg-orange-50 p-4 rounded-xl border border-orange-100 text-sm text-orange-800 leading-relaxed mb-4";
             } else {
-                elements.insightsBox.innerHTML = `✅ <strong>On Track:</strong> Your current plan is sufficient to reach your goal. You will have a surplus of <strong>${formatInr(Math.abs(shortfall))}</strong>.`;
+                elements.insightsBox.innerHTML = `✅ <strong>On Track:</strong> Using the 4% safe withdrawal rule (25× annual expenses), you have a surplus of <strong>${formatInr(Math.abs(shortfall))}</strong> (supports <strong>${formatInr(monthlyPension)}/mo</strong> vs <strong>${formatInr(futureMonthlyExpense)}/mo</strong> needed).`;
                 elements.insightsBox.className = "bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-sm text-emerald-800 leading-relaxed mb-4";
             }
         }

@@ -758,7 +758,8 @@ International Money Transfer
             const S = Math.max(0.01, parseFloat(els.spotInput.value)||100);
             const K = Math.max(0.01, parseFloat(els.strikeInput.value)||100);
             const T = Math.max(1, parseInt(els.daysInput.value,10)||30)/365;
-            const v = Math.max(0.001, (parseFloat(els.ivInput.value)||25)/100);
+            const rawIv = parseFloat(els.ivInput.value);
+            const v = Math.max(0.001, (isNaN(rawIv) ? 25 : rawIv)/100);
             const r = Math.max(0, (parseFloat(els.rfInput.value)||0)/100);
             const q = Math.max(0, (parseFloat(els.divInput.value)||0)/100);
 

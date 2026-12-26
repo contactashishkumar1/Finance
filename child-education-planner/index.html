@@ -525,7 +525,7 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-6">The 10% Rule: Why Education Inflation is Higher</h2>
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-6">
                     <p>While the Consumer Price Index (CPI) in India often hovers around 5-6%, <strong>Education Inflation</strong> is consistently higher at 10-12%. This is due to the rising costs of technology integration, international faculty exchange programs, and the increasing demand for high-quality tertiary education.</p>
-                    <p>For example, an Engineering degree that costs ₹15 Lakhs in 2026 will likely cost nearly ₹63 Lakhs by 2040. If you don't start saving early, you may be forced to rely on heavy debt. Check our <a href="/education-loan-moratorium/" class="text-indigo-600 underline font-bold">Education Loan Moratorium Tool</a> to see how much a student loan will cost if you don't build a fund today.</p>
+                    <p>For example, an Engineering degree that costs ₹15 Lakhs in 2026 will likely cost nearly <strong>₹57 Lakhs</strong> by 2040 (at 10% education inflation over 14 years). If you don't start saving early, you may be forced to rely on heavy debt. Check our <a href="/education-loan-moratorium/" class="text-indigo-600 underline font-bold">Education Loan Moratorium Tool</a> to see how much a student loan will cost if you don't build a fund today.</p>
                 </div>
             </section>
 
@@ -917,7 +917,8 @@ International Money Transfer
         
         const todayCost = parseFloat(elements.baseCost.value) || 0;
         const _inf = parseFloat(elements.inflationRate.value); const inflation = (isNaN(_inf) ? 10 : _inf) / 100;
-        const expectedReturn = (parseFloat(elements.sipReturn.value) || 12) / 100;
+        const _sr = parseFloat(elements.sipReturn.value);
+        const expectedReturn = Math.max(0, isNaN(_sr) ? 12 : _sr) / 100;
         const currentSavings = parseFloat(elements.savingsInput.value) || 0;
 
         // 1. Future Cost of Degree
@@ -978,7 +979,7 @@ International Money Transfer
         } else if (monthlySip > 25000) {
             insight += `The required SIP is high. Consider using a <strong>Step-up SIP</strong> or planning for an education loan for the final 20% of the cost.`;
         } else {
-            insight += `A disciplined SIP of <strong>${formatINR(monthlySip)}</strong> today ensures your child graduates debt-free in ${tAge + cAge > 40 ? 'the future' : '2040'}.`;
+            insight += `A disciplined SIP of <strong>${formatINR(monthlySip)}</strong> today ensures your child graduates debt-free by <strong>${new Date().getFullYear() + yearsToGoal}</strong>.`;
         }
         elements.insightText.innerHTML = insight;
         elements.inflationVerdict.textContent = `Inflation adds ${formatINR(futureCost - todayCost)} to the base cost by graduation.`;
@@ -986,13 +987,11 @@ International Money Transfer
 
     function copyRoadmap() {
         const text = `Child Education Goal 2040 (ArthCalculator)\n------------------------------\nChild Age: ${elements.currentAge.value}\nTarget Degree Cost (Future): ${elements.futureCostDisplay.innerText}\nMonthly SIP Required: ${elements.sipResultDisplay.innerText}\nReadiness: ${elements.readinessLabel.innerText}\n------------------------------\nPlan at arthcalculator.in/child-education-planner/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
-        alert("Education Goal Roadmap copied to clipboard!");
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => {
+                if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast("Education Goal Roadmap copied to clipboard!", "success");
+            }).catch(() => {});
+        }
     }
 
     function setupSync(input, range) {

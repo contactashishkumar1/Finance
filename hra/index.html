@@ -993,6 +993,15 @@ International Money Transfer
             elements.exemptLabel.textContent = "Exempt: " + formatInr(exemption);
             elements.taxableLabel.textContent = "Taxable: " + formatInr(taxable);
 
+            // Critical New Regime & Landlord PAN warning inside insightsBox
+            const insEl = document.getElementById('insightsBox');
+            if (insEl) {
+                insEl.dataset.customInsight = 'true';
+                insEl.classList.remove('hidden');
+                const panNote = rent > 100000 ? ` <strong>Landlord PAN required</strong> (annual rent exceeds ₹1,00,000).` : '';
+                insEl.innerHTML = `<p><strong>Important (FY 2026-27):</strong> HRA exemption is available <strong>only under the Old Tax Regime</strong> (under the default New Regime, HRA exemption is ₹0). At a 30% Old Regime slab, ${formatInr(exemption)} exemption saves <strong>~${formatInr(exemption * 0.312)}/yr</strong> (at 20%: ~${formatInr(exemption * 0.208)}/yr).${panNote}</p>`;
+            }
+
             // Table Breakdown
             const breakdownData = [
                 { label: "1. Actual HRA Received", value: cond1 },

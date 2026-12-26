@@ -909,7 +909,7 @@ International Money Transfer
             if (!lastResult.cur) return;
             const r = lastResult;
             const text = `IV Rank Result (ArthCalculator.in)\nCurrent IV: ${r.cur}%\nIV Rank (IVR): ${r.ivr.toFixed(1)}%\nIV Percentile: ${r.ivPercentile.toFixed(1)}%\nStatus: ${r.statusText}\nRecommended Strategy: ${r.recStrategy}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

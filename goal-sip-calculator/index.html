@@ -977,7 +977,8 @@ International Money Transfer
                 finalInvested += (currentSipVal * 12);
                 currentSipVal *= (1+stepUpPerc);
             }
-            const finalReturns = Math.max(0, futureGoal - finalInvested);
+            const effectiveCorpus = Math.max(futureGoal, fvSavings);
+            const finalReturns = Math.max(0, (requiredSip === 0 ? fvSavings : futureGoal) - finalInvested);
 
             // UI Updates
             elements.requiredSipDisp.textContent = requiredSip > 0 ? formatInr(requiredSip) : "₹0 (Goal Met)";
@@ -985,15 +986,15 @@ International Money Transfer
             elements.growthDisp.textContent = formatInr(finalReturns);
             elements.finalTargetDisp.textContent = formatInr(futureGoal);
             
-            const multiplier = finalInvested > 0 ? (futureGoal / finalInvested).toFixed(1) : "0";
+            const multiplier = finalInvested > 0 ? (effectiveCorpus / finalInvested).toFixed(1) : "0";
             elements.multiplierDisp.textContent = multiplier + "x";
 
-            // Progress Bar Logic
+            // Progress Bar Logic (clamped to 100%)
             elements.investedLabel.textContent = "Inv: " + formatCompact(finalInvested);
             elements.returnsLabel.textContent = "Returns: " + formatCompact(finalReturns);
-            const pPerc = (finalInvested / futureGoal) * 100 || 0;
+            const pPerc = effectiveCorpus > 0 ? Math.min(100, (finalInvested / effectiveCorpus) * 100) : 0;
             elements.investedBar.style.width = pPerc + "%";
-            elements.returnsBar.style.width = (100 - pPerc) + "%";
+            elements.returnsBar.style.width = (effectiveCorpus > 0 ? (100 - pPerc) : 0) + "%";
 
             // Insights
             if (requiredSip === 0 && savings > 0) {

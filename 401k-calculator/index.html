@@ -406,8 +406,8 @@
                             <input type="number" inputmode="decimal" id="empContribInput" value="10" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         </div>
                         <div>
-                            <label for="irsCapInput" class="block text-xs font-medium text-slate-600 mb-1.5">IRS Annual Cap ($)</label>
-                            <input type="number" inputmode="decimal" id="irsCapInput" value="23500" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <label for="irsCapInput" class="block text-xs font-medium text-slate-600 mb-1.5">IRS Annual Cap ($ — 2026)</label>
+                            <input type="number" inputmode="decimal" id="irsCapInput" value="24500" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         </div>
                     </div>
 
@@ -872,7 +872,9 @@ International Money Transfer
 
             for (let y = 1; y <= years; y++) {
                 const age = cAge + y;
-                const capForAge = age >= 50 ? irsCap + 7500 : irsCap;
+                // 2026 IRS rules: $8,000 catch-up (50-59, 64+), $11,250 super catch-up (60-63)
+                const catchUp = (age >= 60 && age <= 63) ? 11250 : (age >= 50 ? 8000 : 0);
+                const capForAge = irsCap > 0 ? irsCap + catchUp : 0;
                 const annEmp = capForAge > 0 ? Math.min(capForAge, sal * (contribPct / 100)) : sal * (contribPct / 100);
                 const effSalaryPct = sal > 0 ? (annEmp / sal) * 100 : 0;
                 const matchedPct = Math.min(effSalaryPct, matchCap);
@@ -932,7 +934,7 @@ International Money Transfer
             els.currAgeInput.value = '30'; els.retAgeInput.value = '65';
             els.salaryInput.value = '100000'; els.salaryRange.value = '100000';
             els.currBalInput.value = '35000'; els.currBalRange.value = '35000';
-            els.empContribInput.value = '10'; els.irsCapInput.value = '23500';
+            els.empContribInput.value = '10'; els.irsCapInput.value = '24500';
             els.matchPctInput.value = '100'; els.matchCapInput.value = '5';
             els.returnInput.value = '7.5'; els.raiseInput.value = '3';
             updateCalculations();

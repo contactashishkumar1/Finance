@@ -1099,99 +1099,65 @@ International Money Transfer
         });
 
         function calculate80D() {
-            overlay.classList.remove('hidden');
-            
-            setTimeout(() => {
-                // Get values
-                const selfPrem = parseInput(inpSelfPremium.value);
-                const selfMed = parseInput(inpSelfMedical.value);
-                const parentPrem = parseInput(inpParentPremium.value);
-                const parentMed = parseInput(inpParentMedical.value);
-                let checkup = parseInput(inpCheckup.value);
+            // Instant reactive calculation (no 300ms spinner flash on keystroke!)
+            const selfPrem = parseInput(inpSelfPremium.value);
+            const selfMed = parseInput(inpSelfMedical.value);
+            const parentPrem = parseInput(inpParentPremium.value);
+            const parentMed = parseInput(inpParentMedical.value);
+            let checkup = parseInput(inpCheckup.value);
+            if (checkup > 5000) checkup = 5000;
 
-                // Max checkup allowed is 5000 overall
-                if (checkup > 5000) checkup = 5000;
-
-                // Determine Limits
-                let selfLimit = 25000;
-                let selfSenior = false;
-                for(const r of radiosSelfAge) {
-                    if(r.checked && r.value === 'above60') {
-                        selfLimit = 50000;
-                        selfSenior = true;
-                    }
+            let selfLimit = 25000, selfSenior = false;
+            for (const r of radiosSelfAge) {
+                if (r.checked && r.value === 'above60') { selfLimit = 50000; selfSenior = true; }
+            }
+            let parentLimit = 0, parentSenior = false;
+            for (const r of radiosParentAge) {
+                if (r.checked) {
+                    if (r.value === 'below60') parentLimit = 25000;
+                    if (r.value === 'above60') { parentLimit = 50000; parentSenior = true; }
                 }
+            }
+            const totalMaxLimit = selfLimit + parentLimit;
 
-                let parentLimit = 0;
-                let parentSenior = false;
-                for(const r of radiosParentAge) {
-                    if(r.checked) {
-                        if (r.value === 'below60') parentLimit = 25000;
-                        if (r.value === 'above60') {
-                            parentLimit = 50000;
-                            parentSenior = true;
-                        }
-                    }
-                }
+            // Sec 80D rule: senior medical expenditure applies ONLY when no health insurance covers them
+            const selfOverlap = selfSenior && selfPrem > 0 && selfMed > 0;
+            const parentOverlap = parentSenior && parentPrem > 0 && parentMed > 0;
+            const selfAllowedBase = selfSenior ? (selfPrem > 0 ? selfPrem : selfMed) : selfPrem;
+            const parentAllowedBase = parentSenior ? (parentPrem > 0 ? parentPrem : parentMed) : parentPrem;
 
-                const totalMaxLimit = selfLimit + parentLimit;
+            let remainingSelfRoom = Math.max(0, selfLimit - selfAllowedBase);
+            let checkupSelf = Math.min(checkup, remainingSelfRoom);
+            let remainingCheckup = checkup - checkupSelf;
+            let checkupParent = (parentLimit > 0 && remainingCheckup > 0)
+                ? Math.min(remainingCheckup, Math.max(0, parentLimit - parentAllowedBase))
+                : 0;
+            const totalCheckupClaimed = checkupSelf + checkupParent;
 
-                // Self Calculation
-                let selfAllowedBase = selfPrem;
-                if (selfSenior) {
-                    selfAllowedBase += selfMed; // only if no insurance, but handled by UI disclaimer
-                }
+            const selfTotalClaim = Math.min(selfAllowedBase + checkupSelf, selfLimit);
+            const parentTotalClaim = Math.min(parentAllowedBase + checkupParent, parentLimit);
+            const finalTotal = selfTotalClaim + parentTotalClaim;
 
-                // Parents Calculation
-                let parentAllowedBase = parentPrem;
-                if (parentSenior) {
-                    parentAllowedBase += parentMed;
-                }
+            outSelfLimit.innerText = "₹" + formatINR(selfTotalClaim) + " / " + formatINR(selfLimit);
+            outParentLimit.innerText = "₹" + formatINR(parentTotalClaim) + " / " + formatINR(parentLimit);
+            outCheckupClaimed.innerText = "₹" + formatINR(totalCheckupClaimed) + " / ₹5,000";
+            outTotalDeduction.innerText = formatINR(finalTotal);
 
-                // Apportion checkup optimally.
-                // Try to fill self limit first, then parent limit.
-                let checkupSelf = 0;
-                let checkupParent = 0;
-                
-                let remainingSelfRoom = Math.max(0, selfLimit - selfAllowedBase);
-                if (remainingSelfRoom >= checkup) {
-                    checkupSelf = checkup;
-                } else {
-                    checkupSelf = remainingSelfRoom;
-                }
-                
-                let remainingCheckup = checkup - checkupSelf;
-                
-                if (parentLimit > 0 && remainingCheckup > 0) {
-                    let remainingParentRoom = Math.max(0, parentLimit - parentAllowedBase);
-                    checkupParent = Math.min(remainingCheckup, remainingParentRoom);
-                }
+            let percentage = totalMaxLimit > 0 ? (finalTotal / totalMaxLimit) * 100 : 0;
+            outProgressBar.style.width = `${percentage}%`;
+            outPercentage.innerText = `${percentage.toFixed(1)}%`;
+            document.getElementById('resMaxLimit').innerText = "Max: ₹" + formatINR(totalMaxLimit);
 
-                const totalCheckupClaimed = checkupSelf + checkupParent;
-
-                let selfTotalClaim = Math.min(selfAllowedBase + checkupSelf, selfLimit);
-                let parentTotalClaim = Math.min(parentAllowedBase + checkupParent, parentLimit);
-
-                const finalTotal = selfTotalClaim + parentTotalClaim;
-
-                // Update UI
-                outSelfLimit.innerText = "₹" + formatINR(selfTotalClaim) + " / " + formatINR(selfLimit);
-                outParentLimit.innerText = "₹" + formatINR(parentTotalClaim) + " / " + formatINR(parentLimit);
-                outCheckupClaimed.innerText = "₹" + formatINR(totalCheckupClaimed) + " / ₹5,000";
-                
-                outTotalDeduction.innerText = formatINR(finalTotal);
-
-                // Progress Bar
-                let percentage = (finalTotal / totalMaxLimit) * 100;
-                if (isNaN(percentage)) percentage = 0;
-                outProgressBar.style.width = `${percentage}%`;
-                outPercentage.innerText = `${percentage.toFixed(1)}%`;
-                
-                // Update Max Label in progress bar context
-                document.getElementById('resMaxLimit').innerText = "Max: ₹" + formatINR(totalMaxLimit);
-
-                overlay.classList.add('hidden');
-            }, 300);
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                const overlapWarn = (selfOverlap || parentOverlap)
+                    ? ` <span class="text-amber-700 font-semibold">⚠️ Sec 80D Rule:</span> Medical expenses for senior citizens are deductible only when <strong>no health insurance</strong> covers them, so only the insurance premium is counted here.`
+                    : '';
+                ins.innerHTML = `<p><strong>Actual Tax Saved (Old Regime, incl. 4% cess):</strong> At 30% slab: <strong>₹${formatINR(finalTotal * 0.312)}</strong> | At 20% slab: <strong>₹${formatINR(finalTotal * 0.208)}</strong> | At 5% slab: <strong>₹${formatINR(finalTotal * 0.052)}</strong>. <em>(₹0 under New Tax Regime.)</em>${overlapWarn}</p>`;
+            }
+            if (overlay) overlay.classList.add('hidden');
         }
 
         btnCalculate.addEventListener('click', calculate80D);

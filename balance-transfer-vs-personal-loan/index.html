@@ -472,7 +472,7 @@
                         <span class="font-bold" id="processingFeeVal">- ₹0</span>
                     </div>
                     <div class="flex justify-between border-t pt-2">
-                        <span class="font-bold text-slate-800">Total Interest Saved Over {tenure} Months</span>
+                        <span class="font-bold text-slate-800">Total Interest Saved Over Remaining Tenure</span>
                         <span class="font-black text-blue-600 text-base" id="grossInterestSavedVal">₹0</span>
                     </div>
                 </div>
@@ -937,11 +937,12 @@ International Money Transfer
         }
 
         function calculateBalanceTransfer() {
-            const P = parseFloat(elements.principalInput.value) || 0;
-            const existRate = parseFloat(elements.existRateInput.value) || 0;
-            const newRate = parseFloat(elements.newRateInput.value) || 0;
-            const months = parseInt(elements.monthsInput.value) || 12;
-            const feePct = parseFloat(elements.feePctInput.value) || 0;
+            const P = Math.max(0, parseFloat(elements.principalInput.value) || 0);
+            const existRate = Math.max(0, parseFloat(elements.existRateInput.value) || 0);
+            const newRate = Math.max(0, parseFloat(elements.newRateInput.value) || 0);
+            const rawMonths = parseInt(elements.monthsInput.value);
+            const months = Math.max(0, isNaN(rawMonths) ? 12 : rawMonths);
+            const feePct = Math.max(0, parseFloat(elements.feePctInput.value) || 0);
 
             const existEmi = calculateEmi(P, existRate, months);
             const newEmi = calculateEmi(P, newRate, months);
@@ -949,25 +950,33 @@ International Money Transfer
             const existTotalOutflow = existEmi * months;
             const newTotalOutflow = newEmi * months;
 
-            const grossInterestSaved = Math.max(0, existTotalOutflow - newTotalOutflow);
-            
+            // Show true signed difference (negative if refinancing rate is HIGHER!)
+            const grossInterestSaved = existTotalOutflow - newTotalOutflow;
             const rawFee = P * (feePct / 100);
             const processingFeeTotal = rawFee * 1.18; // 18% GST
 
             const netSavings = grossInterestSaved - processingFeeTotal;
-            const monthlySavings = Math.max(0, existEmi - newEmi);
+            const monthlySavings = existEmi - newEmi;
+            const breakevenMonths = monthlySavings > 0 ? Math.ceil(processingFeeTotal / monthlySavings) : null;
 
             elements.existEmiVal.textContent = formatIndian(existEmi);
             elements.newEmiVal.textContent = formatIndian(newEmi);
-            elements.monthlySavingsVal.textContent = formatIndian(monthlySavings) + " / mo";
-            
+            elements.monthlySavingsVal.textContent = (monthlySavings >= 0 ? "" : "- ") + formatIndian(Math.abs(monthlySavings)) + " / mo";
             elements.processingFeeVal.textContent = "- " + formatIndian(processingFeeTotal);
-            elements.grossInterestSavedVal.textContent = formatIndian(grossInterestSaved);
-            
-            if (netSavings >= 0) {
-                elements.netSavingsVal.textContent = formatIndian(netSavings);
-            } else {
-                elements.netSavingsVal.textContent = "- " + formatIndian(Math.abs(netSavings));
+            elements.grossInterestSavedVal.textContent = (grossInterestSaved >= 0 ? "" : "- ") + formatIndian(Math.abs(grossInterestSaved));
+            elements.netSavingsVal.textContent = (netSavings >= 0 ? "" : "- ") + formatIndian(Math.abs(netSavings));
+
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                if (newRate >= existRate) {
+                    ins.innerHTML = `<p><strong>Skip Transfer:</strong> New rate (${newRate}%) is not lower than existing (${existRate}%), so refinancing loses money.</p>`;
+                } else if (netSavings > 0 && breakevenMonths !== null) {
+                    ins.innerHTML = `<p><strong>Worth Considering:</strong> You break even on fees in <strong>Month ${breakevenMonths}</strong> and save <strong>${formatIndian(netSavings)}</strong> net. Check if your existing lender charges a <strong>2–4% foreclosure penalty</strong> (not included here).</p>`;
+                } else {
+                    ins.innerHTML = `<p><strong>Not Worth Switching:</strong> Processing fee + 18% GST (<strong>${formatIndian(processingFeeTotal)}</strong>) exceeds the interest saved over ${months} months.</p>`;
+                }
             }
         }
 

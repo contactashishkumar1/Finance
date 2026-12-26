@@ -1021,82 +1021,80 @@ International Money Transfer
             });
         });
 
+        function calcNewRegimeTax44AD(taxable) {
+            if (taxable <= 1200000) return 0;
+            let t = 0;
+            if (taxable > 2400000) t = (taxable - 2400000) * 0.30 + 300000;
+            else if (taxable > 2000000) t = (taxable - 2000000) * 0.25 + 200000;
+            else if (taxable > 1600000) t = (taxable - 1600000) * 0.20 + 120000;
+            else if (taxable > 1200000) t = (taxable - 1200000) * 0.15 + 60000;
+            else if (taxable > 800000) t = (taxable - 800000) * 0.10 + 20000;
+            else if (taxable > 400000) t = (taxable - 400000) * 0.05;
+            t = Math.min(t, taxable - 1200000);
+            return t * 1.04;
+        }
+
         function calculate44AD() {
-            overlay.classList.remove('hidden');
-            
-            setTimeout(() => {
-                const digitalTurnover = parseInput(inpDigital.value);
-                const cashTurnover = parseInput(inpCash.value);
-                const actualProfit = parseInput(inpActual.value);
+            // Instant calculation (no 300ms spinner flash on keystroke!)
+            const digitalTurnover = parseInput(inpDigital.value);
+            const cashTurnover = parseInput(inpCash.value);
+            const actualProfit = parseInput(inpActual.value);
 
-                const totalTurnover = digitalTurnover + cashTurnover;
-                let cashPercentage = 0;
-                if (totalTurnover > 0) {
-                    cashPercentage = (cashTurnover / totalTurnover) * 100;
-                }
+            const totalTurnover = digitalTurnover + cashTurnover;
+            const cashPercentage = totalTurnover > 0 ? (cashTurnover / totalTurnover) * 100 : 0;
+            const isCashUnder5Percent = cashPercentage <= 5;
+            const maxLimit = isCashUnder5Percent ? 30000000 : 20000000;
 
-                // Determine Limit
-                const isCashUnder5Percent = cashPercentage <= 5;
-                const maxLimit = isCashUnder5Percent ? 30000000 : 20000000; // 3 Cr or 2 Cr
+            if (totalTurnover > maxLimit) {
+                sectionNormal.classList.add('hidden');
+                sectionDisqualified.classList.remove('hidden');
+                warnAudit.classList.add('hidden');
+                disReason.innerText = isCashUnder5Percent
+                    ? `Your total turnover (₹${formatINR(totalTurnover)}) exceeds the maximum limit of ₹3 Crore.`
+                    : `Since your cash receipts are ${cashPercentage.toFixed(1)}% (> 5%), your limit is ₹2 Crore. Your turnover (₹${formatINR(totalTurnover)}) exceeds this limit.`;
+            } else {
+                sectionDisqualified.classList.add('hidden');
+                sectionNormal.classList.remove('hidden');
 
-                if (totalTurnover > maxLimit) {
-                    // Disqualified
-                    sectionNormal.classList.add('hidden');
-                    sectionDisqualified.classList.remove('hidden');
-                    warnAudit.classList.add('hidden');
-                    
-                    if (isCashUnder5Percent) {
-                        disReason.innerText = `Your total turnover (₹${formatINR(totalTurnover)}) exceeds the maximum limit of ₹3 Crore.`;
-                    } else {
-                        disReason.innerText = `Since your cash receipts are ${cashPercentage.toFixed(1)}% (> 5%), your limit is ₹2 Crore. Your turnover (₹${formatINR(totalTurnover)}) exceeds this limit.`;
-                    }
+                const digitalIncome = Math.round(digitalTurnover * 0.06);
+                const cashIncome = Math.round(cashTurnover * 0.08);
+                const minPresumptiveIncome = digitalIncome + cashIncome;
+                const finalDeclare = Math.max(minPresumptiveIncome, actualProfit);
+                const estNewTax = calcNewRegimeTax44AD(finalDeclare);
+
+                document.getElementById('resDigitalInc').innerText = "₹" + formatINR(digitalIncome);
+                document.getElementById('resCashInc').innerText = "₹" + formatINR(cashIncome);
+                document.getElementById('resTotalTurnover').innerText = "₹" + formatINR(totalTurnover);
+                document.getElementById('resMinIncome').innerText = formatINR(minPresumptiveIncome);
+                document.getElementById('resFinalDeclare').innerText = formatINR(finalDeclare);
+
+                const digPercStr = totalTurnover > 0 ? (100 - cashPercentage).toFixed(1) : 0;
+                const cashPercStr = totalTurnover > 0 ? cashPercentage.toFixed(1) : 0;
+                document.getElementById('resPercDig').innerText = digPercStr;
+                document.getElementById('resPercCash').innerText = cashPercStr;
+                document.getElementById('barDig').style.width = `${digPercStr}%`;
+                document.getElementById('barCash').style.width = `${cashPercStr}%`;
+
+                const limitText = document.getElementById('resCashLimitText');
+                if (isCashUnder5Percent) {
+                    limitText.innerText = `Cash receipt is ${cashPercStr}%. You are eligible for the ₹3 Cr enhanced limit.`;
+                    limitText.className = "mt-3 text-xs text-center text-emerald-700 font-semibold";
                 } else {
-                    // Eligible
-                    sectionDisqualified.classList.add('hidden');
-                    sectionNormal.classList.remove('hidden');
-
-                    const digitalIncome = Math.round(digitalTurnover * 0.06);
-                    const cashIncome = Math.round(cashTurnover * 0.08);
-                    const minPresumptiveIncome = digitalIncome + cashIncome;
-                    
-                    const finalDeclare = Math.max(minPresumptiveIncome, actualProfit);
-
-                    // Update UI
-                    document.getElementById('resDigitalInc').innerText = "₹" + formatINR(digitalIncome);
-                    document.getElementById('resCashInc').innerText = "₹" + formatINR(cashIncome);
-                    document.getElementById('resTotalTurnover').innerText = "₹" + formatINR(totalTurnover);
-                    document.getElementById('resMinIncome').innerText = formatINR(minPresumptiveIncome);
-                    document.getElementById('resFinalDeclare').innerText = formatINR(finalDeclare);
-
-                    // Progress Bar
-                    const digPercStr = totalTurnover > 0 ? (100 - cashPercentage).toFixed(1) : 0;
-                    const cashPercStr = totalTurnover > 0 ? cashPercentage.toFixed(1) : 0;
-                    
-                    document.getElementById('resPercDig').innerText = digPercStr;
-                    document.getElementById('resPercCash').innerText = cashPercStr;
-                    
-                    document.getElementById('barDig').style.width = `${digPercStr}%`;
-                    document.getElementById('barCash').style.width = `${cashPercStr}%`;
-
-                    const limitText = document.getElementById('resCashLimitText');
-                    if (isCashUnder5Percent) {
-                        limitText.innerText = `Cash receipt is ${cashPercStr}%. You are eligible for the ₹3 Cr enhanced limit.`;
-                        limitText.className = "mt-3 text-xs text-center text-emerald-400 font-medium";
-                    } else {
-                        limitText.innerText = `Cash receipt is ${cashPercStr}%. Your turnover limit is restricted to ₹2 Cr.`;
-                        limitText.className = "mt-3 text-xs text-center text-amber-400 font-medium";
-                    }
-
-                    // Audit Warning
-                    if (actualProfit > 0 && actualProfit < minPresumptiveIncome) {
-                        warnAudit.classList.remove('hidden');
-                    } else {
-                        warnAudit.classList.add('hidden');
-                    }
+                    limitText.innerText = `Cash receipt is ${cashPercStr}%. Your turnover limit is restricted to ₹2 Cr.`;
+                    limitText.className = "mt-3 text-xs text-center text-amber-700 font-semibold";
                 }
 
-                overlay.classList.add('hidden');
-            }, 300);
+                const ins = document.getElementById('insightsBox');
+                if (ins) {
+                    ins.dataset.customInsight = 'true';
+                    ins.classList.remove('hidden');
+                    ins.innerHTML = `<p><strong>Estimated FY 2026-27 Income Tax (New Regime):</strong> On taxable business income of <strong>₹${formatINR(finalDeclare)}</strong>, estimated tax is <strong>${estNewTax === 0 ? '₹0 (87A Rebate)' : '₹' + formatINR(estNewTax)}</strong> (incl. 4% cess, assuming no other income). Advance tax is due 100% by <strong>March 15</strong>.</p>`;
+                }
+
+                if (actualProfit > 0 && actualProfit < minPresumptiveIncome) warnAudit.classList.remove('hidden');
+                else warnAudit.classList.add('hidden');
+            }
+            if (overlay) overlay.classList.add('hidden');
         }
 
         btnCalculate.addEventListener('click', calculate44AD);

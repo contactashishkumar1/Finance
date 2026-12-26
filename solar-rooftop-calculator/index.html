@@ -968,29 +968,32 @@ International Money Transfer
             elements.sanctionedLoadWarning.classList.add('hidden');
         }
 
-        // 2. Cost & Subsidy Logic (PMSG 2026 Tiers)
+        // 2. Cost & Subsidy Logic (PM Surya Ghar 2026 pro-rata tiers, max ₹78,000 at 3 kW+)
         const costPerKw = 68000; // 2026 benchmark for high-efficiency DCR
         const grossCost = kw * costPerKw;
         
         let subsidy = 0;
-        if (kw === 1) subsidy = 30000;
-        else if (kw === 2) subsidy = 60000;
+        if (kw > 0 && kw <= 2) subsidy = Math.round(kw * 30000);
+        else if (kw > 2 && kw < 3) subsidy = Math.round(60000 + (kw - 2) * 18000);
         else if (kw >= 3) subsidy = 78000; // Capped at 3kW
 
-        const netCost = grossCost - subsidy;
+        const netCost = Math.max(0, grossCost - subsidy);
 
-        // 3. Financial Metrics
+        // 3. Financial Metrics (cap export savings note if system hugely exceeds bill)
         const annualSavings = monthlySavings * 12;
         const paybackYrs = annualSavings > 0 ? netCost / annualSavings : 0;
 
         const lifeSpan = 25;
-        const maintCost = grossCost * 0.15; // 15% life-cycle maintenance Fix
+        const maintCost = grossCost * 0.15; // 15% life-cycle maintenance
         const totalProfit = (annualSavings * lifeSpan) - netCost - maintCost;
 
         const carbonSaved = kw * 82; // Updated tree equivalent for 2026 modules
 
-        // UI Updates
-        elements.areaLabel.textContent = `${area} Sq Ft`;
+        // UI Updates (incl. roof area check: ~100 sq ft per kW)
+        const minRoofNeeded = Math.round(kw * 100);
+        elements.areaLabel.textContent = area < minRoofNeeded
+            ? `${area} Sq Ft (Need ~${minRoofNeeded} sq ft!)`
+            : `${area} Sq Ft (Sufficient)`;
         elements.paybackDisplay.textContent = annualSavings > 0 ? `${paybackYrs.toFixed(1)} Years` : `—`;
         elements.totalProfitDisplay.textContent = formatINR(totalProfit);
         elements.carbonDisplay.textContent = `${Math.round(carbonSaved)} Trees`;
@@ -1001,6 +1004,7 @@ International Money Transfer
         elements.generationText.textContent = `Producing ${Math.round(totalGenMo)} units against ${Math.round(monthlyUsageUnits)} units consumed.`;
 
         // Table with whitespace-nowrap
+        const roiPct = netCost > 0 ? ((annualSavings / netCost) * 100).toFixed(1) + "%" : "—";
         const rows = [
             ["Project Cost (Gross)", formatINR(grossCost)],
             ["PM Surya Ghar Subsidy", "- " + formatINR(subsidy)],
@@ -1008,7 +1012,7 @@ International Money Transfer
             ["Est. Monthly Savings", formatINR(monthlySavings)],
             ["25-Year Lifecycle Maint. (15%)", "- " + formatINR(maintCost)],
             ["Projected 25-Year Savings", formatINR(annualSavings * 25)],
-            ["Solar ROI (Annualized)", ((annualSavings / netCost) * 100).toFixed(1) + "%"]
+            ["Solar ROI (Annualized)", roiPct]
         ];
         
         elements.breakdownTable.innerHTML = rows.map(r => `

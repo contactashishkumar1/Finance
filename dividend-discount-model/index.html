@@ -919,20 +919,21 @@ International Money Transfer
             const d0 = parseFloat(elements.divInput.value) || 0;
             const g = (parseFloat(elements.gRateInput.value) || 0) / 100;
             let r = (parseFloat(elements.rRateInput.value) || 0) / 100;
-            const cmp = parseFloat(elements.cmpInput.value) || 1;
+            const cmp = Math.max(0, parseFloat(elements.cmpInput.value) || 0);
 
-            if (g >= r) {
-                r = g + 0.01;
-                elements.rRateInput.value = (r * 100).toFixed(1);
-                elements.rRateRange.value = (r * 100).toFixed(1);
+            if (r <= g) {
+                elements.intrinsicPriceVal.textContent = "N/A (r ≤ g)";
+                elements.diffPctVal.textContent = "—";
+                elements.expectedYieldVal.textContent = "—";
+                return;
             }
 
             const d1 = d0 * (1 + g);
             const spread = r - g;
             const intrinsicP0 = d1 / spread;
 
-            const diffPct = ((intrinsicP0 - cmp) / cmp) * 100;
-            const expectedYield = (d1 / cmp) * 100;
+            const diffPct = cmp > 0 ? ((intrinsicP0 - cmp) / cmp) * 100 : 0;
+            const expectedYield = cmp > 0 ? (d1 / cmp) * 100 : 0;
 
             elements.intrinsicVal.textContent = "₹" + intrinsicP0.toFixed(2);
             elements.d1Val.textContent = "₹" + d1.toFixed(2);

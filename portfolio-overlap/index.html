@@ -1049,12 +1049,7 @@ International Money Transfer
         const diagnosis = document.getElementById('verdictText').textContent;
         const text = `Mutual Fund Portfolio Audit (ArthCalculator)\n------------------------------\nDiversification Score: ${score}\nEstimated Overlap: ${overlap}\nStatus: ${diagnosis}\nDiagnosis: ${diagnosis}\n------------------------------\nCheck yours at arthcalculator.in/portfolio-overlap/`;
         
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand("copy");
-        document.body.removeChild(dummy);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         
         const btn = document.querySelector('button[onclick="exportResult()"]');
         const originalText = btn.textContent;

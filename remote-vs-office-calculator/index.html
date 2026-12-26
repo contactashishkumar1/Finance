@@ -1022,13 +1022,8 @@ International Money Transfer
         const time = elements.timeReclaimed.innerText;
         const text = `Remote Work Case Study (Prepared via ArthCalculator)\n------------------------------\nAnnual Financial Impact: ${savings}\nReclaimed Productivity Time: ${time}\nCommute Cost Component: ${elements.timeValueDisplay.innerText}/mo\nEcosystem ROI: 10yr SIP potential of ${elements.sipPotential.innerText}\n------------------------------\nBuild your case at arthcalculator.in/remote-vs-office-calculator/`;
         
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
-        alert("Your WFH Case Summary has been copied to clipboard for your HR/Manager discussion.");
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast("Your WFH Case Summary has been copied to clipboard for your HR/Manager discussion.", "success");
     }
 
     window.addEventListener('DOMContentLoaded', () => {

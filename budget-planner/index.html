@@ -1026,20 +1026,19 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const income = parseFloat(elements.incomeIn.value) || 0;
-            const needsP = parseFloat(elements.needsIn.value) || 0;
-            const wantsP = parseFloat(elements.wantsIn.value) || 0;
-            
-            let savingsP = 100 - (needsP + wantsP);
-            if (savingsP < 0) savingsP = 0;
-            elements.savingsDisp.textContent = savingsP + "%";
+            const income = Math.max(0, parseFloat(elements.incomeIn.value) || 0);
+            const needsP = Math.max(0, parseFloat(elements.needsIn.value) || 0);
+            const wantsP = Math.max(0, parseFloat(elements.wantsIn.value) || 0);
+            const rawSave = 100 - (needsP + wantsP);
+            const savingsP = Math.max(0, rawSave);
+            elements.savingsDisp.textContent = rawSave < 0 ? `Deficit (${rawSave.toFixed(0)}%)` : savingsP + "%";
 
             const needsAmt = (income * needsP) / 100;
             const wantsAmt = (income * wantsP) / 100;
             const savingsAmt = (income * savingsP) / 100;
 
             // Display Values
-            elements.resultValue.textContent = formatIndian(savingsAmt);
+            elements.resultValue.textContent = rawSave < 0 ? `-${formatIndian((income * Math.abs(rawSave)) / 100)}` : formatIndian(savingsAmt);
             elements.needsCard.textContent = formatIndian(needsAmt);
             elements.savingsCard.textContent = formatIndian(savingsAmt);
             
@@ -1048,15 +1047,17 @@ International Money Transfer
             elements.wantsLabel.textContent = formatIndian(wantsAmt);
             elements.savingsLabel.textContent = formatIndian(savingsAmt);
 
-            // Bars
-            elements.needsBar.style.width = `${needsP}%`;
-            elements.wantsBar.style.width = `${wantsP}%`;
-            elements.savingsBar.style.width = `${savingsP}%`;
+            // Bars (scaled proportionally so >100% never overflows)
+            const barTotal = Math.max(100, needsP + wantsP + savingsP);
+            elements.needsBar.style.width = `${(needsP / barTotal) * 100}%`;
+            elements.wantsBar.style.width = `${(wantsP / barTotal) * 100}%`;
+            elements.savingsBar.style.width = `${(savingsP / barTotal) * 100}%`;
 
             // Assessment
             let health = "Review Ratio";
-            if (savingsP >= 20 && needsP <= 50) health = "Perfect Balance";
+            if (rawSave < 0) health = "Over Budget (>100%)";
             else if (savingsP >= 30) health = "Wealth Builder";
+            else if (savingsP >= 20 && needsP <= 50) health = "Perfect Balance";
             else if (needsP > 60) health = "High Risk";
             elements.healthDisp.textContent = health;
 

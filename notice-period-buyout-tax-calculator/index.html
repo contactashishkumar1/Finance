@@ -907,7 +907,7 @@ International Money Transfer
             if (!lastResult.monthlySal) return;
             const r = lastResult;
             const text = `Notice Buyout Result (ArthCalculator.in)\nGross Buyout: ${fmt(r.grossBuyout)}\nLeave Credit: ${fmt(r.leaveCredit)}\nNet Payable to Old Company: ${fmt(r.netPayableOld)}\nTax on Reimbursement: ${fmt(r.taxOnReimbursement)}\nNet Out-of-Pocket Cost: ${r.netOutofPocketCost > 0 ? fmt(r.netOutofPocketCost) : '₹0'}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

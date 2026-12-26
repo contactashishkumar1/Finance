@@ -883,7 +883,7 @@ International Money Transfer
             if (!lastResult.grossBonus) return;
             const r = lastResult;
             const text = `Bonus Clawback Result (ArthCalculator.in)\nGross Bonus Clawback: ${fmt(r.grossBonus)}\nNet Bonus Received: ${fmt(r.netReceived)}\nOriginal TDS Paid: ${fmt(r.tdsOriginal)}\nSec 89(1) Tax Refund Claim: ${fmt(r.taxRefund)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

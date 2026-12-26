@@ -482,7 +482,7 @@
                         <div class="w-full">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Annualized Return (CAGR)</h2>
                             <div class="mt-1">
-                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="cagrValue">10.20%</span>
+                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="cagrValue">10.21%</span>
                             </div>
                         </div>
                         <div class="flex items-center bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 whitespace-nowrap">
@@ -552,7 +552,7 @@
                     </div>
                 
                     <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -589,7 +589,7 @@
                             <li>Total Investment: <strong>₹53,50,000</strong></li>
                             <li>Total Rent (5Y): <strong>₹12,00,000</strong></li>
                             <li>Net Profit: <strong>₹33,50,000</strong> (25L growth + 12L rent - 3.5L costs)</li>
-                            <li><strong>Annualized Return: 10.22% (CAGR)</strong></li>
+                            <li><strong>Annualized Return: 10.21% (CAGR)</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -1075,16 +1075,24 @@ International Money Transfer
             elements.totalInvestedCard.textContent = formatIndian(totalInvestment);
             elements.netProfitCard.textContent = formatIndian(netProfit);
 
-            // Visualization
-            const totalProfitComponent = Math.abs(valueGain) + totalRentalIncome;
-            const appP = totalProfitComponent > 0 ? (Math.max(0, valueGain) / totalProfitComponent) * 100 : 50;
-            const rentP = 100 - appP;
+            // Visualization (net of acquisition costs so bar aligns with total return sources)
+            const posApp = Math.max(0, valueGain);
+            const posRent = Math.max(0, totalRentalIncome);
+            const totalProfitComponent = posApp + posRent;
+            const appP = totalProfitComponent > 0 ? (posApp / totalProfitComponent) * 100 : (posApp === 0 && posRent === 0 ? 50 : 0);
+            const rentP = totalProfitComponent > 0 ? (posRent / totalProfitComponent) * 100 : (posApp === 0 && posRent === 0 ? 50 : 0);
             
             elements.appreciationBar.style.width = `${appP}%`;
             elements.rentalBar.style.width = `${rentP}%`;
             
-            elements.appreciationLabel.textContent = `Appreciation: ₹${formatCompact(valueGain)}`;
+            elements.appreciationLabel.textContent = `Appreciation: ₹${formatCompact(valueGain)}${initialCosts > 0 ? ` (Costs: ₹${formatCompact(initialCosts)})` : ''}`;
             elements.rentalLabel.textContent = `Rent: ₹${formatCompact(totalRentalIncome)}`;
+
+            const grossRentalYield = purchase > 0 ? ((monthlyRent * 12) / purchase) * 100 : 0;
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                insightsEl.innerHTML = `<p><strong>Gross Rental Yield:</strong> ${grossRentalYield.toFixed(2)}% p.a. (on purchase price) &nbsp;|&nbsp; <strong>All-In Annualized Return (CAGR):</strong> ${cagr.toFixed(2)}% p.a. after factoring in ${formatIndian(initialCosts, false)} upfront acquisition costs.</p><p class="mt-1.5 text-xs text-blue-700">Note: This is pre-tax gross ROI. Deduct ongoing maintenance, property tax, vacancy, and home-loan interest (if leveraged) for true net yield.</p>`;
+            }
 
             renderTable(purchase, initialCosts, market, monthlyRent, years);
         }

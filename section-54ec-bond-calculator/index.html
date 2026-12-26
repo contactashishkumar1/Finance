@@ -912,7 +912,7 @@ International Money Transfer
         function calculate54ec() {
             const ltcg = parseFloat(elements.ltcgAmountInput.value) || 0;
             let bondInvest = parseFloat(elements.bondInvestInput.value) || 0;
-            const slabRate = parseFloat(elements.slabRateSelect.value) || 0.30;
+            const _sr = parseFloat(elements.slabRateSelect.value); const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
             const equityCagr = (parseFloat(elements.equityCagrInput.value) || 12) / 100;
 
             if (bondInvest > 5000000) {

@@ -878,10 +878,10 @@ International Money Transfer
         function formatInr(val) { const r = Math.round(Number(val) || 0); return (r < 0 ? "-₹" : "₹") + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.abs(r))); }
 
         function calculate() {
-            const fixed = parseFloat(elements.fixedInp.value) || 0;
-            const variable = parseFloat(elements.varInp.value) || 0;
-            const price = parseFloat(elements.sellInp.value) || 0;
-            const units = parseFloat(elements.unitsInp.value) || 0;
+            const fixed = Math.max(0, parseFloat(elements.fixedInp.value) || 0);
+            const variable = Math.max(0, parseFloat(elements.varInp.value) || 0);
+            const price = Math.max(0, parseFloat(elements.sellInp.value) || 0);
+            const units = Math.max(0, parseFloat(elements.unitsInp.value) || 0);
 
             if (price <= variable) {
                 elements.beUnitsDisp.textContent = "N/A";
@@ -973,10 +973,10 @@ International Money Transfer
         }
 
         function resetCalculator() {
-            elements.fixedInp.value = 0;
-            elements.varInp.value = 0;
-            elements.sellInp.value = 0;
-            elements.unitsInp.value = 0;
+            elements.fixedInp.value = 100000;
+            elements.varInp.value = 200;
+            elements.sellInp.value = 500;
+            elements.unitsInp.value = 500;
             calculate();
         }
 

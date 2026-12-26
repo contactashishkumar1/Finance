@@ -1016,8 +1016,8 @@ International Money Transfer
             const finalBarWidth = totalGraphicBasis > 0 ? (finalPayableTotal / totalGraphicBasis) * 100 : 0;
             elements.finalBar.style.width = finalBarWidth + "%";
             elements.savingsBar.style.width = (100 - finalBarWidth) + "%";
-            elements.finalLabel.textContent = "Pay: " + (finalPayableTotal/1000000 >= 1 ? (finalPayableTotal/1000000).toFixed(1)+'L' : Math.round(finalPayableTotal).toLocaleString('en-IN'));
-            elements.savingsLabel.textContent = "Save: " + (totalSavingsTotal/1000000 >= 1 ? (totalSavingsTotal/1000000).toFixed(1)+'L' : Math.round(totalSavingsTotal).toLocaleString('en-IN'));
+            elements.finalLabel.textContent = "Pay: " + (finalPayableTotal/100000 >= 1 ? (finalPayableTotal/100000).toFixed(1)+'L' : Math.round(finalPayableTotal).toLocaleString('en-IN'));
+            elements.savingsLabel.textContent = "Save: " + (totalSavingsTotal/100000 >= 1 ? (totalSavingsTotal/100000).toFixed(1)+'L' : Math.round(totalSavingsTotal).toLocaleString('en-IN'));
 
             let insightText = `<div class="space-y-1">`;
             if (totalSavingsTotal > 0) {
@@ -1051,11 +1051,11 @@ International Money Transfer
 
         function resetCalculator() {
             elements.originalPrice.value = 5000;
-            elements.primaryDiscount.value = 0;
+            elements.primaryDiscount.value = 25;
             elements.extraDiscount.value = 0;
             elements.units.value = 1;
             elements.gstRate.value = "0";
-            calculate();
+            setMode('percent');
         }
 
         function applyDiscPreset(price, d1, d2) {

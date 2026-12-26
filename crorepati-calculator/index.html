@@ -917,10 +917,11 @@ International Money Transfer
             const monthlySIP = parseFloat(elements.sipInp.value) || 0;
             let annualReturn = parseFloat(elements.retInp.value) || 0;
             const years = parseFloat(elements.yearsInp.value) || 0;
-            const targetWealth = parseFloat(elements.targetInp.value) || 10000000;
+            const _tw = parseFloat(elements.targetInp.value);
+            const targetWealth = isNaN(_tw) ? 10000000 : Math.max(0, _tw);
 
-            // Return validation
-            if (annualReturn < 1) annualReturn = 1;
+            // Return validation (allow 0%)
+            if (annualReturn < 0) annualReturn = 0;
             if (annualReturn > 30) annualReturn = 30;
 
             if (years <= 0) {
@@ -1001,7 +1002,7 @@ International Money Transfer
                 elements.insightsBox.className = "bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-sm text-emerald-800 leading-relaxed mb-4";
             } else {
                 const gap = targetWealth - totalWealth;
-                elements.insightsBox.innerHTML = `💡 <strong>Strategy:</strong> In ${years} years, you will reach ${formatInr(totalWealth)}. To hit ₹1 Crore by then, you have a shortfall of <strong>${formatInr(gap)}</strong>. Consider a 10% annual <a href='/step-up-sip/' class='underline font-bold text-blue-700'>Step-up SIP</a>.`;
+                elements.insightsBox.innerHTML = `💡 <strong>Strategy:</strong> In ${years} years, you will reach ${formatInr(totalWealth)}. To hit ${formatInr(targetWealth)} by then, you have a shortfall of <strong>${formatInr(gap)}</strong>. Consider a 10% annual <a href='/step-up-sip/' class='underline font-bold text-blue-700'>Step-up SIP</a>.`;
                 elements.insightsBox.className = "bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4";
             }
         }

@@ -994,9 +994,15 @@ International Money Transfer
                 x0 = x1;
             }
 
-            // Bisection fallback for extreme cash flows
+            // Bisection fallback with sign-change check (prevents false 1000.00% convergence!)
             let low = -0.99, high = 10.0;
             let fLow = xnpv(low, cashFlows);
+            let fHigh = xnpv(high, cashFlows);
+            while (fLow * fHigh > 0 && high < 1000) {
+                high *= 2;
+                fHigh = xnpv(high, cashFlows);
+            }
+            if (!isFinite(fLow) || !isFinite(fHigh) || fLow * fHigh > 0) return NaN;
             for (let i = 0; i < 100; i++) {
                 const mid = (low + high) / 2;
                 const fMid = xnpv(mid, cashFlows);
@@ -1028,7 +1034,13 @@ International Money Transfer
                 }
             });
 
-            if (cashFlows.length < 2) return;
+            if (cashFlows.length < 2) {
+                document.getElementById('xirrResult').textContent = "—";
+                document.getElementById('totalInvestedDisp').textContent = formatInr(totalInvested);
+                document.getElementById('absoluteProfitDisp').textContent = "—";
+                document.getElementById('insightsBox').innerHTML = `<p>Add at least <strong>2 dated cash flows</strong> (one negative outflow and one positive inflow) to calculate XIRR.</p>`;
+                return;
+            }
 
             cashFlows.sort((a, b) => a.date - b.date);
 

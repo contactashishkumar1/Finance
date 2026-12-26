@@ -1045,7 +1045,12 @@ International Money Transfer
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('calcBtn').click();
+            const btn = document.getElementById('calcBtn');
+            ['inpOwnIncome', 'inpChild1', 'inpChild2', 'inpSpouseAsset', 'inpSpouseSalary', 'inpSonWifeAsset'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.addEventListener('input', () => btn.click()); el.addEventListener('change', () => btn.click()); }
+            });
+            btn.click();
         });
     </script>
 </body>

@@ -902,7 +902,7 @@ International Money Transfer
             if (!lastResult.P) return;
             const r = lastResult;
             const text = `Education Loan Refinancing Result (ArthCalculator.in)\nLoan Balance: ${fmt(r.P)} over ${r.yrs} Years\nCurrent Rate (${r.cRate}%): ${fmt(r.currEmi)}/mo | Interest: ${fmt(r.currInterest)}\nNew Rate (${r.nRate}%): ${fmt(r.newEmi)}/mo | Interest: ${fmt(r.newInterest)}\nLifetime Interest Savings: ${fmt(r.totalSavings)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

@@ -897,7 +897,7 @@ International Money Transfer
             if (!lastResult.netConsideration) return;
             const r = lastResult;
             const text = `Section 54F Result (ArthCalculator.in)\nNet Consideration: ${fmt(r.netConsideration)}\nTotal LTCG: ${fmt(r.ltcgGain)}\nNew House Cost: ${fmt(r.eligibleHouseCost)}\n54F Exemption Ratio: ${r.exemptionPct.toFixed(1)}%\nLTCG Tax Saved: ${fmt(r.taxSaved)}\nRemaining Tax Payable: ${fmt(r.netTaxPayable)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

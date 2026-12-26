@@ -861,6 +861,9 @@ International Money Transfer
                 el.addEventListener('change', () => { if (document.getElementById('annualIncome').value) calcTerm(); });
             }
         });
+        window.addEventListener('DOMContentLoaded', () => {
+            if (document.getElementById('annualIncome') && document.getElementById('annualIncome').value) calcTerm();
+        });
 
         function calcTerm() {
             const currAge = parseInt(document.getElementById('currAge').value) || 30;
@@ -917,7 +920,7 @@ International Money Transfer
         function copyTermResults() {
             if (!lastTerm.income) return;
             const t = `Term Insurance Cover Calculator (ArthCalculator.in)\nHLV: ${fmtT(lastTerm.hlv)}\nLiabilities: ${fmtT(lastTerm.liabilities)}\nGoals: ${fmtT(lastTerm.goals)}\nTotal Needed: ${fmtT(lastTerm.totalNeeded)}\nExisting: ${fmtT(lastTerm.existingTotal)}\nAdditional Cover Required: ${fmtT(lastTerm.coverGap)}`;
-            navigator.clipboard.writeText(t).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(t).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
 

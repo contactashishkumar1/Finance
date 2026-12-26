@@ -985,12 +985,7 @@ International Money Transfer
 
     function downloadRoadmap() {
         const text = `Net Zero Home Roadmap 2026 (ArthCalculator)\n------------------------------\nSolar Capacity: ${elements.solarInput.value} kW\nEV Daily Target: ${Math.round(elements.distanceInput.value/30)} KM\nIndependence Score: ${elements.independenceScore.innerText}\n10-Yr Profit Potential: ${elements.totalProfitDisplay.innerText}\nPayback: ${elements.paybackText.innerText}\n------------------------------\nGenerate yours at arthcalculator.in/solar-ev-ecosystem/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand("copy");
-        document.body.removeChild(dummy);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         
         const btn = document.querySelector('button[onclick="downloadRoadmap()"]');
         const orig = btn.innerHTML;

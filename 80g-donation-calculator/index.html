@@ -908,11 +908,12 @@ International Money Transfer
                 limit = selectedLimit;
             }
 
-            const donation = parseInt(document.getElementById('donationAmt').value) || 0;
-            const agti = parseInt(document.getElementById('agti').value) || 0;
-            const slab = parseInt(document.querySelector('input[name="slab"]:checked').value);
+            const donation = Math.max(0, parseFloat(document.getElementById('donationAmt').value) || 0);
+            const agti = Math.max(0, parseFloat(document.getElementById('agti').value) || 0);
+            const slab = parseFloat(document.querySelector('input[name="slab"]:checked').value) || 0;
             const hasCash = document.getElementById('cashDonation').checked;
-            const cashAmt = hasCash ? (parseInt(document.getElementById('cashAmt').value) || 0) : 0;
+            const rawCash = hasCash ? Math.max(0, parseFloat(document.getElementById('cashAmt').value) || 0) : 0;
+            const cashAmt = Math.min(rawCash, donation);
             const ineligibleCash = cashAmt > 2000 ? cashAmt : 0;
             const eligibleDonation = Math.max(0, donation - ineligibleCash);
 
@@ -935,7 +936,10 @@ International Money Transfer
             document.getElementById('r80g_taxSavedCess').textContent = fmtG(taxSavedWithCess);
             document.getElementById('r80g_slabDisp').textContent = slab + '%';
 
-            if (limit === 'yes' && eligibleDonation > qualifyingLimit) {
+            if (limit === 'yes' && agti === 0 && eligibleDonation > 0) {
+                document.getElementById('limitWarning').classList.remove('hidden');
+                document.getElementById('limitWarnText').textContent = 'Enter your Adjusted Gross Total Income (AGTI) above — this organization has a 10%-of-AGTI cap, so deduction shows ₹0 until AGTI is entered.';
+            } else if (limit === 'yes' && eligibleDonation > qualifyingLimit) {
                 document.getElementById('limitWarning').classList.remove('hidden');
                 document.getElementById('limitWarnText').textContent = `Your donation of ${fmtG(eligibleDonation)} exceeds the qualifying limit of ${fmtG(qualifyingLimit)} (10% of AGTI). Only ${fmtG(qualifyingLimit)} is eligible for deduction.`;
             } else {
@@ -946,7 +950,9 @@ International Money Transfer
         function copy80gResults() {
             if (!last80g.donation) return;
             const t = `Section 80G Donation Tax Saving (ArthCalculator.in)\nDonation: ${fmtG(last80g.donation)}\nEligible Deduction: ${fmtG(last80g.deductionAmt)}\nTax Saved (incl. cess): ${fmtG(last80g.taxSavedWithCess)}`;
-            navigator.clipboard.writeText(t).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(t).then(() => {
+                if (window.ArthUI) window.ArthUI.toast('80G summary copied!', 'success');
+            });
         }
 
 

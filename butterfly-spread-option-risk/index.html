@@ -855,7 +855,7 @@ International Money Transfer
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
         document.getElementById('resetBtn').addEventListener('click', () => {
-            lotInput.value = 25;
+            lotInput.value = 75;
             wingInput.value = 200;
             midInput.value = 24000;
             debitInput.value = 35;
@@ -882,11 +882,14 @@ International Money Transfer
 
             lastResult = { lot, wing, midStrike, debitPerUnit, maxProfitTotal, maxRiskTotal, lowerBe, upperBe, rrRatio };
 
+            const noProfit = debitPerUnit >= wing;
             document.getElementById('resMaxProfit').textContent = fmt(maxProfitTotal);
-            document.getElementById('resRrRatioSubtext').textContent = 'Risk : Reward Ratio = 1 : ' + rrRatio + ' (Defined Risk)';
+            document.getElementById('resRrRatioSubtext').textContent = noProfit
+                ? 'Guaranteed Loss: Net Debit ≥ Wing Width'
+                : 'Risk : Reward Ratio = 1 : ' + rrRatio + ' (Defined Risk)';
             document.getElementById('resMaxRisk').textContent = fmt(maxRiskTotal);
-            document.getElementById('resLowerBe').textContent = '₹' + Math.round(lowerBe);
-            document.getElementById('resUpperBe').textContent = '₹' + Math.round(upperBe);
+            document.getElementById('resLowerBe').textContent = noProfit ? 'None' : '₹' + Math.round(lowerBe);
+            document.getElementById('resUpperBe').textContent = noProfit ? 'None' : '₹' + Math.round(upperBe);
             document.getElementById('resTargetStrike').textContent = '₹' + Math.round(midStrike) + ' (Pinpoint Peak)';
         }
 
@@ -894,7 +897,7 @@ International Money Transfer
             if (!lastResult.lot) return;
             const r = lastResult;
             const text = `Butterfly Spread Result (ArthCalculator.in)\nMax Risk (Net Debit): ${fmt(r.maxRiskTotal)}\nMax Target Profit: ${fmt(r.maxProfitTotal)}\nRisk:Reward Ratio: 1:${r.rrRatio}\nBreakeven Range: ₹${Math.round(r.lowerBe)} to ₹${Math.round(r.upperBe)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

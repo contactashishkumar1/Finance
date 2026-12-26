@@ -388,7 +388,14 @@
                     </div>
 
                     <div class="space-y-6">
-                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Custom Split (Optional)</h3>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Custom Split</h3>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setSplit(50,30,20)" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">50/30/20</button>
+                                <button type="button" onclick="setSplit(40,20,40)" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">40/20/40</button>
+                                <button type="button" onclick="setSplit(20,30,50)" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">FIRE 20/30/50</button>
+                            </div>
+                        </div>
                         
                         <div>
                             <div class="flex justify-between mb-2">
@@ -951,8 +958,15 @@ International Money Transfer
         return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
     }
 
+    function setSplit(n, w, s) {
+        elements.needsRange.value = n;
+        elements.wantsRange.value = w;
+        elements.savingsRange.value = s;
+        updateCalculations();
+    }
+
     function updateCalculations(changedId) {
-        const income = parseFloat(elements.incomeInput.value) || 0;
+        const income = Math.max(0, parseFloat(elements.incomeInput.value) || 0);
         let n = parseInt(elements.needsRange.value);
         let w = parseInt(elements.wantsRange.value);
         let s = parseInt(elements.savingsRange.value);
@@ -961,7 +975,6 @@ International Money Transfer
 
         // Auto-adjust logic to maintain 100%
         if (total !== 100) {
-            elements.totalWarning.classList.remove('hidden');
             if (changedId === 'needsRange') {
                 const remainder = 100 - n;
                 const ratio = w / (w + s || 1);
@@ -983,9 +996,8 @@ International Money Transfer
             elements.needsRange.value = n;
             elements.wantsRange.value = w;
             elements.savingsRange.value = s;
-        } else {
-            elements.totalWarning.classList.add('hidden');
         }
+        elements.totalWarning.classList.add('hidden');
 
         // Rupee Amounts
         const nAmt = income * (n / 100);

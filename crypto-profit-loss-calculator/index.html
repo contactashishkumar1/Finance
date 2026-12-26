@@ -753,7 +753,8 @@ International Money Transfer
         function calc(){
             const inv = Math.max(0, parseFloat(els.invInput.value)||0);
             const bPx = Math.max(1e-7, parseFloat(els.buyPxInput.value)||60000);
-            const sPx = Math.max(0, parseFloat(els.sellPxInput.value)||90000);
+            const _sp = parseFloat(els.sellPxInput.value);
+            const sPx = Math.max(0, isNaN(_sp) ? 90000 : _sp);
             const bf = Math.max(0, (parseFloat(els.buyFeeInput.value)||0)/100);
             const sf = Math.min(0.5, Math.max(0, (parseFloat(els.sellFeeInput.value)||0)/100));
 

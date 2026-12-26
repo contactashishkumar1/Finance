@@ -880,7 +880,7 @@ International Money Transfer
 
         function calculate() {
             const interestPaid = parseFloat(interestInput.value) || 0;
-            const slabRate = (parseFloat(slabInput.value) || 30) / 100;
+            const _sr = parseFloat(slabInput.value); const slabRate = Math.max(0, Number.isFinite(_sr) ? _sr : 30) / 100;
             const sanctionDate = document.getElementById('loanSanctionDate').value;
             const oldRegime = document.getElementById('taxRegime').value === 'old';
             const eligible = oldRegime && sanctionDate >= '2019-04-01' && sanctionDate <= '2023-03-31';
@@ -904,7 +904,7 @@ International Money Transfer
             if (!lastResult.interestPaid) return;
             const r = lastResult;
             const text = `Section 80EEB EV Tax Result (ArthCalculator.in)\nAnnual EV Interest Paid: ${fmt(r.interestPaid)}\nAllowed 80EEB Deduction: ${fmt(r.claimableDeduction)}\nTax Saved: ${fmt(r.taxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

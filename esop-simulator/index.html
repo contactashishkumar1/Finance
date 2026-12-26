@@ -902,7 +902,8 @@ International Money Transfer
         const shares = parseFloat(elements.sharesInput.value) || 0;
         const strike = parseFloat(elements.strikeInput.value) || 0;
         const currentFmv = parseFloat(elements.fmvInput.value) || 0;
-        const taxSlab = parseFloat(elements.taxSlab.value) || 0.312;
+        const _ts = parseFloat(elements.taxSlab.value);
+        const taxSlab = Number.isFinite(_ts) ? Math.max(0, _ts) : 0.312;
         const holdYrs = parseInt(elements.holdYears.value) || 1;
         const growth = parseFloat(elements.growthRange.value) / 100;
 
@@ -971,13 +972,8 @@ International Money Transfer
 
     function downloadRoadmap() {
         const text = `Equity Wealth Roadmap 2026 (ArthCalculator)\n------------------------------\nShares: ${elements.sharesInput.value}\nExit Price (Simulated): ₹${Math.round(elements.fmvInput.value * Math.pow(1 + elements.growthRange.value/100, elements.holdYears.value))}\nTotal Tax Burden: ${elements.totalTaxDisplay.innerText}\nNet In-Hand Wealth: ${elements.netWealthDisplay.innerText}\n------------------------------\nCalculate yours at arthcalculator.in/esop-simulator/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
-        alert("Roadmap summary copied to clipboard!");
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast("Roadmap summary copied to clipboard!", "success");
     }
 
     function setupSync(input, range) {

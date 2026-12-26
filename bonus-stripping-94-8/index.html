@@ -876,7 +876,7 @@ International Money Transfer
             if (!lastResult.cost) return;
             const r = lastResult;
             const text = `Bonus Stripping Result (ArthCalculator.in)\nGross Capital Loss: ${fmt(r.grossLoss)}\nDisallowed Loss (Sec 94(8)): ${fmt(r.disallowedLoss)}\nNew Bonus Units Cost Basis: ${fmt(r.disallowedLoss)} (₹${r.costPerBonus.toFixed(2)} / unit)`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

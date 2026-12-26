@@ -937,26 +937,26 @@ International Money Transfer
             insightText += `</div>`;
             elements.insightsBox.innerHTML = insightText;
 
-            // Quality Badge Logic
+            // Quality Badge Logic (accurate thresholds: positive real return beats inflation!)
             const realRatePerc = realAnnualRate * 100;
-            if (realRatePerc < 3) {
+            if (realRatePerc <= 0) {
                 elements.qualityCard.className = "bg-red-50 p-6 sm:p-8 rounded-2xl flex justify-between items-center border border-red-100 transition-all";
-                elements.qualityLabel.textContent = "Low Wealth Growth";
+                elements.qualityLabel.textContent = "Negative Real Growth";
                 elements.statusBadge.textContent = "Wealth Eroding";
                 elements.statusBadge.className = "bg-red-500 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest";
-            } else if (realRatePerc <= 6) {
+            } else if (realRatePerc < 3) {
                 elements.qualityCard.className = "bg-orange-50 p-6 sm:p-8 rounded-2xl flex justify-between items-center border border-orange-100 transition-all";
-                elements.qualityLabel.textContent = "Moderate Growth";
-                elements.statusBadge.textContent = "Inflation Neutral";
+                elements.qualityLabel.textContent = "Modest Real Growth";
+                elements.statusBadge.textContent = "Beats Inflation";
                 elements.statusBadge.className = "bg-orange-500 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest";
-            } else if (realRatePerc <= 10) {
+            } else if (realRatePerc <= 7) {
                 elements.qualityCard.className = "bg-blue-50 p-6 sm:p-8 rounded-2xl flex justify-between items-center border border-blue-100 transition-all";
-                elements.qualityLabel.textContent = "Strong Growth";
+                elements.qualityLabel.textContent = "Strong Real Growth";
                 elements.statusBadge.textContent = "Healthy";
                 elements.statusBadge.className = "bg-blue-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest";
             } else {
                 elements.qualityCard.className = "bg-emerald-50 p-6 sm:p-8 rounded-2xl flex justify-between items-center border border-emerald-100 transition-all";
-                elements.qualityLabel.textContent = "Excellent Growth";
+                elements.qualityLabel.textContent = "Excellent Real Growth";
                 elements.statusBadge.textContent = "High Alpha";
                 elements.statusBadge.className = "bg-emerald-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest";
             }

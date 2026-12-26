@@ -757,7 +757,7 @@ International Money Transfer
             const beMo = moSave > 0 ? Math.ceil(fee / moSave) : 0;
 
             els.kpi1Val.textContent = (moSave>=0?'-':'+') + fmt(Math.abs(moSave)) + '/mo';
-            els.kpi2Val.textContent = moSave>0 ? (beMo===0?'Instant':`${beMo} Months`) : 'Never';
+            els.kpi2Val.textContent = netSaved <= 0 ? 'No Net Gain' : (moSave > 0 ? (beMo === 0 ? 'Instant' : `${beMo} Months`) : 'Saves Overall');
             els.primaryVal.textContent = fmt(netSaved);
             els.primarySub.textContent = netSaved>=0 ? 'Net Positive Refinance Savings' : 'Refinancing Costs More Total Money';
             els.sideBadgeVal.textContent = fmt(pmt2) + ' / mo';

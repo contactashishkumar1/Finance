@@ -640,12 +640,12 @@ International Money Transfer
         ];
         const ids = ["amt","months","plRate","plFee","goldRate","lamfRate"];
         let lastSummary = "";
-        function loanInt(P, rYr, m) {
-            if (P <= 0 || m <= 0) return 0;
+        function loanStats(P, rYr, m) {
+            if (P <= 0 || m <= 0) return { int: 0, emi: 0 };
             const r = rYr / 12;
-            if (r <= 0) return 0;
+            if (r <= 0) return { int: 0, emi: P / m };
             const emi = P * r * Math.pow(1 + r, m) / (Math.pow(1 + r, m) - 1);
-            return Math.max(0, emi * m - P);
+            return { int: Math.max(0, emi * m - P), emi };
         }
         function calc() {
             const P = Math.max(10000, Number(document.getElementById("amt").value) || 0);
@@ -655,29 +655,34 @@ International Money Transfer
             const gR = (Number(document.getElementById("goldRate").value) || 0) / 100;
             const lR = (Number(document.getElementById("lamfRate").value) || 0) / 100;
 
-            const plCost = loanInt(P, plR, m) + (P * plF * 1.18);
-            const goldCost = loanInt(P, gR, m) + Math.min(5000, P * 0.005 * 1.18);
-            const lamfCost = loanInt(P, lR, m) + (1500 * 1.18); // typical flat digital lien fee
+            const plFeeRs = P * plF * 1.18;
+            const goldFeeRs = Math.min(5000, P * 0.005 * 1.18);
+            const lamfFeeRs = 1500 * 1.18;
+
+            const plS = loanStats(P, plR, m), gS = loanStats(P, gR, m), lS = loanStats(P, lR, m);
+            const plCost = plS.int + plFeeRs;
+            const goldCost = gS.int + goldFeeRs;
+            const lamfCost = lS.int + lamfFeeRs;
 
             const opts = [
-                { name: "Gold Loan", cost: goldCost, risk: "Jewellery pledge (75% LTV)" },
-                { name: "Loan Against MF (LAMF)", cost: lamfCost, risk: "Market margin-call risk" },
-                { name: "Personal Loan", cost: plCost, risk: "Unsecured (No collateral)" }
+                { name: "Gold Loan", cost: goldCost, emi: gS.emi, fee: goldFeeRs, feeNote: "est. 0.5% + GST, cap ₹5k", risk: "Jewellery pledge (75% LTV)" },
+                { name: "Loan Against MF (LAMF)", cost: lamfCost, emi: lS.emi, fee: lamfFeeRs, feeNote: "est. ₹1,500 + GST lien fee", risk: "Market margin-call risk" },
+                { name: "Personal Loan", cost: plCost, emi: plS.emi, fee: plFeeRs, feeNote: `${(plF*100).toFixed(1)}% + GST`, risk: "Unsecured (No collateral)" }
             ].sort((a, b) => a.cost - b.cost);
             const win = opts[0], worst = opts[2];
 
             document.getElementById("decisionVerdictTitle").textContent = `${win.name} is cheapest (saves ${ArthDecision.formatINR(worst.cost - win.cost)})`;
-            document.getElementById("decisionVerdictSub").textContent = `Total cost over ${m} months (interest + processing fee + 18% GST) is ${ArthDecision.formatINR(win.cost)} vs ${ArthDecision.formatINR(worst.cost)} for ${worst.name}.`;
+            document.getElementById("decisionVerdictSub").textContent = `Total amortizing EMI cost over ${m} months (interest + fee + 18% GST) is ${ArthDecision.formatINR(win.cost)} vs ${ArthDecision.formatINR(worst.cost)} for ${worst.name}. Note: bullet/OD Gold or LAMF keeps principal unpaid longer and incurs higher total interest.`;
             document.getElementById("decisionMetrics").innerHTML = `
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Gold Loan Cost</p><p class="text-lg font-extrabold text-amber-700">${ArthDecision.formatINR(goldCost)}</p></div>
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">LAMF Cost</p><p class="text-lg font-extrabold text-blue-700">${ArthDecision.formatINR(lamfCost)}</p></div>
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Personal Loan Cost</p><p class="text-lg font-extrabold text-rose-600">${ArthDecision.formatINR(plCost)}</p></div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Gold Loan (EMI ${ArthDecision.formatINR(gS.emi)}/mo)</p><p class="text-lg font-extrabold text-amber-700">${ArthDecision.formatINR(goldCost)}</p></div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">LAMF (EMI ${ArthDecision.formatINR(lS.emi)}/mo)</p><p class="text-lg font-extrabold text-blue-700">${ArthDecision.formatINR(lamfCost)}</p></div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Personal Loan (EMI ${ArthDecision.formatINR(plS.emi)}/mo)</p><p class="text-lg font-extrabold text-rose-600">${ArthDecision.formatINR(plCost)}</p></div>
             `;
             ArthDecision.renderBars("decisionBars", opts.map((o, idx) => ({
-                label: o.name, value: Math.max(1, o.cost), winner: idx === 0, tone: idx === 0 ? "blue" : idx === 1 ? "amber" : "rose", note: o.risk
+                label: o.name, value: Math.max(1, o.cost), winner: idx === 0, tone: idx === 0 ? "blue" : idx === 1 ? "amber" : "rose", note: `${o.feeNote} • ${o.risk}`
             })));
             document.getElementById("decisionBreakdownBody").innerHTML = opts.map(o =>
-                `<tr><td class="p-3 font-medium text-slate-900">${o.name}</td><td class="p-3 text-right font-bold">${ArthDecision.formatINR(o.cost)}</td><td class="p-3 text-right">${o.risk}</td></tr>`
+                `<tr><td class="p-3 font-medium text-slate-900">${o.name}</td><td class="p-3 text-right font-bold">${ArthDecision.formatINR(o.cost)} <span class="block text-[10px] font-normal text-slate-500">EMI ~${ArthDecision.formatINR(o.emi)}/mo</span></td><td class="p-3 text-right">${o.risk}</td></tr>`
             ).join("");
             lastSummary = `Borrowing ${ArthDecision.formatINR(P, {compact:true})} (${m} mo): ${win.name} cheapest at ${ArthDecision.formatINR(win.cost)}, saving ${ArthDecision.formatINR(worst.cost - win.cost)} vs ${worst.name}.`;
         }

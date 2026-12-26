@@ -848,7 +848,7 @@ International Money Transfer
                 bSell = pct > 0 && sv > 0 ? Math.min(20, Math.max(minF, sv * pct)) : 0;
                 stt = Math.round(turn * 0.001);
                 exch = turn * 0.0000297;
-                stamp = Math.round(bv * 0.00015);
+                stamp = bv > 0 ? Math.max(1, Math.round(bv * 0.00015)) : 0;
                 dp = sv > 0 ? dpVal : 0;
             } else if (seg === 'intraday') {
                 const pct = 0.0003;
@@ -856,21 +856,23 @@ International Money Transfer
                 bSell = sv > 0 ? Math.min(20, Math.max(0.0, sv * pct)) : 0;
                 stt = Math.round(sv * 0.00025);
                 exch = turn * 0.0000297;
-                stamp = Math.round(bv * 0.00003);
+                stamp = bv > 0 ? Math.max(1, Math.round(bv * 0.00003)) : 0;
             } else if (seg === 'options') {
                 bBuy = bv > 0 ? 20 : 0;
                 bSell = sv > 0 ? 20 : 0;
                 stt = Math.round(sv * 0.0015);
                 exch = turn * 0.0003503;
-                stamp = Math.round(bv * 0.00003);
+                stamp = bv > 0 ? Math.max(1, Math.round(bv * 0.00003)) : 0;
             } else {
                 const pct = 0.0003;
                 bBuy = bv > 0 ? (pct > 0 ? Math.min(20, bv * pct) : 20) : 0;
                 bSell = sv > 0 ? (pct > 0 ? Math.min(20, sv * pct) : 20) : 0;
                 stt = Math.round(sv * 0.0005);
                 exch = turn * 0.0000173;
-                stamp = Math.round(bv * 0.00002);
+                stamp = bv > 0 ? Math.max(1, Math.round(bv * 0.00002)) : 0;
             }
+            dpInp.disabled = seg !== 'delivery';
+            dpInp.classList.toggle('opacity-50', seg !== 'delivery');
 
             const brok = bBuy + bSell;
             const sebi = turn * 0.000001;

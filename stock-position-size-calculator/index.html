@@ -929,7 +929,7 @@ International Money Transfer
             if (!lastResult.qty) return;
             const r = lastResult;
             const text = `Stock Position Size Calculation (ArthCalculator.in)\nCapital: ${fmt(r.capital)} | Risk: ${r.riskPct}%\nEntry: ₹${r.entry} | Stop Loss: ₹${r.stopLoss}\nRecommended Position Size: ${r.qty} Shares (${fmt(r.positionVal)})\nMax Risk Amount: ${fmt(r.maxRiskAmt)} | R:R Ratio: ${r.rrRatioText}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

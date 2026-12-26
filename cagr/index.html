@@ -999,11 +999,28 @@ International Money Transfer
                     elements.returnsBar.style.width = "0%";
                 }
 
+                const doubleYears = cagr > 0 ? (Math.log(2) / Math.log(1 + cagr / 100)).toFixed(1) : null;
+                const doubleNote = doubleYears ? ` At this pace, money doubles every <strong>${doubleYears} years</strong>.` : '';
+                elements.insightsBox.dataset.customInsight = 'true';
                 elements.insightsBox.innerHTML = `
-                    <p>💡 <strong>Analysis:</strong> Your investment grew from ${formatIndian(initial)} to <strong>${formatIndian(final)}</strong>. Annualized, this is a compounded growth of <strong>${cagr.toFixed(2)}%</strong>.</p>
+                    <p>💡 <strong>Analysis:</strong> Your investment moved from ${formatIndian(initial)} to <strong>${formatIndian(final)}</strong> — an annualized CAGR of <strong>${cagr.toFixed(2)}%</strong>.${doubleNote}</p>
                 `;
+            } else if (initial > 0 && final === 0 && years > 0) {
+                elements.cagrValue.textContent = "-100.00%";
+                elements.absProfitMobile.textContent = "-" + formatIndian(initial);
+                elements.totalGrowthMobile.textContent = "-100.00%";
+                elements.initialLabel.textContent = "Start: ₹" + formatCompact(initial);
+                elements.growthLabel.textContent = "Loss: ₹" + formatCompact(initial);
+                elements.investedBar.style.width = "100%";
+                elements.returnsBar.style.width = "0%";
+                elements.insightsBox.innerHTML = `<p>⚠️ <strong>Total Loss:</strong> Ending value of ₹0 equals a -100% CAGR.</p>`;
             } else {
                 elements.cagrValue.textContent = "0%";
+                elements.absProfitMobile.textContent = "₹0";
+                elements.totalGrowthMobile.textContent = "0.00%";
+                elements.investedBar.style.width = "0%";
+                elements.returnsBar.style.width = "0%";
+                elements.insightsBox.innerHTML = `<p>Enter positive initial value, ending value, and years to compute CAGR.</p>`;
             }
         }
 

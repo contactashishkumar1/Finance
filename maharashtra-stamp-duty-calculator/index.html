@@ -370,8 +370,8 @@
                     <label for="buyerSel" class="text-xs font-semibold text-slate-700 block mb-1.5">Buyer Ownership Category</label>
                     <select id="buyerSel" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800">
                         <option value="male">Male / Individual / Company</option>
-                        <option value="female" selected>Female Buyer (Concessional if applicable)</option>
-                        <option value="joint">Joint (Male + Female)</option>
+                        <option value="female" selected>Female Buyer (Sole — 1% Rebate)</option>
+                        <option value="joint">Joint (Male + Female — No 1% Rebate)</option>
                     </select>
                 </div>
 
@@ -781,7 +781,10 @@ International Money Transfer
             document.getElementById('regVal').textContent = fmt(reg);
             document.getElementById('allInVal').textContent = fmt(p + tot);
             document.getElementById('effPctVal').textContent = p > 0 ? ((tot / p) * 100).toFixed(2) + '%' : '0%';
-            document.getElementById('insightsBox').innerHTML = `<strong>Maharashtra Note:</strong> Rate applied is <strong>${rate}%</strong> (${base}% Stamp Duty + ${metro}% Metro Cess). Registration is 1% capped at ₹30,000. Remember 1% Section 194-IA TDS applies if property value is ₹50L+.`;
+            const tdsLine = p >= 5000000
+                ? `<div class="mt-2 pt-2 border-t border-blue-200 text-xs text-slate-700"><strong>Section 194-IA TDS (≥ ₹50L):</strong> Deduct <strong>${fmt(p * 0.01)}</strong> (1%) from seller payout &amp; deposit via Form 26QB. <em>(Not an extra registry fee—adjusted against sale price.)</em></div>`
+                : `<div class="mt-2 pt-2 border-t border-blue-200 text-xs text-slate-600"><strong>Section 194-IA TDS:</strong> Not applicable (property value below ₹50 Lakh threshold).</div>`;
+            document.getElementById('insightsBox').innerHTML = `<strong>Maharashtra Note:</strong> Rate applied is <strong>${rate}%</strong> (${base}% Stamp Duty + ${metro}% Metro Cess)${buyer === 'joint' ? ' — Joint M+F does not qualify for the sole-female 1% rebate' : ''}. Registration is 1% capped at ₹30,000.${tdsLine}`;
         }
         function applyVal(v) { document.getElementById('propInp').value = v; document.getElementById('propRng').value = v; calculate(); }
         function resetCalculator() { document.getElementById('buyerSel').value = 'female'; document.getElementById('zoneSel').value = 'metro'; applyVal(7500000); }

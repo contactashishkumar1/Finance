@@ -924,7 +924,7 @@ International Money Transfer
         function calculate() {
             let target = parseFloat(targetSlider.value) || 10000000;
             const years = parseInt(yearsSlider.value) || 15;
-            const rate = parseFloat(rateSlider.value) || 12;
+            const _rr = parseFloat(rateSlider.value); const rate = Math.max(0, Number.isFinite(_rr) ? _rr : 12);
             const hasInf = inflationCheck.checked;
             const _ir = parseFloat(infSlider.value); const infRate = hasInf ? (isNaN(_ir) ? 6 : _ir) : 0;
 
@@ -974,7 +974,7 @@ International Money Transfer
             if (!lastResult.monthlySip) return;
             const r = lastResult;
             const text = `Target Amount SIP Calculation (ArthCalculator.in)\nTarget Goal: ${fmt(r.target)}\nTenure: ${r.years} Years @ ${r.rate}% CAGR\nRequired Monthly SIP: ${fmt(r.monthlySip)}\nTotal Invested: ${fmt(r.totalInvested)}\nEstimated Gain: ${fmt(r.estimatedGain)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

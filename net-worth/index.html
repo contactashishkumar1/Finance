@@ -471,14 +471,18 @@
                     <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider mb-2 text-center md:text-left">Your Personal Net Worth</h2>
                     <span class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-blue-600 block mb-8 text-center md:text-left" id="netWorthDisp">₹0</span>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
                         <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
                             <p class="text-[10px] text-emerald-600 uppercase font-bold mb-1">Total Assets</p>
-                            <p class="font-bold text-slate-800 text-lg" id="totalAssetsDisp">₹0</p>
+                            <p class="font-bold text-slate-800 text-base sm:text-lg" id="totalAssetsDisp">₹0</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-100">
+                            <p class="text-[10px] text-blue-600 uppercase font-bold mb-1">Liquid Net Worth</p>
+                            <p class="font-bold text-blue-700 text-base sm:text-lg" id="liquidNetWorthDisp">₹0</p>
                         </div>
                         <div class="p-4 bg-red-50 rounded-xl border border-red-100">
                             <p class="text-[10px] text-red-600 uppercase font-bold mb-1">Total Liabilities</p>
-                            <p class="font-bold text-slate-800 text-lg" id="totalLiabsDisp">₹0</p>
+                            <p class="font-bold text-slate-800 text-base sm:text-lg" id="totalLiabsDisp">₹0</p>
                         </div>
                     </div>
 
@@ -918,17 +922,21 @@ International Money Transfer
         function updateCalculations() {
             const vals = {};
             inputs.forEach(id => {
-                vals[id] = parseFloat(document.getElementById(id + 'Input').value) || 0;
+                vals[id] = Math.max(0, parseFloat(document.getElementById(id + 'Input').value) || 0);
             });
 
             const totalAssets = vals.cash + vals.invest + vals.estate + vals.vehicle + vals.otherAsset;
+            const liquidAssets = vals.cash + vals.invest;
             const totalLiabs = vals.homeLoan + vals.carLoan + vals.cardDebt + vals.otherLoan;
             const netWorth = totalAssets - totalLiabs;
+            const liquidNetWorth = liquidAssets - totalLiabs;
 
             // UI Display
             document.getElementById('netWorthDisp').textContent = formatInr(netWorth);
             document.getElementById('totalAssetsDisp').textContent = formatInr(totalAssets);
             document.getElementById('totalLiabsDisp').textContent = formatInr(totalLiabs);
+            const liqEl = document.getElementById('liquidNetWorthDisp');
+            if (liqEl) liqEl.textContent = formatInr(liquidNetWorth);
 
             document.getElementById('assetLabel').textContent = "Assets: " + formatCompact(totalAssets);
             document.getElementById('liabLabel').textContent = "Liabs: " + formatCompact(totalLiabs);

@@ -380,17 +380,18 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Annual Gross Income (₹)</label>
-                        <input type="number" inputmode="decimal" id="grossIncome" value="1500000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
+                        <label for="grossIncome" class="text-sm font-medium text-slate-600 block mb-2">Annual Gross Income (₹)</label>
+                        <input type="number" inputmode="decimal" id="grossIncome" value="1500000" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Other Income (₹)</label>
-                        <input type="number" inputmode="decimal" id="otherIncome" value="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
+                        <label for="otherIncome" class="text-sm font-medium text-slate-600 block mb-2">Other Income (FD / Savings Interest, Rent ₹)</label>
+                        <input type="number" inputmode="decimal" id="otherIncome" value="0" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
+                        <p class="text-[10px] text-slate-400 mt-1">Exclude equity/property capital gains — use the <a href="/capital-gains-tax/" class="underline">Capital Gains calculator</a> for those.</p>
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Employment Type</label>
+                        <label for="employmentType" class="text-sm font-medium text-slate-600 block mb-2">Employment Type</label>
                         <select id="employmentType" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
                             <option value="salaried" selected>Salaried / Pensioner</option>
                             <option value="self-employed">Self-Employed / Business</option>
@@ -545,7 +546,7 @@
                     <p class="mt-4 text-[10px] text-slate-400 italic">This calculator uses Indian income tax rules effective for FY 2026-27 (AY 2027-28).</p>
                 
                     <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -743,8 +744,8 @@
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">LTCG on listed equity is taxed at 12.5% beyond ₹1.25 Lakh. STCG is 20%. Plan these using our <a href="/capital-gains-tax/" class="underline">Capital Gains tool</a>.</div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is the standard deduction limit under the New Tax Regime for salaried taxpayers?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under the latest tax amendments for FY 2026-27, the standard deduction for salaried employees and pensioners under the New Tax Regime is ₹75,000 (up from ₹50,000), providing an effective zero-tax threshold of up to ₹12.75 Lakhs with Section 87A rebate.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can I switch between the Old and New Tax Regimes every financial year?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Salaried individuals without business income can freely choose between the Old and New Tax Regimes every year at the time of filing their ITR. However, individuals with business or professional income (ITR-3 or ITR-4) can only switch back to the Old Regime once in a lifetime.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I switch between the Old and New Tax Regimes every financial year?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Salaried individuals without business income can freely choose between the Old and New Tax Regimes every year at the time of filing their ITR. However, individuals with business or professional income (ITR-3 or ITR-4) can only switch back to the Old Regime once in a lifetime.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Section 87A marginal relief under the New Tax Regime?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If your taxable income slightly crosses ₹12 Lakh (say ₹12.2 Lakh), marginal relief caps your base tax at the amount exceeding ₹12 Lakh (₹20,000 + 4% cess) instead of charging full slab tax.</div></details>
                 </div>
             </section>
         </div>
@@ -1075,13 +1076,15 @@ International Money Transfer
 
         function calculateRegimeTax(salaryIncome, otherIncome, isSalaried, ageGroup, regime, deductions = {}) {
             const gross = Math.max(0, salaryIncome + otherIncome);
-            const stdDed = isSalaried ? (regime === 'new' ? 75000 : 50000) : 0;
+            const stdDed = isSalaried ? Math.min(Math.max(0, salaryIncome), regime === 'new' ? 75000 : 50000) : 0;
             const nps80ccd2 = isSalaried ? Math.max(0, deductions.nps80ccd2 || 0) : 0;
             const oldOnlyDeductions = regime === 'old' ? Math.max(0, deductions.c + deductions.d + deductions.hra + deductions.s24 + deductions.other) : 0;
             const totalOtherDeductions = nps80ccd2 + oldOnlyDeductions;
             const taxableIncome = Math.max(0, gross - stdDed - totalOtherDeductions);
             
             let basicTax = 0;
+            let reliefApplied = 0;
+            let rebateApplied = 0;
             const breakdown = [];
 
             if (regime === 'new') {
@@ -1103,14 +1106,13 @@ International Money Transfer
                 });
 
                 if (taxableIncome <= 1200000) {
+                    rebateApplied = basicTax;
                     basicTax = 0;
-                    breakdown.forEach(b => b.tax = 0);
                 } else {
                     const excessOver12L = taxableIncome - 1200000;
                     if (basicTax > excessOver12L) {
+                        reliefApplied = basicTax - excessOver12L;
                         basicTax = excessOver12L;
-                        breakdown.forEach(b => b.tax = 0);
-                        breakdown[breakdown.length - 1].tax = basicTax;
                     }
                 }
             } else {
@@ -1130,15 +1132,16 @@ International Money Transfer
                     }
                 });
                 if (taxableIncome <= 500000) {
+                    rebateApplied = basicTax;
                     basicTax = 0;
-                    breakdown.forEach(b => b.tax = 0);
                 }
             }
 
             const taxWithSurcharge = applySurcharge(basicTax, taxableIncome, regime, ageGroup);
+            const surchargeAmount = Math.max(0, taxWithSurcharge - basicTax);
             const cess = taxWithSurcharge * 0.04;
             const finalTax = taxWithSurcharge + cess;
-            return { finalTax, taxableIncome, breakdown, basicTax: taxWithSurcharge, cess, stdDed, totalOtherDeductions };
+            return { finalTax, taxableIncome, breakdown, basicTax: taxWithSurcharge, slabTaxBeforeRelief: basicTax + rebateApplied + reliefApplied, rebateApplied, reliefApplied, surchargeAmount, cess, stdDed, totalOtherDeductions, regime };
         }
 
         function applySurcharge(basicTax, taxableIncome, regime, ageGroup) {
@@ -1169,12 +1172,16 @@ International Money Transfer
             const ageGroup = elements.ageGroup ? elements.ageGroup.value : 'below60';
             const regime = elements.regimeSelect.value;
             
+            const rawSec24 = Math.max(0, parseFloat(elements.dedSec24.value) || 0);
+            const raw80C = Math.max(0, parseFloat(elements.ded80C.value) || 0);
+            const capped80C = Math.min(150000, raw80C);
+            const cappedSec24 = Math.min(200000, rawSec24);
             const deductions = {
                 nps80ccd2: Math.max(0, parseFloat(elements.dedNps80CCD2.value) || 0),
-                c: Math.min(150000, Math.max(0, parseFloat(elements.ded80C.value) || 0)),
+                c: capped80C,
                 d: Math.max(0, parseFloat(elements.ded80D.value) || 0),
                 hra: Math.max(0, parseFloat(elements.dedHRA.value) || 0),
-                s24: Math.max(0, parseFloat(elements.dedSec24.value) || 0),
+                s24: cappedSec24,
                 other: Math.max(0, parseFloat(elements.dedOther.value) || 0)
             };
 
@@ -1183,10 +1190,13 @@ International Money Transfer
             const resOld = calculateRegimeTax(grossInput, otherInput, isSalaried, ageGroup, 'old', deductions);
 
             let activeRes;
+            const diff = Math.abs(resOld.finalTax - resNew.finalTax);
             if (regime === 'compare') {
                 activeRes = resNew.finalTax <= resOld.finalTax ? resNew : resOld;
+                const winnerName = resNew.finalTax <= resOld.finalTax ? 'New Regime' : 'Old Regime';
                 elements.comparisonGrid.classList.remove('hidden');
                 elements.recommendationTag.classList.remove('hidden');
+                elements.recommendationTag.textContent = diff > 0 ? `${winnerName} saves ${formatInr(diff)}/yr` : 'Both Regimes Equal';
                 elements.newRegimeTax.textContent = formatInr(resNew.finalTax);
                 elements.oldRegimeTax.textContent = formatInr(resOld.finalTax);
                 document.getElementById('newRegimeBox').className = resNew.finalTax <= resOld.finalTax ? "p-5 rounded-2xl bg-emerald-50 border border-emerald-200 ring-2 ring-emerald-500" : "p-5 rounded-2xl bg-slate-50 border border-slate-100";
@@ -1195,6 +1205,19 @@ International Money Transfer
                 activeRes = regime === 'new' ? resNew : resOld;
                 elements.comparisonGrid.classList.add('hidden');
                 elements.recommendationTag.classList.add('hidden');
+            }
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                const capNotes = [];
+                if (raw80C > 150000) capNotes.push('80C capped at ₹1.5L');
+                if (rawSec24 > 200000) capNotes.push('Home loan Sec 24(b) capped at ₹2L for self-occupied property');
+                const capMsg = capNotes.length ? ` <span class="text-amber-700 font-semibold">(${capNotes.join('; ')}.)</span>` : '';
+                const regimeMsg = diff > 0
+                    ? `<strong>${resNew.finalTax <= resOld.finalTax ? 'New Regime' : 'Old Regime'}</strong> leaves you with <strong>${formatInr(diff)}</strong> more every year (~${formatInr(diff / 12)}/month) than the ${resNew.finalTax <= resOld.finalTax ? 'Old' : 'New'} Regime.`
+                    : `Both regimes give the exact same tax bill (<strong>${formatInr(activeRes.finalTax)}</strong>).`;
+                insightsEl.classList.remove('hidden');
+                insightsEl.innerHTML = `<p><strong>Verdict:</strong> ${regimeMsg}${capMsg}</p>`;
             }
 
             elements.breakdownGross.textContent = formatInr(totalGross);
@@ -1219,13 +1242,24 @@ International Money Transfer
             elements.incomeBar.style.width = (100 - taxPerc) + "%";
             elements.taxBar.style.width = taxPerc + "%";
 
+            let extraRows = '';
+            if (activeRes.rebateApplied > 0) {
+                extraRows += `<tr class="bg-emerald-50 text-emerald-700 font-semibold"><td class="px-3 py-2.5" colspan="2">Less: Section 87A Rebate</td><td class="px-3 py-2.5 text-right">- ${formatInr(activeRes.rebateApplied)}</td></tr>`;
+            }
+            if (activeRes.reliefApplied > 0) {
+                extraRows += `<tr class="bg-emerald-50 text-emerald-700 font-semibold"><td class="px-3 py-2.5" colspan="2">Less: Sec 87A Marginal Relief (above ₹12L)</td><td class="px-3 py-2.5 text-right">- ${formatInr(activeRes.reliefApplied)}</td></tr>`;
+            }
+            if (activeRes.surchargeAmount > 0) {
+                extraRows += `<tr class="bg-amber-50 text-amber-800 font-semibold"><td class="px-3 py-2.5" colspan="2">Add: Surcharge (incl. marginal relief if any)</td><td class="px-3 py-2.5 text-right">+ ${formatInr(activeRes.surchargeAmount)}</td></tr>`;
+            }
+
             elements.breakdownBody.innerHTML = activeRes.breakdown.map(s => `
                 <tr class="hover:bg-slate-50 transition-colors">
                     <td class="px-3 py-3 text-slate-600 font-medium">${s.range}</td>
                     <td class="px-3 py-3 text-center text-slate-500">${s.rate}</td>
                     <td class="px-3 py-3 text-right font-bold ${s.tax > 0 ? 'text-red-500' : 'text-slate-400'}">${formatInr(s.tax)}</td>
                 </tr>
-            `).join('') + `
+            `).join('') + extraRows + `
                 <tr class="bg-slate-50 font-bold">
                     <td class="px-3 py-3" colspan="2">Health & Education Cess (4%)</td>
                     <td class="px-3 py-3 text-right text-red-600">${formatInr(activeRes.cess)}</td>

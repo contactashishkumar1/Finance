@@ -918,6 +918,7 @@ International Money Transfer
             let yearlyWithdraw = 0;
             let yearlyInterest = 0;
 
+            let depletedMonth = null;
             for (let m = 1; m <= totalMonths; m++) {
                 // 1. Withdrawal happens at start of month (BOP)
                 let currentWithdrawal = 0;
@@ -936,18 +937,24 @@ International Money Transfer
                 totalInterest += interestEarned;
                 yearlyInterest += interestEarned;
 
-                if (m % 12 === 0 || m === totalMonths) {
+                const isDepleted = balance <= 0.5 && currentWithdrawal < monthlyWithdrawal;
+                if (isDepleted && depletedMonth === null) {
+                    depletedMonth = m;
+                    balance = 0;
+                }
+
+                if (m % 12 === 0 || m === totalMonths || isDepleted) {
                     const year = Math.ceil(m / 12);
-                    labels.push('Y' + year);
+                    labels.push(isDepleted && m % 12 !== 0 ? `Y${Math.floor(m/12)}M${m%12}` : 'Y' + year);
                     balanceData.push(Math.round(balance));
                     withdrawData.push(Math.round(totalWithdrawn));
                     
                     tableRows.push(`
-                        <tr class="hover:bg-slate-50 transition-colors">
-                            <td class="px-4 py-3 border-b text-slate-600 font-medium">Year ${year}</td>
+                        <tr class="hover:bg-slate-50 transition-colors ${isDepleted ? 'bg-rose-50' : ''}">
+                            <td class="px-4 py-3 border-b text-slate-600 font-medium">${isDepleted && m % 12 !== 0 ? `Yr ${Math.floor(m/12)}, Mo ${m%12}` : `Year ${year}`}</td>
                             <td class="px-4 py-3 border-b text-right font-medium">${formatInr(yearlyWithdraw)}</td>
                             <td class="px-4 py-3 border-b text-right text-emerald-600">+ ${formatInr(yearlyInterest)}</td>
-                            <td class="px-4 py-3 border-b text-right font-bold text-slate-800">${formatInr(balance)}</td>
+                            <td class="px-4 py-3 border-b text-right font-bold ${isDepleted ? 'text-rose-600' : 'text-slate-800'}">${formatInr(balance)}</td>
                         </tr>
                     `);
                     
@@ -955,10 +962,11 @@ International Money Transfer
                     yearlyInterest = 0;
                 }
                 
-                if (balance <= 0 && currentWithdrawal < monthlyWithdrawal) break; 
+                if (isDepleted) break;
             }
 
             // UI Display
+            const annualSwr = principal > 0 ? ((monthlyWithdrawal * 12) / principal) * 100 : 0;
             elements.finalBalanceDisp.textContent = formatInr(balance);
             elements.investedLabel.textContent = "Total Withdrawn: " + formatCompact(totalWithdrawn);
             elements.returnsLabel.textContent = "Remaining: " + formatCompact(balance);
@@ -968,13 +976,17 @@ International Money Transfer
             elements.investedBar.style.width = wPerc + "%";
             elements.returnsBar.style.width = (100 - wPerc) + "%";
 
+            elements.insightsBox.dataset.customInsight = 'true';
+            const depleteLine = depletedMonth !== null
+                ? `<p class="mt-2 text-rose-700 font-semibold">⚠️ Corpus runs out in <strong>Year ${Math.floor((depletedMonth - 1) / 12) + 1}, Month ${((depletedMonth - 1) % 12) + 1}</strong> (${annualSwr.toFixed(1)}% p.a. withdrawal rate). Lower your monthly withdrawal to make it last.</p>`
+                : `<p class="mt-2 text-emerald-700">Your withdrawal rate is <strong>${annualSwr.toFixed(1)}% p.a.</strong> — corpus earned <strong>${formatInr(totalInterest)}</strong> in returns while paying out.</p>`;
             elements.insightsBox.innerHTML = `
                 <div class="flex items-start gap-3">
                     <span class="text-xl">📊</span>
                     <div>
                         <p class="font-bold text-slate-800">Calculation Result:</p>
-                        <p class="mt-1">You started with ${formatInr(principal)} and withdrew <strong>${formatInr(totalWithdrawn)}</strong> over the period.</p>
-                        <p class="mt-2 text-emerald-700">Wealth Gained: Your corpus earned <strong>${formatInr(totalInterest)}</strong> in returns on the residual balance.</p>
+                        <p class="mt-1">Started with ${formatInr(principal)}, withdrew <strong>${formatInr(totalWithdrawn)}</strong> total.</p>
+                        ${depleteLine}
                     </div>
                 </div>
             `;

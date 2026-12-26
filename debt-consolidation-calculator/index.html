@@ -871,32 +871,44 @@ International Money Transfer
         let lastResult = {};
 
         function calculate() {
-            const P = parseFloat(currentDebtInput.value) || 0;
-            const rCurr = (parseFloat(currentRateInput.value) || 36) / 100 / 12;
-            const currentEmi = parseFloat(currentEmiInput.value) || 0;
+            const P = Math.max(0, parseFloat(currentDebtInput.value) || 0);
+            const rawCurr = parseFloat(currentRateInput.value);
+            const rCurr = (isNaN(rawCurr) ? 36 : Math.max(0, rawCurr)) / 100 / 12;
+            const currentEmi = Math.max(0, parseFloat(currentEmiInput.value) || 0);
             const _rn = parseFloat(newRateInput.value);
             const rNew = (isNaN(_rn) ? 12 : Math.max(0, _rn)) / 100 / 12;
-            const years = parseInt(newTenureInput.value) || 3;
+            const years = Math.max(1, parseInt(newTenureInput.value) || 3);
             const nNew = years * 12;
 
-            // EMI = P * r * (1+r)^n / ((1+r)^n - 1)
-            let newEmi = 0;
-            if (nNew > 0) {
-                newEmi = rNew > 0 ? P * rNew * Math.pow(1 + rNew, nNew) / (Math.pow(1 + rNew, nNew) - 1) : P / nNew;
+            // New consolidated loan EMI
+            const newEmi = nNew > 0 ? (rNew > 0 ? P * rNew * Math.pow(1 + rNew, nNew) / (Math.pow(1 + rNew, nNew) - 1) : P / nNew) : 0;
+            const newTotalPayable = newEmi * nNew;
+            const newTotalInterest = Math.max(0, newTotalPayable - P);
+
+            // Actually simulate old debt amortization using rCurr and currentEmi
+            let oldBal = P, oldTotalPayable = 0, oldMonths = 0, oldUnpayable = false;
+            if (P > 0 && currentEmi > 0) {
+                while (oldBal > 0.5 && oldMonths < 600) {
+                    const intr = oldBal * rCurr;
+                    if (currentEmi <= intr && rCurr > 0) { oldUnpayable = true; break; }
+                    const pay = Math.min(oldBal + intr, currentEmi);
+                    oldBal = oldBal + intr - pay;
+                    oldTotalPayable += pay;
+                    oldMonths++;
+                }
+            } else {
+                oldTotalPayable = P;
             }
 
-            const newTotalPayable = newEmi * nNew;
-            const newTotalInterest = newTotalPayable - P;
-
-            // Estimate old interest burden over equivalent tenure
-            const oldTotalPayable = currentEmi * nNew;
-            const totalSavings = Math.max(0, oldTotalPayable - newTotalPayable);
+            const totalSavings = oldUnpayable ? (currentEmi * nNew - newTotalPayable) : (oldTotalPayable - newTotalPayable);
             const monthlySavings = currentEmi - newEmi;
 
-            lastResult = { P, currentEmi, newEmi, newTotalInterest, totalSavings, monthlySavings, years };
+            lastResult = { P, currentEmi, newEmi, newTotalInterest, totalSavings, monthlySavings, years, oldMonths, oldUnpayable };
 
-            document.getElementById('resTotalSavings').textContent = fmt(totalSavings);
-            document.getElementById('resEmiDiff').textContent = 'Monthly EMI Reduced by ' + fmt(Math.max(0, monthlySavings));
+            document.getElementById('resTotalSavings').textContent = oldUnpayable ? 'Debt Trap Escaped' : fmt(totalSavings);
+            document.getElementById('resEmiDiff').textContent = monthlySavings >= 0
+                ? 'Monthly EMI Reduced by ' + fmt(monthlySavings) + (oldUnpayable ? ' (current payment does not cover interest!)' : ` (vs ${oldMonths} mo old payoff)`)
+                : 'Monthly EMI Increases by ' + fmt(Math.abs(monthlySavings)) + (oldUnpayable ? ' (escapes interest-only trap)' : ` (old payoff: ${oldMonths} mo)`);
             document.getElementById('resCurrentEmiVal').textContent = fmt(currentEmi);
             document.getElementById('resNewEmiVal').textContent = fmt(newEmi);
             document.getElementById('resNewTotalInterest').textContent = fmt(newTotalInterest);
@@ -915,7 +927,7 @@ International Money Transfer
             if (!lastResult.P) return;
             const r = lastResult;
             const text = `Debt Consolidation Result (ArthCalculator.in)\nTotal Debt: ${fmt(r.P)}\nCurrent Monthly Outflow: ${fmt(r.currentEmi)}\nNew Consolidated EMI: ${fmt(r.newEmi)}\nMonthly Savings: ${fmt(r.monthlySavings)}\nTotal Estimated Savings: ${fmt(r.totalSavings)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

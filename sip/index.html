@@ -405,17 +405,17 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Initial Monthly Investment (₹)</label>
-                            <input type="number" inputmode="decimal" id="monthlyInput" value="5000" min="1000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Initial Monthly Investment (₹)</label>
+                            <input type="number" inputmode="decimal" id="monthlyInput" value="5000" min="500" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
-                        <input type="range" id="monthlyRange" min="1000" max="100000" step="1000" value="5000" class="w-full py-2 cursor-pointer" aria-label="Initial Monthly Investment (₹) slider">
+                        <input type="range" id="monthlyRange" min="500" max="100000" step="500" value="5000" class="w-full py-2 cursor-pointer" aria-label="Initial Monthly Investment (₹) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Annual Step-up (%)</label>
+                            <label for="stepUpInput" class="text-sm font-medium text-slate-600">Annual Step-up (%)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="stepUpInput" value="10" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="stepUpInput" value="10" min="0" max="50" step="any" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -424,9 +424,9 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected Returns (p.a %)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected Returns (p.a %)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="rateInput" value="12" min="0" max="30" step="any" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -435,9 +435,9 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Time Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Time Period (Years)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="yearsInput" value="10" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" max="40" step="1" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
                             </div>
                         </div>
@@ -536,8 +536,22 @@
                         </div>
                     </div>
 
+                    <!-- Real Value & Post-Tax Reality Check -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Est. Post-Tax Value (12.5% LTCG)</p>
+                            <p id="postTaxSipDisp" class="text-base font-bold text-slate-900 mt-0.5">₹0</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">After ₹1.25L annual gain exemption (excl. cess)</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+                            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">In Today's Money (6% Inflation)</p>
+                            <p id="realValueSipDisp" class="text-base font-bold text-slate-900 mt-0.5">₹0</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">What this corpus actually buys today</p>
+                        </div>
+                    </div>
+
                     <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -751,15 +765,41 @@
             </section>
 
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-pretty mb-12">
-                <h2 class="text-2xl font-bold text-slate-900 mb-6">How to use this SIP Calculator</h2>
-                <ol class="text-slate-600 space-y-2 ml-5 list-decimal text-sm sm:text-base leading-relaxed">
-                    <li>Enter your monthly SIP amount based on your budget.</li>
-                    <li>Enter the annual step-up percentage (if you expect income growth).</li>
-                    <li>Choose an expected return rate (12% is a conservative equity average).</li>
-                    <li>Select your tenure in years.</li>
-                    <li>The tool calculates the maturity amount and shows a yearly growth projection table.</li>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read This SIP Calculator</h2>
+                <ol class="text-slate-600 space-y-2 ml-5 list-decimal text-sm sm:text-base leading-relaxed mb-6">
+                    <li>Enter your starting monthly SIP (from ₹500 up to ₹1 Lakh+).</li>
+                    <li>Set Annual Step-Up % to match your expected yearly raise (0% keeps the SIP flat).</li>
+                    <li>Use a realistic expected return: ~10–12% for diversified equity funds, ~6–7% for debt funds.</li>
+                    <li>Check both <strong>Est. Post-Tax Value</strong> and <strong>In Today's Money</strong> — the headline corpus alone ignores inflation and LTCG tax.</li>
                 </ol>
-                <p class="mt-4 text-xs italic text-slate-400">This SIP calculator uses standard compounding formulas widely used in mutual fund investment analysis.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse border border-slate-100 text-xs sm:text-sm">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="p-3 border-b font-bold text-slate-700">If you see...</th>
+                                <th class="p-3 border-b font-bold text-slate-700">What it means</th>
+                                <th class="p-3 border-b font-bold text-slate-700">What to adjust</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">Final Monthly SIP feels too high</td>
+                                <td class="p-3">A 10–15% step-up grows fast over 15+ years</td>
+                                <td class="p-3">Lower step-up to 5–8% so it tracks realistic salary hikes</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">"In Today's Money" looks much smaller</td>
+                                <td class="p-3">6% inflation cuts buying power roughly in half every 12 years</td>
+                                <td class="p-3">Increase starting SIP or tenure; use our <a href="/inflation-adjusted-sip-calculator/" class="text-blue-600 underline">Inflation-Adjusted SIP</a> tool</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">Short horizon (under 5 years)</td>
+                                <td class="p-3">Equity returns fluctuate sharply over short periods</td>
+                                <td class="p-3">Test 6–8% return assumptions (hybrid/debt) instead of 12%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
 
             <!-- FAQ Section -->
@@ -772,8 +812,8 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Can I withdraw SIP money anytime?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Yes, except for ELSS funds (3-year lock-in), you can withdraw anytime. Exit loads of ~1% may apply if you withdraw within one year. Use your SIP to build a liquid asset base for your <a href="/net-worth/" class="underline">Net Worth</a>.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Does SIP guarantee returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, it is subject to market risks. However, historic data shows that 7-10+ year SIPs significantly reduce risk and outpace <a href="/inflation/" class="underline">Inflation</a>.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">What is Step-up SIP?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Step-up SIP increases your monthly investment by a fixed percentage annually. This aligns with salary growth and reaches your ₹1 Crore goal much faster.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is the tax treatment on mutual fund SIP returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Equity mutual fund gains held for more than 12 months are subject to 12.5% Long-Term Capital Gains (LTCG) tax on profits exceeding ₹1.25 Lakhs per financial year. Gains held for 12 months or less are taxed at 20% Short-Term Capital Gains (STCG) tax. Each individual SIP installment has its own 12-month holding clock.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can I pause or temporarily reduce my SIP installment without paying a penalty?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, most asset management companies (AMCs) provide an official 'SIP Pause' feature for 1 to 6 months without any penalty. If an auto-debit fails due to insufficient bank balance, AMCs do not charge a fee, though your bank may levy an ECS/NACH bounce fee.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I pause or temporarily reduce my SIP installment without paying a penalty?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, most asset management companies (AMCs) provide an official 'SIP Pause' feature for 1 to 6 months without any penalty. If an auto-debit fails due to insufficient bank balance, AMCs do not charge a fee, though your bank may levy an ECS/NACH bounce fee.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Should I assume 12% or 15% return for SIP planning?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">For serious goals like retirement or education, 10–12% is safer than 15%. Over 10–20 years, planning with 12% leaves a buffer if markets deliver slightly less, whereas assuming 15% can leave you short of your goal.</div></details>
                 </div>
             </section>
 
@@ -1117,10 +1157,12 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const P = parseFloat(elements.monthlyInput.value) || 0;
-            const stepUpPercent = parseFloat(elements.stepUpInput.value) || 0;
-            const annualRate = (parseFloat(elements.rateInput.value) || 0) / 100;
-            const years = parseFloat(elements.yearsInput.value) || 0;
+            const P = Math.max(0, parseFloat(elements.monthlyInput.value) || 0);
+            const stepUpPercent = Math.max(0, parseFloat(elements.stepUpInput.value) || 0);
+            const annualRatePct = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const annualRate = annualRatePct / 100;
+            const rawYears = Math.max(0, parseFloat(elements.yearsInput.value) || 0);
+            const totalMonths = Math.round(rawYears * 12);
             const monthlyRate = annualRate / 12;
 
             let totalValue = 0;
@@ -1128,19 +1170,24 @@ International Money Transfer
             let currentMonthly = P;
             const yearlyData = [];
 
-            for (let y = 1; y <= years; y++) {
-                for (let m = 1; m <= 12; m++) {
-                    totalInvested += currentMonthly;
-                    totalValue = (totalValue + currentMonthly) * (1 + monthlyRate);
+            for (let m = 1; m <= totalMonths; m++) {
+                totalInvested += currentMonthly;
+                totalValue = (totalValue + currentMonthly) * (1 + monthlyRate);
+                if (m % 12 === 0 || m === totalMonths) {
+                    yearlyData.push({ year: +(m / 12).toFixed(1), monthly: currentMonthly, invested: totalInvested, total: totalValue });
                 }
-                yearlyData.push({ year: y, monthly: currentMonthly, invested: totalInvested, total: totalValue });
-                currentMonthly = currentMonthly * (1 + (stepUpPercent / 100));
+                if (m % 12 === 0) {
+                    currentMonthly = currentMonthly * (1 + (stepUpPercent / 100));
+                }
             }
 
             const finalMaturity = totalValue;
             const finalInvested = totalInvested;
-            const finalReturns = finalMaturity - finalInvested;
+            const finalReturns = Math.max(0, finalMaturity - finalInvested);
             const lastYearMonthly = yearlyData.length > 0 ? yearlyData[yearlyData.length - 1].monthly : P;
+            const ltcgTax = rawYears > 1 ? Math.max(0, finalReturns - 125000) * 0.125 : finalReturns * 0.20;
+            const postTaxVal = Math.max(0, finalMaturity - ltcgTax);
+            const realValue = rawYears > 0 ? finalMaturity / Math.pow(1.06, rawYears) : finalMaturity;
 
             elements.maturityValue.textContent = formatIndian(finalMaturity);
             elements.investedLabel.textContent = `Inv: ₹${formatCompact(finalInvested)}`;
@@ -1148,9 +1195,24 @@ International Money Transfer
             elements.finalMonthlyDisp.textContent = "₹" + (new Intl.NumberFormat('en-IN').format(Math.round(lastYearMonthly)));
             elements.totalInvestedMobile.textContent = formatIndian(finalInvested);
             elements.wealthGainedMobile.textContent = formatIndian(finalReturns);
+            const postTaxEl = document.getElementById('postTaxSipDisp');
+            const realValEl = document.getElementById('realValueSipDisp');
+            if (postTaxEl) postTaxEl.textContent = formatIndian(postTaxVal);
+            if (realValEl) realValEl.textContent = formatIndian(realValue);
 
-            const investedPercent = (finalInvested / finalMaturity) * 100 || 0;
-            const returnsPercent = (finalReturns / finalMaturity) * 100 || 0;
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                const multiple = finalInvested > 0 ? (finalMaturity / finalInvested).toFixed(1) : '0.0';
+                const taxNote = rawYears > 1 ? '12.5% LTCG (above ₹1.25L)' : '20% STCG';
+                const stepNote = stepUpPercent > 0
+                    ? ` Note that your monthly SIP grows to <strong>₹${Math.round(lastYearMonthly).toLocaleString('en-IN')}</strong> in the final year.`
+                    : ` Adding a 10% yearly step-up grows this corpus significantly without hurting today's budget.`;
+                insightsEl.classList.remove('hidden');
+                insightsEl.innerHTML = `<p><strong>What this means:</strong> Your money grows <strong>${multiple}×</strong> what you put in. After estimated ${taxNote} (~${formatIndian(ltcgTax)}), you keep ~<strong>${formatIndian(postTaxVal)}</strong> — worth ~<strong>${formatIndian(realValue)}</strong> in today's prices (at 6% inflation).${stepNote}</p>`;
+            }
+
+            const investedPercent = finalMaturity > 0 ? (finalInvested / finalMaturity) * 100 : 0;
+            const returnsPercent = finalMaturity > 0 ? (finalReturns / finalMaturity) * 100 : 0;
             elements.investedBar.style.width = `${investedPercent}%`;
             elements.returnsBar.style.width = `${returnsPercent}%`;
 

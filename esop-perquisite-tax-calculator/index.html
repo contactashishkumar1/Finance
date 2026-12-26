@@ -896,7 +896,8 @@ International Money Transfer
             const count = parseFloat(elements.optionsCountInput.value) || 0;
             const strike = parseFloat(elements.strikePriceInput.value) || 0;
             const fmv = parseFloat(elements.fmvInput.value) || 0;
-            const slabRate = parseFloat(elements.slabRateSelect.value) || 0.30;
+            const _sr = parseFloat(elements.slabRateSelect.value);
+            const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
             const effectiveSlab = slabRate * 1.04; // 4% cess
 
             const strikePayable = count * strike;

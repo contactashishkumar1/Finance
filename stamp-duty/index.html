@@ -400,17 +400,17 @@
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-xs font-bold text-slate-400 uppercase block mb-3">Select State / Region</label>
+                        <label for="stateSelect" class="text-xs font-bold text-slate-400 uppercase block mb-3">Select State / Region</label>
                         <select id="stateSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all bg-white text-slate-700">
-                            <option value="6">Maharashtra (6%)</option>
-                            <option value="5">Karnataka (5%)</option>
-                            <option value="6" selected>Delhi (6%)</option>
-                            <option value="7">Tamil Nadu (7%)</option>
-                            <option value="4.9">Gujarat (4.9%)</option>
-                            <option value="7">Uttar Pradesh (7%)</option>
-                            <option value="5">Telangana (5%)</option>
-                            <option value="6">West Bengal (6%)</option>
-                            <option value="7">Haryana (7%)</option>
+                            <option value="MH">Maharashtra (6% Metro / ₹30k Reg. Cap)</option>
+                            <option value="KA">Karnataka (5.6%)</option>
+                            <option value="DL" selected>Delhi (6% Male / 4% Female)</option>
+                            <option value="TN">Tamil Nadu (7% + 4% Reg.)</option>
+                            <option value="GJ">Gujarat (4.9%)</option>
+                            <option value="UP">Uttar Pradesh (7% Male / 6% Female)</option>
+                            <option value="TS">Telangana (5.5%)</option>
+                            <option value="WB">West Bengal (6%)</option>
+                            <option value="HR">Haryana (7% Urban Male / 5% Female)</option>
                         </select>
                     </div>
 
@@ -447,9 +447,10 @@
                     <h2 class="text-slate-800 font-bold text-lg mb-6">Cost Breakdown Summary</h2>
                     <div class="flex flex-col sm:flex-row justify-between items-start mb-8 gap-4 text-pretty text-pretty text-pretty">
                         <div class="w-full">
-                            <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider text-pretty">Total Transaction Cost</h2>
+                            <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider text-pretty">Total Govt Charges (Stamp Duty + Reg.)</h2>
                             <div class="mt-1">
-                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="totalValue">₹53,50,000</span>
+                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="totalTaxesValue">₹3,50,000</span>
+                                <p class="text-xs text-slate-500 mt-1">All-in Property + Taxes Budget: <strong id="totalValue">₹53,50,000</strong></p>
                             </div>
                         </div>
                         <div class="flex items-center bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 whitespace-nowrap">
@@ -498,7 +499,7 @@
                         </ul>
                     </div>
 
-                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-1" id="state-table text-pretty">State-wise Stamp Duty Comparison (2026)</h3>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-1" id="state-table">State-wise Stamp Duty Comparison (2026)</h3>
                     <p class="text-xs text-slate-500 mb-4">Estimated rates for major Indian states for male buyers.</p>
                     <div id="tableSection" class="overflow-hidden">
                         <div class="table-container overflow-x-auto border border-slate-100 rounded-xl max-h-[400px]">
@@ -568,7 +569,7 @@
                     <p>Stamp duty and registration charges are mandatory state taxes levied when buying property or land in India. These government fees typically add 5% to 10% on top of the agreed property purchase price, making them a significant upfront cash commitment.</p>
                     <p>Because stamp duty cannot usually be rolled into a bank mortgage, budgeting for stamp duty upfront prevents a last-minute cash crunch. Calculate your remaining financed loan amount on our <a href="/home-loan/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">home loan EMI calculator</a> and convert land plots accurately on our <a href="/property-area-converter/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">property area converter</a>. If you are purchasing property as an investment, project gross rental income on our <a href="/rental-yield/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">rental yield calculator</a>, compare buying versus renting with our <a href="/rent-vs-buy-calculator/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">rent vs buy calculator</a>, account for real estate in your assets on our <a href="/net-worth/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">net worth calculator</a>, and calculate future exit taxes on our <a href="/capital-gains-tax/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">capital gains tax calculator</a>.</p>
                     <p>
-                        The <strong>Stamp Duty Calculator India (2026)</strong> is designed to help you estimate these out-of-pocket expenses before you apply for a [home loan](/emi/). Since most banks in India only finance 80% of the property agreement value and rarely include stamp duty in the loan amount, you need to have this cash ready in your savings. Estimate these out-of-pocket expenses [before buying](/financial-goal-planner/).
+                        The <strong>Stamp Duty Calculator India (2026)</strong> is designed to help you estimate these out-of-pocket expenses before you apply for a <a href="/emi/" class="text-blue-600 underline">home loan</a>. Since most banks in India only finance 80% of the property agreement value and rarely include stamp duty in the loan amount, you need to have this cash ready in your savings. Estimate these out-of-pocket expenses <a href="/financial-goal-planner/" class="text-blue-600 underline">before buying</a>.
                     </p>
                     <h3 class="text-xl font-bold text-slate-800 mt-8">Factors Influencing Stamp Duty Rates</h3>
                     <ul class="list-disc pl-6 space-y-2 text-pretty">
@@ -582,8 +583,8 @@
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-pretty text-pretty">
                 <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">Investment Strategy & Yields</h2>
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
-                    <p>Real estate is a massive component of your <a href="/net-worth/" class="underline font-bold text-blue-600">Net Worth</a>. Before taking an <a href="/emi/" class="underline font-bold text-blue-600">EMI</a>, ensure your expected appreciation rate beats the <a href="/inflation/" class="underline font-bold text-blue-600">inflation rate</a> and loan interest. Total Real Estate Return is calculated as [Rental Yield](/rental-yield/) + [Property ROI](/property-roi/).</p>
-                    <p>A property near a new Metro line might have higher initial stamp duty but better long-term returns than other asset classes like equity or [property appreciation](/property-appreciation/).</p>
+                    <p>Real estate is a massive component of your <a href="/net-worth/" class="underline font-bold text-blue-600">Net Worth</a>. Before taking an <a href="/emi/" class="underline font-bold text-blue-600">EMI</a>, ensure your expected appreciation rate beats the <a href="/inflation/" class="underline font-bold text-blue-600">inflation rate</a> and loan interest. Total Real Estate Return is calculated as <a href="/rental-yield/" class="text-blue-600 underline">Rental Yield</a> + <a href="/property-roi/" class="text-blue-600 underline">Property ROI</a>.</p>
+                    <p>A property near a new Metro line might have higher initial stamp duty but better long-term returns than other asset classes like equity or <a href="/property-appreciation/" class="text-blue-600 underline">property appreciation</a>.</p>
                 </div>
             </section>
 
@@ -899,7 +900,18 @@ International Money Transfer
             calcBtn: document.getElementById('calcBtn')
         };
 
-        let currentDiscount = 0;
+        const STATE_RULES = {
+            MH: { name: 'Maharashtra', male: 6, female: 5, joint: 6, regFn: p => Math.min(30000, p * 0.01), capLabel: '₹30,000 cap' },
+            KA: { name: 'Karnataka', male: 5.6, female: 5.6, joint: 5.6, regFn: p => p * 0.01, capLabel: '1%' },
+            DL: { name: 'Delhi', male: 6, female: 4, joint: 5, regFn: p => p * 0.01, capLabel: '1%' },
+            TN: { name: 'Tamil Nadu', male: 7, female: 7, joint: 7, regFn: p => p * 0.04, capLabel: '4%' },
+            GJ: { name: 'Gujarat', male: 4.9, female: 4.9, joint: 4.9, regFn: p => p * 0.01, capLabel: '1%' },
+            UP: { name: 'Uttar Pradesh', male: 7, female: 6, joint: 6.5, regFn: p => p * 0.01, capLabel: '1%' },
+            TS: { name: 'Telangana', male: 5.5, female: 5.5, joint: 5.5, regFn: p => p * 0.005, capLabel: '0.5%' },
+            WB: { name: 'West Bengal', male: 6, female: 6, joint: 6, regFn: p => p * 0.01, capLabel: '1%' },
+            HR: { name: 'Haryana', male: 7, female: 5, joint: 6, regFn: p => p * 0.01, capLabel: '1%' }
+        };
+        let currentProfile = 'male';
 
         function formatIndian(val, withDenom = true) {
             const absFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
@@ -917,63 +929,75 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const propValue = parseFloat(elements.propIn.value) || 0;
-            const baseRate = parseFloat(elements.stateSel.value) || 0;
+            const propValue = Math.max(0, parseFloat(elements.propIn.value) || 0);
+            const stateCode = elements.stateSel.value;
+            const rule = STATE_RULES[stateCode] || STATE_RULES.DL;
             
-            // Effective duty rate = State base rate - owner discount (min 2%)
-            const dutyRate = Math.max(2, baseRate - currentDiscount);
+            const dutyRate = rule[currentProfile] !== undefined ? rule[currentProfile] : rule.male;
             const stampDuty = (propValue * dutyRate) / 100;
-            
-            // Registration fee: Generally 1% simple
-            const registration = propValue * 0.01;
-            const total = propValue + stampDuty + registration;
+            const registration = rule.regFn(propValue);
+            const totalCharges = stampDuty + registration;
+            const total = propValue + totalCharges;
 
-            // Results Display
+            // Results Display (Headline = cash govt charges out-of-pocket!)
+            const totTaxEl = document.getElementById('totalTaxesValue');
+            if (totTaxEl) totTaxEl.textContent = formatIndian(totalCharges);
             elements.dutyCard.textContent = formatIndian(stampDuty);
             elements.regCard.textContent = formatIndian(registration);
             elements.totalVal.textContent = formatIndian(total);
-            elements.effective.textContent = (dutyRate + 1).toFixed(1) + "% Total";
+            elements.effective.textContent = propValue > 0 ? ((totalCharges / propValue) * 100).toFixed(2) + "% Total" : "0%";
 
             // Visualization
-            const dutyPct = total > 0 ? ((stampDuty + registration) / total) * 100 : 0;
+            const dutyPct = total > 0 ? (totalCharges / total) * 100 : 0;
             elements.pBar.style.width = `${100 - dutyPct}%`;
             elements.dBar.style.width = `${dutyPct}%`;
             
             elements.pLab.textContent = `Property: ₹${formatCompact(propValue)}`;
-            elements.dLab.textContent = `Duty: ₹${formatCompact(stampDuty + registration)}`;
+            elements.dLab.textContent = `Govt Charges: ₹${formatCompact(totalCharges)}`;
 
-            renderTable(propValue);
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                const tdsNote = propValue >= 5000000 ? ` Also budget <strong>1% TDS (${formatIndian(propValue * 0.01)})</strong> deducted from the seller under Sec 194-IA (not an extra cost, deducted from purchase price).` : '';
+                ins.innerHTML = `<p><strong>${rule.name} (${currentProfile.charAt(0).toUpperCase() + currentProfile.slice(1)}):</strong> Stamp duty is <strong>${dutyRate}%</strong> (${formatIndian(stampDuty)}) + Registration <strong>${rule.capLabel}</strong> (${formatIndian(registration)}).${tdsNote}</p>`;
+            }
+
+            renderTable(propValue, stateCode);
         }
 
-        function renderTable(propValue) {
+        function renderTable(propValue, selectedCode) {
             elements.table.innerHTML = '';
-            const states = [
-                { name: 'Maharashtra', rate: 6, cap: '₹30,000*' },
-                { name: 'Karnataka', rate: 5, cap: '1%' },
-                { name: 'Delhi', rate: 6, cap: '1%' },
-                { name: 'Tamil Nadu', rate: 7, cap: '1%' },
-                { name: 'Gujarat', rate: 4.9, cap: '1%' },
-                { name: 'Uttar Pradesh', rate: 7, cap: '1%' }
-            ];
-
-            states.forEach(state => {
-                const effectiveDuty = (propValue * state.rate) / 100;
-                const regFee = propValue * 0.01;
+            Object.entries(STATE_RULES).forEach(([code, state]) => {
+                const effectiveDuty = (propValue * state.male) / 100;
+                const regFee = state.regFn(propValue);
                 const totalTax = effectiveDuty + regFee;
-                
-                const isCurrent = state.rate === parseFloat(elements.stateSel.value);
+                const isCurrent = code === selectedCode;
 
                 const row = document.createElement('tr');
                 row.className = `hover:bg-slate-50 transition-colors ${isCurrent ? 'bg-blue-50 font-bold border-l-4 border-blue-600' : ''}`;
                 row.innerHTML = `
                     <td class="px-3 py-3 border-b border-slate-100 font-medium text-slate-700">${state.name}</td>
-                    <td class="px-3 py-3 border-b border-slate-100 text-right text-slate-600">${state.rate}%</td>
+                    <td class="px-3 py-3 border-b border-slate-100 text-right text-slate-600">${state.male}%</td>
                     <td class="px-3 py-3 border-b border-slate-100 text-right text-indigo-600 font-bold">${formatCompact(totalTax)}</td>
-                    <td class="px-3 py-3 border-b border-slate-100 text-right font-black text-slate-800">${state.cap}</td>
+                    <td class="px-3 py-3 border-b border-slate-100 text-right font-black text-slate-800">${state.capLabel}</td>
                 `;
                 elements.table.appendChild(row);
             });
         }
+
+        window.customResetCalculator = function () {
+            elements.propIn.value = 5000000;
+            elements.propRan.value = 5000000;
+            elements.stateSel.value = 'DL';
+            currentProfile = 'male';
+            elements.ownerBtns.forEach((b, idx) => {
+                b.className = idx === 0
+                    ? "owner-btn flex-1 py-2 text-[10px] font-bold rounded-lg border border-blue-600 bg-blue-600 text-white transition-all uppercase"
+                    : "owner-btn flex-1 py-2 text-[10px] font-bold rounded-lg border border-blue-200 bg-white text-blue-600 hover:bg-blue-50 transition-all uppercase";
+            });
+            updateCalculations();
+        };
 
         function setupSync(input, range) {
             input.addEventListener('input', () => { range.value = input.value; updateCalculations(); });
@@ -984,13 +1008,13 @@ International Money Transfer
             setupSync(elements.propIn, elements.propRan);
             elements.stateSel.addEventListener('change', updateCalculations);
             
-            elements.ownerBtns.forEach(btn => {
+            elements.ownerBtns.forEach((btn, idx) => {
                 btn.addEventListener('click', () => {
                     elements.ownerBtns.forEach(b => {
                         b.className = "owner-btn flex-1 py-2 text-[10px] font-bold rounded-lg border border-blue-200 bg-white text-blue-600 hover:bg-blue-50 transition-all uppercase";
                     });
                     btn.className = "owner-btn flex-1 py-2 text-[10px] font-bold rounded-lg border border-blue-600 bg-blue-600 text-white transition-all uppercase";
-                    currentDiscount = parseFloat(btn.getAttribute('data-discount'));
+                    currentProfile = idx === 1 ? 'female' : (idx === 2 ? 'joint' : 'male');
                     updateCalculations();
                 });
             });

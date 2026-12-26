@@ -911,7 +911,8 @@ International Money Transfer
         };
 
         function simulateCibil() {
-            let baseScore = parseInt(elements.currentScoreInput.value) || 720;
+            const rawScore = parseInt(elements.currentScoreInput.value, 10);
+            let baseScore = Math.min(900, Math.max(300, isNaN(rawScore) ? 720 : rawScore));
             let scoreDelta = 0;
             let impacts = [];
 

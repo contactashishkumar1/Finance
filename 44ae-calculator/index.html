@@ -1012,12 +1012,18 @@ International Money Transfer
                 } else {
                     vWeightCont.classList.add('hidden');
                 }
+                calcBtn.click();
+            });
+            item.querySelectorAll('.vMonths, .vWeight').forEach(el => {
+                el.addEventListener('input', () => calcBtn.click());
+                el.addEventListener('change', () => calcBtn.click());
             });
             
             const remBtn = item.querySelector('.remove-btn');
             remBtn.addEventListener('click', () => {
                 item.remove();
                 updateRemoveButtons();
+                calcBtn.click();
             });
         }
 
@@ -1043,6 +1049,7 @@ International Money Transfer
             vehicleList.appendChild(clone);
             attachEvents(clone);
             updateRemoveButtons();
+            calcBtn.click();
         });
 
         calcBtn.addEventListener('click', () => {
@@ -1052,16 +1059,20 @@ International Money Transfer
 
             items.forEach((item, index) => {
                 const type = item.querySelector('.vType').value;
-                const months = parseInt(item.querySelector('.vMonths').value) || 0;
+                // Under Sec 44AE, part of a month counts as a full month; clamp to [0, 12]
+                const rawMo = parseFloat(item.querySelector('.vMonths').value);
+                const months = isNaN(rawMo) ? 0 : Math.min(12, Math.max(0, Math.ceil(rawMo)));
                 let inc = 0;
                 let label = `Vehicle ${index+1} (Light)`;
 
                 if(type === 'light') {
                     inc = 7500 * months;
                 } else {
-                    const weight = parseFloat(item.querySelector('.vWeight').value) || 0;
+                    const rawW = parseFloat(item.querySelector('.vWeight').value);
+                    const weight = isNaN(rawW) ? 0 : Math.max(0, rawW);
+                    const clampedWarn = weight > 0 && weight <= 12 ? ' — verify >12 MT' : '';
                     inc = 1000 * weight * months;
-                    label = `Vehicle ${index+1} (Heavy, ${weight} MT)`;
+                    label = `Vehicle ${index+1} (Heavy, ${weight} MT${clampedWarn})`;
                 }
                 totalIncome += inc;
                 

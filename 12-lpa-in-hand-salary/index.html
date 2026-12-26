@@ -377,7 +377,7 @@
                         <input type="number" inputmode="decimal" id="ptInp" value="2400" min="0" step="100" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-sm">
                     </div>
                     <div>
-                        <label for="dedInp" class="text-xs font-semibold text-slate-700 block mb-1">NPS / Extra Ded (₹)</label>
+                        <label for="dedInp" class="text-xs font-semibold text-slate-700 block mb-1">Employer NPS 80CCD(2) (₹/Yr)</label>
                         <input type="number" inputmode="decimal" id="dedInp" value="0" min="0" step="5000" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-sm">
                     </div>
                 </div>
@@ -394,13 +394,13 @@
                     <h2 id="primaryResult" class="text-3xl sm:text-4xl font-black text-white mb-4">₹87,800</h2>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-blue-500/50 pt-4 text-sm mb-4">
-                        <div><p class="text-blue-200 text-xs">Annual Net Pay</p><p id="netYrVal" class="text-base font-bold text-white mt-0.5">₹1,053,600</p></div>
-                        <div><p class="text-blue-200 text-xs">Gross Salary</p><p id="grossVal" class="text-base font-bold text-white mt-0.5">₹1,128,000</p></div>
-                        <div><p class="text-blue-200 text-xs">Total EPF (Both)</p><p id="pfVal" class="text-base font-bold text-emerald-300 mt-0.5">₹144,000</p></div>
+                        <div><p class="text-blue-200 text-xs">Annual Net Pay</p><p id="netYrVal" class="text-base font-bold text-white mt-0.5">₹10,53,600</p></div>
+                        <div><p class="text-blue-200 text-xs">Gross Salary</p><p id="grossVal" class="text-base font-bold text-white mt-0.5">₹11,28,000</p></div>
+                        <div><p class="text-blue-200 text-xs">Total EPF (Both)</p><p id="pfVal" class="text-base font-bold text-emerald-300 mt-0.5">₹1,44,000</p></div>
                         <div><p class="text-blue-200 text-xs">Income Tax / Yr</p><p id="taxVal" class="text-base font-bold text-amber-200 mt-0.5">₹0</p></div>
                     </div>
 
-                    <div id="insightsBox" class="bg-blue-50 p-3.5 rounded-xl border border-blue-100 text-xs sm:text-sm text-blue-900 leading-relaxed mb-4"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-3.5 rounded-xl border border-blue-100 text-xs sm:text-sm text-blue-900 leading-relaxed mb-4"></div>
 
                     <div class="flex items-center gap-2 pt-3 border-t border-blue-500/40 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 py-2.5 px-3 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold rounded-xl transition-colors">Reset</button>
@@ -820,28 +820,42 @@ International Money Transfer
             }
             return t;
         }
+        function applyNewRegimeSurcharge(basicTax, taxableIncome) {
+            const levels = [
+                { threshold: 20000000, rate: 0.25, previousTax: 5580000 * 1.15 },
+                { threshold: 10000000, rate: 0.15, previousTax: 2580000 * 1.10 },
+                { threshold: 5000000, rate: 0.10, previousTax: 1080000 }
+            ];
+            const level = levels.find(item => taxableIncome > item.threshold);
+            return level ? Math.min(basicTax * (1 + level.rate), level.previousTax + taxableIncome - level.threshold) : basicTax;
+        }
         function calculate() {
-            const ctc = parseFloat(document.getElementById('ctcInp').value) || 0;
-            const bPct = parseFloat(document.getElementById('basicInp').value) || 50;
-            const pt = parseFloat(document.getElementById('ptInp').value) || 0;
-            const extraDed = parseFloat(document.getElementById('dedInp').value) || 0;
+            const ctc = Math.max(0, parseFloat(document.getElementById('ctcInp').value) || 0);
+            const bPct = Math.max(0, parseFloat(document.getElementById('basicInp').value) || 50);
+            const pt = Math.max(0, parseFloat(document.getElementById('ptInp').value) || 0);
+            const rawExtraDed = Math.max(0, parseFloat(document.getElementById('dedInp').value) || 0);
             const capped = document.getElementById('capChk').checked;
             const basic = ctc * (bPct / 100);
+            // Cap Employer NPS 80CCD(2) at 14% of Basic under New Regime & deduct from cash Gross
+            const npsCap = basic * 0.14;
+            const extraDed = Math.min(rawExtraDed, npsCap);
             const pf = capped ? Math.min(21600, basic * 0.12) : basic * 0.12;
-            const gross = Math.max(0, ctc - pf);
-            const taxable = Math.max(0, gross - 75000 - extraDed);
+            const gross = Math.max(0, ctc - pf - extraDed);
+            const taxable = Math.max(0, gross - 75000);
             const slab = calcNewSlab(taxable);
             let rebate = 0;
             if (taxable <= 1200000) rebate = Math.min(slab, 60000);
             else if (slab > (taxable - 1200000)) rebate = slab - (taxable - 1200000);
-            const tax = Math.max(0, slab - rebate) * 1.04;
+            const taxAfterRelief = Math.max(0, slab - rebate);
+            const tax = applyNewRegimeSurcharge(taxAfterRelief, taxable) * 1.04;
             const netYr = Math.max(0, gross - pf - pt - tax);
             document.getElementById('primaryResult').textContent = fmt(netYr / 12);
             document.getElementById('netYrVal').textContent = fmt(netYr);
             document.getElementById('grossVal').textContent = fmt(gross);
             document.getElementById('pfVal').textContent = fmt(pf * 2);
             document.getElementById('taxVal').textContent = fmt(tax);
-            document.getElementById('insightsBox').innerHTML = `<strong>Breakdown:</strong> Taxable income after ₹75,000 Std. Deduction is <strong>${fmt(taxable)}</strong>. Monthly TDS is <strong>${fmt(tax / 12)}</strong> and Employee PF is <strong>${fmt(pf / 12)}/mo</strong>.`;
+            const npsNote = rawExtraDed > npsCap ? ` (NPS capped at 14% of Basic: ${fmt(npsCap)}/yr.)` : '';
+            document.getElementById('insightsBox').innerHTML = `<strong>Breakdown:</strong> Taxable income after ₹75,000 Std. Deduction is <strong>${fmt(taxable)}</strong>. Monthly TDS is <strong>${fmt(tax / 12)}</strong> and Employee PF is <strong>${fmt(pf / 12)}/mo</strong>.${npsNote} Need Old Regime comparison? <a href="/in-hand-salary/" class="underline font-bold">Open full In-Hand Calculator</a>.`;
         }
         function applyPreset(c, b) {
             document.getElementById('ctcInp').value = c; document.getElementById('ctcRng').value = c;

@@ -1050,7 +1050,7 @@ International Money Transfer
         function copy87Results() {
             if (!last87.gross) return;
             const t = `Section 87A Rebate Check (ArthCalculator.in)\nGross: ${fmtI(last87.gross)} | Taxable: ${fmtI(last87.taxableIncome)}\nEligible: ${last87.eligible?'Yes':'No'} | Rebate: ${fmtI(last87.rebate)}\nNet Tax: ${fmtI(last87.netTax)}`;
-            navigator.clipboard.writeText(t).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(t).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', () => {

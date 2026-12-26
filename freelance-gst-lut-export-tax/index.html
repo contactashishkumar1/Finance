@@ -877,7 +877,7 @@ International Money Transfer
             if (!lastResult.turn) return;
             const r = lastResult;
             const text = `GST Export LUT Result (ArthCalculator.in)\nExport Turnover: ${fmt(r.turn)}\nIGST Avoided Upfront: ${fmt(r.igstAvoided)}\nRefundable Input Tax Credit: ${fmt(r.itcPaid)}\nTotal Working Capital Preserved: ${fmt(r.totalSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

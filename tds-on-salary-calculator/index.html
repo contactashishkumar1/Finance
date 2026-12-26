@@ -1010,25 +1010,23 @@ International Money Transfer
         }
 
         document.getElementById('calcBtn').addEventListener('click', () => {
-            const monthly = parseFloat(document.getElementById('inpMonthly').value) || 0;
-            const otherInc = parseFloat(document.getElementById('inpOther').value) || 0;
+            const monthly = Math.max(0, parseFloat(document.getElementById('inpMonthly').value) || 0);
+            const otherInc = Math.max(0, parseFloat(document.getElementById('inpOther').value) || 0);
             const regime = document.getElementById('inpRegime').value;
 
             const annualGross = monthly * 12;
-            const stdDed = (regime === 'new') ? 75000 : 50000;
+            const stdDed = Math.min(annualGross, (regime === 'new') ? 75000 : 50000);
             let totalDed = 0;
 
             if (regime === 'old') {
-                const hra = parseFloat(document.getElementById('inpHRA').value) || 0;
-                let c80 = parseFloat(document.getElementById('inp80C').value) || 0;
-                if (c80 > 150000) c80 = 150000;
-                const otherDed = parseFloat(document.getElementById('inpOtherDed').value) || 0;
+                const hra = Math.max(0, parseFloat(document.getElementById('inpHRA').value) || 0);
+                const c80 = Math.min(150000, Math.max(0, parseFloat(document.getElementById('inp80C').value) || 0));
+                const otherDed = Math.max(0, parseFloat(document.getElementById('inpOtherDed').value) || 0);
                 
                 totalDed = hra + c80 + otherDed;
             }
 
-            let taxable = annualGross + otherInc - stdDed - totalDed;
-            if (taxable < 0) taxable = 0;
+            let taxable = Math.max(0, annualGross + otherInc - stdDed - totalDed);
 
             let taxRes;
             if(regime === 'new') {

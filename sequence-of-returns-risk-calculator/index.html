@@ -748,7 +748,7 @@ International Money Transfer
             const P0 = Math.max(1000, parseFloat(els.corpInput.value)||1000000);
             const W0 = Math.max(0, parseFloat(els.wdInput.value)||48000);
             const infl = Math.max(0, parseFloat(els.inflInput.value)||0)/100;
-            const normR = Math.max(0, parseFloat(els.goodRetInput.value)||9.5)/100;
+            const _nr = parseFloat(els.goodRetInput.value); const normR = Math.max(0, Number.isFinite(_nr) ? _nr : 9.5)/100;
             const cVal = els.crashSelect.value;
             const c1 = cVal==='30' ? -0.30 : cVal==='12' ? -0.12 : -0.22;
             const c2 = cVal==='30' ? -0.15 : cVal==='12' ? -0.08 : -0.12;

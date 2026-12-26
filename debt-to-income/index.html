@@ -567,9 +567,9 @@
                         <p><strong>Healthy Benchmark:</strong> Below 35% is considered Excellent by top Indian lenders.</p>
                     </div>
 
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example text-pretty text-pretty text-pretty">Example Analysis (India)</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example">Example Analysis (India)</h3>
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed text-pretty text-pretty text-pretty">
-                        If your gross salary is <strong>₹1,00,000</strong> and your monthly EMI is <strong>₹35,00,000</strong>:<br>
+                        If your gross salary is <strong>₹1,00,000</strong> and your monthly EMI is <strong>₹35,000</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
                             <li>Total Monthly Obligations: <strong>₹35,000</strong></li>
                             <li>Calculation: (35,000 / 1,00,000) * 100</li>
@@ -963,23 +963,24 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const income = parseFloat(elements.incomeIn.value) || 1;
-            const basicDebt = parseFloat(elements.debtIn.value) || 0;
-            const rent = parseFloat(elements.rentIn.value) || 0;
-            const cc = parseFloat(elements.ccIn.value) || 0;
+            const income = Math.max(0, parseFloat(elements.incomeIn.value) || 0);
+            const basicDebt = Math.max(0, parseFloat(elements.debtIn.value) || 0);
+            const rent = Math.max(0, parseFloat(elements.rentIn.value) || 0);
+            const cc = Math.max(0, parseFloat(elements.ccIn.value) || 0);
 
             const totalMonthlyDebt = basicDebt + rent + cc;
-            const dti = (totalMonthlyDebt / income) * 100;
+            const dti = income > 0 ? (totalMonthlyDebt / income) * 100 : (totalMonthlyDebt > 0 ? 100 : 0);
             const surplus = income - totalMonthlyDebt;
 
             // Results Display
-            elements.dtiVal.textContent = dti.toFixed(2) + "%";
+            elements.dtiVal.textContent = income > 0 ? dti.toFixed(2) + "%" : (totalMonthlyDebt > 0 ? "N/A (₹0 Income)" : "0.00%");
             elements.totalDebtCard.textContent = formatIndian(totalMonthlyDebt);
             elements.surplusCard.textContent = formatIndian(surplus);
 
             let status = "Excellent";
-            if (dti > 50) status = "Dangerous";
-            else if (dti > 40) status = "Risk Zone";
+            if (income <= 0 && totalMonthlyDebt > 0) status = "High Risk";
+            else if (dti > 50) status = "High Risk";
+            else if (dti > 40) status = "Fair";
             else if (dti > 30) status = "Moderate";
             elements.healthDisp.textContent = status;
 

@@ -758,14 +758,14 @@ International Money Transfer
             const netMo = noiMo - mort;
 
             const netPerNight = adr * (1 - feePct);
-            const beNightsMo = netPerNight > 0 ? (opex + mort) / netPerNight : 30.4167;
-            const beOcc = Math.min(100, (beNightsMo / 30.4167)*100);
+            const beNightsMo = netPerNight > 0 ? (opex + mort) / netPerNight : Infinity;
+            const beOcc = Number.isFinite(beNightsMo) ? (beNightsMo / 30.4167) * 100 : Infinity;
 
             els.kpi1Val.textContent = fmt(grossMo) + ' / mo';
             els.kpi2Val.textContent = fmt(netMo * 12) + ' / yr';
             els.primaryVal.textContent = fmt(netMo) + ' / mo';
             els.primarySub.textContent = `${nightsMo.toFixed(1)} Booked Nights/Mo | Pre-Debt NOI: ${fmt(noiMo)}/mo`;
-            els.sideBadgeVal.textContent = beOcc.toFixed(1) + '% Occ.';
+            els.sideBadgeVal.textContent = beOcc > 100 ? '>100% Occ.' : beOcc.toFixed(1) + '% Occ.';
 
             els.resultTableBody.innerHTML = [
                 ['Gross Rental Bookings', grossMo, grossMo*12],
@@ -777,7 +777,9 @@ International Money Transfer
 
             els.insightsBox.innerHTML = netMo >= 0
                 ? `<p><strong>Occupancy Cushion:</strong> You need only <strong>${beOcc.toFixed(1)}% occupancy</strong> (~${beNightsMo.toFixed(1)} nights/mo) to cover every dollar of expenses and mortgage, leaving <strong>${fmt(netMo*12)}/yr</strong> net cash flow.</p>`
-                : `<p><strong>Cash Flow Gap:</strong> Occupancy must rise from ${(occ*100).toFixed(0)}% to <strong>${beOcc.toFixed(1)}%</strong> (or ADR increased) to reach break-even cash flow.</p>`;
+                : (beOcc > 100
+                    ? `<p><strong>Structurally Unprofitable:</strong> Even at <strong>100% occupancy</strong>, current ADR minus fees does not cover fixed costs + mortgage (${beOcc === Infinity ? 'N/A' : beOcc.toFixed(0) + '% needed'}). Raise ADR or cut expenses/debt.</p>`
+                    : `<p><strong>Cash Flow Gap:</strong> Occupancy must rise from ${(occ*100).toFixed(0)}% to <strong>${beOcc.toFixed(1)}%</strong> (or ADR increased) to reach break-even cash flow.</p>`);
         }
         [els.adrInput,els.occInput,els.feePctInput,els.opexInput,els.mortInput].forEach(x=>x.addEventListener('input',calc));
         document.getElementById('resetBtn').addEventListener('click',()=>{els.adrInput.value='210';els.occInput.value='62';els.feePctInput.value='18';els.opexInput.value='900';els.mortInput.value='1800';calc();});

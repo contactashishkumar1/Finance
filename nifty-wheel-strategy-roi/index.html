@@ -894,7 +894,7 @@ International Money Transfer
             if (!lastResult.capitalRequired) return;
             const r = lastResult;
             const text = `Option Wheel Strategy Result (ArthCalculator.in)\nCapital Required: ${fmt(r.capitalRequired)}\nAvg Monthly Cash Income: ${fmt(r.avgMonthlyIncome)}\nAnnualized ROI: ${r.annualizedRoi.toFixed(1)}%\nEffective Cost Basis: ₹${Math.round(r.effectiveCost)} / share`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

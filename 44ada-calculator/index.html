@@ -606,7 +606,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-slate-600">
-                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Gross Receipts Limit</td><td class="px-4 py-3">₹50 Lakhs (Enhanced to ₹75 Lakhs if digital receipts ≥95%)</td><td class="px-4 py-3">Unlimited (Audit mandatory if exceeding ₹1 Cr)</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Gross Receipts Limit</td><td class="px-4 py-3">₹50 Lakhs (Enhanced to ₹75 Lakhs if digital receipts ≥95%)</td><td class="px-4 py-3">Unlimited (Audit mandatory if exceeding ₹50 Lakhs for professionals under Sec 44AB(b))</td></tr>
                         <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Deemed Minimum Profit</td><td class="px-4 py-3">50% of gross receipts (or higher if actually earned)</td><td class="px-4 py-3">Actual Profit (Receipts minus allowable business expenses)</td></tr>
                         <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Maintenance of Books (44AA)</td><td class="px-4 py-3 text-emerald-600 font-semibold">Exempt (No journals, ledgers, or bills required)</td><td class="px-4 py-3 text-red-600 font-semibold">Mandatory (Receipts, vouchers, balance sheet, P&L)</td></tr>
                         <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Tax Audit under Sec 44AB</td><td class="px-4 py-3 text-emerald-600 font-semibold">Exempt unless declaring profits &lt; 50%</td><td class="px-4 py-3">Mandatory if declaring lower profit than statutory rate</td></tr>
@@ -1065,9 +1065,9 @@ International Money Transfer
         }
 
         function calculate() {
-            const gross = parseFloat(elements.grossReceipts.value) || 0;
-            const cashReceipts = parseFloat(document.getElementById('cashReceipts').value) || 0;
-            const expenses = parseFloat(elements.actualExpenses.value) || 0;
+            const gross = Math.max(0, parseFloat(elements.grossReceipts.value) || 0);
+            const cashReceipts = Math.max(0, parseFloat(document.getElementById('cashReceipts').value) || 0);
+            const expenses = Math.max(0, parseFloat(elements.actualExpenses.value) || 0);
             const regime = elements.taxRegime.value;
             const eligibleLimit = cashReceipts <= gross * 0.05 ? 7500000 : 5000000;
             const isEligible = gross <= eligibleLimit;

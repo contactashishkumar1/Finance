@@ -867,7 +867,8 @@ International Money Transfer
         if (ebt === 0) {
             dfl = "Infinity";
         } else {
-            dfl = (ebit / ebt).toFixed(2);
+            const rawDfl = ebit / ebt;
+            dfl = Math.abs(rawDfl) < 0.005 ? "0.00" : rawDfl.toFixed(2);
         }
 
         // Warning Logic
@@ -900,8 +901,8 @@ International Money Transfer
         }
         elements.progressRisk.style.width = riskPct + "%";
         
-        // Color coding
-        if (dfl === "Infinity" || numericDfl > 3 || numericDfl < 0) {
+        // Color coding (NEVER turn green when EBIT <= 0 or EBT <= 0!)
+        if (ebit <= 0 || ebt <= 0 || dfl === "Infinity" || numericDfl > 3 || numericDfl < 0) {
             elements.progressRisk.className = "h-full bg-rose-500 transition-all duration-700 ease-out";
         } else if (numericDfl < 1.5) {
             elements.progressRisk.className = "h-full bg-emerald-500 transition-all duration-700 ease-out";
@@ -909,23 +910,24 @@ International Money Transfer
             elements.progressRisk.className = "h-full bg-blue-500 transition-all duration-700 ease-out";
         }
 
-        // Insight Logic
+        // Insight Logic (+ Interest Coverage Ratio!)
         let insight = "";
+        const icrTxt = interest > 0 ? ` Interest Coverage Ratio: <strong>${(ebit / interest).toFixed(2)}×</strong>.` : '';
 
         if (ebit < 0) {
-            insight = `Operating profit is negative. You are losing money even before paying interest. High risk of insolvency.`;
+            insight = `Operating profit is negative before paying interest.${icrTxt}`;
             elements.summaryNotice.textContent = "Net operating loss.";
         } else if (ebt < 0) {
-            insight = `Earnings do not cover interest payments. For every share, you are incurring a loss of <strong>₹${Math.abs(eps).toFixed(2)}</strong>.`;
+            insight = `Earnings do not cover interest payments. Loss per share: <strong>₹${Math.abs(eps).toFixed(2)}</strong>.${icrTxt}`;
             elements.summaryNotice.textContent = "Interest coverage failure.";
         } else if (dfl === "Infinity" || numericDfl > 4) {
-            insight = `<strong>Extreme financial leverage.</strong> Your earnings are dangerously sensitive to EBIT changes. A slight drop in EBIT could wipe out shareholder value.`;
+            insight = `<strong>Extreme financial leverage.</strong> A slight dip in EBIT wipes out profit.${icrTxt}`;
             elements.summaryNotice.textContent = "Critical financial risk.";
         } else if (numericDfl >= 2) {
-            insight = `<strong>High financial leverage.</strong> Debt is significantly amplifying your earnings volatility. A 10% change in EBIT will result in a ${ (numericDfl * 10).toFixed(0) }% change in EPS.`;
+            insight = `<strong>High financial leverage.</strong> A 10% change in EBIT swings EPS by ~<strong>${(numericDfl * 10).toFixed(0)}%</strong>.${icrTxt}`;
             elements.summaryNotice.textContent = "Aggressive capital structure.";
         } else {
-            insight = `<strong>Healthy financial leverage.</strong> Your capital structure is stable. Interest costs are well-covered, leaving plenty of profit for shareholders.`;
+            insight = `<strong>Healthy financial leverage.</strong> Interest costs are comfortably covered.${icrTxt}`;
             elements.summaryNotice.textContent = "Stable capital structure.";
         }
         elements.insightText.innerHTML = insight;

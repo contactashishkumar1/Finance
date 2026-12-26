@@ -1071,12 +1071,7 @@ International Money Transfer
 
     function copySchedule() {
         const text = `Step-Up Loan Repayment Plan (ArthCalculator)\n------------------------------\nLoan: ${elements.loanInput.value}\nStart EMI: ${elements.startEmiDisplay.innerText}\nEnd EMI: ${elements.endEmiDisplay.innerText}\nInterest Penalty: ${elements.interestPenaltyDisplay.innerText}\nSustainability: ${elements.scoreDisplay.innerText}\n------------------------------\nPlan at arthcalculator.in/step-up-loan-calculator/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         const btn = document.querySelector('button[onclick="copySchedule()"]');
         const orig = btn.innerHTML;
         btn.innerHTML = "✅ Schedule Copied";

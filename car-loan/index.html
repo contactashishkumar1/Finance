@@ -894,14 +894,14 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
-            const price = parseFloat(elements.priceInp.value) || 0;
-            const downPayment = parseFloat(elements.downInp.value) || 0;
-            const annualRate = parseFloat(elements.rateInp.value) || 0;
-            const years = parseFloat(elements.yearsInp.value) || 0;
+            const price = Math.max(0, parseFloat(elements.priceInp.value) || 0);
+            const downPayment = Math.min(price, Math.max(0, parseFloat(elements.downInp.value) || 0));
+            const annualRate = Math.max(0, parseFloat(elements.rateInp.value) || 0);
+            const years = Math.max(0, parseFloat(elements.yearsInp.value) || 0);
 
             const principal = Math.max(0, price - downPayment);
             const r = annualRate / 12 / 100;
-            const n = years * 12;
+            const n = Math.round(years * 12);
 
             let emi = 0;
             if (principal > 0 && n > 0) {
@@ -912,8 +912,8 @@ International Money Transfer
                 }
             }
 
-            const totalPayment = emi * n;
-            const totalInterest = totalPayment - principal;
+            const totalPayment = n > 0 ? emi * n : 0;
+            const totalInterest = n > 0 ? Math.max(0, totalPayment - principal) : 0;
 
             // UI Updates
             elements.loanAmountDisp.textContent = formatInr(principal);
@@ -924,9 +924,22 @@ International Money Transfer
             elements.principalLabel.textContent = "Principal: " + formatCompact(principal);
             elements.interestLabel.textContent = "Interest: " + formatCompact(totalInterest);
 
-            const pPerc = (principal / totalPayment) * 100 || 0;
+            const pPerc = totalPayment > 0 ? (principal / totalPayment) * 100 : 0;
             elements.principalBar.style.width = pPerc + "%";
-            elements.interestBar.style.width = (100 - pPerc) + "%";
+            elements.interestBar.style.width = (totalPayment > 0 ? (100 - pPerc) : 0) + "%";
+
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                if (principal > 0 && n > 0) {
+                    const intPct = totalPayment > 0 ? ((totalInterest / totalPayment) * 100).toFixed(1) : '0.0';
+                    ins.classList.remove('hidden');
+                    ins.innerHTML = `<p><strong>Car Loan Check:</strong> On ${formatInr(principal)} financed, interest adds <strong>${formatInr(totalInterest)}</strong> (${intPct}% of repayment). Keep car EMI under <strong>10% of monthly take-home pay</strong> (20/4/10 rule).</p>`;
+                } else {
+                    ins.innerHTML = '';
+                    ins.classList.add('hidden');
+                }
+            }
 
             renderTable(principal, r, n, emi);
             if (window.ArthPro) {

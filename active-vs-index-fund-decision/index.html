@@ -228,7 +228,7 @@
                 </div>
             <div>
                     <label for="alpha" class="block text-xs font-semibold text-slate-700 mb-1">Active Gross Alpha Assumed (%)</label>
-                    <input id="alpha" type="number" value="0.50" step="0.25" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
+                    <input id="alpha" type="number" value="0.50" step="0.25" min="-10" max="15" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">0% means active matches index before fees</p>
                 </div>
         </div>
@@ -657,17 +657,20 @@ International Money Transfer
             const fvI = sipFV(sip, iNet, yrs);
             const fvA = sipFV(sip, aNet, yrs);
             const feeDiff = Math.max(0, aTer - iTer) * 100;
+            const fvNoFeeDiff = sipFV(sip, iNet, yrs);
+            const fvActiveNoAlpha = sipFV(sip, Math.max(0.001, mkt - aTer), yrs);
+            const terDragRs = Math.max(0, fvNoFeeDiff - fvActiveNoAlpha);
             const diff = Math.abs(fvA - fvI);
             const idxWins = fvI >= fvA;
 
             document.getElementById("decisionVerdictTitle").textContent = idxWins
                 ? `Index Fund wins by ${ArthDecision.formatINR(diff, {compact:true})}`
                 : `Active Fund wins by ${ArthDecision.formatINR(diff, {compact:true})}`;
-            document.getElementById("decisionVerdictSub").textContent = `Your active fund must earn more than +${feeDiff.toFixed(2)}%/yr gross alpha EVERY year just to tie the low-cost index fund after fees.`;
+            document.getElementById("decisionVerdictSub").textContent = `Your active fund must earn more than +${feeDiff.toFixed(2)}%/yr gross alpha EVERY year just to tie the index fund. Without extra alpha, higher fees cost ${ArthDecision.formatINR(terDragRs, {compact:true})}.`;
             document.getElementById("decisionMetrics").innerHTML = `
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Min Alpha to Tie</p><p class="text-lg font-extrabold text-amber-700">+${feeDiff.toFixed(2)}%</p></div>
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Index Corpus</p><p class="text-lg font-extrabold text-emerald-700">${ArthDecision.formatINR(fvI, {compact:true})}</p></div>
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Active Corpus</p><p class="text-lg font-extrabold text-blue-700">${ArthDecision.formatINR(fvA, {compact:true})}</p></div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Fee Drag (if 0% α)</p><p class="text-lg font-extrabold text-rose-600">${ArthDecision.formatINR(terDragRs, {compact:true})}</p></div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Index vs Active</p><p class="text-sm font-extrabold text-blue-700 mt-1">${ArthDecision.formatINR(fvI, {compact:true})} vs ${ArthDecision.formatINR(fvA, {compact:true})}</p></div>
             `;
             ArthDecision.renderBars("decisionBars", [
                 { label: `Index Fund (${(iNet*100).toFixed(2)}% net)`, value: fvI, winner: idxWins, tone: "blue", note: `TER ${(iTer*100).toFixed(2)}%` },

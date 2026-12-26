@@ -878,8 +878,10 @@ International Money Transfer
 
             lastResult = { cash, fut, lot, days, basisSpread, capitalRequired, absoluteProfit, annualizedYield };
 
-            document.getElementById('resAnnualizedYield').textContent = annualizedYield.toFixed(2) + ' %';
-            document.getElementById('resAbsoluteProfitSubtext').textContent = 'Total Net Arbitrage Profit: ' + fmt(absoluteProfit);
+            const yieldEl = document.getElementById('resAnnualizedYield');
+            yieldEl.textContent = annualizedYield.toFixed(2) + ' %';
+            yieldEl.className = yieldEl.className.replace(/text-(emerald|rose|red)-\d+/g, '') + (absoluteProfit < 0 ? ' text-rose-400' : ' text-emerald-400');
+            document.getElementById('resAbsoluteProfitSubtext').textContent = (absoluteProfit < 0 ? 'Gross Arbitrage Loss (before costs): ' : 'Gross Arbitrage Profit (before STT/brokerage/GST): ') + fmt(absoluteProfit);
             document.getElementById('resBasisSpread').textContent = (basisSpread < 0 ? '-' : '') + '₹' + Math.abs(basisSpread).toFixed(2) + ' / share (' + simpleYield.toFixed(2) + '%)';
             document.getElementById('resCapitalRequired').textContent = fmt(capitalRequired);
             document.getElementById('resAbsoluteProfit').textContent = fmt(absoluteProfit);
@@ -889,7 +891,7 @@ International Money Transfer
             if (!lastResult.cash) return;
             const r = lastResult;
             const text = `Cash-Futures Arbitrage Result (ArthCalculator.in)\nCapital Required: ${fmt(r.capitalRequired)}\nBasis Spread: ${r.basisSpread < 0 ? '-' : ''}₹${Math.abs(r.basisSpread).toFixed(2)} / share\nTotal Arbitrage Profit: ${fmt(r.absoluteProfit)}\nAnnualized Yield: ${r.annualizedYield.toFixed(2)}%`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

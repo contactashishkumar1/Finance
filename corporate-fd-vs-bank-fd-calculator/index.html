@@ -895,11 +895,13 @@ International Money Transfer
         }
 
         function calculateCorpVsBankFd() {
-            const deposit = parseFloat(elements.depositInput.value) || 0;
-            const bankRate = (parseFloat(elements.bankRateInput.value) || 0) / 100;
-            const corpRate = (parseFloat(elements.corpRateInput.value) || 0) / 100;
-            const tenure = parseFloat(elements.tenureInput.value) || 1;
-            const slabRate = parseFloat(elements.slabRateSelect.value) || 0.30;
+            const deposit = Math.max(0, parseFloat(elements.depositInput.value) || 0);
+            const bankRate = Math.max(0, parseFloat(elements.bankRateInput.value) || 0) / 100;
+            const corpRate = Math.max(0, parseFloat(elements.corpRateInput.value) || 0) / 100;
+            const rawT = parseFloat(elements.tenureInput.value);
+            const tenure = isNaN(rawT) ? 1 : Math.max(0, rawT);
+            const rawSlab = parseFloat(elements.slabRateSelect.value);
+            const slabRate = Number.isFinite(rawSlab) ? rawSlab : 0.30;
             const effectiveSlab = slabRate * 1.04;
 
             // Quarterly compounding FD formula: A = P * (1 + r/4)^(4n)

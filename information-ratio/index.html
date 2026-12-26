@@ -98,7 +98,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. What is a \"Good\" Beta for a stock?",
+      "name": "3. What is a \"Good\" Information Ratio for a mutual fund?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Not necessarily. If a manager takes more active risk (high tracking error) and generates significantly higher active returns, the IR will increase. The IR only drops if the increase in risk doesn't lead to a proportional increase in return."
@@ -702,7 +702,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. What is a "Good" Beta for a stock?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is a "Good" Information Ratio for a mutual fund?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1045,9 +1045,7 @@ International Money Transfer
             errorBar: document.getElementById('errorBar'),
             activeLab: document.getElementById('activeLabel'),
             errorLab: document.getElementById('errorLabel'),
-            // Safe DOM checks for these potentially missing IDs
-            mobileActive: document.getElementById('totalInvestedMobile'), 
-            mobileStatus: document.getElementById('wealthGainedMobile'), 
+            // Remove dead SIP template DOM ID references
             table: document.getElementById('projectionTable'),
             calcBtn: document.getElementById('calcBtn')
         };
@@ -1058,12 +1056,13 @@ International Money Transfer
             const rb = parseFloat(elements.benchIn.value);
             const te = parseFloat(elements.errorIn.value);
 
-            // NAN & Infinity Protection
+            // NAN & Infinity Protection (clear stale table/bars!)
             if (isNaN(rp) || isNaN(rb) || isNaN(te) || te <= 0) {
                 if (elements.irValue) elements.irValue.textContent = "0.00";
                 if (elements.activeCard) elements.activeCard.textContent = "0.00%";
-                if (elements.assessmentDisp) elements.assessmentDisp.textContent = "Invalid Risk";
+                if (elements.assessmentDisp) elements.assessmentDisp.textContent = "Enter Tracking Error > 0";
                 if (elements.consistencyCard) elements.consistencyCard.textContent = "N/A";
+                if (elements.table) elements.table.innerHTML = '';
                 return;
             }
 
@@ -1087,24 +1086,14 @@ International Money Transfer
             if (elements.assessmentDisp) elements.assessmentDisp.textContent = assessment;
             if (elements.consistencyCard) elements.consistencyCard.textContent = consistency;
 
-            // Optional Mobile Elements (Safe Checks)
-            if (elements.mobileActive) elements.mobileActive.textContent = activeReturn.toFixed(2) + "%";
-            if (elements.mobileStatus) elements.mobileStatus.textContent = consistency;
-
-            // Visualization Logic
-            const absActive = Math.abs(activeReturn);
-            const absError = Math.abs(te);
-            const totalScale = absActive + absError || 1;
-            
-            // Only show growth bar if active return is positive
-            const activePercent = activeReturn > 0 ? (activeReturn / totalScale) * 100 : 0;
-            const errorPercent = 100 - activePercent;
-
-            if (elements.activeBar) elements.activeBar.style.width = `${activePercent}%`;
-            if (elements.errorBar) elements.errorBar.style.width = `${errorPercent}%`;
-            
-            if (elements.activeLab) elements.activeLab.textContent = `Active: ${activeReturn.toFixed(2)}%`;
-            if (elements.errorLab) elements.errorLab.textContent = `Error: ${te.toFixed(2)}%`;
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                ins.innerHTML = ir < 0
+                    ? `<p><strong>Fund Check:</strong> Negative Information Ratio (<strong>${ir.toFixed(2)}</strong>) means this fund trailed its benchmark — a low-cost Index Fund beat it with lower fees.</p>`
+                    : `<p><strong>Fund Check:</strong> IR of <strong>${ir.toFixed(2)}</strong> (${assessment}) — active return of <strong>${activeReturn.toFixed(2)}%</strong> per <strong>${te.toFixed(2)}%</strong> tracking error. Sustained IR ≥ 0.50 over 5 years is considered strong.</p>`;
+            }
 
             renderTable(activeReturn, te);
         }

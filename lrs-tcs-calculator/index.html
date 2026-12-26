@@ -944,7 +944,9 @@ International Money Transfer
 
     function simulateCertificate() {
         const amt = elements.tcsDisplay.innerText;
-        alert(`Generating Simulated TCS Certificate...\n------------------------------\nPAN: ABCXXXXX1D\nFY: 2026-27\nSection: 206C(1G)\nAmount: ${amt}\n------------------------------\nNote: Real certificates take 15 days to generate.`);
+        const msg = `Simulated TCS Cert — FY 2026-27 • Sec 206C(1G) • TCS: ${amt} (Real Form 27D takes ~15 days after quarter-end.)`;
+        if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+        if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast(msg, 'info');
     }
 
     function setupSync(input, range) {

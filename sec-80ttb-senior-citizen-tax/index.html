@@ -118,7 +118,7 @@
       "name": "What is the TDS threshold for Senior Citizens on FD interest?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Under Section 194A, banks do not deduct TDS on FD interest paid to senior citizens unless the interest income exceeds ₹50,000 in a financial year (compared to ₹40,000 for non-seniors)."
+        "text": "Under Section 194A, banks do not deduct TDS on FD interest paid to senior citizens unless the interest income exceeds ₹1,00,000 in a financial year (eff. Apr 1, 2025) (compared to ₹40,000 for non-seniors)."
       }
     },
     {
@@ -567,7 +567,7 @@
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">What is the TDS threshold for Senior Citizens on FD interest?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
-                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">Under Section 194A, banks do not deduct TDS on FD interest paid to senior citizens unless the interest income exceeds ₹50,000 in a financial year (compared to ₹40,000 for non-seniors).</div>
+                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">Under Section 194A, banks do not deduct TDS on FD interest paid to senior citizens unless the interest income exceeds ₹1,00,000 in a financial year (eff. Apr 1, 2025) (compared to ₹40,000 for non-seniors).</div>
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">Can senior citizens submit Form 15H to avoid TDS?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
@@ -918,7 +918,7 @@ International Money Transfer
             if (!lastResult.totalInterest) return;
             const r = lastResult;
             const text = `Section 80TTB Result (ArthCalculator.in)\nEligible Senior Interest: ${fmt(r.totalInterest)}\nAllowed 80TTB Deduction: ${fmt(r.allowedDeduction)}\nTaxable Interest Balance: ${fmt(r.taxableInterest)}\nEstimated Tax Saved: ${fmt(r.taxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

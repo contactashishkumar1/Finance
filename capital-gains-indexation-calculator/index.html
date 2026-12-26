@@ -1076,7 +1076,7 @@ International Money Transfer
         // Default selections
         selPurchase.value = '2010-11';
         selImprovement.value = '2015-16';
-        selSale.value = '2025-26';
+        selSale.value = '2026-27';
 
         // Toggles
         toggleImprovement.addEventListener('change', (e) => {
@@ -1110,113 +1110,116 @@ International Money Transfer
         }
 
         function calculateGains() {
-            overlay.classList.remove('hidden');
+            const yrPurch = selPurchase.value;
+            const yrSale = selSale.value;
+            const yrImprv = selImprovement.value;
             
-            setTimeout(() => {
-                const yrPurch = selPurchase.value;
-                const yrSale = selSale.value;
-                const yrImprv = selImprovement.value;
-                
-                const valPurch = parseInput(inpPurchase.value);
-                const valSale = parseInput(inpSale.value);
-                const valImprv = toggleImprovement.checked ? parseInput(inpImprovement.value) : 0;
+            const valPurch = Math.max(0, parseInput(inpPurchase.value));
+            const valSale = Math.max(0, parseInput(inpSale.value));
+            const valImprv = toggleImprovement.checked ? Math.max(0, parseInput(inpImprovement.value)) : 0;
 
-                const ciiPurch = ciiData[yrPurch];
-                const ciiSale = ciiData[yrSale];
-                const ciiImprv = ciiData[yrImprv];
+            const ciiPurch = ciiData[yrPurch];
+            const ciiSale = ciiData[yrSale];
+            const ciiImprv = ciiData[yrImprv];
 
-                const startPurch = extractStartYear(yrPurch);
-                const startSale = extractStartYear(yrSale);
+            const startPurch = extractStartYear(yrPurch);
+            const startSale = extractStartYear(yrSale);
 
-                // Warning Flags
-                let isShortTerm = (startSale - startPurch) < 2; // Rough approximation for 24 months
-                let isGrandfathered = startPurch < 2024; // Bought before July 2024 roughly falls in FYs before 2025-26
+            const isShortTerm = (startSale - startPurch) < 2;
+            const isGrandfathered = startPurch <= 2023;
+            const isBoundaryFY2425 = startPurch === 2024;
 
-                const divSTWarning = document.getElementById('shortTermWarning');
-                const divNoIdxWarning = document.getElementById('noIndexationWarning');
-                
-                divSTWarning.classList.add('hidden');
-                divNoIdxWarning.classList.add('hidden');
+            const divSTWarning = document.getElementById('shortTermWarning');
+            const divNoIdxWarning = document.getElementById('noIndexationWarning');
+            divSTWarning.classList.add('hidden');
+            divNoIdxWarning.classList.add('hidden');
 
-                if (isShortTerm) {
-                    divSTWarning.classList.remove('hidden');
-                } else if (!isGrandfathered) {
-                    divNoIdxWarning.classList.remove('hidden');
-                }
+            if (isShortTerm) {
+                divSTWarning.classList.remove('hidden');
+            } else if (!isGrandfathered) {
+                divNoIdxWarning.classList.remove('hidden');
+            }
 
-                // 1. Regime 1: 12.5% WITHOUT Indexation
-                const totalCost1 = valPurch + valImprv;
-                const gain1 = Math.max(0, valSale - totalCost1);
-                const tax1 = gain1 * 0.125;
+            // 1. Regime 1: 12.5% WITHOUT Indexation
+            const totalCost1 = valPurch + valImprv;
+            const rawGain1 = valSale - totalCost1;
+            const gain1 = Math.max(0, rawGain1);
+            const tax1 = gain1 * 0.125;
 
-                // 2. Regime 2: 20% WITH Indexation
-                let indexedPurch = Math.round((valPurch * ciiSale) / ciiPurch);
-                let indexedImprv = 0;
-                
-                if(valImprv > 0) {
-                    // Improvement can't be before purchase in real logic, but if so, cap it mathematically or just calculate.
-                    const actualCiiImprv = Math.max(ciiPurch, ciiImprv); 
-                    indexedImprv = Math.round((valImprv * ciiSale) / actualCiiImprv);
-                }
+            // 2. Regime 2: 20% WITH Indexation
+            const indexedPurch = Math.round((valPurch * ciiSale) / ciiPurch);
+            let indexedImprv = 0;
+            if(valImprv > 0) {
+                const actualCiiImprv = Math.max(ciiPurch, ciiImprv);
+                indexedImprv = Math.round((valImprv * ciiSale) / actualCiiImprv);
+            }
+            const totalCost2 = indexedPurch + indexedImprv;
+            const rawGain2 = valSale - totalCost2;
+            const gain2 = Math.max(0, rawGain2);
+            const tax2 = gain2 * 0.20;
 
-                const totalCost2 = indexedPurch + indexedImprv;
-                const gain2 = Math.max(0, valSale - totalCost2);
-                const tax2 = gain2 * 0.20;
+            // UI Updates
+            document.getElementById('rsSale1').innerText = "₹" + formatINR(valSale);
+            document.getElementById('rsSale2').innerText = "₹" + formatINR(valSale);
+            document.getElementById('rsCost1').innerText = "- ₹" + formatINR(totalCost1);
+            document.getElementById('rsCost2').innerText = "- ₹" + formatINR(totalCost2);
+            document.getElementById('rsGain1').innerText = (rawGain1 < 0 ? "-₹" : "₹") + formatINR(Math.abs(rawGain1));
+            document.getElementById('rsGain2').innerText = (rawGain2 < 0 ? "-₹" : "₹") + formatINR(Math.abs(rawGain2));
+            document.getElementById('rsTax1').innerText = "₹" + formatINR(tax1);
+            document.getElementById('rsTax2').innerText = "₹" + formatINR(tax2);
 
-                // UI Updates
-                document.getElementById('rsSale1').innerText = "₹" + formatINR(valSale);
-                document.getElementById('rsSale2').innerText = "₹" + formatINR(valSale);
+            const t1El = document.getElementById('rsTax1');
+            const t2El = document.getElementById('rsTax2');
+            t1El.classList.remove('bg-sky-200', 'ring-2', 'ring-sky-400', 'bg-green-100', 'ring-green-400', 'text-green-700');
+            t2El.classList.remove('bg-sky-200', 'ring-2', 'ring-sky-400', 'bg-green-100', 'ring-green-400', 'text-green-700');
 
-                document.getElementById('rsCost1').innerText = "- ₹" + formatINR(totalCost1);
-                document.getElementById('rsCost2').innerText = "- ₹" + formatINR(totalCost2);
+            const resRec = document.getElementById('resRecommendation');
+            const resSav = document.getElementById('resSavings');
 
-                document.getElementById('rsGain1').innerText = "₹" + formatINR(gain1);
-                document.getElementById('rsGain2').innerText = "₹" + formatINR(gain2);
+            if (rawGain1 <= 0) {
+                resRec.innerText = "No Tax Payable (Capital Loss / Breakeven)";
+                resRec.className = "text-2xl font-bold text-slate-700 mb-2";
+                resSav.parentElement.classList.add('hidden');
+            } else if (isShortTerm) {
+                resRec.innerText = "Short Term Gain Applies (Slab Rate)";
+                resRec.className = "text-2xl font-bold text-amber-600 mb-2";
+                resSav.parentElement.classList.add('hidden');
+            } else if (!isGrandfathered) {
+                resRec.innerText = isBoundaryFY2425
+                    ? "Check Purchase Date (< Jul 23, 2024 qualifies for 20% indexation)"
+                    : "Pay ₹" + formatINR(tax1) + " (Flat 12.5%)";
+                resRec.className = "text-xl sm:text-2xl font-bold text-red-600 mb-2";
+                resSav.parentElement.classList.add('hidden');
+            } else if (tax1 === tax2) {
+                resRec.innerText = "Both Regimes Result in Equal Tax (₹" + formatINR(tax1) + ")";
+                resRec.className = "text-2xl font-bold text-slate-700 mb-2";
+                resSav.parentElement.classList.add('hidden');
+            } else if (tax1 < tax2) {
+                resRec.innerText = "Pay 12.5% Tax (No Indexation)";
+                resRec.className = "text-2xl font-bold text-sky-700 mb-2";
+                resSav.parentElement.classList.remove('hidden');
+                resSav.innerText = "₹" + formatINR(tax2 - tax1);
+                t1El.classList.add('bg-sky-200', 'ring-2', 'ring-sky-400');
+            } else {
+                resRec.innerText = "Pay 20% Tax (With Indexation)";
+                resRec.className = "text-2xl font-bold text-green-600 mb-2";
+                resSav.parentElement.classList.remove('hidden');
+                resSav.innerText = "₹" + formatINR(tax1 - tax2);
+                t2El.classList.add('bg-green-100', 'ring-2', 'ring-green-400', 'text-green-700');
+            }
 
-                document.getElementById('rsTax1').innerText = "₹" + formatINR(tax1);
-                document.getElementById('rsTax2').innerText = "₹" + formatINR(tax2);
-
-                // Recommendation
-                const resRec = document.getElementById('resRecommendation');
-                const resSav = document.getElementById('resSavings');
-
-                if (isShortTerm) {
-                    resRec.innerText = "Short Term Gain Applies";
-                    resRec.className = "text-2xl font-bold text-amber-600 mb-2";
-                    resSav.parentElement.classList.add('hidden');
-                } else if (!isGrandfathered) {
-                    resRec.innerText = "Pay ₹" + formatINR(tax1) + " (Flat 12.5%)";
-                    resRec.className = "text-2xl font-bold text-red-600 mb-2";
-                    resSav.parentElement.classList.add('hidden');
-                } else {
-                    resSav.parentElement.classList.remove('hidden');
-                    if (tax1 < tax2) {
-                        resRec.innerText = "Pay 12.5% Tax (No Indexation)";
-                        resRec.className = "text-2xl font-bold text-sky-700 mb-2";
-                        resSav.innerText = "₹" + formatINR(tax2 - tax1);
-                        document.getElementById('rsTax1').classList.add('bg-sky-200', 'ring-2', 'ring-sky-400');
-                        document.getElementById('rsTax2').classList.remove('bg-sky-200', 'ring-2', 'ring-sky-400');
-                    } else {
-                        resRec.innerText = "Pay 20% Tax (With Indexation)";
-                        resRec.className = "text-2xl font-bold text-green-600 mb-2";
-                        resSav.innerText = "₹" + formatINR(tax1 - tax2);
-                        document.getElementById('rsTax2').classList.add('bg-green-100', 'ring-2', 'ring-green-400', 'text-green-700');
-                        document.getElementById('rsTax2').classList.remove('text-sky-700', 'bg-sky-100');
-                        document.getElementById('rsTax1').classList.remove('bg-sky-200', 'ring-2', 'ring-sky-400');
-                    }
-                }
-
-                overlay.classList.add('hidden');
-            }, 300);
+            overlay.classList.add('hidden');
         }
 
         btnCalculate.addEventListener('click', calculateGains);
         [selPurchase, selSale, selImprovement].forEach(sel => sel.addEventListener('change', calculateGains));
+        [inpPurchase, inpSale, inpImprovement].forEach(inp => inp.addEventListener('input', calculateGains));
+        toggleImprovement.addEventListener('change', calculateGains);
 
         btnReset.addEventListener('click', () => {
             selPurchase.value = '2010-11';
             selImprovement.value = '2015-16';
-            selSale.value = '2025-26';
+            selSale.value = '2026-27';
             
             inpPurchase.value = "50,00,000";
             inpSale.value = "1,20,00,000";

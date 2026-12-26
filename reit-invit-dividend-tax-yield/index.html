@@ -948,7 +948,7 @@ International Money Transfer
             if (!lastResult.inv) return;
             const r = lastResult;
             const text = `REIT/InvIT Result (ArthCalculator.in)\nInvestment: ${fmt(r.inv)}\nAnnual Distribution: ${fmt(r.dist)}\nPre-Tax Yield: ${r.preTaxYield.toFixed(2)}%\nTotal Tax Payable: ${fmt(r.totalTax)}\nNet In-Hand Annual Income: ${fmt(r.netInHand)}\nEffective Post-Tax Yield: ${r.postTaxYield.toFixed(2)}%`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

@@ -972,7 +972,7 @@ International Money Transfer
             if (!lastResult.P) return;
             const r = lastResult;
             const text = `${r.method} Result (ArthCalculator.in)\nPivot (P): ${fmt(r.P)}\nR1: ${fmt(r.R1)} | R2: ${fmt(r.R2)} | R3: ${fmt(r.R3)}\nS1: ${fmt(r.S1)} | S2: ${fmt(r.S2)} | S3: ${fmt(r.S3)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

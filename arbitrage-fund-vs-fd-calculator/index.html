@@ -782,7 +782,8 @@ International Money Transfer
             const isLtcg = mo > 12;
             const arbTaxRate = isLtcg ? 0.125 * 1.04 : 0.20 * 1.04;
             const taxableArb = isLtcg ? Math.max(0, arbGrossGain - 125000) : arbGrossGain;
-            const arbTax = slab === 0 ? 0 : taxableArb * arbTaxRate;
+            // Sec 87A rebate does NOT apply to equity STCG (111A) or LTCG (112A)
+            const arbTax = taxableArb * arbTaxRate;
             const arbPostGain = arbGrossGain - arbTax;
 
             const edge = arbPostGain - fdPostGain;

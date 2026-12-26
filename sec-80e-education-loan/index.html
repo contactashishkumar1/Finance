@@ -864,7 +864,7 @@ International Money Transfer
         function calculate() {
             const annualInterest = parseFloat(interestInput.value) || 0;
             const repYear = parseInt(yearInput.value) || 1;
-            const slabRate = (parseFloat(slabInput.value) || 30) / 100;
+            const _sr = parseFloat(slabInput.value); const slabRate = Math.max(0, Number.isFinite(_sr) ? _sr : 30) / 100;
 
             const isEligibleYear = repYear <= 8;
             const claimedDeduction = isEligibleYear ? annualInterest : 0;
@@ -885,7 +885,7 @@ International Money Transfer
             if (!lastResult.annualInterest) return;
             const r = lastResult;
             const text = `Section 80E Tax Result (ArthCalculator.in)\nAnnual Student Interest Paid: ${fmt(r.annualInterest)}\n100% Allowed 80E Deduction: ${fmt(r.claimedDeduction)}\nTax Saved: ${fmt(r.taxSaved)}\nEffective Net Interest Cost: ${fmt(r.netInterestCost)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

@@ -917,8 +917,16 @@ International Money Transfer
             const ebit = parseFloat(elements.ebitInput.value) || 0;
             const mcap = parseFloat(elements.mcapInput.value) || 0;
             const sales = parseFloat(elements.salesInput.value) || 0;
-            const assets = parseFloat(elements.assetsInput.value) || 1;
-            const liab = parseFloat(elements.liabInput.value) || 1;
+            const assets = Math.max(0, parseFloat(elements.assetsInput.value) || 0);
+            const liab = Math.max(0, parseFloat(elements.liabInput.value) || 0);
+            if (assets <= 0 || liab <= 0) {
+                elements.zScoreVal.textContent = "N/A";
+                elements.x1Val.textContent = "—"; elements.x2Val.textContent = "—";
+                elements.x3Val.textContent = "—"; elements.x4Val.textContent = "—"; elements.x5Val.textContent = "—";
+                elements.zoneStatusVal.textContent = "Enter Assets & Liabilities > 0";
+                elements.zoneStatusVal.className = "text-lg font-black text-amber-300";
+                return;
+            }
 
             const x1 = (wc / assets) * 1.2;
             const x2 = (re / assets) * 1.4;

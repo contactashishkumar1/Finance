@@ -969,11 +969,12 @@ International Money Transfer
             const futureAnnualExp = annualExp * Math.pow(1 + inflation, nYears);
             const fireNumber = futureAnnualExp * 25; // 25x rule (4% withdrawal)
 
-            // 2. Projected Wealth at FIRE Age
-            const futureSavings = currentSavings * Math.pow(1 + returns, nYears);
-            
+            // 2. Projected Wealth at FIRE Age (monthly compounding for BOTH savings & SIP so it matches ArthPro chart!)
             const rMonthly = returns / 12;
             const totalMonths = nYears * 12;
+            const futureSavings = rMonthly > 0
+                ? currentSavings * Math.pow(1 + rMonthly, totalMonths)
+                : currentSavings;
             let futureSIP = 0;
             if (rMonthly > 0) {
                 futureSIP = monthlySIP * ((Math.pow(1 + rMonthly, totalMonths) - 1) / rMonthly) * (1 + rMonthly);
@@ -999,15 +1000,20 @@ International Money Transfer
             elements.wealthBar.style.width = wealthPerc + "%";
             elements.targetBar.style.width = targetPerc + "%";
 
-            // Insights & Status
+            // Insights & Status (includes real-terms purchasing power + required SIP on gap)
+            elements.insightsBox.dataset.customInsight = 'true';
+            const passiveToday = nYears > 0 ? passiveMonthly / Math.pow(1 + inflation, nYears) : passiveMonthly;
             if (projectedWealth >= fireNumber) {
-                elements.insightsBox.innerHTML = `✅ <strong>Congratulations!</strong> Your projected wealth of ${formatInr(projectedWealth)} exceeds your inflation-adjusted FIRE target of ${formatInr(fireNumber)}. You are on track for early retirement.`;
+                elements.insightsBox.innerHTML = `✅ <strong>FIRE Achievable:</strong> Your projected corpus (<strong>${formatInr(projectedWealth)}</strong>) beats your target (<strong>${formatInr(fireNumber)}</strong>). Passive income of <strong>${formatInr(passiveMonthly)}/mo</strong> equals ~<strong>${formatInr(passiveToday)}/mo</strong> in today's money (6% inflation, 4% SWR).`;
                 elements.insightsBox.className = "bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-sm text-emerald-800 leading-relaxed mb-4";
                 elements.statusBadge.textContent = "FIRE Achievable";
                 elements.statusBadge.className = "bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold border border-emerald-500/30 inline-block mt-1 uppercase";
             } else {
                 const gap = fireNumber - projectedWealth;
-                elements.insightsBox.innerHTML = `💡 <strong>Strategy:</strong> To reach financial independence by age ${fireAge}, you have a shortfall of <strong>${formatInr(gap)}</strong>. Consider increasing your SIP or targeting a slightly higher ROI.`;
+                const extraSip = (totalMonths > 0 && rMonthly > 0)
+                    ? gap / (((Math.pow(1 + rMonthly, totalMonths) - 1) / rMonthly) * (1 + rMonthly))
+                    : (totalMonths > 0 ? gap / totalMonths : 0);
+                elements.insightsBox.innerHTML = `💡 <strong>Strategy:</strong> You are short by <strong>${formatInr(gap)}</strong> for age ${fireAge}. Adding ~<strong>${formatInr(extraSip)}/mo</strong> to your SIP closes this gap (assumes 6% inflation &amp; 4% SWR — for early retirement in India, consider saving 30–33×).`;
                 elements.insightsBox.className = "bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty";
                 elements.statusBadge.textContent = "Accumulation Mode";
                 elements.statusBadge.className = "bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-xs font-bold border border-blue-500/30 inline-block mt-1 uppercase";
