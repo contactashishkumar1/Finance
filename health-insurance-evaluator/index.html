@@ -145,10 +145,10 @@
     },
     {
       "@type": "Question",
-      "name": "What is the difference between Base Health Insurance and a Super Top-up policy?",
+      "name": "Is GST charged on individual health insurance policies in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A base policy pays claims starting from ₹0 up to your sum insured. A super top-up policy kicks in only after total medical expenses across a policy year exceed a defined deductible, providing high extra coverage (e.g. ₹50 Lakhs) at very low premium costs."
+        "text": "Following the 56th GST Council decision effective September 22, 2025, individual, family floater, and senior citizen health insurance policies attract 0% GST. Group or corporate employer health policies continue to carry 18% GST."
       }
     },
     {
@@ -201,26 +201,32 @@
     },
     {
       "@type": "HowTo",
-      "name": "How to Use the Health Insurance Top-Up vs. Base Plan Evaluator Calculator",
-      "description": "Compare the cost of high-value base health insurance vs. a Base + Super Top-up combo. Save up to 60% on premiums with the 2026 insurance strategy in India.",
+      "name": "How to Use the Health Insurance Top-Up vs. Base Plan Evaluator",
+      "description": "Compare a single high-value base health policy against a Base + Super Top-up combo to estimate annual savings and Section 80D tax deduction.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Enter Financial Inputs",
-          "text": "Enter your amounts, rates, and duration values into the Health Insurance Top-Up vs. Base Plan Evaluator Calculator input fields."
+          "name": "Enter Your Base Health Cover",
+          "text": "Set the deductible/base policy amount you already hold (such as ₹5 Lakh from an employer or personal policy)."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Review Instant Results",
-          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+          "name": "Set Your Total Target Cover",
+          "text": "Choose the total medical cover needed for your city and family size (for example ₹25 Lakh or ₹50 Lakh)."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Copy, Print, or Reset",
-          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+          "name": "Enter Age and Policy Type",
+          "text": "Add the eldest insured member's age and switch between Individual or Family Floater (2+2)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Compare Annual Savings & Layering",
+          "text": "Review estimated annual savings, 10-year saving potential, cover per ₹1 spent, and Section 80D tax benefit."
         }
       ]
     }
@@ -373,27 +379,27 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Current/Base Cover (₹)</label>
-                            <input type="number" inputmode="decimal" id="baseInput" value="500000" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-blue-600">
+                            <label for="baseInput" class="text-sm font-medium text-slate-600">Current/Base Cover (₹)</label>
+                            <input type="number" inputmode="decimal" id="baseInput" value="500000" min="0" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-blue-600">
                         </div>
                         <input type="range" id="baseRange" min="200000" max="1000000" step="50000" value="500000" class="w-full py-2 cursor-pointer" aria-label="Current/Base Cover (₹) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Total Cover Needed (₹)</label>
-                            <input type="number" inputmode="decimal" id="targetInput" value="2500000" step="any" class="w-28 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-indigo-600">
+                            <label for="targetInput" class="text-sm font-medium text-slate-600">Total Cover Needed (₹)</label>
+                            <input type="number" inputmode="decimal" id="targetInput" value="2500000" min="0" step="any" class="w-28 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-indigo-600">
                         </div>
                         <input type="range" id="targetRange" min="1000000" max="10000000" step="100000" value="2500000" class="w-full py-2 cursor-pointer" aria-label="Total Cover Needed (₹) slider">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Eldest Member Age</label>
+                            <label for="ageInput" class="text-xs font-bold text-slate-500 uppercase block mb-1">Eldest Member Age</label>
                             <input type="number" inputmode="numeric" id="ageInput" value="35" min="18" max="75" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-1">Policy Type</label>
+                            <label for="policyType" class="text-xs font-bold text-slate-500 uppercase block mb-1">Policy Type</label>
                             <select id="policyType" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold bg-white">
                                 <option value="1">Individual</option>
                                 <option value="1.6">Family Floater (2+2)</option>
@@ -429,9 +435,6 @@
                     <h3 id="annualSavingsDisplay" class="text-4xl sm:text-5xl font-extrabold leading-tight">₹0</h3>
                     <p class="text-emerald-50 text-sm mt-3 font-medium opacity-90" id="tenYearSavings">Total 10-Year Saving Potential: ₹0</p>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -534,13 +537,35 @@
 
                 <!-- Formula Context -->
                 <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow text-pretty">
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">Why the Combo Wins</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">How to Use &amp; Read Your Result</h3>
                     <div class="formula-box text-blue-800 text-center mb-6 text-sm">
                         Efficiency Score = Total Sum Insured / Total Premium Paid
                     </div>
-                    <div class="text-sm text-slate-600 space-y-3">
-                        <p><strong>Deductible Advantage:</strong> In 2026, insurance companies view a claim of ₹20L *after* a ₹5L deductible as a lower probability event. This is why a ₹20L Super Top-up costs ~70% less than a standalone ₹20L policy.</p>
-                        <p><strong>Point to Note:</strong> Our calculator uses 2026-27 actuarial curves to simulate premiums for both scenario A and B based on member age and floater multiplier.</p>
+                    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-2 mb-5">
+                        <li><strong>Set your Base Cover:</strong> Match this to your existing personal or corporate policy deductible (e.g., ₹5 Lakh).</li>
+                        <li><strong>Enter Total Cover Needed:</strong> Choose ₹25L–₹50L for metro families to handle major hospital bills.</li>
+                        <li><strong>Enter eldest member age &amp; policy type:</strong> Premiums rise steeply with age and floater size.</li>
+                        <li><strong>Check GST &amp; tax rules:</strong> Effective Sep 22, 2025, individual &amp; family floater health policies attract <strong>0% GST</strong> (group policies remain 18% GST). Section 80D deduction applies under the Old Tax Regime only.</li>
+                    </ol>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl mb-5">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                                <tr>
+                                    <th class="p-3 font-semibold">Efficiency (Cover / ₹1)</th>
+                                    <th class="p-3 font-semibold">Signal</th>
+                                    <th class="p-3 font-semibold">What It Means</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr><td class="p-3 font-semibold">120x or higher</td><td class="p-3 font-bold text-emerald-700">Strong Value</td><td class="p-3">Super Top-up layer is doing heavy lifting at low marginal cost.</td></tr>
+                                <tr><td class="p-3 font-semibold">80x – 119x</td><td class="p-3 font-bold text-blue-700">Balanced</td><td class="p-3">Typical combo for age 35–45 floaters; verify room-rent and restoration clauses.</td></tr>
+                                <tr><td class="p-3 font-semibold">Under 80x</td><td class="p-3 font-bold text-amber-600">Check Deductible</td><td class="p-3">Base layer may be too large or age loading is high; test raising the deductible or compare quotes.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-sm text-slate-600 space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p><strong>Worked Example (Individual, Age 35, ₹5L Base → ₹25L Total):</strong> Standalone ₹25L base estimates ~<strong>₹26,800/yr</strong> vs ₹5L base (~₹11,900) + ₹20L Super Top-up (~₹4,575) = <strong>₹16,475/yr</strong> — saving roughly <strong>₹10,325/yr</strong> (actual quotes vary by insurer and underwriting).</p>
+                        <p><strong>Point to Note:</strong> Match your Super Top-up deductible directly to your base plan cover so there is zero uninsured gap between the two policies.</p>
                     </div>
                 </div>
             </div>
@@ -555,9 +580,9 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Can I claim tax deduction under Section 80D for Super Top-up premiums?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Yes, premiums paid for both Base health insurance and Super Top-up plans qualify for tax deduction under Section 80D within the prescribed limits (₹25,000 for self/family, and up to ₹50,000 for senior citizen parents).</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the difference between Top-up and Super Top-up health insurance?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">A regular Top-up applies the deductible to each individual hospital claim separately, whereas a Super Top-up aggregates all medical claims incurred across the entire policy year against the deductible.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Can I buy a Super Top-up from a different insurance company than my base insurer?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Yes, you can buy a Super Top-up policy from any IRDAI-approved insurance company regardless of who provides your base health plan or corporate employer coverage.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is the maximum tax deduction under Section 80D for health insurance?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under Section 80D in the Old Tax Regime, you can deduct up to ₹25,000 for self/family, plus ₹25,000 for parents (or ₹50,000 if parents are senior citizens aged 60+), for a maximum combined deduction of ₹1,00,000.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is the difference between Base Health Insurance and a Super Top-up policy?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A base policy pays claims starting from ₹0 up to your sum insured. A super top-up policy kicks in only after total medical expenses across a policy year exceed a defined deductible, providing high extra coverage (e.g. ₹50 Lakhs) at very low premium costs.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What is the standard waiting period for pre-existing diseases (PED)?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">IRDAI guidelines mandate that waiting periods for pre-existing conditions cannot exceed 3 years (down from 4 years previously), after which coverage for all disclosed chronic illnesses becomes fully active.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the maximum tax deduction under Section 80D for health insurance?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under Section 80D in the Old Tax Regime, you can deduct up to ₹25,000 for self/family, plus ₹25,000 for parents (or ₹50,000 if parents are senior citizens aged 60+), for a maximum combined deduction of ₹1,00,000.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is GST charged on individual health insurance policies in 2026?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Following the 56th GST Council decision effective September 22, 2025, individual, family floater, and senior citizen health insurance policies attract 0% GST. Group or corporate employer health policies continue to carry 18% GST.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the standard waiting period for pre-existing diseases (PED)?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">IRDAI guidelines mandate that waiting periods for pre-existing conditions cannot exceed 3 years (down from 4 years previously), after which coverage for all disclosed chronic illnesses becomes fully active.</div></details>
                 </div>
             </section>
     </main>
@@ -856,10 +881,10 @@ International Money Transfer
      * Simulation Logic based on 2026 Indian Actuarial Data
      */
     function calculate() {
-        const baseLayer = parseFloat(elements.baseInput.value) || 0;
-        const totalTarget = parseFloat(elements.targetInput.value) || 1000000;
-        const age = parseInt(elements.ageInput.value) || 30;
-        const floaterMultiplier = parseFloat(elements.policyType.value) || 1;
+        const baseLayer = Math.max(0, parseFloat(elements.baseInput.value) || 0);
+        const totalTarget = Math.max(0, parseFloat(elements.targetInput.value) || 1000000);
+        const age = Math.max(18, Math.min(99, parseInt(elements.ageInput.value, 10) || 35));
+        const floaterMultiplier = Math.max(1, parseFloat(elements.policyType.value) || 1);
 
         // Validation fix: total target cannot be less than base
         const finalTarget = Math.max(baseLayer, totalTarget);
@@ -949,12 +974,23 @@ International Money Transfer
         range.addEventListener('input', () => { input.value = range.value; calculate(); });
     }
 
+    function resetCalculator() {
+        elements.baseInput.value = '500000';
+        elements.baseRange.value = '500000';
+        elements.targetInput.value = '2500000';
+        elements.targetRange.value = '2500000';
+        elements.ageInput.value = '35';
+        elements.policyType.value = '1';
+        calculate();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
         setupSync(elements.baseInput, elements.baseRange);
         setupSync(elements.targetInput, elements.targetRange);
         
         [elements.ageInput, elements.policyType].forEach(el => {
             el.addEventListener('input', calculate);
+            el.addEventListener('change', calculate);
         });
 
         document.getElementById('calcBtn').addEventListener('click', calculate);

@@ -368,7 +368,7 @@
                 <!-- Initial Investment Capital -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Initial Capital Investment</label>
+                        <label for="capitalInput" class="font-semibold text-slate-700">Initial Capital Investment</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="capitalInput" value="5000000" min="500000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -380,7 +380,7 @@
                 <!-- Investment Horizon Years -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Investment Horizon</label>
+                        <label for="yearsInput" class="font-semibold text-slate-700">Investment Horizon</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="yearsInput" value="15" min="3" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
@@ -392,18 +392,18 @@
                 <!-- Real Estate Assumptions -->
                 <div class="grid grid-cols-2 gap-3 text-xs border-t pt-4">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Property Appreciation (p.a.)</label>
+                        <label for="reAppreciationInput" class="font-semibold text-slate-700 block mb-1">Property Appreciation (p.a.)</label>
                         <input type="number" inputmode="decimal" id="reAppreciationInput" value="7.0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Gross Rental Yield (p.a.)</label>
+                        <label for="reYieldInput" class="font-semibold text-slate-700 block mb-1">Gross Rental Yield (p.a.)</label>
                         <input type="number" inputmode="decimal" id="reYieldInput" value="3.0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                 </div>
 
                 <!-- Equity Assumptions -->
                 <div class="border-t pt-2 text-xs">
-                    <label class="font-semibold text-slate-700 block mb-1">Expected Equity Mutual Fund CAGR (p.a.)</label>
+                    <label for="eqCagrInput" class="font-semibold text-slate-700 block mb-1">Expected Equity Mutual Fund CAGR (p.a.)</label>
                     <input type="number" inputmode="decimal" id="eqCagrInput" value="12.5" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                 </div>
             </div>
@@ -559,7 +559,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Real Estate LTCG (held > 24 months) is taxed at 12.5% without indexation. Equity LTCG (held > 12 months) is taxed at 12.5% on gains exceeding ₹1.25 Lakhs per financial year.
+                        Real Estate LTCG (held &gt; 24 months) is taxed at 12.5% without indexation. Equity LTCG (held &gt; 12 months) is taxed at 12.5% on gains exceeding ₹1.25 Lakhs per financial year.
                     </div>
                 </details>
 
@@ -627,6 +627,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Real Estate vs Equity Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Initial Capital Investment</strong> and <strong>Investment Horizon</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Property Appreciation (p.a.)</strong> and <strong>Gross Rental Yield (p.a.)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -914,12 +936,15 @@ International Money Transfer
         }
 
         function calculateReVsEquity() {
-            const capital = parseFloat(elements.capitalInput.value) || 0;
-            const years = parseInt(elements.yearsInput.value) || 1;
+            const capital = Math.max(0, parseFloat(elements.capitalInput.value) || 0);
+            const years = Math.max(1, parseInt(elements.yearsInput.value) || 1);
             
-            const reApp = (parseFloat(elements.reAppreciationInput.value) || 7) / 100;
-            const reYield = (parseFloat(elements.reYieldInput.value) || 3) / 100;
-            const eqCagr = (parseFloat(elements.eqCagrInput.value) || 12.5) / 100;
+            const _ra = parseFloat(elements.reAppreciationInput.value);
+            const reApp = (Number.isFinite(_ra) ? _ra : 7) / 100;
+            const _ry = parseFloat(elements.reYieldInput.value);
+            const reYield = Math.max(0, Number.isFinite(_ry) ? _ry : 3) / 100;
+            const _eq = parseFloat(elements.eqCagrInput.value);
+            const eqCagr = (Number.isFinite(_eq) ? _eq : 12.5) / 100;
 
             // Total Real Estate return = Appreciation + Net Rental Yield (after 30% sec 24a tax deduction)
             const netReRate = reApp + (reYield * 0.70);
@@ -948,6 +973,22 @@ International Money Transfer
 
             const netEqRate = (capital > 0 && years > 0 && netEqCorpus > 0) ? Math.pow(netEqCorpus / capital, 1 / years) - 1 : 0;
             elements.netEqCagrDisp.textContent = (netEqRate * 100).toFixed(1) + "% p.a.";
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                insightsBox.innerHTML = `<p><strong>Modeling Note:</strong> Real Estate reflects <strong>${(reApp * 100).toFixed(1)}%</strong> appreciation + <strong>${(reYield * 0.7 * 100).toFixed(2)}%</strong> net yield after the Sec 24(a) 30% standard deduction, assuming 100% rent reinvestment and <em>before</em> slab income tax on rental income, stamp duty, or home-loan interest. Both exits apply 12.5% LTCG (Equity includes the ₹1.25L exemption).</p>`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.capitalInput.value = 5000000;
+            elements.capitalRange.value = 5000000;
+            elements.yearsInput.value = 15;
+            elements.yearsRange.value = 15;
+            elements.reAppreciationInput.value = 7.0;
+            elements.reYieldInput.value = 3.0;
+            elements.eqCagrInput.value = 12.5;
+            calculateReVsEquity();
         }
 
         function setupSync(input, range) {

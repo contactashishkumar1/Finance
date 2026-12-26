@@ -114,7 +114,7 @@
       "name": "Are capital gains on SGBs tax-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, if you hold the SGB until maturity (8 years), the capital gains arising on redemption are completely exempt from tax for individuals. However, if you sell prematurely on the secondary market, LTCG tax applies."
+        "text": "Yes, for original primary-issue individual subscribers holding continuously to 8-year maturity, capital gains on redemption are tax-exempt. Secondary-market purchases (post-Budget 2026) and pre-maturity sales are taxed at 12.5% LTCG (>12 months) or slab rate (≤12 months). However, if you sell prematurely on the secondary market, LTCG tax applies."
       }
     },
     {
@@ -389,7 +389,7 @@
                     <!-- Gold Quantity -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Gold Quantity</label>
+                            <label for="qtyInput" class="font-semibold text-slate-700">Gold Quantity</label>
                             <div class="relative">
                                 <input type="number" inputmode="numeric" id="qtyInput" value="50" min="1" max="4000" step="1" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-12 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">Grams</span>
@@ -408,11 +408,11 @@
                             <label class="font-semibold text-slate-700">Purchase / Issue Price</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                                <input type="number" inputmode="decimal" id="purchaseInput" value="6500" min="4000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                                <input type="number" inputmode="decimal" id="purchaseInput" value="6500" min="0" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">/g</span>
                             </div>
                         </div>
-                        <input type="range" id="purchaseRange" min="4000" max="15000" step="100" value="6500" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Purchase slider">
+                        <input type="range" id="purchaseRange" min="0" max="15000" step="100" value="6500" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Purchase slider">
                     </div>
 
                     <!-- Expected Maturity Price -->
@@ -421,11 +421,11 @@
                             <label class="font-semibold text-slate-700">Expected Price at Maturity <br><span class="text-xs font-normal text-slate-500">(After 8 years)</span></label>
                             <div class="relative mt-2">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                                <input type="number" inputmode="decimal" id="expectedInput" value="10000" min="4000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                                <input type="number" inputmode="decimal" id="expectedInput" value="10000" min="0" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">/g</span>
                             </div>
                         </div>
-                        <input type="range" id="expectedRange" min="4000" max="25000" step="100" value="10000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Expected slider">
+                        <input type="range" id="expectedRange" min="0" max="25000" step="100" value="10000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Expected slider">
                     </div>
 
                     <!-- Fixed Parameters -->
@@ -557,7 +557,7 @@
             </p>
             <ul class="list-disc pl-5 space-y-2 mb-6">
                 <li><strong>Interest is Taxable:</strong> The 2.5% annual interest you receive is <strong>fully taxable</strong> as per your applicable income tax slab. It is added to your "Income from Other Sources".</li>
-                <li><strong>Capital Gains (Held to Maturity):</strong> If you hold the SGB until its 8-year maturity, the capital gains arising on redemption are <strong>completely exempt from tax</strong> for individuals.</li>
+                <li><strong>Capital Gains (Held to Maturity):</strong> If you are an original primary-issue individual subscriber holding the SGB continuously until its 8-year maturity, capital gains on redemption are <strong>exempt from tax</strong> (secondary-market purchases redeemed/sold are taxable: 12.5% LTCG if held &gt;12 months, slab rate if ≤12 months, per Budget 2026).</li>
                 <li><strong>Capital Gains (Secondary Market Sale):</strong> If you sell your SGBs on the stock exchange before maturity, the resulting capital gains are subject to Long-Term Capital Gains (LTCG) tax (currently 12.5% without indexation).</li>
             </ul>
 
@@ -574,7 +574,7 @@
                     <tbody class="divide-y divide-slate-100">
                         <tr><td class="p-3 font-bold text-slate-800">Fixed Extra Interest</td><td class="p-3 font-bold text-emerald-700">2.50% p.a. (Half-yearly)</td><td class="p-3">0% (minus 0.4%–0.8% TER)</td><td class="p-3">0% (minus 8%–20% making fee)</td></tr>
                         <tr><td class="p-3 font-bold text-slate-800">GST on Purchase</td><td class="p-3 font-semibold text-emerald-700">0% GST</td><td class="p-3 font-semibold text-emerald-700">0% GST</td><td class="p-3 text-rose-700">3% GST on total value</td></tr>
-                        <tr><td class="p-3 font-bold text-slate-800">Long-Term Capital Gains</td><td class="p-3 font-bold text-emerald-700">0% Tax if held to 8-Yr RBI maturity</td><td class="p-3">12.5% LTCG (&gt;12 mo ETF / &gt;24 mo FoF)</td><td class="p-3">12.5% LTCG (&gt;24 months)</td></tr>
+                        <tr><td class="p-3 font-bold text-slate-800">Long-Term Capital Gains</td><td class="p-3 font-bold text-emerald-700">0% for original subscriber (8-Yr maturity); 12.5% LTCG if secondary market / &gt;12m</td><td class="p-3">12.5% LTCG (&gt;12 mo ETF / &gt;24 mo FoF)</td><td class="p-3">12.5% LTCG (&gt;24 months)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -586,7 +586,7 @@
 <section class="max-w-4xl mx-auto px-4 mb-10">
     <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6">
         <h2 class="text-lg font-bold text-slate-900 mb-2">एसजीबी रिटर्न कैलकुलेटर (SGB Quick Summary)</h2>
-        <p class="text-sm text-slate-700 leading-relaxed"><strong>Sovereign Gold Bond (एसजीबी)</strong> में दोहरा रिटर्न मिलता है: (1) इश्यू प्राइस पर <strong>2.50% वार्षिक निश्चित ब्याज</strong> (हर 6 महीने में बैंक खाते में, टैक्स स्लैब के अनुसार करयोग्य), और (2) <strong>8 वर्ष की मैच्योरिटी पर 100% टैक्स-फ्री कैपिटल गेन</strong> (गोल्ड प्राइस बढ़ने पर)।</p>
+        <p class="text-sm text-slate-700 leading-relaxed"><strong>Sovereign Gold Bond (एसजीबी)</strong> में दोहरा रिटर्न मिलता है: (1) इश्यू प्राइस पर <strong>2.50% वार्षिक निश्चित ब्याज</strong> (हर 6 महीने में बैंक खाते में, टैक्स स्लैब के अनुसार करयोग्य), और (2) <strong>मूल निवेशक के लिए 8 वर्ष की मैच्योरिटी पर 100% टैक्स-फ्री (सेकेंडरी मार्केट पर 12.5% LTCG)</strong> (गोल्ड प्राइस बढ़ने पर)।</p>
     </div>
 </section>
 <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
@@ -635,7 +635,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Yes, if you hold the SGB until maturity (8 years), the capital gains arising on redemption are completely exempt from tax for individuals. However, if you sell prematurely on the secondary market, LTCG tax applies.
+                        Yes, for original primary-issue individual subscribers holding continuously to 8-year maturity, capital gains on redemption are tax-exempt. Secondary-market purchases (post-Budget 2026) and pre-maturity sales are taxed at 12.5% LTCG (>12 months) or slab rate (≤12 months). However, if you sell prematurely on the secondary market, LTCG tax applies.
                     </div>
                 </details>
 
@@ -692,6 +692,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Sovereign Gold Bond SGB Returns</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Gold Quantity</strong> and <strong>Purchase / Issue Price</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected Price at Maturity (After 8 years)</strong> and <strong>Fixed Interest Rate</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Your Income Tax Slab</th><th class="p-3 font-semibold">Post-Tax Real Return</th><th class="p-3 font-semibold">Practical Takeaway</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">0% – 10% slab</td><td class="p-3 font-bold text-emerald-700">Best Fixed-Income Fit</td><td class="p-3 text-slate-700">Keeps most of the nominal interest; ideal for safety &amp; regular income.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">20% slab</td><td class="p-3 font-bold text-amber-700">Moderate Inflation Drag</td><td class="p-3 text-slate-700">Use for short goals (≤ 3 yrs) and emergency reserves.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">30% slab</td><td class="p-3 font-bold text-rose-700">Low Post-Tax Yield</td><td class="p-3 text-slate-700">Compare against PPF (tax-free) or arbitrage funds (equity taxation) for longer parking.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Bank FD/RD interest is taxed yearly on accrual at your slab rate. Check bank TDS thresholds before locking large deposits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -1008,7 +1030,7 @@ International Money Transfer
             const fixedInterest = initialInvestment * 0.025 * 8;
             
             // Capital gains
-            const capitalGains = Math.max(0, (expectedPrice - purchasePrice) * qty);
+            const capitalGains = (expectedPrice - purchasePrice) * qty;
             
             const totalEarnings = fixedInterest + capitalGains;
             const maturityValue = initialInvestment + totalEarnings;

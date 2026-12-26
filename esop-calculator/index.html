@@ -527,9 +527,6 @@
                         </p>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -550,11 +547,11 @@
                 <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow text-pretty text-pretty text-pretty text-pretty">
                     <h3 class="text-lg font-bold text-slate-900 mb-4 text-pretty" id="formula">ESOP Taxation Logic (2026)</h3>
                     <div class="formula-box text-blue-800 text-center mb-6 text-sm text-pretty text-pretty">
-                        Total Tax = [(FMV - Strike) × Slab Rate] + [max(0, ExitGain - 1.25L) × 12.5%]
+                        Total Tax = [(FMV - Strike) × 31.2%] + [max(0, ExitGain - ₹1.25L*) × 13.0% (incl. 4% cess)]
                     </div>
                     <div class="text-sm text-slate-600 space-y-3 text-pretty">
-                        <p class="text-pretty"><strong>Stage 1 (Exercise):</strong> When you convert options to shares, the difference between the FMV and Strike Price is taxed as <em>Salary Income (Perquisite)</em> at your highest tax slab.</p>
-                        <p class="text-pretty text-pretty"><strong>Stage 2 (Sale):</strong> When you sell the shares, the difference between the Selling Price and the FMV at exercise is taxed as <em>Capital Gains</em>. For 2026, the first ₹1,25,000 is exempt; the rest is at 12.5% (LTCG).</p>
+                        <p class="text-pretty"><strong>Stage 1 (Exercise):</strong> When you convert options to shares, the difference between the FMV and Strike Price is taxed as <em>Salary Income (Perquisite)</em> at your highest tax slab (modeled at 30% + 4% cess = 31.2%).</p>
+                        <p class="text-pretty text-pretty"><strong>Stage 2 (Sale):</strong> When you sell listed shares after 12 months, the first ₹1,25,000 is exempt and the rest is taxed at 12.5% + 4% cess (13.0%). <em>*Note: Unlisted startup ESOPs do NOT get the ₹1.25L exemption and require 24 months for LTCG.</em></p>
                     </div>
                 </div>
             </div>
@@ -600,7 +597,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ESOP Value Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Options Granted</strong> and <strong>Strike Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Current FMV (₹)</strong> and <strong>Vesting Period (Yrs)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Equity Outcome Check</th><th class="p-3 font-semibold">What to Watch</th><th class="p-3 font-semibold">Key Question to Ask</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Post-dilution stake vs vesting</td><td class="p-3 font-bold text-emerald-700">Real Ownership %</td><td class="p-3 text-slate-700">Always model 1–2 future funding rounds (typically 15%–25% dilution each).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Exercise price vs FMV (ESOP tax)</td><td class="p-3 font-bold text-amber-700">Perquisite Tax Risk</td><td class="p-3 text-slate-700">In India, (FMV − Exercise Price) is taxed as salary perquisite at exercise.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Liquidation preference / exit multiple</td><td class="p-3 font-bold text-rose-700">Paper vs Cash Value</td><td class="p-3 text-slate-700">Treat illiquid startup equity conservatively when planning household expenses.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reminder:</strong> Confirm your vesting schedule, cliff period, and post-termination exercise window before signing an offer.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty text-pretty">Frequently Asked Questions on ESOPs</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty">
@@ -666,7 +685,7 @@
                             Legally, no. However, a company is limited by its "ESOP Pool," which is usually 10-15% of the total equity reserved for employees. Individual grants are determined by seniority, role, and negotiation during hiring.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What is the difference between ESOP vesting date and exercise date?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The vesting date is when you earn the right to buy shares according to your vesting schedule, while the exercise date is when you actually decide to buy those shares at the pre-determined strike price.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the difference between ESOP vesting date and exercise date?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The vesting date is when you earn the right to buy shares according to your vesting schedule, while the exercise date is when you actually decide to buy those shares at the pre-determined strike price.</div></details>
                 </div>
             </section>
         </div>
@@ -965,13 +984,13 @@ International Money Transfer
     }
 
     function calculate() {
-        const options = parseFloat(elements.totalOptions.value) || 0;
-        const strike = parseFloat(elements.strikePrice.value) || 0;
-        const currentFmv = parseFloat(elements.currentFmv.value) || 0;
-        const vestYrs = parseFloat(elements.vestingYears.value) || 1;
-        const cliff = parseFloat(elements.cliffYears.value) || 0;
-        const growth = parseFloat(elements.growthRate.value) || 0;
-        const exitYrs = parseFloat(elements.exitYears.value) || 1;
+        const options = Math.max(0, parseFloat(elements.totalOptions.value) || 0);
+        const strike = Math.max(0, parseFloat(elements.strikePrice.value) || 0);
+        const currentFmv = Math.max(0, parseFloat(elements.currentFmv.value) || 0);
+        const vestYrs = Math.max(1, parseFloat(elements.vestingYears.value) || 1);
+        const cliff = Math.max(0, parseFloat(elements.cliffYears.value) || 0);
+        const growth = Math.max(0, parseFloat(elements.growthRate.value) || 0);
+        const exitYrs = Math.max(1, parseFloat(elements.exitYears.value) || 1);
 
         // Exit Price Simulation
         const projectedExitPrice = currentFmv * Math.pow(1 + (growth / 100), exitYrs);
@@ -982,10 +1001,9 @@ International Money Transfer
         const perkIncomePerShare = Math.max(0, currentFmv - strike);
         const totalPerkTax = perkIncomePerShare * options * 0.312;
 
-        // Tax Stage 2: Capital Gains (Exit - FMV) * 12.5%
-        // Fix 1: First ₹1.25L of LTCG is exempt (2026 norms)
+        // Tax Stage 2: Listed Equity LTCG (12.5% + 4% cess > ₹1.25L; unlisted ESOPs have NO ₹1.25L exemption)
         const totalCapitalGain = Math.max(0, projectedExitPrice - currentFmv) * options;
-        const ltcgTax = Math.max(0, totalCapitalGain - 125000) * 0.125;
+        const ltcgTax = Math.max(0, totalCapitalGain - 125000) * 0.125 * 1.04;
 
         const totalTax = totalPerkTax + ltcgTax;
         const netWealthPostTax = netWealthPreTax - totalTax;
@@ -1034,6 +1052,17 @@ International Money Transfer
         elements.verdictText.textContent = exerciseTotal > 0
             ? `Potential to generate ${((netWealthPostTax / exerciseTotal) * 100).toFixed(0)}% ROI on your exercise cost.`
             : `Zero exercise cost (RSU / ₹0 strike) — pure perquisite & capital gain wealth.`;
+    }
+
+    function resetCalculator() {
+        elements.totalOptions.value = 1000;
+        elements.strikePrice.value = 10;
+        elements.currentFmv.value = 150;
+        elements.vestingYears.value = 4;
+        elements.cliffYears.value = 1;
+        elements.growthRate.value = 25;
+        elements.exitYears.value = 5;
+        calculate();
     }
 
     function setupSync(input, range) {

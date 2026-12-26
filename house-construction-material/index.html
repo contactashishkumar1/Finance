@@ -204,26 +204,32 @@
     },
     {
       "@type": "HowTo",
-      "name": "How to Use the Construction Material Calculator",
-      "description": "Calculate building material quantities—cement bags, steel reinforcement, sand, and bricks—for residential house construction in India.",
+      "name": "How to Calculate House Construction Material Quantities",
+      "description": "Estimate cement bags, TMT steel, sand, aggregates, bricks, tiles, and raw material cost for a residential house in India.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Enter Financial Inputs",
-          "text": "Enter your amounts, rates, and duration values into the Construction Material Calculator input fields."
+          "name": "Enter Total Built-Up Area",
+          "text": "Select a preset (1,000–2,000 sq ft) or enter your total built-up area across all floors in sq ft."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Review Instant Results",
-          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+          "name": "Adjust Cement & TMT Steel Rates",
+          "text": "Update the local market price per 50 kg cement bag and per kg of Fe-500D/550D TMT steel."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Copy, Print, or Reset",
-          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+          "name": "Review Quantity Breakdown",
+          "text": "Check estimated cement bags, steel kg/tons, sand/M-Sand, aggregate, red bricks, and flooring tiles including wastage."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Compare Contractor Quotes",
+          "text": "Use the ₹/sq ft raw material baseline to verify labour-only or turnkey contractor bills before signing."
         }
       ]
     }
@@ -383,7 +389,7 @@
                 <!-- Total Built-up Area in Sq Ft -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Total Built-Up Area</label>
+                        <label for="areaInput" class="font-semibold text-slate-700">Total Built-Up Area</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="areaInput" value="1000" min="200" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Sq Ft</span>
@@ -397,12 +403,12 @@
                     <h3 class="font-bold text-slate-800 uppercase tracking-wide">Market Unit Rates (2026 Benchmarks)</h3>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="text-slate-600 font-medium">Cement Bag Price</label>
-                            <input type="number" inputmode="decimal" id="cementPrice" value="380" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
+                            <label for="cementPrice" class="text-slate-600 font-medium">Cement Bag Price (₹/50kg)</label>
+                            <input type="number" inputmode="decimal" id="cementPrice" value="380" min="0" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                         </div>
                         <div>
-                            <label class="text-slate-600 font-medium">Steel Price / kg</label>
-                            <input type="number" inputmode="decimal" id="steelPrice" value="65" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
+                            <label for="steelPrice" class="text-slate-600 font-medium">Steel Price (₹/kg)</label>
+                            <input type="number" inputmode="decimal" id="steelPrice" value="65" min="0" class="w-full p-2 bg-slate-50 border rounded-lg font-bold" step="any">
                         </div>
                     </div>
                 </div>
@@ -497,6 +503,33 @@
 
         <!-- Educational Content Section -->
         <article class="bg-white rounded-2xl p-6 md:p-10 card-shadow border border-slate-100 mb-16 prose prose-slate max-w-none">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4 border-b pb-2">How to Use &amp; Read Your Material BOQ Estimate</h2>
+            <ol class="list-decimal pl-5 space-y-1.5 text-slate-700 text-sm mb-6">
+                <li><strong>Enter Total Built-Up Area:</strong> Include all floors, staircases, and covered balconies—not just the plot area.</li>
+                <li><strong>Update Local Cement &amp; Steel Rates:</strong> Replace ₹380/bag and ₹65/kg with your local dealer quotes (including GST &amp; unloading).</li>
+                <li><strong>Verify Fixed Benchmark Assumptions:</strong> The raw material total also uses default 2026 benchmarks for Sand (₹55/cu.ft), Aggregate (₹45/cu.ft), Red Bricks (₹8/brick), and Tiles (₹60/sq.ft).</li>
+            </ol>
+            <div class="my-6 overflow-x-auto not-prose">
+                <table class="w-full text-left border-collapse border border-slate-200 rounded-xl overflow-hidden text-xs sm:text-sm">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="p-3 border-b font-bold text-slate-700">1,000 Sq Ft Item</th>
+                            <th class="p-3 border-b font-bold text-slate-700 text-right">Quantity</th>
+                            <th class="p-3 border-b font-bold text-slate-700 text-right">Assumed Rate</th>
+                            <th class="p-3 border-b font-bold text-slate-700 text-right">Est. Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                        <tr><td class="p-3 font-semibold text-slate-800">Cement (0.40/sq ft)</td><td class="p-3 text-right">400 bags</td><td class="p-3 text-right">₹380 / bag</td><td class="p-3 text-right font-semibold">₹1,52,000</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">TMT Steel (3.80 kg/sq ft)</td><td class="p-3 text-right">3,800 kg</td><td class="p-3 text-right">₹65 / kg</td><td class="p-3 text-right font-semibold">₹2,47,000</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Sand / M-Sand</td><td class="p-3 text-right">1,800 cu.ft</td><td class="p-3 text-right">₹55 / cu.ft</td><td class="p-3 text-right font-semibold">₹99,000</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Coarse Aggregate</td><td class="p-3 text-right">1,350 cu.ft</td><td class="p-3 text-right">₹45 / cu.ft</td><td class="p-3 text-right font-semibold">₹60,750</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Red Clay Bricks</td><td class="p-3 text-right">18,000 nos</td><td class="p-3 text-right">₹8 / brick</td><td class="p-3 text-right font-semibold">₹1,44,000</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Flooring Tiles (+10% waste)</td><td class="p-3 text-right">1,300 sq.ft</td><td class="p-3 text-right">₹60 / sq.ft</td><td class="p-3 text-right font-semibold">₹78,000</td></tr>
+                        <tr class="bg-slate-50"><td class="p-3 font-bold text-slate-900" colspan="3">Total Raw Material Estimate (excl. labour, electrical, plumbing, paint)</td><td class="p-3 text-right font-bold text-blue-700">₹7,80,750</td></tr>
+                    </tbody>
+                </table>
+            </div>
             <h2 class="text-2xl font-bold text-slate-900 mb-4 border-b pb-2">Construction Material Consumption Ratios (2026)</h2>
             <p>Accurate estimation of raw construction materials—such as cement bags, TMT steel rebars, sand, aggregates, and bricks—is essential for building your independent home on budget. Knowing standard engineering consumption thumb rules prevents material wastage and contractor overbilling.</p>
                     <p>Raw materials typically account for 60% to 70% of total residential construction expenditure. Estimate your total building project budget with our <a href="/home-construction-cost/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">home construction cost calculator</a> and verify plot dimensions on our <a href="/property-area-converter/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">property area converter</a>. Budget for state government registration fees using our <a href="/stamp-duty/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">stamp duty calculator</a>, calculate monthly construction loan financing on our <a href="/home-loan/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">home loan EMI calculator</a>, evaluate rental yields on our <a href="/rental-yield/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">rental yield calculator</a>, and compare construction versus leasing with our <a href="/rent-vs-buy-calculator/" class="text-blue-600 hover:text-blue-700 underline underline-offset-4 decoration-blue-300 font-medium">rent vs buy calculator</a>.</p>
@@ -539,10 +572,10 @@
             
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Standard Material Quantities Per 1,000 Sq. Ft. Built-Up Area</h3>
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-            <li><strong>Cement:</strong> ~400 - 450 Bags (50kg each) for RCC slab, columns, brickwork, and plastering.</li>
-            <li><strong>TMT Steel Reinforcement:</strong> ~3,000 - 4,000 kg (Fe-500D / Fe-550D grade steel bars).</li>
+            <li><strong>Cement:</strong> ~400 bags (50kg each) for RCC slab, columns, brickwork, and plastering (can reach 450 bags for heavy multi-storey footings).</li>
+            <li><strong>TMT Steel Reinforcement:</strong> ~3,500–4,000 kg (modeled at 3,800 kg Fe-500D / Fe-550D grade steel bars).</li>
             <li><strong>Sand & Aggregates:</strong> ~1,800 cu.ft M-Sand for RCC and plastering; ~1,350 cu.ft 20mm/40mm coarse aggregates.</li>
-            <li><strong>Bricks / AAC Blocks:</strong> ~10,000 red clay bricks or ~1,200 AAC lightweight blocks.</li>
+            <li><strong>Bricks / AAC Blocks:</strong> ~18,000 red clay bricks (or ~1,400 AAC lightweight blocks).</li>
         </ul>
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Material Optimization & Quality Checks</h3>
@@ -950,9 +983,9 @@ International Money Transfer
         }
 
         function calculateMaterials() {
-            const area = parseFloat(elements.areaInput.value) || 0;
-            const cPrice = parseFloat(elements.cementPrice.value) || 380;
-            const sPrice = parseFloat(elements.steelPrice.value) || 65;
+            const area = Math.max(0, parseFloat(elements.areaInput.value) || 0);
+            const cPrice = Math.max(0, parseFloat(elements.cementPrice.value) || 0);
+            const sPrice = Math.max(0, parseFloat(elements.steelPrice.value) || 0);
 
             const cementBags = area * 0.40;
             const steelKg = area * 3.80;
@@ -969,6 +1002,8 @@ International Money Transfer
             const tilesCost = tilesSqft * 60; // ₹60/sq.ft
 
             const totalMaterialEst = cementCost + steelCost + sandCost + aggCost + bricksCost + tilesCost;
+            const perSqFt = area > 0 ? totalMaterialEst / area : 0;
+            const coreShare = totalMaterialEst > 0 ? ((cementCost + steelCost) / totalMaterialEst) * 100 : 0;
 
             elements.totalMaterialCostVal.textContent = formatIndian(totalMaterialEst);
             elements.cementBagsVal.textContent = Math.round(cementBags).toLocaleString('en-IN') + " Bags";
@@ -977,6 +1012,21 @@ International Money Transfer
             elements.aggregateCuftVal.textContent = Math.round(aggCuft).toLocaleString('en-IN') + " cu.ft";
             elements.bricksNosVal.textContent = Math.round(bricksNos).toLocaleString('en-IN') + " Bricks";
             elements.tilesSqftVal.textContent = Math.round(tilesSqft).toLocaleString('en-IN') + " sq.ft";
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                insightsEl.innerHTML = area > 0
+                    ? `<strong>BOQ Baseline:</strong> Raw materials work out to <strong>${formatIndian(perSqFt)}/sq ft</strong>. Cement + TMT Steel alone drive <strong>${coreShare.toFixed(0)}%</strong> of this total—locking bulk dealer rates early helps prevent budget overruns. Labour, plumbing, electrical &amp; painting are excluded.`
+                    : `<strong>Enter a built-up area</strong> above 0 sq ft to generate material quantities and cost estimates.`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.areaInput.value = 1000;
+            elements.areaRange.value = 1000;
+            elements.cementPrice.value = 380;
+            elements.steelPrice.value = 65;
+            calculateMaterials();
         }
 
         function setupSync(input, range) {

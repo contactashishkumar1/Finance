@@ -379,7 +379,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Initial Corpus (₹)</label>
+                            <label for="corpusInput" class="text-sm font-medium text-slate-600">Initial Corpus (₹)</label>
                             <input type="number" inputmode="decimal" id="corpusInput" value="50000000" min="1000000" step="any" class="w-28 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-slate-900">
                         </div>
                         <input type="range" id="corpusRange" min="5000000" max="250000000" step="1000000" value="50000000" class="w-full py-2 cursor-pointer" aria-label="Initial Corpus (₹) slider">
@@ -387,7 +387,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Initial Monthly Pension (₹)</label>
+                            <label for="pensionInput" class="text-sm font-medium text-slate-600">Initial Monthly Pension (₹)</label>
                             <input type="number" inputmode="decimal" id="pensionInput" value="150000" min="10000" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-slate-900">
                         </div>
                         <input type="range" id="pensionRange" min="25000" max="1000000" step="5000" value="150000" class="w-full py-2 cursor-pointer" aria-label="Initial Monthly Pension (₹) slider">
@@ -395,17 +395,17 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Avg. Return (%)</label>
+                            <label for="returnInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Avg. Return (%)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="10" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Inflation (%)</label>
+                            <label for="inflationInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Inflation (%)</label>
                             <input type="number" inputmode="decimal" id="inflationInput" value="6" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Simulation Period (Years)</label>
+                        <label for="simYears" class="text-sm font-medium text-slate-600 block mb-2">Simulation Period (Years)</label>
                         <select id="simYears" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-slate-900 outline-none bg-white">
                             <option value="20">20 Years</option>
                             <option value="25" selected>25 Years (Standard)</option>
@@ -456,9 +456,13 @@
                             <span class="text-emerald-600 font-bold uppercase">Scenario A (Bull Start)</span>
                             <span class="text-rose-600 font-bold uppercase">Scenario B (Bear Start)</span>
                         </div>
-                        <div class="w-full h-10 bg-slate-100 rounded-xl overflow-hidden flex shadow-inner border border-slate-200 relative">
-                            <div id="barBull" class="h-full bg-emerald-500 transition-all duration-1000 ease-out flex items-center justify-center text-[10px] font-bold text-white" style="width: 100%">Safe</div>
-                            <div id="barBear" class="h-full bg-rose-400 transition-all duration-1000 ease-out flex items-center justify-center text-[10px] font-bold text-white border-l border-white/20" style="width: 40%">Failed</div>
+                        <div class="space-y-2">
+                            <div class="w-full h-7 bg-slate-100 rounded-lg overflow-hidden shadow-inner border border-slate-200">
+                                <div id="barBull" class="h-full bg-emerald-500 transition-all duration-1000 ease-out flex items-center justify-center text-[10px] font-bold text-white whitespace-nowrap px-2" style="width: 100%">Bull First: Safe</div>
+                            </div>
+                            <div class="w-full h-7 bg-slate-100 rounded-lg overflow-hidden shadow-inner border border-slate-200">
+                                <div id="barBear" class="h-full bg-rose-500 transition-all duration-1000 ease-out flex items-center justify-center text-[10px] font-bold text-white whitespace-nowrap px-2" style="width: 44%">Bear First: Failed</div>
+                            </div>
                         </div>
                         <p class="text-[10px] text-slate-400 mt-3 text-center">Visualizing the 'Years Survived' gap between two different market orders.</p>
                     </div>
@@ -498,9 +502,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -590,17 +591,39 @@
                 </ul>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Sequence of Returns Risk (SRR) Simulator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Initial Corpus (₹)</strong> and <strong>Initial Monthly Pension (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Avg. Return (%)</strong> and <strong>Inflation (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Withdrawal Rate / Funding Status</th><th class="p-3 font-semibold">Sustainability</th><th class="p-3 font-semibold">Highest-Impact Lever</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">SWR ≤ 3% – 3.5% (India) / ≥ 100% funded</td><td class="p-3 font-bold text-emerald-700">Resilient Plan</td><td class="p-3 text-slate-700">Hold 2–3 yrs expenses in liquid/debt funds to ride out early crashes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">SWR 3.5% – 4.5% / 75% – 99% funded</td><td class="p-3 font-bold text-amber-700">Moderate Buffer</td><td class="p-3 text-slate-700">Add an annual Step-Up SIP or trim discretionary spending slightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">SWR &gt; 5% / &lt; 75% funded</td><td class="p-3 font-bold text-rose-700">High Depletion Risk</td><td class="p-3 text-slate-700">Delay full retirement 2–3 yrs, add part-time income, or lower monthly drawdown.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Watch-out:</strong> Keep separate health insurance and factor in 10%+ medical inflation instead of only general 6% CPI.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">SRR & Retirement FAQs</h2>
                 <div class="space-y-4 text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What exactly is Sequence of Returns Risk?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">It's the risk of experiencing poor investment returns in the earliest years of your retirement. Because you are withdrawing capital, these early losses have a compounding negative effect that is impossible to recover from later.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is the start of retirement the "Danger Zone"?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">In the first 3-5 years, your portfolio is at its peak value. A 20% crash on ₹5 Cr is a loss of ₹1 Cr. If you also withdraw ₹20L for expenses, your base is permanently shrunk.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">Is a 6% withdrawal rate safe in 2026?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Likely not. In an environment with 6% inflation, a 6% withdrawal rate requires your portfolio to consistently generate 12%+ returns just to stay flat. Any bad sequence will trigger a zero balance within 15 years.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the 'Guardrail' withdrawal strategy?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">It's a dynamic approach where you reduce your withdrawal amount by 10-20% during market crash years to preserve capital, and increase it when the market is at an all-time high.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What is Sequence of Returns Risk (SRR) in retirement planning?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Sequence of Returns Risk is the danger that the timing of market drawdowns early in your retirement will disproportionately impair your portfolio longevity, even if long-term average returns remain unchanged.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Why are market crashes in the first 5 years of retirement especially dangerous?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Withdrawing living expenses while your portfolio is experiencing steep market drops forces you to liquidate shares at depressed valuations, permanently reducing your compounding asset base.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How does a 'Cash Buffer' or 'Bucket Strategy' mitigate SRR?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Keeping 2 to 3 years of living expenses in liquid debt funds or fixed deposits ensures you never need to sell equities during bear market downturns, allowing stocks time to recover.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What withdrawal rate best protects against severe sequence risk in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">While 4% is standard globally, financial planners in India often recommend starting with a conservative 3% to 3.5% initial withdrawal rate to buffer against higher domestic inflation.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Sequence of Returns Risk (SRR) in retirement planning?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Sequence of Returns Risk is the danger that the timing of market drawdowns early in your retirement will disproportionately impair your portfolio longevity, even if long-term average returns remain unchanged.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why are market crashes in the first 5 years of retirement especially dangerous?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Withdrawing living expenses while your portfolio is experiencing steep market drops forces you to liquidate shares at depressed valuations, permanently reducing your compounding asset base.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does a 'Cash Buffer' or 'Bucket Strategy' mitigate SRR?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Keeping 2 to 3 years of living expenses in liquid debt funds or fixed deposits ensures you never need to sell equities during bear market downturns, allowing stocks time to recover.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What withdrawal rate best protects against severe sequence risk in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">While 4% is standard globally, financial planners in India often recommend starting with a conservative 3% to 3.5% initial withdrawal rate to buffer against higher domestic inflation.</div></details>
                 </div>
             </section>
 
@@ -924,17 +947,19 @@ International Money Transfer
         const inflationRate = (parseFloat(elements.inflationInput.value) || 0) / 100;
         const simTotalYears = parseInt(elements.simYears.value) || 25;
 
-        // Sequence Generation
+        // Mirrored Sequence Generation — EXACTLY the same arithmetic mean (avgReturnRate) in both Bull-first and Bear-first
         const returnsA = [];
         const returnsB = [];
+        const shockYears = Math.min(3, Math.floor(simTotalYears / 2));
+        const shockOffset = 0.20; // ±20% early vs late (cancels to exact same average return)
         
-        for(let i=0; i < simTotalYears; i++) {
-            if(i < 3) {
-                returnsA.push(avgReturnRate + 0.05); // High start
-                returnsB.push(i === 0 ? -0.15 : -0.10); // Massive early crash
-            } else if (i > simTotalYears - 5) {
-                returnsA.push(avgReturnRate - 0.04); // Low end
-                returnsB.push(avgReturnRate + 0.12); // Late recovery
+        for (let i = 0; i < simTotalYears; i++) {
+            if (i < shockYears) {
+                returnsA.push(avgReturnRate + shockOffset); // Strong early years
+                returnsB.push(avgReturnRate - shockOffset); // Early market crash
+            } else if (i >= simTotalYears - shockYears) {
+                returnsA.push(avgReturnRate - shockOffset); // Late downturn
+                returnsB.push(avgReturnRate + shockOffset); // Late recovery
             } else {
                 returnsA.push(avgReturnRate);
                 returnsB.push(avgReturnRate);
@@ -990,10 +1015,11 @@ International Money Transfer
         elements.penaltyDisplay.textContent = formatINR(penalty);
         elements.breakdownTable.innerHTML = rowsHtml;
 
-        // Visual Bars
+        // Visual Bars (stacked full-width comparison tracks)
         elements.barBull.style.width = "100%";
-        elements.barBear.style.width = ((yearSurvivedB / simTotalYears) * 100) + "%";
-        elements.barBear.textContent = bFailed ? "Failed" : "Safe";
+        elements.barBull.textContent = "Bull First: Survived " + simTotalYears + " / " + simTotalYears + " Yrs";
+        elements.barBear.style.width = Math.max(12, Math.min(100, (yearSurvivedB / simTotalYears) * 100)) + "%";
+        elements.barBear.textContent = bFailed ? ("Bear First: Failed Yr " + yearSurvivedB) : ("Bear First: Safe (" + simTotalYears + " Yrs)");
 
         if (bFailed) {
             elements.failureAlert.classList.replace('text-emerald-400', 'text-rose-400');

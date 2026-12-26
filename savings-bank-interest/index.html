@@ -367,7 +367,7 @@
                 </span>
                 <span class="bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full border border-emerald-100 flex items-center shadow-sm">
                     <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    80TTA Tax Free limit
+                    80TTA / 80TTB (Old Regime only)
                 </span>
             </div>
         </div>
@@ -397,7 +397,7 @@
                     <!-- Interest Rate -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Bank Interest Rate (%)</label>
+                            <label for="rateInput" class="font-semibold text-slate-700">Bank Interest Rate (%)</label>
                             <div class="relative">
                                 <input type="number" inputmode="decimal" id="rateInput" value="2.7" min="2" step="any" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -410,7 +410,7 @@
                     <!-- Duration -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Duration (Months)</label>
+                            <label for="monthsInput" class="font-semibold text-slate-700">Duration (Months)</label>
                             <div class="relative">
                                 <input type="number" inputmode="numeric" id="monthsInput" value="12" min="1" max="120" step="1" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Mths</span>
@@ -645,6 +645,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Savings Bank Interest Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Average Daily Balance</strong> and <strong>Bank Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Duration (Months)</strong> and <strong>Applicable Income Tax Slab</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -951,11 +973,11 @@ International Money Transfer
             let isSenior = elements.seniorCheck.checked;
             let exemptionLimit = isSenior ? 50000 : 10000;
             let exemptionYears = months / 12; // Proportion the limit if they calculate for multiple years
-            let totalExemption = exemptionLimit * Math.ceil(exemptionYears); // Roughly assuming full limit available each year touching the period
+            let totalExemption = exemptionLimit * Math.max(1, Math.floor(exemptionYears) + (months % 12 > 0 && months > 12 ? 1 : 0)); // Pro-rated note: 1 limit per FY touched
             
             let taxableInterest = Math.max(0, grossInterest - totalExemption);
             
-            let taxPayable = taxableInterest * (currentTaxSlab / 100);
+            let taxPayable = taxableInterest * (currentTaxSlab / 100) * 1.04; // incl. 4% cess
             let netInterest = grossInterest - taxPayable;
 
             // DOM Updates

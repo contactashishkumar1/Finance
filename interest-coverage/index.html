@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Interest Coverage Ratio Calculator: EBIT & Debt Health</title>
-    <meta name="description" content="Calculate Interest Coverage Ratio to assess ability to meet debt obligations. Analyze Earnings Before Interest and Taxes (EBIT) vs interest expense."s ability to pay interest expenses. Analyze EBIT vs interest obligations instantly (2026).">
+    <meta name="description" content="Calculate Interest Coverage Ratio to assess a company's ability to pay interest expenses. Analyze EBIT vs interest obligations instantly (2026).">
     <meta name="author" content="ArthCalculator">
     <meta name="last-modified" content="2026-04-25">
     <meta name="robots" content="index, follow">
@@ -109,7 +109,7 @@
     },
     {
       "@type": "Question",
-      "name": "What if ICR",
+      "name": "What if ICR is less than 1?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "If the ratio is below 1.0, the company's operating profit is not sufficient to pay its interest bills. This indicates a high risk of bankruptcy or the need to use capital reserves to pay debt."
@@ -384,7 +384,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">EBIT (Operating Profit) (₹)</label>
+                            <label for="ebitInput" class="text-sm font-medium text-slate-600 text-pretty">EBIT (Operating Profit) (₹)</label>
                             <input type="number" inputmode="decimal" id="ebitInput" value="600000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="ebitRange" min="0" max="10000000" step="10000" value="600000" class="w-full py-2 cursor-pointer" aria-label="EBIT (Operating Profit) (₹) slider">
@@ -392,7 +392,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Interest Expense (₹)</label>
+                            <label for="interestInput" class="text-sm font-medium text-slate-600 text-pretty">Interest Expense (₹)</label>
                             <input type="number" inputmode="decimal" id="interestInput" value="200000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="interestRange" min="0" max="5000000" step="10000" value="200000" class="w-full py-2 cursor-pointer" aria-label="Interest Expense (₹) slider">
@@ -471,9 +471,6 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -525,17 +522,39 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Interest Coverage Ratio Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter EBIT (Operating Profit) (₹)</strong> and <strong>Interest Expense (₹)</strong> with your exact figures (currency: ₹).</li>
+            <li><strong>Review the breakdown card &amp; table</strong> that update automatically as you adjust each field.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is interest coverage ratio?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">The interest coverage ratio is used to determine how easily a company can pay interest on its outstanding debt. It focuses on the income available relative to the interest cost.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Ideal interest coverage ratio?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">An ideal ICR is usually 3.0 or higher. Many conservative lenders prefer to see a ratio above 4.0 to ensure a safety cushion during market downturns.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">ICR vs DSCR?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">ICR only measures the ability to pay interest, while DSCR measures the ability to pay both interest and the principal portion of a loan.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What if ICR < 1?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">If the ratio is below 1.0, the company's operating profit is not sufficient to pay its interest bills. This indicates a high risk of bankruptcy or the need to use capital reserves to pay debt.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What if ICR &lt; 1?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">If the ratio is below 1.0, the company's operating profit is not sufficient to pay its interest bills. This indicates a high risk of bankruptcy or the need to use capital reserves to pay debt.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What if interest is zero?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">If interest is zero, the ratio is infinite. This means the company has no interest-bearing debt, which is the safest financial position regarding debt coverage.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Industry differences?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Companies in stable industries like utilities can often afford lower ICRs, while cyclical companies in sectors like construction or tech need higher ICRs.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">How to improve ICR?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Companies can improve their ICR by boosting their operating profit (increasing revenue or lowering costs) or by refinancing high-interest debt into lower-interest options.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What happens if a company's Interest Coverage Ratio drops below 1.5?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">An ICR below 1.5 signals financial distress to lenders and rating agencies, indicating that operating profit barely covers interest obligations, which often leads to credit rating downgrades and higher borrowing costs.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What happens if a company's Interest Coverage Ratio drops below 1.5?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">An ICR below 1.5 signals financial distress to lenders and rating agencies, indicating that operating profit barely covers interest obligations, which often leads to credit rating downgrades and higher borrowing costs.</div></details>
                 </div>
             </section>
 
@@ -841,21 +860,23 @@ International Money Transfer
     }
 
     function calculateRatio() {
-        const ebit = parseFloat(elements.ebitInput.value) || 0;
-        const interest = parseFloat(elements.interestInput.value) || 0;
+        const ebit = Math.max(0, parseFloat(elements.ebitInput.value) || 0);
+        const interest = Math.max(0, parseFloat(elements.interestInput.value) || 0);
         const total = ebit + interest;
 
-        // Validation for Zero Case
         if (ebit === 0 && interest === 0) {
             elements.zeroWarning.classList.remove('hidden');
             elements.ratioResultDisplay.textContent = "--";
             elements.verdictSummary.textContent = "Awaiting input.";
             elements.insightText.innerHTML = "Enter your operating income and interest expense to analyze coverage.";
-            
             elements.surplusResult.textContent = formatINR(0);
             elements.statusResult.textContent = "--";
+            elements.tableEbit.textContent = formatINR(0);
+            elements.tableInterest.textContent = formatINR(0);
+            elements.tableEbt.textContent = formatINR(0);
             elements.progressEbit.style.width = "50%";
             elements.progressInterest.style.width = "50%";
+            elements.insightText.innerHTML = "Enter positive EBIT and interest expense values to evaluate lender coverage.";
             return;
         } else {
             elements.zeroWarning.classList.add('hidden');
@@ -916,7 +937,15 @@ International Money Transfer
 
         elements.statusResult.textContent = status;
         elements.verdictSummary.textContent = verdict;
-        elements.insightText.innerHTML = insight;
+        elements.insightText.innerHTML = `${insight}<div class="mt-2 pt-2 border-t border-blue-200"><strong>Lender Check:</strong> ICR tracks interest only—pair this with <a href="/dscr/" class="text-blue-700 underline font-semibold">DSCR</a> to test principal + interest repayment capacity.</div>`;
+    }
+
+    function resetCalculator() {
+        elements.ebitInput.value = 600000;
+        elements.ebitRange.value = 600000;
+        elements.interestInput.value = 200000;
+        elements.interestRange.value = 200000;
+        calculateRatio();
     }
 
     function setupSync(input, range) {

@@ -92,7 +92,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is portfolio rebalancing?",
+      "name": "What is portfolio rebalancing?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Portfolio rebalancing is the process of bringing the weightings of your asset classes back to your original target levels to manage risk."
@@ -100,7 +100,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. How often should I rebalance my portfolio?",
+      "name": "How often should I rebalance my portfolio?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Financial experts recommend rebalancing once a year or whenever an asset class deviates from its target weight by more than 5%."
@@ -108,7 +108,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Should I rebalance when the market is crashing?",
+      "name": "Should I rebalance when the market is crashing?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. During a crash, your equity portion will shrink. Rebalancing forces you to sell debt and buy equity at lower prices."
@@ -116,7 +116,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. What are the tax implications of rebalancing in India?",
+      "name": "What are the tax implications of rebalancing in India?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Selling equity held for >1 year triggers LTCG tax (12.5%). Try to rebalance by adjusting future SIPs or utilizing the ₹1.25L tax-free limit."
@@ -124,7 +124,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Does rebalancing increase my long-term returns?",
+      "name": "Does rebalancing increase my long-term returns?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The primary goal is risk management, but rebalancing ensures you buy low and sell high, which can enhance annualized returns."
@@ -132,7 +132,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. What is the 5% threshold rule?",
+      "name": "What is the 5% threshold rule?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It means you only rebalance if an asset class drifts by more than 5% from its target weight."
@@ -140,7 +140,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Can exit loads affect rebalancing?",
+      "name": "Can exit loads affect rebalancing?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Most mutual funds charge a 1% exit load for selling within a year. Factor this cost into your decision."
@@ -148,7 +148,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. What is 'Smart Rebalancing'?",
+      "name": "What is 'Smart Rebalancing'?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Smart rebalancing is the use of new capital (monthly SIPs) to buy underperforming asset classes instead of selling current holdings."
@@ -395,7 +395,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Current Equity Value (₹)</label>
+                            <label for="equityValue" class="text-sm font-medium text-slate-600">Current Equity Value (₹)</label>
                             <input type="number" inputmode="decimal" id="equityValue" value="700000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="equityRange" min="0" max="5000000" step="5000" value="700000" class="w-full py-2 cursor-pointer" aria-label="Current Equity Value (₹) slider">
@@ -403,7 +403,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Current Debt Value (₹)</label>
+                            <label for="debtValue" class="text-sm font-medium text-slate-600">Current Debt Value (₹)</label>
                             <input type="number" inputmode="decimal" id="debtValue" value="300000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="debtRange" min="0" max="5000000" step="5000" value="300000" class="w-full py-2 cursor-pointer" aria-label="Current Debt Value (₹) slider">
@@ -546,7 +546,7 @@
                         <p><strong>Total Portfolio:</strong> Sum of all your investment values.</p>
                     </div>
 
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example text-pretty text-pretty">Example Analysis (India)</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 text-pretty" id="example">Example Analysis (India)</h3>
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed text-pretty text-pretty">
                         If you have <strong>₹7,00,000</strong> in Equity and <strong>₹3,00,000</strong> in Debt, but your target is <strong>60:40</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium text-pretty text-pretty">
@@ -630,17 +630,39 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Portfolio Rebalancing Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Equity Value (₹)</strong> and <strong>Current Debt Value (₹)</strong> with your exact figures (currency: ₹).</li>
+            <li><strong>Review the breakdown card &amp; table</strong> that update automatically as you adjust each field.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Portfolio Rebalancing Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">1. What is portfolio rebalancing?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Portfolio rebalancing is the process of bringing the weightings of your asset classes back to your original target levels to manage risk.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">2. How often should I rebalance my portfolio?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Financial experts recommend rebalancing once a year or whenever an asset class deviates from its target weight by more than 5%.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">3. Should I rebalance when the market is crashing?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. During a crash, your equity portion will shrink. Rebalancing forces you to sell debt and buy equity at lower prices.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">4. What are the tax implications of rebalancing in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Selling equity held for >1 year triggers LTCG tax (12.5%). Try to rebalance by adjusting future SIPs or utilizing the ₹1.25L tax-free limit.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">5. Does rebalancing increase my long-term returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">The primary goal is risk management, but rebalancing ensures you buy low and sell high, which can enhance annualized returns.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">6. What is the 5% threshold rule?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">It means you only rebalance if an asset class drifts by more than 5% from its target weight.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Can exit loads affect rebalancing?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. Most mutual funds charge a 1% exit load for selling within a year. Factor this cost into your decision.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What is 'Smart Rebalancing'?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Smart rebalancing is the use of new capital (monthly SIPs) to buy underperforming asset classes instead of selling current holdings.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is portfolio rebalancing?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Portfolio rebalancing is the process of bringing the weightings of your asset classes back to your original target levels to manage risk.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How often should I rebalance my portfolio?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Financial experts recommend rebalancing once a year or whenever an asset class deviates from its target weight by more than 5%.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Should I rebalance when the market is crashing?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. During a crash, your equity portion will shrink. Rebalancing forces you to sell debt and buy equity at lower prices.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What are the tax implications of rebalancing in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Selling equity held for &gt;1 year triggers LTCG tax (12.5%). Try to rebalance by adjusting future SIPs or utilizing the ₹1.25L tax-free limit.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Does rebalancing increase my long-term returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">The primary goal is risk management, but rebalancing ensures you buy low and sell high, which can enhance annualized returns.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the 5% threshold rule?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">It means you only rebalance if an asset class drifts by more than 5% from its target weight.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can exit loads affect rebalancing?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. Most mutual funds charge a 1% exit load for selling within a year. Factor this cost into your decision.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is 'Smart Rebalancing'?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Smart rebalancing is the use of new capital (monthly SIPs) to buy underperforming asset classes instead of selling current holdings.</div></details>
                 </div>
             </section>
 
@@ -948,9 +970,9 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const currentEquity = parseFloat(elements.equityIn.value) || 0;
-            const currentDebt = parseFloat(elements.debtIn.value) || 0;
-            const targetEquityPercent = parseFloat(elements.allocRan.value) || 0;
+            const currentEquity = Math.max(0, parseFloat(elements.equityIn.value) || 0);
+            const currentDebt = Math.max(0, parseFloat(elements.debtIn.value) || 0);
+            const targetEquityPercent = Math.min(100, Math.max(0, parseFloat(elements.allocRan.value) || 0));
             const targetDebtPercent = 100 - targetEquityPercent;
 
             // Sync text display
@@ -992,6 +1014,24 @@ International Money Transfer
             elements.debtLab.textContent = `Debt: ${currentDebtPercent.toFixed(1)}%`;
 
             renderTable(currentEquity, targetEquityValue, equityAdjustment, currentDebt, targetDebtValue, debtAdjustment);
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                if (deviation >= 5) {
+                    insightsEl.innerHTML = `<strong>Rebalance Recommended (${deviation.toFixed(1)}% Drift):</strong> Your allocation is more than 5% off target. Prefer routing new SIPs toward ${equityAdjustment > 0 ? 'Equity' : 'Debt'} first to avoid triggering LTCG (12.5% above ₹1.25L/yr) or STCG tax.`;
+                } else {
+                    insightsEl.innerHTML = `<strong>Within 5% Tolerance (${deviation.toFixed(1)}% Drift):</strong> Your portfolio is close to your ${targetEquityPercent}:${targetDebtPercent} target. No immediate taxable selling required.`;
+                }
+            }
+        }
+
+        function resetCalculator() {
+            elements.equityIn.value = 700000;
+            elements.equityRan.value = 700000;
+            elements.debtIn.value = 300000;
+            elements.debtRan.value = 300000;
+            elements.allocRan.value = 60;
+            updateCalculations();
         }
 
         function renderTable(ce, te, ae, cd, td, ad) {

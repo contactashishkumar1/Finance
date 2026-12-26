@@ -382,11 +382,11 @@
                 <!-- Financial Inputs -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Donation Amount Paid (₹)</label>
+                        <label for="donationAmount" class="block text-xs font-semibold text-slate-600 mb-1.5">Donation Amount Paid (₹)</label>
                         <input type="number" inputmode="decimal" id="donationAmount" placeholder="100000" value="100000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Payment Mode</label>
+                        <label for="paymentMode" class="block text-xs font-semibold text-slate-600 mb-1.5">Payment Mode</label>
                         <select id="paymentMode" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm">
                             <option value="digital" selected>Online / UPI / Cheque / DD</option>
                             <option value="cash">Cash Payment</option>
@@ -397,11 +397,11 @@
                 <!-- Annual Gross Taxable Income & Slab -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Gross Taxable Income (₹)</label>
+                        <label for="grossIncome" class="block text-xs font-semibold text-slate-600 mb-1.5">Gross Taxable Income (₹)</label>
                         <input type="number" inputmode="decimal" id="grossIncome" placeholder="1500000" value="1500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Income Tax Slab Rate (%)</label>
+                        <label for="taxSlab" class="block text-xs font-semibold text-slate-600 mb-1.5">Income Tax Slab Rate (%)</label>
                         <input type="number" inputmode="decimal" id="taxSlab" placeholder="30" value="30" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-teal-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -507,7 +507,7 @@
             <div class="bg-red-50 border border-red-200 rounded-2xl p-6 mb-8">
                 <h3 class="font-bold text-red-900 mb-3">⚠️ 3 Common Section 80GGA Mistakes</h3>
                 <ul class="space-y-2 text-sm text-red-800">
-                    <li>• <strong>Donating in Cash > ₹2,000:</strong> Cash payments exceeding ₹2,000 receive ₹0 tax deduction under 80GGA.</li>
+                    <li>• <strong>Donating in Cash &gt; ₹2,000:</strong> Cash payments exceeding ₹2,000 receive ₹0 tax deduction under 80GGA.</li>
                     <li>• <strong>Claiming Under New Tax Regime:</strong> Section 80GGA is NOT permitted under the New Tax Regime. File under the Old Tax Regime to claim 80GGA.</li>
                     <li>• <strong>Claiming by Business Owners:</strong> Taxpayers with Business or Professional income must claim research expenses under Section 35, not Section 80GGA.</li>
                 </ul>
@@ -538,7 +538,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Section 80GGA Scientific Research Donation Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Donation Amount Paid (₹)</strong> and <strong>Payment Mode</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Gross Taxable Income (₹)</strong> and <strong>Income Tax Slab Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Verify statutory cap &amp; regime eligibility</strong> — most deductions apply only under the Old Tax Regime.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Regime &amp; Cap Check</th><th class="p-3 font-semibold">Eligibility Status</th><th class="p-3 font-semibold">Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Old Tax Regime + valid proofs</td><td class="p-3 font-bold text-emerald-700">Full Eligible Saving</td><td class="p-3 text-slate-700">Save receipts, certificates, and bank transfer proofs (cash limits apply!).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Exceeding statutory limit</td><td class="p-3 font-bold text-amber-700">Capped Automatically</td><td class="p-3 text-slate-700">Extra spend above the legal ceiling gives ₹0 additional tax deduction.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">New Tax Regime selected</td><td class="p-3 font-bold text-rose-700">Usually ₹0 Benefit</td><td class="p-3 text-slate-700">Most Chapter VI-A deductions don't apply in New Regime (80CCD(2) is an exception).</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Never spend ₹1 just to save ₹0.30:</strong> Compare your full year's tax under both regimes on the <a href='/income-tax/' class='text-blue-700 underline font-semibold'>Income Tax Calculator</a>.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -867,18 +889,21 @@ International Money Transfer
         let lastResult = {};
 
         function calculate() {
-            const don = parseFloat(donInput.value) || 0;
+            const don = Math.max(0, parseFloat(donInput.value) || 0);
+            const grossIncome = Math.max(0, parseFloat(incomeInput.value) || 0);
             const mode = modeInput.value;
-            const _sr = parseFloat(slabInput.value); const slabRate = (isNaN(_sr) ? 30 : _sr) / 100;
+            const _sr = parseFloat(slabInput.value); const slabRate = Math.max(0, isNaN(_sr) ? 30 : _sr) / 100;
 
             let deduction = 0;
             let cashCompliant = true;
+            let capNote = '';
 
             if (mode === 'cash' && don > 2000) {
                 deduction = 0;
                 cashCompliant = false;
             } else {
-                deduction = don;
+                deduction = Math.min(grossIncome, don);
+                if (grossIncome < don) capNote = ` (capped at gross income ${fmt(grossIncome)})`;
                 cashCompliant = true;
             }
 
@@ -887,7 +912,7 @@ International Money Transfer
             lastResult = { don, mode, deduction, taxSaved, cashCompliant };
 
             document.getElementById('resTaxSaved').textContent = fmt(taxSaved);
-            document.getElementById('resSubtext').textContent = 'Allowed 80GGA Deduction: ' + fmt(deduction) + ` (@ ${slabRate*100}% slab + 4% cess)`;
+            document.getElementById('resSubtext').textContent = 'Allowed 80GGA Deduction: ' + fmt(deduction) + capNote + ` (@ ${slabRate*100}% slab + 4% cess)`;
             document.getElementById('resDonationVal').textContent = fmt(don);
             document.getElementById('resDeductionVal').textContent = fmt(deduction);
 

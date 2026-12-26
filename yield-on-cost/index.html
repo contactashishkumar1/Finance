@@ -98,7 +98,7 @@
       "name": "How is it different from Current Dividend Yield?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Current Dividend Yield uses the stock's market price *today*. Yield on Cost uses the price *you* paid years ago. As a stock's price goes up, its current yield drops, but your personal yield on cost remains high."
+        "text": "Current Dividend Yield uses the stock's market price today. Yield on Cost uses the price you paid years ago. As a stock's price goes up, its current yield drops, but your personal yield on cost remains high."
       }
     },
     {
@@ -411,7 +411,7 @@
                             <h3 class="text-5xl font-black mb-2 text-white" id="yocVal">10.0%</h3>
                             <p class="text-emerald-300 font-bold text-lg">Yield on Cost</p>
                             <p class="text-blue-100 text-xs mt-4 leading-relaxed">
-                                You are making a <strong id="yocText" class="text-white">10%</strong> cash return every year on your original ₹150 investment.
+                                You are making a <strong id="yocText" class="text-white">10%</strong> cash return every year on your original <span id="buyPriceNote">₹150</span> investment.
                             </p>
                         </div>
 
@@ -421,7 +421,7 @@
                             <h3 class="text-3xl font-bold mb-1 text-slate-100" id="currentYieldVal">3.33%</h3>
                             <p class="text-slate-400 font-bold text-sm">Current Market Yield</p>
                             <p class="text-slate-400 text-xs mt-3 leading-relaxed">
-                                Anyone buying the stock today at ₹450 only gets this much yield.
+                                Anyone buying the stock today at <span id="curPriceNote">₹450</span> only gets this much yield.
                             </p>
                         </div>
 
@@ -536,7 +536,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Current Dividend Yield uses the stock's market price *today*. Yield on Cost uses the price *you* paid years ago. As a stock's price goes up, its current yield drops, but your personal yield on cost remains high.
+                        Current Dividend Yield uses the stock's market price today. Yield on Cost uses the price you paid years ago. As a stock's price goes up, its current yield drops, but your personal yield on cost remains high.
                     </div>
                 </details>
 
@@ -615,6 +615,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Dividend Yield on Cost Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Original Purchase Price (Per Share)</strong> and <strong>Current Market Price (Per Share)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Current Annual Dividend (Per Share)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">

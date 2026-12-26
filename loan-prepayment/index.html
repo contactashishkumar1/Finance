@@ -402,7 +402,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
+                            <label for="loanInput" class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="loanInput" value="5000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="loanRange" min="100000" max="50000000" step="100000" value="5000000" class="w-full" aria-label="Loan Amount (₹) slider">
@@ -411,14 +411,14 @@
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
                             <div class="flex justify-between items-center mb-3">
-                                <label class="text-xs font-medium text-slate-600">Interest Rate (%)</label>
+                                <label for="rateInput" class="text-xs font-medium text-slate-600">Interest Rate (%)</label>
                                 <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-16 px-2 py-1.5 border rounded-lg text-right font-bold text-xs focus:ring-2 focus:ring-blue-500">
                             </div>
                             <input type="range" id="rateRange" min="5" max="20" step="0.1" value="8.5" class="w-full" aria-label="Interest Rate (%) slider">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-3">
-                                <label class="text-xs font-medium text-slate-600">Tenure (Years)</label>
+                                <label for="yearsInput" class="text-xs font-medium text-slate-600">Tenure (Years)</label>
                                 <input type="number" inputmode="numeric" id="yearsInput" value="20" step="1" class="w-16 px-2 py-1.5 border rounded-lg text-right font-bold text-xs focus:ring-2 focus:ring-blue-500">
                             </div>
                             <input type="range" id="yearsRange" min="1" max="30" step="1" value="20" class="w-full" aria-label="Tenure (Years) slider">
@@ -432,7 +432,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">One-time Prepayment (₹)</label>
+                            <label for="prepayInput" class="text-sm font-medium text-slate-600">One-time Prepayment (₹)</label>
                             <input type="number" inputmode="decimal" id="prepayInput" value="500000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="prepayRange" min="10000" max="10000000" step="10000" value="500000" class="w-full" aria-label="One-time Prepayment (₹) slider">
@@ -440,7 +440,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Month of Prepayment</label>
+                            <label for="prepayMonthInput" class="text-sm font-medium text-slate-600">Month of Prepayment</label>
                             <input type="number" inputmode="numeric" id="prepayMonthInput" value="12" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="prepayMonthRange" min="1" max="360" step="1" value="12" class="w-full" aria-label="Month of Prepayment slider">
@@ -543,11 +543,11 @@
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
                     <p>Consider a <strong>₹50 Lakh Home Loan</strong> at <strong>8.5% interest</strong> for <strong>20 years</strong>:</p>
                     <ul class="list-none space-y-3 bg-slate-50 p-6 rounded-xl border border-slate-200 max-w-lg">
-                        <li class="flex justify-between border-b border-slate-200 pb-2"><span>Original Interest:</span> <strong class="text-slate-900">₹54.13 Lakhs</strong></li>
-                        <li class="flex justify-between border-b border-slate-200 pb-2 text-emerald-600"><span>Prepayment of ₹5 Lakh (Year 1):</span> <strong>₹25.82 Lakhs Saved</strong></li>
-                        <li class="flex justify-between pt-2 font-bold text-blue-600"><span>New Tenure:</span> <span>~15.5 Years</span></li>
+                        <li class="flex justify-between border-b border-slate-200 pb-2"><span>Original Interest:</span> <strong class="text-slate-900">₹54.14 Lakhs</strong></li>
+                        <li class="flex justify-between border-b border-slate-200 pb-2 text-emerald-600"><span>Prepayment of ₹5 Lakh (Month 12):</span> <strong>₹16.04 Lakhs Saved</strong></li>
+                        <li class="flex justify-between pt-2 font-bold text-blue-600"><span>New Tenure:</span> <span>16.0 Years (192 Months)</span></li>
                     </ul>
-                    <p class="mt-4">By paying just 10% of the loan amount early, you save more than <strong>50%</strong> of the total interest and close the loan 4.5 years early. This is much more effective than most <a href="/fd/" class="text-blue-600">FD returns</a>.</p>
+                    <p class="mt-4">By paying just 10% of the loan amount after Year 1, you eliminate nearly <strong>30%</strong> of the total interest and close the loan <strong>4.0 years early</strong>—a guaranteed, tax-free return matching your loan rate.</p>
                 </div>
             </section>
 
@@ -575,7 +575,29 @@
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Loan Prepayment Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Loan Amount (₹)</strong> and <strong>Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> and <strong>One-time Prepayment (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Should I prepay my loan or invest in SIP?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">If your loan interest rate (e.g. 9%) is lower than your expected <a href="/sip/" class="text-blue-600">SIP returns</a> (e.g. 12%), investing might be better. However, prepayment gives a guaranteed 'return' and mental peace.</div></details>
@@ -584,8 +606,8 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">How much can I prepay at once?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Most banks require a minimum amount (e.g., 2 or 3 EMIs worth) for a part-payment. There is usually no upper limit.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Does prepayment affect credit score?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t text-pretty">Prepayment shows healthy repayment behavior and reduces your debt-to-income ratio, which generally has a positive impact on your CIBIL score.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Can I reduce my EMI instead of tenure?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t text-pretty">Yes. While banks default to tenure reduction, you can request an 'EMI Reset'. Note that tenure reduction usually saves more total interest. Use our <a href="/emi/" class="text-blue-600">EMI Calculator</a> to see the difference.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Is it better to reduce EMI or reduce loan tenure when making a principal prepayment?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Reducing loan tenure always saves substantially more total interest than reducing EMI. Reducing tenure attacks compound interest directly, whereas reducing EMI primarily provides immediate monthly cash-flow relief.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What is the ideal time during a loan tenure to make a prepayment?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Prepaying in the first 3 to 7 years of a 20-year loan yields the highest interest savings, because initial EMIs consist predominantly of interest (often 70-80% of the payment) rather than principal reduction.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is it better to reduce EMI or reduce loan tenure when making a principal prepayment?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Reducing loan tenure always saves substantially more total interest than reducing EMI. Reducing tenure attacks compound interest directly, whereas reducing EMI primarily provides immediate monthly cash-flow relief.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the ideal time during a loan tenure to make a prepayment?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Prepaying in the first 3 to 7 years of a 20-year loan yields the highest interest savings, because initial EMIs consist predominantly of interest (often 70-80% of the payment) rather than principal reduction.</div></details>
                 </div>
             </section>
 
@@ -886,11 +908,11 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
-            const P = parseFloat(elements.loanInp.value) || 0;
-            const rAnnual = parseFloat(elements.rateInp.value) || 0;
-            const years = parseFloat(elements.yearsInp.value) || 0;
-            const prepayment = parseFloat(elements.prepayInp.value) || 0;
-            const prepayMonth = parseInt(elements.monthInp.value) || 1;
+            const P = Math.max(0, parseFloat(elements.loanInp.value) || 0);
+            const rAnnual = Math.max(0, parseFloat(elements.rateInp.value) || 0);
+            const years = Math.min(50, Math.max(0, parseFloat(elements.yearsInp.value) || 0));
+            const prepayment = Math.max(0, parseFloat(elements.prepayInp.value) || 0);
+            const prepayMonth = Math.max(1, parseInt(elements.monthInp.value, 10) || 1);
 
             const r = rAnnual / 12 / 100;
             const nTotal = years * 12;

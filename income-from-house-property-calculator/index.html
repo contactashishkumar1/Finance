@@ -89,7 +89,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is the maximum interest deduction for a Self-Occupied property?",
+      "name": "What is the maximum interest deduction for a Self-Occupied property?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For a Self-Occupied property, the maximum deduction for home loan interest under Section 24(b) is ₹2,00,000. If the loan does not meet certain conditions, the limit is restricted to ₹30,000."
@@ -97,15 +97,15 @@
     },
     {
       "@type": "Question",
-      "name": "2. Is there a limit on interest deduction for Let-Out properties?",
+      "name": "Is there a limit on interest deduction for Let-Out properties?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, there is no maximum limit for claiming interest on a let-out property. However, the overall loss under the head \"House Property\" that can be set off against other income is restricted to ₹2,00,000 per year."
+        "text": "No, there is no maximum limit for claiming interest on a let-out property. Under the Old Tax Regime, the overall House Property loss that can be set off against other income is restricted to ₹2,00,000 per year (under the New Tax Regime, house property loss cannot be set off against salary or other heads)."
       }
     },
     {
       "@type": "Question",
-      "name": "3. What is the Standard Deduction under Section 24(a)?",
+      "name": "What is the Standard Deduction under Section 24(a)?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Standard Deduction is a flat 30% of the Net Annual Value (NAV) allowed for repairs, maintenance, and insurance. It is available only for Let-Out or Deemed Let-Out properties, not for Self-Occupied properties."
@@ -113,7 +113,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Can I claim municipal taxes for a Self-Occupied property?",
+      "name": "Can I claim municipal taxes for a Self-Occupied property?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No, the Gross Annual Value of a Self-Occupied property is zero, so municipal taxes cannot be deducted to arrive at the Net Annual Value."
@@ -121,7 +121,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. What happens if my property loss exceeds ₹2 Lakhs?",
+      "name": "What happens if my property loss exceeds ₹2 Lakhs?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The loss exceeding ₹2,00,000 cannot be set off against other income in the current year. It must be carried forward to the next 8 assessment years to be set off exclusively against \"Income from House Property\"."
@@ -129,23 +129,23 @@
     },
     {
       "@type": "Question",
-      "name": "6. Are multiple self-occupied properties allowed?",
+      "name": "Are multiple self-occupied properties allowed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, as per recent tax amendments, a taxpayer can declare up to two house properties as 'Self-Occupied'. Both will have a Nil Gross Annual Value."
+        "text": "Yes, a taxpayer can declare up to two house properties as Self-Occupied with Nil Gross Annual Value (Budget 2025 removed the occupancy-reason restriction on both)."
       }
     },
     {
       "@type": "Question",
-      "name": "7. Do I get standard deduction under the New Tax Regime?",
+      "name": "Do I get standard deduction under the New Tax Regime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, standard deduction of 30% is allowed for Let-Out properties under the New Regime. However, interest deduction for self-occupied properties is NOT allowed in the New Regime."
+        "text": "Yes, standard deduction of 30% is allowed for Let-Out properties under the New Regime. However, interest deduction for self-occupied properties is NOT allowed, and let-out property loss cannot be set off against salary under the New Regime."
       }
     },
     {
       "@type": "Question",
-      "name": "8. What is Pre-Construction Interest?",
+      "name": "What is Pre-Construction Interest?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Interest paid during the construction period can be accumulated and claimed in 5 equal annual installments, starting from the year the construction is completed."
@@ -430,7 +430,7 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Tax Regime</label>
+                        <label for="regimeSelect" class="text-xs font-medium text-slate-600 block mb-2">Tax Regime</label>
                         <select id="regimeSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
                             <option value="old">Old Tax Regime</option>
                             <option value="new">New Tax Regime</option>
@@ -439,7 +439,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Property Type</label>
+                        <label for="propType" class="text-xs font-medium text-slate-600 block mb-2">Property Type</label>
                         <select id="propType" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="letout">Let Out (Rented)</option>
                             <option value="self">Self Occupied</option>
@@ -449,14 +449,14 @@
                     <div id="letOutFields" class="space-y-6">
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="text-xs font-medium text-slate-600">Gross Annual Value (Rent Received)</label>
+                                <label for="gavInput" class="text-xs font-medium text-slate-600">Gross Annual Value (Rent Received)</label>
                                 <input type="number" inputmode="decimal" id="gavInput" value="300000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                             </div>
                             <input type="range" id="gavRange" min="0" max="2000000" step="10000" value="300000" class="w-full py-2 cursor-pointer" aria-label="Gross Annual Value (Rent Received) slider">
                         </div>
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="text-xs font-medium text-slate-600">Municipal Taxes Paid (₹)</label>
+                                <label for="taxesInput" class="text-xs font-medium text-slate-600">Municipal Taxes Paid (₹)</label>
                                 <input type="number" inputmode="decimal" id="taxesInput" value="20000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                             </div>
                             <input type="range" id="taxesRange" min="0" max="100000" step="1000" value="20000" class="w-full py-2 cursor-pointer" aria-label="Municipal Taxes Paid (₹) slider">
@@ -465,7 +465,7 @@
 
                     <div class="mt-6 mb-8">
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-medium text-slate-600">Home Loan Interest Paid u/s 24(b)</label>
+                            <label for="interestInput" class="text-xs font-medium text-slate-600">Home Loan Interest Paid u/s 24(b)</label>
                             <input type="number" inputmode="decimal" id="interestInput" value="150000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none text-red-600" step="any">
                         </div>
                         <input type="range" id="interestRange" min="0" max="1000000" step="5000" value="150000" class="w-full py-2 cursor-pointer" aria-label="Home Loan Interest Paid u/s 24(b) slider">
@@ -655,12 +655,30 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your Income from House Property Calculator Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is the maximum interest deduction for a Self-Occupied property?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the maximum interest deduction for a Self-Occupied property?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -669,16 +687,16 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. Is there a limit on interest deduction for Let-Out properties?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is there a limit on interest deduction for Let-Out properties?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            No, there is no maximum limit for claiming interest on a let-out property. However, the overall loss under the head "House Property" that can be set off against other income is restricted to ₹2,00,000 per year.
+                            No, there is no maximum limit for claiming interest on a let-out property. Under the Old Tax Regime, the overall House Property loss that can be set off against other income is restricted to ₹2,00,000 per year (under the New Tax Regime, house property loss cannot be set off against salary or other heads).
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. What is the Standard Deduction under Section 24(a)?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the Standard Deduction under Section 24(a)?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -687,7 +705,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. Can I claim municipal taxes for a Self-Occupied property?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I claim municipal taxes for a Self-Occupied property?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -696,7 +714,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. What happens if my property loss exceeds ₹2 Lakhs?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What happens if my property loss exceeds ₹2 Lakhs?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -705,25 +723,25 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. Are multiple self-occupied properties allowed?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Are multiple self-occupied properties allowed?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            Yes, as per recent tax amendments, a taxpayer can declare up to two house properties as 'Self-Occupied'. Both will have a Nil Gross Annual Value.
+                            Yes, a taxpayer can declare up to two house properties as Self-Occupied with Nil Gross Annual Value (Budget 2025 removed the occupancy-reason restriction on both).
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Do I get standard deduction under the New Tax Regime?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Do I get standard deduction under the New Tax Regime?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            Yes, standard deduction of 30% is allowed for Let-Out properties under the New Regime. However, interest deduction for self-occupied properties is NOT allowed in the New Regime.
+                            Yes, standard deduction of 30% is allowed for Let-Out properties under the New Regime. However, interest deduction for self-occupied properties is NOT allowed, and let-out property loss cannot be set off against salary under the New Regime.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. What is Pre-Construction Interest?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is Pre-Construction Interest?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1029,8 +1047,8 @@ International Money Transfer
         }
 
         function syncInputs(input, range) {
-            input.addEventListener('input', () => { range.value = input.value; updateUI(); });
-            range.addEventListener('input', () => { input.value = range.value; updateUI(); });
+            input.addEventListener('input', () => { range.value = input.value; calculate(); });
+            range.addEventListener('input', () => { input.value = range.value; calculate(); });
         }
         syncInputs(elements.gavInput, elements.gavRange);
         syncInputs(elements.taxesInput, elements.taxesRange);
@@ -1039,86 +1057,94 @@ International Money Transfer
         function updateUI() {
             if (elements.propType.value === 'self') {
                 elements.letOutFields.style.display = 'none';
-                elements.gavInput.value = 0;
-                elements.taxesInput.value = 0;
             } else {
                 elements.letOutFields.style.display = 'block';
             }
+            calculate();
         }
         elements.propType.addEventListener('change', updateUI);
         elements.regimeSelect.addEventListener('change', updateUI);
 
         function calculate() {
-            elements.loadingOverlay.classList.remove('hidden');
-            elements.loadingOverlay.classList.add('flex');
+            const regime = elements.regimeSelect.value;
+            const type = elements.propType.value;
 
-            setTimeout(() => {
-                const regime = elements.regimeSelect.value;
-                const type = elements.propType.value;
-                
-                let gav = type === 'self' ? 0 : (parseFloat(elements.gavInput.value) || 0);
-                let taxes = type === 'self' ? 0 : (parseFloat(elements.taxesInput.value) || 0);
-                let interest = parseFloat(elements.interestInput.value) || 0;
+            let gav = type === 'self' ? 0 : Math.max(0, parseFloat(elements.gavInput.value) || 0);
+            let taxes = type === 'self' ? 0 : Math.max(0, parseFloat(elements.taxesInput.value) || 0);
+            let interest = Math.max(0, parseFloat(elements.interestInput.value) || 0);
 
-                let nav = gav - taxes;
-                if(nav < 0) nav = 0; // Nav cannot be negative just from taxes typically
+            let nav = Math.max(0, gav - taxes);
+            let stdDed = type === 'letout' ? nav * 0.30 : 0;
 
-                let stdDed = 0;
-                if(type === 'letout') {
-                    stdDed = nav * 0.30;
+            let finalInterest = interest;
+            elements.intCapBadge.classList.add('hidden');
+
+            if (type === 'self') {
+                if (regime === 'new') {
+                    finalInterest = 0;
+                    elements.intCapBadge.classList.remove('hidden');
+                    elements.intCapBadge.innerText = "(Not allowed in New Regime)";
+                } else if (finalInterest > 200000) {
+                    finalInterest = 200000;
+                    elements.intCapBadge.classList.remove('hidden');
+                    elements.intCapBadge.innerText = "(Capped at ₹2 Lakhs)";
                 }
+            }
 
-                let finalInterest = interest;
-                elements.intCapBadge.classList.add('hidden');
+            let netIncome = nav - stdDed - finalInterest;
 
-                if(type === 'self') {
-                    if(regime === 'new') {
-                        finalInterest = 0; // No interest for self occupied in new regime
-                        elements.intCapBadge.classList.remove('hidden');
-                        elements.intCapBadge.innerText = "(Not allowed in New Regime)";
-                    } else {
-                        if(finalInterest > 200000) {
-                            finalInterest = 200000;
-                            elements.intCapBadge.classList.remove('hidden');
-                            elements.intCapBadge.innerText = "(Capped at ₹2 Lakhs)";
-                        }
-                    }
-                }
+            if (netIncome < 0 && regime === 'new') {
+                elements.lossWarning.textContent = "Note: Under the New Tax Regime, let-out house property loss cannot be set off against salary/other heads (carry forward 8 AYs against house property income only).";
+                elements.lossWarning.classList.remove('hidden');
+            } else if (netIncome < -200000) {
+                elements.lossWarning.textContent = "Note: Under the Old Tax Regime, max loss set-off against other heads is ₹2,00,000/yr; excess carries forward 8 AYs.";
+                elements.lossWarning.classList.remove('hidden');
+            } else {
+                elements.lossWarning.classList.add('hidden');
+            }
 
-                let netIncome = nav - stdDed - finalInterest;
+            elements.resGAV.innerText = `₹${formatIndian(gav)}`;
+            elements.resTaxes.innerText = `- ₹${formatIndian(taxes)}`;
+            elements.resNAV.innerText = `₹${formatIndian(nav)}`;
+            elements.resStdDed.innerText = `- ₹${formatIndian(stdDed)}`;
+            elements.resInt.innerText = `- ₹${formatIndian(finalInterest)}`;
 
-                // Max loss set-off overall in a year is 2 Lakhs
-                if(netIncome < -200000) {
-                    elements.lossWarning.classList.remove('hidden');
+            if (netIncome < 0) {
+                elements.resNetIncome.innerText = `- ₹${formatIndian(Math.abs(netIncome))}`;
+                elements.resNetIncome.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-red-600 tracking-tight block break-words";
+            } else {
+                elements.resNetIncome.innerText = `₹${formatIndian(netIncome)}`;
+                elements.resNetIncome.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-600 tracking-tight block break-words";
+            }
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                if (type === 'self' && regime === 'new') {
+                    insightsEl.innerHTML = `<strong>New Regime Rule:</strong> Self-occupied interest u/s 24(b) is <strong>not deductible</strong> under the New Tax Regime. Compare against the Old Regime if you pay substantial home loan interest.`;
+                } else if (netIncome < 0 && regime === 'new') {
+                    insightsEl.innerHTML = `<strong>Let-Out Loss:</strong> You have a house property loss of <strong>₹${formatIndian(Math.abs(netIncome))}</strong>. Under the New Regime it cannot offset salary—only future house property income (up to 8 AYs).`;
+                } else if (netIncome < 0) {
+                    const offsetNow = Math.min(200000, Math.abs(netIncome));
+                    const carryFwd = Math.max(0, Math.abs(netIncome) - 200000);
+                    insightsEl.innerHTML = `<strong>Tax Loss Benefit (Old Regime):</strong> You can set off <strong>₹${formatIndian(offsetNow)}</strong> against salary/other income this year${carryFwd > 0 ? ` and carry forward <strong>₹${formatIndian(carryFwd)}</strong> for 8 AYs` : ''}.`;
                 } else {
-                    elements.lossWarning.classList.add('hidden');
+                    insightsEl.innerHTML = `<strong>Taxable Rental Summary:</strong> After the 30% standard deduction (₹${formatIndian(stdDed)}) and loan interest (₹${formatIndian(finalInterest)}), <strong>₹${formatIndian(netIncome)}</strong> is added to your taxable slab income.`;
                 }
+            }
+        }
 
-                elements.resGAV.innerText = `₹${formatIndian(gav)}`;
-                elements.resTaxes.innerText = `- ₹${formatIndian(taxes)}`;
-                elements.resNAV.innerText = `₹${formatIndian(nav)}`;
-                elements.resStdDed.innerText = `- ₹${formatIndian(stdDed)}`;
-                elements.resInt.innerText = `- ₹${formatIndian(finalInterest)}`;
-
-                if(netIncome < 0) {
-                    elements.resNetIncome.innerText = `- ₹${formatIndian(Math.abs(netIncome))}`;
-                    elements.resNetIncome.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-red-600 tracking-tight block break-words";
-                } else {
-                    elements.resNetIncome.innerText = `₹${formatIndian(netIncome)}`;
-                    elements.resNetIncome.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-600 tracking-tight block break-words";
-                }
-
-                elements.loadingOverlay.classList.add('hidden');
-                elements.loadingOverlay.classList.remove('flex');
-            }, 300);
+        function resetCalculator() {
+            elements.regimeSelect.value = 'old';
+            elements.propType.value = 'letout';
+            elements.gavInput.value = 300000; elements.gavRange.value = 300000;
+            elements.taxesInput.value = 20000; elements.taxesRange.value = 20000;
+            elements.interestInput.value = 150000; elements.interestRange.value = 150000;
+            updateUI();
         }
 
         elements.calcBtn.addEventListener('click', calculate);
-        
-        window.addEventListener('DOMContentLoaded', () => {
-            updateUI();
-            calculate();
-        });
+
+        window.addEventListener('DOMContentLoaded', updateUI);
     </script>
 </body>
 </html>

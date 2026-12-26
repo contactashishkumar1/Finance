@@ -357,7 +357,7 @@
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Card Presets:</span>
                     <button type="button" onclick="applyPreset(10000,'1.00')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">Infinia (₹1.00)</button>
                     <button type="button" onclick="applyPreset(5000,'0.50')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">Regalia Gold (₹0.50)</button>
-                    <button type="button" onclick="applyPreset(3000,'1.00')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">Millennia Cash (₹1)</button>
+                    <button type="button" onclick="applyPreset(3000,'1.00-millennia')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">Millennia Cash (₹1)</button>
                     <button type="button" onclick="applyPreset(2000,'0.25')" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200">MoneyBack+ (₹0.25)</button>
                 </div>
 
@@ -365,6 +365,7 @@
                     <label for="cardSelect" class="font-semibold text-slate-700 text-xs block mb-1.5">HDFC Card &amp; Redemption Option</label>
                     <select id="cardSelect" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800">
                         <option value="1.00" selected>Infinia / Diners Black (SmartBuy Travel / Apple / Tanishq) — ₹1.00 / pt</option>
+                        <option value="1.00-millennia">Millennia CashPoints (Statement Cash, cap 3,000/mo) — ₹1.00 / pt</option>
                         <option value="0.50">Regalia Gold (SmartBuy Flights / Hotels) — ₹0.50 / pt</option>
                         <option value="0.30">Infinia / Diners Statement Cash Credit — ₹0.30 / pt</option>
                         <option value="0.25">MoneyBack+ / Freedom CashPoints — ₹0.25 / pt</option>
@@ -448,6 +449,29 @@
                 <li><strong>SmartBuy Flight Booking (₹0.50/pt):</strong> <code>20,000 × ₹0.50 = ₹10,000</code></li>
                 <li><strong>Statement Cash Credit (₹0.20/pt):</strong> <code>20,000 × ₹0.20 = ₹4,000</code> — a ₹6,000 loss!</li>
             </ul>
+            <h3>How to Use This Calculator</h3>
+            <ol>
+                <li><strong>Pick your HDFC card &amp; channel:</strong> Tap a preset or select your exact card and redemption option from the dropdown.</li>
+                <li><strong>Enter your points balance:</strong> Check your latest statement or NetBanking/PayZapp balance and enter it in Total Reward Points.</li>
+                <li><strong>Add annual/total card spend (optional):</strong> This computes your effective cashback percentage so you can compare against flat cashback cards.</li>
+            </ol>
+            <h3>How to Read &amp; Analyze Your Result</h3>
+            <div class="overflow-x-auto not-prose">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th class="p-3 font-bold text-slate-700">Value per Point</th>
+                            <th class="p-3 font-bold text-slate-700">Rating</th>
+                            <th class="p-3 font-bold text-slate-700">What to Do Next</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1.00 / pt</td><td class="p-3 font-bold text-emerald-700">Best Value</td><td class="p-3">Redeem on SmartBuy flights/hotels (up to 70% cap) or Millennia statement cash (3,000 pts/mo cap).</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹0.50 / pt</td><td class="p-3 font-bold text-blue-700">Good</td><td class="p-3">Standard optimum for Regalia Gold SmartBuy travel. Better than vouchers or cash credit.</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹0.20 – ₹0.30 / pt</td><td class="p-3 font-bold text-amber-600">Low Value</td><td class="p-3">Avoid cash credit on Infinia/Regalia Gold; save points for travel or partner airmile transfers.</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </article>
 
         <!-- Points Lookup Table -->
@@ -461,7 +485,7 @@
                     <th class="p-3 font-semibold">HDFC Points</th>
                     <th class="p-3 font-semibold">Infinia / DCB (SmartBuy)</th>
                     <th class="p-3 font-semibold">Regalia Gold (SmartBuy)</th>
-                    <th class="p-3 font-semibold">Regalia / MoneyBack (Cash)</th>
+                    <th class="p-3 font-semibold">Regalia Gold (Cash)*</th>
                     <th class="p-3 font-semibold">Millennia (Cash)</th>
                 </tr>
             </thead>
@@ -475,6 +499,7 @@
             </tbody>
         </table>
     </div>
+    <p class="text-xs text-slate-500 mt-3">*MoneyBack+ and Freedom CashPoints redeem at ₹0.25/pt (10,000 pts = ₹2,500) before redemption fees.</p>
 </section>
 <!-- FAQs Section -->
         <section class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-12" id="faqs">
@@ -818,7 +843,9 @@ International Money Transfer
 
         function calculate() {
             const pts = Math.max(0, parseFloat(ptsInp.value) || 0);
-            const rate = parseFloat(cardSel.value) || 1.0;
+            const rawMode = cardSel.value;
+            const isMillennia = rawMode === '1.00-millennia';
+            const rate = parseFloat(rawMode) || 1.0;
             const spend = Math.max(0, parseFloat(spendInp.value) || 0);
             const val = pts * rate;
             const eff = spend > 0 ? (val / spend) * 100 : 0;
@@ -826,8 +853,17 @@ International Money Transfer
             document.getElementById('primaryResult').textContent = '₹' + Math.round(val).toLocaleString('en-IN');
             document.getElementById('rateVal').textContent = '₹' + rate.toFixed(2) + ' / pt';
             document.getElementById('effVal').textContent = eff.toFixed(2) + '%';
-            document.getElementById('insightsBox').innerHTML = `<strong>Valuation:</strong> ${pts.toLocaleString('en-IN')} HDFC points at ₹${rate.toFixed(2)}/pt = <strong>₹${Math.round(val).toLocaleString('en-IN')}</strong>.` +
-                (rate < 0.5 ? ' Tip: Check SmartBuy flights or partner transfers to potentially double your per-point value.' : ' You are using an optimal high-value HDFC redemption tier.');
+            let tip = '';
+            if (isMillennia) {
+                tip = pts > 3000
+                    ? ` Millennia caps statement cash redemption at 3,000 CashPoints/month (~${Math.ceil(pts / 3000)} monthly redemptions, ₹50 fee each).`
+                    : ' Millennia CashPoints redeem at ₹1/pt for statement cash (₹50 redemption fee applies).';
+            } else if (rate < 0.5) {
+                tip = ' Tip: Check SmartBuy flights or partner transfers to potentially double your per-point value.';
+            } else {
+                tip = ' You are using an optimal high-value HDFC redemption tier.';
+            }
+            document.getElementById('insightsBox').innerHTML = `<strong>Valuation:</strong> ${pts.toLocaleString('en-IN')} HDFC points at ₹${rate.toFixed(2)}/pt = <strong>₹${Math.round(val).toLocaleString('en-IN')}</strong>.` + tip;
         }
 
         function resetCalculator() {

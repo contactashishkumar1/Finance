@@ -406,7 +406,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Current Age</label>
+                            <label for="ageInput" class="text-sm font-medium text-slate-600">Current Age</label>
                             <input type="number" inputmode="numeric" id="ageInput" value="30" min="18" max="60" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="ageRange" min="18" max="60" step="1" value="30" class="w-full py-2 cursor-pointer" aria-label="Current Age slider">
@@ -414,7 +414,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Retirement Age</label>
+                            <label for="retireAgeInput" class="text-sm font-medium text-slate-600">Retirement Age</label>
                             <input type="number" inputmode="numeric" id="retireAgeInput" value="45" min="25" max="60" class="w-full sm:w-28 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="retireAgeRange" min="25" max="60" step="1" value="45" class="w-full py-2 cursor-pointer" aria-label="Retirement Age slider">
@@ -422,7 +422,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Monthly Expenses Today (₹)</label>
+                            <label for="expensesInput" class="text-sm font-medium text-slate-600">Monthly Expenses Today (₹)</label>
                             <input type="number" inputmode="decimal" id="expensesInput" value="75000" min="5000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="expensesRange" min="5000" max="500000" step="1000" value="75000" class="w-full py-2 cursor-pointer" aria-label="Monthly Expenses Today (₹) slider">
@@ -430,9 +430,9 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Inflation Rate (% p.a)</label>
+                            <label for="inflationInput" class="text-sm font-medium text-slate-600">Inflation Rate (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="inflationInput" value="6" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="inflationInput" value="6" min="0" max="20" step="any" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -441,14 +441,16 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div class="p-3 bg-blue-50 rounded-xl border border-blue-100">
-                            <label class="text-[10px] font-bold text-blue-600 uppercase block mb-1">Pre-Retire ROI (%)</label>
-                            <input type="number" inputmode="decimal" id="preRoiInput" value="12" step="any" class="w-full bg-transparent border-none focus:ring-0 text-sm font-bold text-blue-800 p-0">
+                            <label for="preRoiInput" class="text-[10px] font-bold text-blue-600 uppercase block mb-1">Pre-Retire ROI (%)</label>
+                            <input type="number" inputmode="decimal" id="preRoiInput" value="12" min="0" max="30" step="any" class="w-full bg-transparent border-none focus:ring-0 text-sm font-bold text-blue-800 p-0">
                         </div>
                         <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-100">
-                            <label class="text-[10px] font-bold text-indigo-600 uppercase block mb-1">Post-Retire ROI (%)</label>
-                            <input type="number" inputmode="decimal" id="postRoiInput" value="8" step="any" class="w-full bg-transparent border-none focus:ring-0 text-sm font-bold text-indigo-800 p-0">
+                            <label for="postRoiInput" class="text-[10px] font-bold text-indigo-600 uppercase block mb-1">Post-Retire ROI (%)</label>
+                            <input type="number" inputmode="decimal" id="postRoiInput" value="8" min="0" max="25" step="any" class="w-full bg-transparent border-none focus:ring-0 text-sm font-bold text-indigo-800 p-0">
                         </div>
                     </div>
+
+                    <div id="ageWarning" class="hidden p-4 bg-rose-50 text-rose-600 text-xs rounded-xl border border-rose-100 font-medium mb-4"></div>
 
                     <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-2 hover:-translate-y-1">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -459,11 +461,11 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200 transition-all hover:-translate-y-1">
                         <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Future Monthly Expense</p>
-                        <h3 id="futureExpCard" class="text-lg sm:text-xl font-bold leading-tight break-all">₹1.8 Lakhs</h3>
+                        <h3 id="futureExpCard" class="text-lg sm:text-xl font-bold leading-tight break-all">₹1,79,742</h3>
                     </div>
                     <div class="bg-indigo-600 p-5 rounded-2xl text-white shadow-lg shadow-indigo-200 transition-all hover:-translate-y-1">
                         <p class="text-indigo-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Required SIP Today</p>
-                        <h3 id="sipCard" class="text-lg sm:text-xl font-bold leading-tight break-all">₹65,400</h3>
+                        <h3 id="sipCard" class="text-lg sm:text-xl font-bold leading-tight break-all">₹1,08,783</h3>
                     </div>
                 </div>
             </div>
@@ -475,7 +477,7 @@
                         <div class="w-full">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Required Retirement Corpus</h2>
                             <div class="mt-1">
-                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="totalFundValue">₹6.42 Crores</span>
+                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="totalFundValue">₹5,48,89,319 (5.49 Cr)</span>
                             </div>
                         </div>
                         <div class="flex items-center bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 whitespace-nowrap">
@@ -493,8 +495,8 @@
                             <span class="text-indigo-600 font-bold uppercase text-xs">Retirement / FIRE</span>
                         </div>
                         <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden flex shadow-inner">
-                            <div id="accBar" class="h-full bg-blue-500 transition-all duration-700 ease-out" style="width: 40%"></div>
-                            <div id="retBar" class="h-full bg-indigo-400 transition-all duration-700 ease-out" style="width: 60%"></div>
+                            <div id="accBar" class="h-full bg-blue-500 transition-all duration-700 ease-out" style="width: 30%"></div>
+                            <div id="retBar" class="h-full bg-indigo-400 transition-all duration-700 ease-out" style="width: 70%"></div>
                         </div>
                         <div class="flex flex-wrap justify-between mt-4 gap-4">
                             <div class="flex items-center">
@@ -564,22 +566,23 @@
                 <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow">
                     <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">How is Early Retirement Planned?</h3>
                     <div class="formula-box text-blue-800 text-center mb-6 text-sm">
-                        Corpus = Σ [ (Future Expense) / (Post-ROI - Inflation) ]
+                        r<sub>real</sub> = [(1 + Post-ROI) ÷ (1 + Inflation)] − 1<br>
+                        Corpus = Annual Future Expense × [1 − (1 + r<sub>real</sub>)<sup>−N</sup>] ÷ r<sub>real</sub>
                     </div>
                     <div class="text-sm text-slate-600 space-y-2 mb-6 text-xs sm:text-sm">
                         <p><strong>Step 1:</strong> Project current expenses to retirement age using inflation.</p>
-                        <p><strong>Step 2:</strong> Calculate the Net ROI (Post-ROI minus Inflation).</p>
-                        <p><strong>Step 3:</strong> Use the Annuity formula to find the corpus needed at age 45 to last until 80.</p>
+                        <p><strong>Step 2:</strong> Calculate the inflation-adjusted real return (r<sub>real</sub>) using the Fisher formula.</p>
+                        <p><strong>Step 3:</strong> Use the Present Value of Annuity formula over N retirement years (until age 80) to find the corpus needed at retirement.</p>
                     </div>
 
                     <h3 class="text-lg font-bold text-slate-900 mb-4" id="example">Example FIRE Analysis</h3>
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed">
-                        Age: <strong>30</strong>, Retire: <strong>45</strong>, Expense: <strong>₹75k/mo</strong>, ROI: <strong>12%</strong>:<br>
+                        Age: <strong>30</strong>, Retire: <strong>45</strong>, Expense: <strong>₹75k/mo</strong>, Inflation: <strong>6%</strong>, Pre-ROI: <strong>12%</strong>, Post-ROI: <strong>8%</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
-                            <li>Expense at age 45: <strong>₹1.8 Lakhs/mo</strong></li>
-                            <li>Annual Need at 45: <strong>₹21.6 Lakhs</strong></li>
-                            <li>Corpus needed to support until 80: <strong>₹6.42 Crores</strong></li>
-                            <li><strong>Monthly SIP needed now: ₹65,400</strong></li>
+                            <li>Expense at age 45: <strong>₹1,79,742/mo</strong> (₹1.80 Lakhs/mo)</li>
+                            <li>Annual Need at 45: <strong>₹21,56,902</strong> (₹21.57 Lakhs/yr)</li>
+                            <li>Corpus needed to support 35 yrs (until age 80, r<sub>real</sub> = 1.89%): <strong>₹5.49 Crores</strong></li>
+                            <li><strong>Monthly SIP needed now (15 yrs @ 12%): ₹1,08,783</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -686,7 +689,29 @@
                 </ul>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Early Retirement Planner India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Age</strong> and <strong>Retirement Age</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Monthly Expenses Today (₹)</strong> and <strong>Inflation Rate (% p.a)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Withdrawal Rate / Funding Status</th><th class="p-3 font-semibold">Sustainability</th><th class="p-3 font-semibold">Highest-Impact Lever</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">SWR ≤ 3% – 3.5% (India) / ≥ 100% funded</td><td class="p-3 font-bold text-emerald-700">Resilient Plan</td><td class="p-3 text-slate-700">Hold 2–3 yrs expenses in liquid/debt funds to ride out early crashes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">SWR 3.5% – 4.5% / 75% – 99% funded</td><td class="p-3 font-bold text-amber-700">Moderate Buffer</td><td class="p-3 text-slate-700">Add an annual Step-Up SIP or trim discretionary spending slightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">SWR &gt; 5% / &lt; 75% funded</td><td class="p-3 font-bold text-rose-700">High Depletion Risk</td><td class="p-3 text-slate-700">Delay full retirement 2–3 yrs, add part-time income, or lower monthly drawdown.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Watch-out:</strong> Keep separate health insurance and factor in 10%+ medical inflation instead of only general 6% CPI.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Early Retirement Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
@@ -1076,13 +1101,32 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const currentAge = parseFloat(elements.ageIn.value) || 30;
-            const retirementAge = parseFloat(elements.retAgeIn.value) || 45;
-            const monthlyExpNow = parseFloat(elements.expIn.value) || 0;
-            const inflation = parseFloat(elements.infIn.value) || 0;
-            const preRoi = parseFloat(elements.preRoiIn.value) || 0;
-            const postRoi = parseFloat(elements.postRoiIn.value) || 0;
+            const rawAge = parseFloat(elements.ageIn.value);
+            const rawRetAge = parseFloat(elements.retAgeIn.value);
+            const currentAge = Number.isFinite(rawAge) ? Math.max(0, rawAge) : 30;
+            const retirementAge = Number.isFinite(rawRetAge) ? Math.max(0, rawRetAge) : 45;
+            const rawExp = parseFloat(elements.expIn.value);
+            const monthlyExpNow = Number.isFinite(rawExp) ? Math.max(0, rawExp) : 0;
+            const rawInf = parseFloat(elements.infIn.value);
+            const inflation = Number.isFinite(rawInf) ? Math.max(0, rawInf) : 0;
+            const rawPre = parseFloat(elements.preRoiIn.value);
+            const preRoi = Number.isFinite(rawPre) ? Math.max(0, rawPre) : 0;
+            const rawPost = parseFloat(elements.postRoiIn.value);
+            const postRoi = Number.isFinite(rawPost) ? Math.max(0, rawPost) : 0;
             const lifeExp = 80;
+
+            const ageWarn = document.getElementById('ageWarning');
+            if (ageWarn) {
+                if (retirementAge <= currentAge) {
+                    ageWarn.textContent = "⚠️ Retirement Age should be greater than Current Age. Showing a minimum 1-year horizon.";
+                    ageWarn.classList.remove('hidden');
+                } else if (retirementAge >= lifeExp) {
+                    ageWarn.textContent = "⚠️ Retirement Age meets or exceeds the assumed life expectancy (80). Showing a minimum 1-year retirement phase.";
+                    ageWarn.classList.remove('hidden');
+                } else {
+                    ageWarn.classList.add('hidden');
+                }
+            }
 
             const horizon = Math.max(1, retirementAge - currentAge);
             const retirementYears = Math.max(1, lifeExp - retirementAge);

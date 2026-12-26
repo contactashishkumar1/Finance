@@ -382,11 +382,11 @@
                 <!-- Portfolio Value & Current Stock/Index Price -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Total Portfolio Value (₹)</label>
+                        <label for="portfolioValue" class="block text-xs font-semibold text-slate-600 mb-1.5">Total Portfolio Value (₹)</label>
                         <input type="number" inputmode="decimal" id="portfolioValue" placeholder="1000000" value="1000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Current Stock / Index Price (₹)</label>
+                        <label for="currentPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Current Stock / Index Price (₹)</label>
                         <input type="number" inputmode="decimal" id="currentPrice" placeholder="24000" value="24000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -394,11 +394,11 @@
                 <!-- Put Strike & Put Premium -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Purchased Put Strike Price (₹)</label>
+                        <label for="putStrike" class="block text-xs font-semibold text-slate-600 mb-1.5">Purchased Put Strike Price (₹)</label>
                         <input type="number" inputmode="decimal" id="putStrike" placeholder="23000" value="23000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Put Premium Paid per Unit (₹)</label>
+                        <label for="putPremium" class="block text-xs font-semibold text-slate-600 mb-1.5">Put Premium Paid per Unit (₹)</label>
                         <input type="number" inputmode="decimal" id="putPremium" placeholder="300" value="300" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -535,7 +535,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Protective Put Portfolio Hedging Cost Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Portfolio Value (₹)</strong> and <strong>Current Stock / Index Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Purchased Put Strike Price (₹)</strong> and <strong>Put Premium Paid per Unit (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Confirm max loss &amp; Risk:Reward</strong> before placing any order; keep per-trade risk tightly capped.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Risk / Position Metric</th><th class="p-3 font-semibold">Discipline Zone</th><th class="p-3 font-semibold">Rule of Thumb</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk per trade ≤ 1% – 2% of capital</td><td class="p-3 font-bold text-emerald-700">Disciplined</td><td class="p-3 text-slate-700">Lets you survive 10 consecutive losing trades without blowing up.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk : Reward ≥ 1 : 2</td><td class="p-3 font-bold text-blue-700">Positive Expectancy Setup</td><td class="p-3 text-slate-700">Even a 40% win rate stays profitable over time at 1:2 R:R.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk &gt; 3% or undefined short exposure</td><td class="p-3 font-bold text-rose-700">High Blow-Up Risk</td><td class="p-3 text-slate-700">Always factor in slippage, gaps, STT/brokerage, and margin spikes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Safety check:</strong> Never size a trade from margin available — size it from the maximum rupee loss you can calmly accept if your stop-loss hits.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -863,16 +885,24 @@ International Money Transfer
 
         let lastResult = {};
 
+        function resetCalculator() {
+            portInput.value = 1000000;
+            curInput.value = 24000;
+            strikeInput.value = 23000;
+            premInput.value = 300;
+            calculate();
+        }
+
         function calculate() {
-            const portVal = parseFloat(portInput.value) || 0;
-            const curPrice = parseFloat(curInput.value) || 0;
-            const strike = parseFloat(strikeInput.value) || 0;
-            const prem = parseFloat(premInput.value) || 0;
+            const portVal = Math.max(0, parseFloat(portInput.value) || 0);
+            const curPrice = Math.max(0, parseFloat(curInput.value) || 0);
+            const strike = Math.max(0, parseFloat(strikeInput.value) || 0);
+            const prem = Math.max(0, parseFloat(premInput.value) || 0);
 
             const hedgeCostPct = curPrice > 0 ? (prem / curPrice) * 100 : 0;
             const units = curPrice > 0 ? portVal / curPrice : 0;
             const totalHedgeCost = units * prem;
-            const floorPricePerUnit = strike - prem;
+            const floorPricePerUnit = Math.max(0, strike - prem);
             const floorValueTotal = units * floorPricePerUnit;
             const maxMonetaryLoss = Math.max(0, portVal - floorValueTotal);
             const maxLossPct = portVal > 0 ? (maxMonetaryLoss / portVal) * 100 : 0;
@@ -884,6 +914,13 @@ International Money Transfer
             document.getElementById('resTotalHedgeCost').textContent = fmt(totalHedgeCost);
             document.getElementById('resFloorLevel').textContent = fmt(floorValueTotal) + ' (₹' + Math.round(floorPricePerUnit) + ' / unit)';
             document.getElementById('resMaxMonetaryLoss').textContent = fmt(maxMonetaryLoss) + ' (' + maxLossPct.toFixed(2) + '%)';
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const moneyness = curPrice === 0 ? '—' : (strike > curPrice ? 'In-the-Money (ITM)' : (strike < curPrice ? 'Out-of-the-Money (OTM)' : 'At-the-Money (ATM)'));
+                const niftyLots = units / 75;
+                insightsBox.innerHTML = `<p><strong>Hedge Profile (${moneyness}):</strong> Buying puts at strike ₹${Math.round(strike).toLocaleString('en-IN')} caps downside loss at <strong>${maxLossPct.toFixed(2)}%</strong> (${fmt(maxMonetaryLoss)}) while keeping upside uncapped above ₹${Math.round(curPrice + prem).toLocaleString('en-IN')} breakeven. Equivalent notional covers ~<strong>${units.toFixed(1)} units</strong> (~${niftyLots.toFixed(1)} lots if Nifty 75-qty contract — check current exchange lot size).</p>`;
+            }
         }
 
         function copyResults() {

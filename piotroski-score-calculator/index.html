@@ -383,7 +383,7 @@
                     </label>
                     <label class="flex items-center space-x-3 text-sm font-medium text-slate-700 cursor-pointer">
                         <input type="checkbox" class="f-check w-5 h-5 text-blue-600 rounded" checked>
-                        <span>4. Cash Flow from Operations > Net Income (Quality Earnings) (+1)</span>
+                        <span>4. Cash Flow from Operations &gt; Net Income (Quality Earnings) (+1)</span>
                     </label>
                 </div>
 
@@ -517,7 +517,7 @@
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">9 Specific Checklist Rules Across 3 Groups</h3>
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-            <li><strong>Profitability (4 pts):</strong> Positive Net Income (+1), Positive Operating Cash Flow (+1), Higher ROA YoY (+1), CFO > Net Income (+1).</li>
+            <li><strong>Profitability (4 pts):</strong> Positive Net Income (+1), Positive Operating Cash Flow (+1), Higher ROA YoY (+1), CFO &gt; Net Income (+1).</li>
             <li><strong>Leverage/Liquidity (3 pts):</strong> Lower Long-term Debt YoY (+1), Higher Current Ratio YoY (+1), Zero Share Dilution (+1).</li>
             <li><strong>Operating Efficiency (2 pts):</strong> Higher Gross Margin YoY (+1), Higher Asset Turnover YoY (+1).</li>
         </ul>
@@ -634,6 +634,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Piotroski F-Score Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter 1. Positive Net Income in current year (+1)</strong> and <strong>2. Positive Operating Cash Flow (CFO) (+1)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set 3. Higher Return on Assets (ROA) YoY (+1)</strong> and <strong>5. Decreased Long-term Debt Ratio YoY (+1)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -928,16 +950,25 @@ International Money Transfer
             levScoreVal.textContent = levScore + " / 3";
             effScoreVal.textContent = effScore + " / 2";
 
+            const insightsEl = document.getElementById('insightsBox');
             if (totalScore >= 8) {
                 fScoreStatusVal.textContent = "HIGH FINANCIAL STRENGTH (8-9)";
                 fScoreStatusVal.className = "text-xl font-bold text-emerald-300";
+                if (insightsEl) insightsEl.innerHTML = `<strong>Strong Value Candidate (${totalScore}/9):</strong> Profitability ${profScore}/4, Leverage/Liquidity ${levScore}/3, Efficiency ${effScore}/2. Historically, 8–9 scorers avoid value traps and show stronger cash-backed turnarounds.`;
             } else if (totalScore >= 5) {
                 fScoreStatusVal.textContent = "MODERATE STRENGTH (5-7)";
                 fScoreStatusVal.className = "text-xl font-bold text-white";
+                if (insightsEl) insightsEl.innerHTML = `<strong>Moderate Health (${totalScore}/9):</strong> Profitability ${profScore}/4, Leverage/Liquidity ${levScore}/3, Efficiency ${effScore}/2. Cross-check debt trend and CFO quality before buying.`;
             } else {
                 fScoreStatusVal.textContent = "WEAK / DISTRESS RISK (0-4)";
                 fScoreStatusVal.className = "text-xl font-bold text-rose-300";
+                if (insightsEl) insightsEl.innerHTML = `<strong>Value Trap Warning (${totalScore}/9):</strong> Profitability ${profScore}/4, Leverage/Liquidity ${levScore}/3, Efficiency ${effScore}/2. Multiple weakening signals indicate higher fundamental risk.`;
             }
+        }
+
+        function resetCalculator() {
+            checkboxes.forEach((cb, index) => { cb.checked = index < 8; });
+            calculateFScore();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

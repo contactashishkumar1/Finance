@@ -384,7 +384,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Net Operating Income (₹)</label>
+                            <label for="incomeInput" class="text-sm font-medium text-slate-600 text-pretty">Net Operating Income (₹)</label>
                             <input type="number" inputmode="decimal" id="incomeInput" value="1000000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="incomeRange" min="0" max="10000000" step="10000" value="1000000" class="w-full py-2 cursor-pointer" aria-label="Net Operating Income (₹) slider">
@@ -392,7 +392,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Total Debt Service (₹)</label>
+                            <label for="debtInput" class="text-sm font-medium text-slate-600 text-pretty">Total Debt Service (₹)</label>
                             <input type="number" inputmode="decimal" id="debtInput" value="500000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="debtRange" min="0" max="10000000" step="10000" value="500000" class="w-full py-2 cursor-pointer" aria-label="Total Debt Service (₹) slider">
@@ -472,9 +472,6 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -526,7 +523,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the DSCR Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Net Operating Income (₹)</strong> and <strong>Total Debt Service (₹)</strong> with your exact figures (currency: ₹).</li>
+            <li><strong>Review the breakdown card &amp; table</strong> that update automatically as you adjust each field.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is DSCR?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">DSCR stands for Debt Service Coverage Ratio. It measures the cash available to pay current debt obligations.</div></details>
@@ -536,7 +555,7 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What if DSCR is less than 1?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">If the ratio is below 1, it means your operating income is not enough to pay your debts. You will have to use savings or take more debt to meet your obligations.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How to improve DSCR?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Improve DSCR by increasing net income (higher prices/sales) or by refinancing debts to lower interest rates and extending the tenure to lower monthly repayments.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">DSCR for home loans?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">While usually a business metric, lenders for individual home loans use a similar concept called the 'FOIR' (Fixed Obligation to Income Ratio) to judge eligibility.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What minimum DSCR do Indian banks require for loans?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Indian commercial banks and NBFCs typically require a minimum DSCR of 1.25x to 1.5x to approve commercial, project, or MSME loans, ensuring the business generates enough operating cash flow to comfortably service debt repayments.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What minimum DSCR do Indian banks require for loans?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Indian commercial banks and NBFCs typically require a minimum DSCR of 1.25x to 1.5x to approve commercial, project, or MSME loans, ensuring the business generates enough operating cash flow to comfortably service debt repayments.</div></details>
                 </div>
             </section>
 
@@ -848,12 +867,15 @@ International Money Transfer
     };
 
     function formatINR(val) {
-        return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
+        const rounded = Math.round(val);
+        const abs = Math.abs(rounded);
+        const formatted = new Intl.NumberFormat('en-IN').format(abs);
+        return rounded < 0 ? "-₹" + formatted : "₹" + formatted;
     }
 
     function calculateRatio() {
-        const income = parseFloat(elements.incomeInput.value) || 0;
-        const debt = parseFloat(elements.debtInput.value) || 0;
+        const income = Math.max(0, parseFloat(elements.incomeInput.value) || 0);
+        const debt = Math.max(0, parseFloat(elements.debtInput.value) || 0);
         const total = income + debt;
 
         // Validation for Zero Case
@@ -886,7 +908,7 @@ International Money Transfer
 
         // Update UI
         elements.ratioResultDisplay.textContent = ratio === "Infinity" ? "∞" : `${ratio} : 1`;
-        elements.surplusResult.textContent = surplus < 0 ? `- ${formatINR(Math.abs(surplus))}` : formatINR(surplus);
+        elements.surplusResult.textContent = formatINR(surplus);
         
         // Table
         elements.tableIncome.textContent = formatINR(income);
@@ -928,6 +950,14 @@ International Money Transfer
         elements.statusResult.textContent = status;
         elements.verdictSummary.textContent = verdict;
         elements.insightText.innerHTML = insight;
+    }
+
+    function resetCalculator() {
+        elements.incomeInput.value = 1000000;
+        elements.incomeRange.value = 1000000;
+        elements.debtInput.value = 500000;
+        elements.debtRange.value = 500000;
+        calculateRatio();
     }
 
     function setupSync(input, range) {

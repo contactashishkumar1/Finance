@@ -392,7 +392,7 @@
                 <!-- Monthly Churn Rate (%) -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Monthly Logo Churn Rate</label>
+                        <label for="churnInput" class="font-semibold text-slate-700">Monthly Logo Churn Rate</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="churnInput" value="2.5" min="0.1" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -404,7 +404,7 @@
                 <!-- Gross Margin (%) -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Gross Margin (%)</label>
+                        <label for="grossMarginInput" class="font-semibold text-slate-700">Gross Margin (%)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="grossMarginInput" value="80" min="20" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -632,6 +632,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the SaaS Unit Economics Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly ARPU (per account)</strong> and <strong>Customer Acquisition Cost (CAC)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Monthly Logo Churn Rate</strong> and <strong>Gross Margin (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -921,23 +943,30 @@ International Money Transfer
         }
 
         function calculateSaasMetrics() {
-            const arpu = parseFloat(elements.arpuInput.value) || 0;
-            const cac = parseFloat(elements.cacInput.value) || 1;
-            const monthlyChurnPct = (parseFloat(elements.churnInput.value) || 0.1) / 100;
-            const gmPct = (parseFloat(elements.grossMarginInput.value) || 80) / 100;
+            const arpu = Math.max(0, parseFloat(elements.arpuInput.value) || 0);
+            const cac = Math.max(0, parseFloat(elements.cacInput.value) || 0);
+            if (cac <= 0) {
+                elements.ltvCacRatioVal.textContent = "N/A";
+                elements.paybackMonthsVal.textContent = "Enter CAC > 0";
+                return;
+            }
+            const _mc = parseFloat(elements.churnInput.value);
+            const monthlyChurnPct = Math.max(0, Number.isFinite(_mc) ? _mc : 2.5) / 100;
+            const _gm = parseFloat(elements.grossMarginInput.value);
+            const gmPct = Math.max(0, Math.min(100, Number.isFinite(_gm) ? _gm : 80)) / 100;
 
             const monthlyGrossMarginAmount = arpu * gmPct;
-            const customerLifetimeMonths = 1 / monthlyChurnPct;
+            const customerLifetimeMonths = monthlyChurnPct > 0 ? (1 / monthlyChurnPct) : Infinity;
 
-            const ltv = monthlyGrossMarginAmount * customerLifetimeMonths;
-            const ltvCacRatio = ltv / cac;
-            const paybackMonths = cac / monthlyGrossMarginAmount;
+            const ltv = Number.isFinite(customerLifetimeMonths) ? monthlyGrossMarginAmount * customerLifetimeMonths : Infinity;
+            const ltvCacRatio = Number.isFinite(ltv) ? (ltv / cac) : Infinity;
+            const paybackMonths = monthlyGrossMarginAmount > 0 ? (cac / monthlyGrossMarginAmount) : null;
 
             const annualChurnPct = (1 - Math.pow(1 - monthlyChurnPct, 12)) * 100;
 
-            elements.ltvCacRatioVal.textContent = ltvCacRatio.toFixed(2) + "x";
-            elements.ltvVal.textContent = formatIndian(ltv);
-            elements.paybackMonthsVal.textContent = paybackMonths.toFixed(1) + " Months";
+            elements.ltvCacRatioVal.textContent = Number.isFinite(ltvCacRatio) ? ltvCacRatio.toFixed(2) + "x" : "∞";
+            elements.ltvVal.textContent = Number.isFinite(ltv) ? formatIndian(ltv) : "∞";
+            elements.paybackMonthsVal.textContent = paybackMonths !== null ? paybackMonths.toFixed(1) + " Months" : "N/A";
             
             elements.customerLifetimeVal.textContent = Math.round(customerLifetimeMonths) + " Months";
             elements.annualChurnVal.textContent = annualChurnPct.toFixed(1) + "% / yr";

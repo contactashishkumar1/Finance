@@ -367,7 +367,7 @@
                     
                     <div class="grid grid-cols-2 gap-4 mb-5">
                         <div><label for="balInput" class="block text-xs font-medium text-slate-600 mb-1">Current HSA Balance ($)</label><input type="number" inputmode="decimal" id="balInput" value="5000" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
-                        <div><label for="annInput" class="block text-xs font-medium text-slate-600 mb-1">Annual Contribution ($)</label><input type="number" inputmode="decimal" id="annInput" value="4300" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="annInput" class="block text-xs font-medium text-slate-600 mb-1">Annual Contribution ($)</label><input type="number" inputmode="decimal" id="annInput" value="4400" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
                     </div>
                     <div class="grid grid-cols-2 gap-4 mb-5">
                         <div><label for="yrsInput" class="block text-xs font-medium text-slate-600 mb-1">Years Invested</label><input type="number" inputmode="numeric" id="yrsInput" value="25" min="1" max="50" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
@@ -435,7 +435,26 @@
 
         <div class="space-y-12 mb-12 text-pretty">
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
-                <h2 class="text-2xl font-bold text-slate-900 mb-4">Why Financial Planners Call the HSA the Ultimate Stealth Retirement Account</h2>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your HSA Triple-Tax Savings</h2>
+                <ol class="list-decimal ml-5 space-y-2 text-slate-600 text-sm mb-6">
+                    <li><strong>Enter Balance &amp; Contribution:</strong> Include both your payroll deduction and any employer seed (2026 IRS limits: <strong>$4,400</strong> self-only, <strong>$8,750</strong> family, +<strong>$1,000</strong> catch-up at age 55+).</li>
+                    <li><strong>Set Combined Tax Rate:</strong> Add marginal Federal + State (0% if CA/NJ) + <strong>7.65% FICA</strong> if contributing via Section 125 payroll deduction.</li>
+                    <li><strong>Compare Against Taxable Brokerage:</strong> The result shows what the exact same pre-tax paycheck dollars would become after income tax and 15% long-term capital gains.</li>
+                </ol>
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                        <thead class="bg-slate-50">
+                            <tr><th class="p-3 border-b font-bold text-slate-700">2026 IRS Limit / Parameter</th><th class="p-3 border-b font-bold text-slate-700">Self-Only HDHP</th><th class="p-3 border-b font-bold text-slate-700">Family HDHP</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr><td class="p-3 font-semibold text-slate-800">Max Annual Contribution</td><td class="p-3 font-bold text-blue-700">$4,400</td><td class="p-3 font-bold text-blue-700">$8,750</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-800">Age 55+ Catch-Up</td><td class="p-3">+$1,000</td><td class="p-3">+$1,000 per eligible spouse</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-800">Min HDHP Deductible</td><td class="p-3">$1,700</td><td class="p-3">$3,400</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-800">Max Out-of-Pocket</td><td class="p-3">$8,500</td><td class="p-3">$17,000</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-3">Why Financial Planners Call the HSA the Ultimate Stealth Retirement Account</h3>
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
                     <p>An eligible High-Deductible Health Plan (HDHP) lets you fund a <strong>Health Savings Account (HSA)</strong>—the only US investment vehicle with a true <strong>triple tax advantage</strong>: (1) contributions via Section 125 payroll bypass Federal Income Tax, State Tax (except CA/NJ), <strong>AND 7.65% FICA (Social Security + Medicare)</strong>; (2) investments grow 100% tax-free; and (3) withdrawals for qualified medical expenses (including Medicare premiums) are forever tax-free. Compare with <a href="/401k-calculator/" class="text-blue-600 underline font-medium">401(k) Calculator</a> and <a href="/roth-vs-traditional-ira-calculator/" class="text-blue-600 underline font-medium">Roth vs Traditional IRA</a>.</p>
                 </div>
@@ -445,7 +464,7 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-4">HSA Triple-Tax Advantage Formula</h2>
                 <div class="formula-box text-blue-800 text-center mb-6 text-sm">Annual Payroll Tax Saved = Contribution × (Federal Margin % + 7.65% FICA + State %)<br>HSA FV = Bal<sub>0</sub>(1 + r)<sup>Y</sup> + Annual Contrib × [((1 + r)<sup>Y</sup> − 1) ÷ r]</div>
                 <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
-                    <p class='font-bold mb-2'>Example: $4,300/yr Self-Only Max (25 Yrs @ 7.5% Return), 22% Fed + 7.65% FICA + 5% State = 34.65%</p><ul class='list-disc ml-5 space-y-1'><li>Upfront Payroll Tax Saved Every Year = <strong>$1,490 / yr</strong> ($37,249 cumulative!).</li><li>Tax-Free HSA Corpus at Year 25 = <strong>$292,163</strong> vs ~$172k net after-tax in ordinary brokerage.</li></ul>
+                    <p class='font-bold mb-2'>Example: $4,400/yr 2026 Self-Only Max ($0 Start, 25 Yrs @ 7.5% Return), 22% Fed + 7.65% FICA + 5% State = 34.65%</p><ul class='list-disc ml-5 space-y-1'><li>Upfront Payroll Tax Saved Every Year = <strong>$1,525 / yr</strong> ($38,115 cumulative).</li><li>Tax-Free HSA Corpus at Year 25 = <strong>$299,103</strong> vs <strong>$176,927</strong> net after-tax in ordinary brokerage (+$122,176 edge).</li></ul>
                 </div>
             </section>
             
@@ -792,7 +811,7 @@ International Money Transfer
             els.insightsBox.innerHTML = `<p><strong>Triple-Tax Alpha:</strong> Investing your HSA delivers <strong>${fmt(fvHsa)}</strong> tax-free for healthcare—<strong>${fmt(adv)} extra</strong> compared to investing the exact same paycheck dollars in a taxable brokerage account.</p>`;
         }
         [els.balInput,els.annInput,els.yrsInput,els.retInput,els.taxInput,els.spendInput].forEach(x=>x.addEventListener('input',calc));
-        document.getElementById('resetBtn').addEventListener('click',()=>{els.balInput.value='5000';els.annInput.value='4300';els.yrsInput.value='25';els.retInput.value='7.5';els.taxInput.value='34.65';els.spendInput.value='0';calc();});
+        document.getElementById('resetBtn').addEventListener('click',()=>{els.balInput.value='5000';els.annInput.value='4400';els.yrsInput.value='25';els.retInput.value='7.5';els.taxInput.value='34.65';els.spendInput.value='0';calc();});
         els.calcBtn.addEventListener('click',calc);
         window.addEventListener('DOMContentLoaded',calc);
         

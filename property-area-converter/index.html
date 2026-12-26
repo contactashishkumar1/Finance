@@ -125,7 +125,7 @@
       "name": "How many Square Feet in 1 Bigha in UP vs Bengal?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In Uttar Pradesh (Pucca Bigha), 1 Bigha equals 27,225 Sq. Ft. (3,000 Gaj). In West Bengal and Bihar, 1 Bigha equals 14,400 Sq. Ft. (1,600 Gaj)."
+        "text": "In Uttar Pradesh (Pucca Bigha), 1 Bigha equals 27,225 Sq. Ft. (3,025 Gaj). In West Bengal and Bihar, 1 Bigha equals 14,400 Sq. Ft. (1,600 Gaj)."
       }
     },
     {
@@ -393,7 +393,7 @@
 
                 <!-- Input Quantity Section -->
                 <div id="qtySection">
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Enter Area Quantity</label>
+                    <label for="areaValueInput" class="font-semibold text-slate-700 text-xs block mb-1">Enter Area Quantity</label>
                     <div class="grid grid-cols-12 gap-2">
                         <input type="number" inputmode="decimal" id="areaValueInput" value="1000" min="0" step="any" class="col-span-7 p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500">
                         <select id="sourceUnitSelect" class="col-span-5 p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500">
@@ -419,11 +419,11 @@
                     <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Plot Dimensions (Feet)</h3>
                     <div class="grid grid-cols-2 gap-3 text-xs">
                         <div>
-                            <label class="font-semibold text-slate-700 block mb-1">Plot Length (Feet)</label>
+                            <label for="lengthInput" class="font-semibold text-slate-700 block mb-1">Plot Length (Feet)</label>
                             <input type="number" inputmode="decimal" id="lengthInput" value="30" min="1" step="any" class="w-full p-2 bg-white border border-slate-200 rounded-lg font-bold">
                         </div>
                         <div>
-                            <label class="font-semibold text-slate-700 block mb-1">Plot Width (Feet)</label>
+                            <label for="widthInput" class="font-semibold text-slate-700 block mb-1">Plot Width (Feet)</label>
                             <input type="number" inputmode="decimal" id="widthInput" value="50" min="1" step="any" class="w-full p-2 bg-white border border-slate-200 rounded-lg font-bold">
                         </div>
                     </div>
@@ -433,7 +433,7 @@
                 <!-- Total Property Price Optional Input -->
                 <div class="pt-3 border-t border-slate-100">
                     <div class="flex justify-between mb-1">
-                        <label class="font-semibold text-slate-700 text-xs">Total Property Purchase Price (Optional)</label>
+                        <label for="totalPriceInput" class="font-semibold text-slate-700 text-xs">Total Property Purchase Price (Optional)</label>
                         <span class="text-xs text-slate-400 font-medium">To compute rate per Sq Ft</span>
                     </div>
                     <div class="relative">
@@ -607,7 +607,7 @@
                         </tr>
                         <tr>
                             <td class="p-3.5 font-bold text-blue-600">1 Pucca Bigha (UP)</td>
-                            <td class="p-3.5 font-semibold text-slate-800">27,225 Sq. Ft. (3,000 Gaj)</td>
+                            <td class="p-3.5 font-semibold text-slate-800">27,225 Sq. Ft. (3,025 Gaj)</td>
                             <td class="p-3.5 text-slate-700">Uttar Pradesh, MP, Rajasthan</td>
                         </tr>
                         <tr>
@@ -758,7 +758,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        In Uttar Pradesh (Pucca Bigha), 1 Bigha equals 27,225 Sq. Ft. (3,000 Gaj). In West Bengal and Bihar, 1 Bigha equals 14,400 Sq. Ft. (1,600 Gaj).
+                        In Uttar Pradesh (Pucca Bigha), 1 Bigha equals 27,225 Sq. Ft. (3,025 Gaj). In West Bengal and Bihar, 1 Bigha equals 14,400 Sq. Ft. (1,600 Gaj).
                     </div>
                 </details>
 
@@ -802,6 +802,24 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your Property Area &amp; Plot Size Converter Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Check Before Buying / Signing</th><th class="p-3 font-semibold">Standard Convention</th><th class="p-3 font-semibold">Common Mistake</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Carpet Area (RERA)</td><td class="p-3 font-bold text-emerald-700">Usable Inside Walls</td><td class="p-3 text-slate-700">Compare price per sq ft on RERA carpet area, not super built-up.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">State Land Units (Bigha / Guntha)</td><td class="p-3 font-bold text-amber-700">Region-Specific</td><td class="p-3 text-slate-700">A <em>Bigha</em> differs hugely across UP, Rajasthan, Bihar, and West Bengal.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Built-Up / Super Built-Up</td><td class="p-3 font-bold text-rose-700">Includes Loading</td><td class="p-3 text-slate-700">Common areas add 25%–40% loading on top of actual usable space.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always confirm the exact square-foot equivalent stated in the official sale deed or state land record (Bhulekh / 7/12).</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -1129,20 +1147,20 @@ International Money Transfer
             let totalSqft = 0;
 
             if (activeMode === "qty") {
-                const qty = parseFloat(elements.areaValueInput.value) || 0;
+                const qty = Math.max(0, parseFloat(elements.areaValueInput.value) || 0);
                 const unit = elements.sourceUnitSelect.value;
                 const sqftFactor = TO_SQFT[unit] || 1.0;
                 totalSqft = qty * sqftFactor;
             } else {
-                const len = parseFloat(elements.lengthInput.value) || 0;
-                const wid = parseFloat(elements.widthInput.value) || 0;
+                const len = Math.max(0, parseFloat(elements.lengthInput.value) || 0);
+                const wid = Math.max(0, parseFloat(elements.widthInput.value) || 0);
                 totalSqft = len * wid;
 
                 elements.dimCalculatedSqft.textContent = formatNumber(totalSqft, 2) + " Sq. Ft.";
                 elements.dimCalculatedGaj.textContent = formatNumber(totalSqft / 9, 2) + " Gaj";
             }
 
-            const totalPrice = parseFloat(elements.totalPriceInput.value) || 0;
+            const totalPrice = Math.max(0, parseFloat(elements.totalPriceInput.value) || 0);
 
             const totalGaj = totalSqft / TO_SQFT.gaj;
             const totalAcre = totalSqft / TO_SQFT.acre;
@@ -1175,6 +1193,22 @@ International Money Transfer
                 elements.ratePerSqftVal.textContent = "—";
                 elements.ratePerGajVal.textContent = "—";
             }
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                insightsBox.innerHTML = `<p><strong>Regional Unit Reminder:</strong> Always cross-check state-specific units on the sale deed/registry — e.g., <strong>1 UP Pucca Bigha = 27,225 sq.ft (3,025 Gaj)</strong> vs 1 West Bengal/Bihar Bigha = 14,400 sq.ft (1,600 Gaj). Current plot equals <strong>${formatNumber(totalSqft, 2)} sq.ft</strong> (<strong>${formatNumber(totalSqm, 2)} sq.m</strong>).</p>`;
+            }
+        }
+
+        function resetCalculator() {
+            const qtyBtn = document.getElementById('modeQtyBtn');
+            if (qtyBtn) qtyBtn.click();
+            elements.areaValueInput.value = 1000;
+            elements.sourceUnitSelect.value = 'sqft';
+            elements.lengthInput.value = 30;
+            elements.widthInput.value = 50;
+            elements.totalPriceInput.value = 5000000;
+            calculateAreaConversion();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

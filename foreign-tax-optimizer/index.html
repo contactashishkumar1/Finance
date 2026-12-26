@@ -137,7 +137,7 @@
       "name": "Is filing Form 67 mandatory to claim Foreign Tax Credit in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, Rule 128 mandates submitting Form 67 online on the Income Tax portal along with proof of foreign tax payment on or before filing your Income Tax Return under Section 139(1)."
+        "text": "Yes, Rule 128 requires submitting Form 67 online on the Income Tax portal with proof of foreign tax payment. Under Notification 100/2022, if your return is filed on time under Section 139(1), Form 67 can be filed up to the end of the relevant assessment year (or earlier with an updated return under Section 139(8A))."
       }
     },
     {
@@ -421,7 +421,7 @@
 
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
 
-                            <label class="text-sm font-medium text-slate-600">Annual Foreign Income (₹)</label>
+                            <label for="grossIncomeInput" class="text-sm font-medium text-slate-600">Annual Foreign Income (₹)</label>
 
                             <input type="number" inputmode="decimal" id="grossIncomeInput" value="3000000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
 
@@ -434,7 +434,7 @@
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Cash Receipts in Professional Income (₹)</label>
+                        <label for="cashReceiptsInput" class="text-sm font-medium text-slate-600 block mb-2">Cash Receipts in Professional Income (₹)</label>
                         <input type="number" inputmode="decimal" id="cashReceiptsInput" value="0" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
                         <p id="adaEligibility" class="text-[10px] text-slate-400 mt-1">₹75L eligibility requires cash receipts of 5% or less.</p>
                     </div>
@@ -443,7 +443,7 @@
 
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
 
-                            <label class="text-sm font-medium text-slate-600">Outward Remittance (₹)</label>
+                            <label for="remittanceInput" class="text-sm font-medium text-slate-600">Outward Remittance (₹)</label>
 
                             <input type="number" inputmode="decimal" id="remittanceInput" value="800000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
 
@@ -459,7 +459,7 @@
 
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
 
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Equivalent Salaried CTC (₹)</label>
+                            <label for="salariedCtcInput" class="text-sm font-medium text-slate-600 text-pretty">Equivalent Salaried CTC (₹)</label>
 
                             <input type="number" inputmode="decimal" id="salariedCtcInput" value="3000000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
 
@@ -660,9 +660,6 @@
                     </div>
 
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -720,7 +717,29 @@
 
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Foreign Freelance Tax Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Annual Foreign Income (₹)</strong> and <strong>Cash Receipts in Professional Income (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Outward Remittance (₹)</strong> and <strong>Equivalent Salaried CTC (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Cross-Border Cost Check</th><th class="p-3 font-semibold">What to Inspect</th><th class="p-3 font-semibold">Why It Matters</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Bank FX markup (1.5% – 3.5%)</td><td class="p-3 font-bold text-rose-700">Hidden Fee</td><td class="p-3 text-slate-700">Compare the bank rate against mid-market FX — small % gaps cost thousands on large transfers.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">LRS TCS threshold (₹10L/yr)*</td><td class="p-3 font-bold text-amber-700">Refundable / Adjustable</td><td class="p-3 text-slate-700">TCS isn't an extra tax — claim credit against advance tax or ITR refund.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">DTAA / NRE vs NRO tax</td><td class="p-3 font-bold text-emerald-700">Double-Tax Relief</td><td class="p-3 text-slate-700">Keep Form 67 / TRC proofs ready when claiming foreign tax credits.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Verify latest rules:</strong> Cross-border remittance TCS limits and DTAA documentation requirements depend on the transfer purpose (education, medical, investment, travel).</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
 
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
 
@@ -779,11 +798,11 @@
                         </div>
 
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">4. What is Foreign Tax Credit (FTC) under Section 90 and 91 of the Income Tax Act?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">FTC allows Indian tax residents to claim credit for taxes paid in a foreign country against their Indian tax liability, preventing double taxation under Double Taxation Avoidance Agreements (DTAA).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. Is filing Form 67 mandatory to claim Foreign Tax Credit in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, Rule 128 mandates submitting Form 67 online on the Income Tax portal along with proof of foreign tax payment on or before filing your Income Tax Return under Section 139(1).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. How are US stock dividends received by Indian residents taxed?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">US brokers deduct 25% withholding tax at source under the US-India DTAA. You report the gross dividend in your Indian ITR under 'Income from Other Sources' and claim credit for the 25% US tax paid using Form 67.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is the tax rate on foreign capital gains for Indian residents?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Foreign equity shares are treated as unlisted assets in India: LTCG (held >24 months) is taxed at 12.5% without indexation, and STCG (held <=24 months) is taxed at your applicable personal slab rate.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What are the disclosure requirements for foreign assets in Schedule FA?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">All resident and ordinarily resident (ROR) taxpayers holding foreign bank accounts, US stocks, or RSUs must mandatorily disclose them in Schedule FA of ITR-2 or ITR-3. Non-disclosure attracts severe penalties under the Black Money Act.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Foreign Tax Credit (FTC) under Section 90 and 91 of the Income Tax Act?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">FTC allows Indian tax residents to claim credit for taxes paid in a foreign country against their Indian tax liability, preventing double taxation under Double Taxation Avoidance Agreements (DTAA).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is filing Form 67 mandatory to claim Foreign Tax Credit in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, Rule 128 requires submitting Form 67 online on the Income Tax portal with proof of foreign tax payment. Under Notification 100/2022, if your return is filed on time under Section 139(1), Form 67 can be filed up to the end of the relevant assessment year (or earlier with an updated return under Section 139(8A)).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How are US stock dividends received by Indian residents taxed?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">US brokers deduct 25% withholding tax at source under the US-India DTAA. You report the gross dividend in your Indian ITR under 'Income from Other Sources' and claim credit for the 25% US tax paid using Form 67.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the tax rate on foreign capital gains for Indian residents?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Foreign equity shares are treated as unlisted assets in India: LTCG (held >24 months) is taxed at 12.5% without indexation, and STCG (held <=24 months) is taxed at your applicable personal slab rate.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the disclosure requirements for foreign assets in Schedule FA?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">All resident and ordinarily resident (ROR) taxpayers holding foreign bank accounts, US stocks, or RSUs must mandatorily disclose them in Schedule FA of ITR-2 or ITR-3. Non-disclosure attracts severe penalties under the Black Money Act.</div></details>
 
                 </div>
 
@@ -1170,12 +1189,12 @@ International Money Transfer
 
     function updateCalculations() {
 
-        const gross = parseFloat(elements.grossIncomeInput.value) || 0;
-        const cashReceipts = parseFloat(elements.cashReceiptsInput.value) || 0;
+        const gross = Math.max(0, parseFloat(elements.grossIncomeInput.value) || 0);
+        const cashReceipts = Math.max(0, parseFloat(elements.cashReceiptsInput.value) || 0);
 
-        const remittance = parseFloat(elements.remittanceInput.value) || 0;
+        const remittance = Math.max(0, parseFloat(elements.remittanceInput.value) || 0);
 
-        const salariedCtc = parseFloat(elements.salariedCtcInput.value) || 0;
+        const salariedCtc = Math.max(0, parseFloat(elements.salariedCtcInput.value) || 0);
 
         // 1. Contractor Logic (44ADA)
 
@@ -1279,13 +1298,15 @@ International Money Transfer
 
         const diff = contractorNet - salariedNet;
 
-        let insight = adaEligible
-            ? `By choosing a professional contract, you keep <strong>${formatINR(diff)} more</strong> cash in your bank compared to a salaried job. `
-            : '44ADA is unavailable for these receipts; use normal business-tax computation instead.';
+        let insight = !adaEligible
+            ? '44ADA is unavailable for these receipts; use normal business-tax computation instead.'
+            : diff >= 0
+                ? `By choosing a professional contract, you keep <strong>${formatINR(diff)} more</strong> cash in your bank immediately compared to a salaried job. `
+                : `Your immediate bank cash is <strong>${formatINR(Math.abs(diff))} lower</strong> than the salaried option${tcsAmount > 0 ? ' (largely because refundable TCS is temporarily blocked)' : ''}. `;
 
         if (tcsAmount > 0) {
 
-            insight += `Note: <strong>${formatINR(tcsAmount)}</strong> is blocked as TCS, which you can claim back during tax filing.`;
+            insight += `Note: <strong>${formatINR(tcsAmount)}</strong> is blocked as TCS, which you can adjust or claim back during tax filing.`;
 
         }
 
@@ -1295,6 +1316,17 @@ International Money Transfer
             ? (gross > 0 ? `Retain ${((contractorNet/gross)*100).toFixed(1)}% of your gross foreign earnings.` : 'Enter gross foreign earnings to calculate take-home.')
             : '44ADA eligibility required.';
 
+    }
+
+    function resetCalculator() {
+        elements.grossIncomeInput.value = 3000000;
+        elements.grossIncomeRange.value = 3000000;
+        elements.cashReceiptsInput.value = 0;
+        elements.remittanceInput.value = 800000;
+        elements.remittanceRange.value = 800000;
+        elements.salariedCtcInput.value = 3000000;
+        elements.salariedCtcRange.value = 3000000;
+        updateCalculations();
     }
 
     function setupSync(input, range) {

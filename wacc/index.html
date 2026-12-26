@@ -91,7 +91,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is the difference between WACC and Cost of Equity?",
+      "name": "What is the difference between WACC and Cost of Equity?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Cost of Equity is the return required only by shareholders. WACC is a broader metric that combines the cost of equity with the cost of debt, weighted by their proportions in the total capital."
@@ -99,7 +99,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. How does RBI repo rate impact WACC in India?",
+      "name": "How does RBI repo rate impact WACC in India?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "When the RBI raises the repo rate, banks increase lending rates. This raises the Cost of Debt (Rd). Also, the Risk-Free Rate in India also rises, which typically increases the Cost of Equity via CAPM, leading to an overall higher WACC."
@@ -107,7 +107,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Is WACC the same as the Discount Rate?",
+      "name": "Is WACC the same as the Discount Rate?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "In corporate valuation (like DCF), WACC is used as the discount rate to calculate the present value of future cash flows. It represents the opportunity cost of capital for investors."
@@ -115,7 +115,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. How do I calculate WACC for a private company?",
+      "name": "How do I calculate WACC for a private company?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For private companies, market equity is hard to find. Analysts usually estimate it by comparing the private company to similar publicly traded peers (using P/E or EV/EBITDA multiples) and adjusting for a liquidity discount."
@@ -123,7 +123,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Why is the tax rate used in WACC?",
+      "name": "Why is the tax rate used in WACC?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Interest payments on debt are tax-deductible in India. Therefore, the effective cost of debt is reduced by the tax shield, which is why we use 'Cost of Debt * (1 - Tax Rate)'."
@@ -402,7 +402,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Market Equity Value (₹)</label>
+                            <label for="equityIn" class="text-sm font-medium text-slate-600">Market Equity Value (₹)</label>
                             <input type="number" inputmode="decimal" id="equityIn" value="7000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="equityRan" min="0" max="50000000" step="10000" value="7000000" class="w-full py-2 cursor-pointer" aria-label="Market Equity Value (₹) slider">
@@ -410,7 +410,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Total Debt Value (₹)</label>
+                            <label for="debtIn" class="text-sm font-medium text-slate-600">Total Debt Value (₹)</label>
                             <input type="number" inputmode="decimal" id="debtIn" value="3000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="debtRan" min="0" max="50000000" step="10000" value="3000000" class="w-full py-2 cursor-pointer" aria-label="Total Debt Value (₹) slider">
@@ -418,7 +418,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Cost of Equity (%)</label>
+                            <label for="costEqIn" class="text-sm font-medium text-slate-600">Cost of Equity (%)</label>
                             <div class="relative w-full sm:w-28 text-pretty">
                                 <input type="number" inputmode="decimal" id="costEqIn" value="12" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -429,7 +429,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Cost of Debt (%)</label>
+                            <label for="costDebtIn" class="text-sm font-medium text-slate-600">Cost of Debt (%)</label>
                             <div class="relative w-full sm:w-28 text-pretty">
                                 <input type="number" inputmode="decimal" id="costDebtIn" value="8" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -440,7 +440,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Corporate Tax Rate (%)</label>
+                            <label for="taxIn" class="text-sm font-medium text-slate-600">Corporate Tax Rate (%)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="taxIn" value="25" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none text-pretty">%</span>
@@ -564,7 +564,7 @@
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow text-pretty text-pretty">
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula text-pretty">How is WACC Calculated?</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">How is WACC Calculated?</h3>
                     <div class="formula-box text-blue-800 text-center mb-6 text-sm font-bold text-pretty text-pretty">
                         WACC = (E/V × Re) + (D/V × Rd × (1 - T))
                     </div>
@@ -574,7 +574,7 @@
                         <p><strong>Rd:</strong> <a href="/cost-of-debt/" class="underline font-bold text-blue-600">Cost of Debt</a> | <strong>T:</strong> Corporate Tax Rate</p>
                     </div>
 
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example text-pretty text-pretty">Example WACC Calculation</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example">Example WACC Calculation</h3>
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed text-pretty text-pretty">
                         A company has <strong>₹70 Lakhs Equity</strong> (12% cost) and <strong>₹30 Lakhs Debt</strong> (10% cost) with a <strong>25% tax rate</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium text-pretty text-pretty">
@@ -621,7 +621,7 @@
                         </thead>
                         <tbody class="text-sm">
                             <tr>
-                                <td class="p-4 border-b font-medium text-slate-600">IRR > WACC</td>
+                                <td class="p-4 border-b font-medium text-slate-600">IRR &gt; WACC</td>
                                 <td class="p-4 border-b text-emerald-600 font-bold text-pretty text-pretty">Accept Project</td>
                                 <td class="p-4 border-b text-pretty text-pretty text-pretty">Positive Wealth Creation</td>
                             </tr>
@@ -631,7 +631,7 @@
                                 <td class="p-4 border-b">No Value Added/Lost</td>
                             </tr>
                             <tr>
-                                <td class="p-4 border-b font-medium text-slate-600">IRR < WACC</td>
+                                <td class="p-4 border-b font-medium text-slate-600">IRR &lt; WACC</td>
                                 <td class="p-4 border-b text-red-500 font-bold text-pretty text-pretty">Reject Project</td>
                                 <td class="p-4 border-b">Wealth Destruction</td>
                             </tr>
@@ -660,21 +660,43 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the WACC Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Market Equity Value (₹)</strong> and <strong>Total Debt Value (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Cost of Equity (%)</strong> and <strong>Cost of Debt (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">WACC Frequently Asked Questions (2026)</h2>
                 <div class="space-y-4 text-pretty text-pretty">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">1. What is the difference between WACC and Cost of Equity?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Cost of Equity is the return required only by shareholders. WACC is a broader metric that combines the cost of equity with the cost of debt, weighted by their proportions in the total capital.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the difference between WACC and Cost of Equity?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Cost of Equity is the return required only by shareholders. WACC is a broader metric that combines the cost of equity with the cost of debt, weighted by their proportions in the total capital.</div></details>
                     
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">2. How does RBI repo rate impact WACC in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">When the RBI raises the repo rate, banks increase lending rates. This raises the Cost of Debt (Rd). Also, the Risk-Free Rate in India also rises, which typically increases the Cost of Equity via CAPM, leading to an overall higher WACC.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does RBI repo rate impact WACC in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">When the RBI raises the repo rate, banks increase lending rates. This raises the Cost of Debt (Rd). Also, the Risk-Free Rate in India also rises, which typically increases the Cost of Equity via CAPM, leading to an overall higher WACC.</div></details>
                     
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">3. Is WACC the same as the Discount Rate?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">In corporate valuation (like DCF), WACC is used as the discount rate to calculate the present value of future cash flows. It represents the opportunity cost of capital for investors.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is WACC the same as the Discount Rate?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">In corporate valuation (like DCF), WACC is used as the discount rate to calculate the present value of future cash flows. It represents the opportunity cost of capital for investors.</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">4. How do I calculate WACC for a private company?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">For private companies, market equity is hard to find. Analysts usually estimate it by comparing the private company to similar publicly traded peers (using P/E or EV/EBITDA multiples) and adjusting for a liquidity discount.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do I calculate WACC for a private company?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">For private companies, market equity is hard to find. Analysts usually estimate it by comparing the private company to similar publicly traded peers (using P/E or EV/EBITDA multiples) and adjusting for a liquidity discount.</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">5. Why is the tax rate used in WACC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Interest payments on debt are tax-deductible in India. Therefore, the effective cost of debt is reduced by the tax shield, which is why we use 'Cost of Debt * (1 - Tax Rate)'.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Why is the cost of debt adjusted for taxes when calculating WACC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Interest paid on debt is a tax-deductible business expense in corporate finance. Therefore, the effective cost of debt to the firm is reduced by the tax shield: Cost of Debt × (1 - Corporate Tax Rate).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How does changing capital structure impact WACC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Debt is generally cheaper than equity due to the tax shield and lower risk. Adding debt initially lowers overall WACC, but excessive leverage increases financial distress risk, eventually driving WACC up.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What is WACC used for in corporate valuation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">WACC is the standard discount rate used in Discounted Cash Flow (DCF) models to discount Free Cash Flows to Firm (FCFF) to calculate Enterprise Value.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Why is the tax rate used in WACC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Interest payments on debt are tax-deductible in India. Therefore, the effective cost of debt is reduced by the tax shield, which is why we use 'Cost of Debt * (1 - Tax Rate)'.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is the cost of debt adjusted for taxes when calculating WACC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Interest paid on debt is a tax-deductible business expense in corporate finance. Therefore, the effective cost of debt to the firm is reduced by the tax shield: Cost of Debt × (1 - Corporate Tax Rate).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does changing capital structure impact WACC?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Debt is generally cheaper than equity due to the tax shield and lower risk. Adding debt initially lowers overall WACC, but excessive leverage increases financial distress risk, eventually driving WACC up.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is WACC used for in corporate valuation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">WACC is the standard discount rate used in Discounted Cash Flow (DCF) models to discount Free Cash Flows to Firm (FCFF) to calculate Enterprise Value.</div></details>
                 </div>
             </section>
         </div>

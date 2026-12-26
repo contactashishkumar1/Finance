@@ -317,7 +317,29 @@
         </article>
 
         <!-- FAQs -->
-        <section id="faqs" class="space-y-4">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Old vs New Tax Regime Salary Optimizer</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Gross Annual Taxable Salary (₹)</strong> and <strong>Annual Basic Salary (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Employer NPS 80CCD(2) (% of Basic)</strong> and <strong>HRA Exemption Claimed (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+    </section>
+
+    <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden card-shadow">
@@ -677,7 +699,7 @@ International Money Transfer
             const npsP = Math.min(14, Math.max(0, Number(document.getElementById("empNpsPct").value) || 0)) / 100;
             const npsNew = basic * npsP;
             const npsOld = basic * Math.min(0.10, npsP);
-            const deds = (Number(document.getElementById("hraDed").value)||0) + Math.min(150000, Number(document.getElementById("sec80c").value)||0) + Math.min(100000, Number(document.getElementById("sec80d").value)||0) + Math.min(50000, Number(document.getElementById("sec80ccd1b").value)||0) + Math.min(200000, Number(document.getElementById("sec24b").value)||0);
+            const deds = Math.max(0, Number(document.getElementById("hraDed").value)||0) + Math.min(150000, Math.max(0, Number(document.getElementById("sec80c").value)||0)) + Math.min(100000, Math.max(0, Number(document.getElementById("sec80d").value)||0)) + Math.min(50000, Math.max(0, Number(document.getElementById("sec80ccd1b").value)||0)) + Math.min(200000, Math.max(0, Number(document.getElementById("sec24b").value)||0));
             const tiNew = Math.max(0, g - 75000 - npsNew);
             const tiOld = Math.max(0, g - 50000 - npsOld - deds);
             const tNew = newSlabTax(tiNew), tOld = oldSlabTax(tiOld);
@@ -686,7 +708,8 @@ International Money Transfer
 
             // Breakeven deduction needed for Old to tie New
             let needDed = 0;
-            for (let x = 0; x <= 2500000; x += 10000) {
+            const maxScan = Math.max(2500000, g);
+            for (let x = 0; x <= maxScan; x += 5000) {
                 if (oldSlabTax(Math.max(0, g - 50000 - npsOld - x)) <= tNew) { needDed = x; break; }
             }
 

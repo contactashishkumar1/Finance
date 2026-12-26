@@ -138,7 +138,7 @@
       "name": "Is leave encashment taxable under the New Tax Regime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, Section 10(10AA) leave encashment exemption up to ₹25 Lakhs is fully available under both Old and New Tax Regimes."
+        "text": "Only the amount exceeding the Section 10(10AA) exemption is taxable. The exemption of up to ₹25 Lakhs (for non-government employees at retirement/resignation) is available under both Old and New Tax Regimes."
       }
     },
     {
@@ -367,17 +367,17 @@
 
                 <!-- Employment Category -->
                 <div>
-                    <label class="font-semibold text-slate-700 text-sm block mb-2">Employment Category</label>
+                    <label for="empCategorySelect" class="font-semibold text-slate-700 text-sm block mb-2">Employment Category</label>
                     <select id="empCategorySelect" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-blue-500 focus:border-blue-500">
-                        <option value="private" selected>Non-Government (Private Sector)</option>
-                        <option value="govt">Government Employee (100% Tax-Exempt)</option>
+                        <option value="private" selected>Non-Government (Private / PSU)</option>
+                        <option value="govt">Central / State Government (100% Tax-Exempt)</option>
                     </select>
                 </div>
 
                 <!-- 10 Months Avg Basic Salary -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">10-Month Avg Basic + DA (Monthly)</label>
+                        <label for="avgSalaryInput" class="font-semibold text-slate-700">10-Month Avg Basic + DA (Monthly)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="avgSalaryInput" value="100000" min="10000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -389,7 +389,7 @@
                 <!-- Completed Years of Service -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Completed Service Years</label>
+                        <label for="serviceYearsInput" class="font-semibold text-slate-700">Completed Service Years</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="serviceYearsInput" value="20" min="1" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
@@ -401,7 +401,7 @@
                 <!-- Unavailed Earned Leaves -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Unavailed Leaves Balance</label>
+                        <label for="unavailedLeavesInput" class="font-semibold text-slate-700">Unavailed Leaves Balance</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="unavailedLeavesInput" value="180" min="0" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Days</span>
@@ -412,7 +412,7 @@
                 <!-- Actual Encashment Amount -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Actual Encashment Amount Received</label>
+                        <label for="actualReceivedInput" class="font-semibold text-slate-700">Actual Encashment Amount Received</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="actualReceivedInput" value="600000" min="0" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -503,7 +503,7 @@
                             <td class="p-3.5 text-emerald-600 font-bold">100% Tax-Free (No Limit)</td>
                         </tr>
                         <tr>
-                            <td class="p-3.5 font-medium text-slate-800">Private Sector Employees</td>
+                            <td class="p-3.5 font-medium text-slate-800">Private Sector / PSU Employees</td>
                             <td class="p-3.5 text-slate-700">At Retirement / Resignation</td>
                             <td class="p-3.5 text-emerald-600 font-bold">Min of 4 Factors (Max ₹25 Lakhs)</td>
                         </tr>
@@ -522,7 +522,7 @@
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
             <li><strong>4-Factor Exemption Test:</strong> Minimum of (1) Actual Encashment Received, (2) ₹25,00,000 Statutory Cap, (3) 10 Months Average Basic+DA Salary, (4) Cash equivalent of unavailed earned leave (max 30 days/yr limit).</li>
             <li><strong>₹25 Lakh Cap Expansion:</strong> Finance Act increased the non-government private employee exemption limit from ₹3 Lakhs to ₹25 Lakhs.</li>
-            <li><strong>Government Employees:</strong> Central/State Govt employees get 100% tax-free leave encashment at retirement.</li>
+            <li><strong>Government Employees:</strong> Central/State Govt employees get 100% tax-free leave encashment at retirement. (PSU employees are treated as non-government and capped at ₹25 Lakhs.)</li>
         </ul>
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Encashment During Service vs At Retirement</h3>
@@ -623,7 +623,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Yes, Section 10(10AA) leave encashment exemption up to ₹25 Lakhs is fully available under both Old and New Tax Regimes.
+                        Only the amount exceeding the Section 10(10AA) exemption is taxable. The exemption of up to ₹25 Lakhs (for non-government employees at retirement/resignation) is available under both Old and New Tax Regimes.
                     </div>
                 </details>
 
@@ -643,6 +643,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Leave Encashment Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Employment Category</strong> and <strong>10-Month Avg Basic + DA (Monthly)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Completed Service Years</strong> and <strong>Unavailed Leaves Balance</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -934,10 +956,10 @@ International Money Transfer
 
         function calculateLeaveEncashment() {
             const cat = elements.empCategorySelect.value;
-            const avgSalary = parseFloat(elements.avgSalaryInput.value) || 0;
-            const years = parseInt(elements.serviceYearsInput.value) || 0;
-            const unavailedDays = parseInt(elements.unavailedLeavesInput.value) || 0;
-            let actualReceived = parseFloat(elements.actualReceivedInput.value) || 0;
+            const avgSalary = Math.max(0, parseFloat(elements.avgSalaryInput.value) || 0);
+            const years = Math.min(60, Math.max(0, parseInt(elements.serviceYearsInput.value, 10) || 0));
+            const unavailedDays = Math.max(0, parseInt(elements.unavailedLeavesInput.value, 10) || 0);
+            let actualReceived = Math.max(0, parseFloat(elements.actualReceivedInput.value) || 0);
 
             const dailySalary = avgSalary / 30;
             
@@ -949,15 +971,24 @@ International Money Transfer
             const tenMonthsSalary = avgSalary * 10;
             const statutoryCap = 2500000; // ₹25 Lakhs
             
-            // Max allowed unavailed leaves for tax formula = min(unavailedDays, years * 30)
+            // Statutory Factor 4 caps annual entitlement at 30 days/yr; subtract any leaves availed if company grants >30 days/yr
             const allowedDays = Math.min(unavailedDays, years * 30);
             const leaveSalaryVal = (allowedDays / 30) * avgSalary;
 
             let exemptAmount = 0;
+            let bindingReason = '100% Govt Exemption';
             if (cat === 'govt') {
                 exemptAmount = actualReceived;
             } else {
-                exemptAmount = Math.min(actualReceived, statutoryCap, tenMonthsSalary, leaveSalaryVal);
+                const candidates = [
+                    { label: 'Actual Encashment Received', val: actualReceived },
+                    { label: '₹25L Statutory Cap', val: statutoryCap },
+                    { label: '10 Months Avg Salary', val: tenMonthsSalary },
+                    { label: 'Unavailed Leave (30 days/yr cap)', val: leaveSalaryVal }
+                ];
+                candidates.sort((a, b) => a.val - b.val);
+                exemptAmount = candidates[0].val;
+                bindingReason = candidates[0].label;
             }
 
             const taxableAmount = Math.max(0, actualReceived - exemptAmount);
@@ -970,6 +1001,25 @@ International Money Transfer
             elements.factorCapVal.textContent = cat === 'govt' ? "Unlimited (Govt)" : "₹25,00,000";
             elements.factorTenMoVal.textContent = formatIndian(tenMonthsSalary);
             elements.factorLeaveSalaryVal.textContent = formatIndian(leaveSalaryVal);
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                insightsBox.innerHTML = cat === 'govt'
+                    ? `<strong>Tax Summary:</strong> Central/State Govt leave encashment at retirement is <strong>100% exempt</strong> under Sec 10(10AA) with no ₹25L cap.`
+                    : `<strong>Tax Summary:</strong> Limited by <strong>${bindingReason}</strong> (${formatIndian(exemptAmount)} exempt, ${formatIndian(taxableAmount)} taxable). Note: ₹25L is a <strong>lifetime cap</strong> across employers and applies under both Old &amp; New Regimes.`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.empCategorySelect.value = 'private';
+            elements.avgSalaryInput.value = 100000;
+            elements.avgSalaryRange.value = 100000;
+            elements.serviceYearsInput.value = 20;
+            elements.serviceYearsRange.value = 20;
+            elements.unavailedLeavesInput.value = 180;
+            elements.actualReceivedInput.dataset.userChanged = "";
+            elements.actualReceivedInput.value = 600000;
+            calculateLeaveEncashment();
         }
 
         function setupSync(input, range) {

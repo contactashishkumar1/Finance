@@ -94,7 +94,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Is a 3% rental yield worth it?",
+      "name": "Is a 3% rental yield worth it?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "On its own, 3% is lower than inflation and FD rates. However, residential real estate also offers capital appreciation (historically 5-8% in India). The total return is usually the sum of yield plus appreciation."
@@ -102,7 +102,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. How does property age affect rental yield?",
+      "name": "How does property age affect rental yield?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Older properties usually have higher maintenance costs, which lowers the net yield. However, their purchase price is also lower, which can lead to a higher gross yield."
@@ -110,7 +110,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Are rental returns taxable in India?",
+      "name": "Are rental returns taxable in India?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Rental income is taxed under \"Income from House Property.\" However, you get a flat 30% standard deduction for maintenance."
@@ -118,7 +118,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Should I include registration costs in the calculation?",
+      "name": "Should I include registration costs in the calculation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Absolutely. To find the \"True ROI,\" you must divide annual rent by your \"Total Acquisition Cost,\" which includes stamp duty, registration fees, and brokerage."
@@ -126,7 +126,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Which Indian cities have the best rental yields?",
+      "name": "Which Indian cities have the best rental yields?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "As of 2026, Bangalore, Hyderabad, and Pune lead in residential yields (3.5-4.5%). Mumbai remains low (2-2.5%) due to extremely high property valuations."
@@ -134,7 +134,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. What is the impact of vacancy on yield?",
+      "name": "What is the impact of vacancy on yield?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Vacancy is a yield killer. Even one month of vacancy per year reduces your annual yield by 8.3%. Investors usually factor in a 5% \"vacancy reserve\" in net calculations."
@@ -142,7 +142,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Are REITs better than physical property?",
+      "name": "Are REITs better than physical property?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "REITs offer commercial-grade yields (6-8%) with professional management and zero maintenance headache. They are often better for small-ticket investors."
@@ -150,7 +150,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Does the tenant profile affect yield?",
+      "name": "Does the tenant profile affect yield?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Corporate leases often pay slightly less than individuals but are more stable and pay on time, reducing your management and vacancy risk."
@@ -401,7 +401,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Total Property Value (₹)</label>
+                            <label for="propertyValueInput" class="text-sm font-medium text-slate-600">Total Property Value (₹)</label>
                             <input type="number" inputmode="decimal" id="propertyValueInput" value="5000000" min="100000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="propertyValueRange" min="100000" max="50000000" step="100000" value="5000000" class="w-full py-2 cursor-pointer" aria-label="Total Property Value (₹) slider">
@@ -409,7 +409,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Monthly Rent (₹)</label>
+                            <label for="monthlyRentInput" class="text-sm font-medium text-slate-600">Monthly Rent (₹)</label>
                             <div class="relative w-full sm:w-32">
                                 <input type="number" inputmode="decimal" id="monthlyRentInput" value="15000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                             </div>
@@ -419,7 +419,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Annual Maintenance (₹)</label>
+                            <label for="maintenanceInput" class="text-sm font-medium text-slate-600">Annual Maintenance (₹)</label>
                             <div class="relative w-full sm:w-32">
                                 <input type="number" inputmode="decimal" id="maintenanceInput" value="20000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                             </div>
@@ -429,7 +429,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty text-pretty">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Annual Property Tax (₹)</label>
+                            <label for="taxInput" class="text-sm font-medium text-slate-600 text-pretty">Annual Property Tax (₹)</label>
                             <div class="relative w-full sm:w-32">
                                 <input type="number" inputmode="decimal" id="taxInput" value="5000" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                             </div>
@@ -663,17 +663,39 @@
     </div>
 </section>
 <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Rental Yield Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Property Value (₹)</strong> and <strong>Monthly Rent (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Annual Maintenance (₹)</strong> and <strong>Annual Property Tax (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">1. Is a 3% rental yield worth it?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">On its own, 3% is lower than inflation and FD rates. However, residential real estate also offers capital appreciation (historically 5-8% in India). The total return is usually the sum of yield plus appreciation.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">2. How does property age affect rental yield?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Older properties usually have higher maintenance costs, which lowers the net yield. However, their purchase price is also lower, which can lead to a higher gross yield.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">3. Are rental returns taxable in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Yes. Rental income is taxed under "Income from House Property." However, you get a flat 30% standard deduction for maintenance.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">4. Should I include registration costs in the calculation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Absolutely. To find the "True ROI," you must divide annual rent by your "Total Acquisition Cost," which includes stamp duty, registration fees, and brokerage.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. Which Indian cities have the best rental yields?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">As of 2026, Bangalore, Hyderabad, and Pune lead in residential yields (3.5-4.5%). Mumbai remains low (2-2.5%) due to extremely high property valuations.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is the impact of vacancy on yield?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty">Vacancy is a yield killer. Even one month of vacancy per year reduces your annual yield by 8.3%. Investors usually factor in a 5% "vacancy reserve" in net calculations.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">7. Are REITs better than physical property?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty text-pretty">REITs offer commercial-grade yields (6-8%) with professional management and zero maintenance headache. They are often better for small-ticket investors.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty text-pretty text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">8. Does the tenant profile affect yield?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Yes. Corporate leases often pay slightly less than individuals but are more stable and pay on time, reducing your management and vacancy risk.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is a 3% rental yield worth it?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">On its own, 3% is lower than inflation and FD rates. However, residential real estate also offers capital appreciation (historically 5-8% in India). The total return is usually the sum of yield plus appreciation.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does property age affect rental yield?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Older properties usually have higher maintenance costs, which lowers the net yield. However, their purchase price is also lower, which can lead to a higher gross yield.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Are rental returns taxable in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Yes. Rental income is taxed under "Income from House Property." However, you get a flat 30% standard deduction for maintenance.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Should I include registration costs in the calculation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Absolutely. To find the "True ROI," you must divide annual rent by your "Total Acquisition Cost," which includes stamp duty, registration fees, and brokerage.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Which Indian cities have the best rental yields?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">As of 2026, Bangalore, Hyderabad, and Pune lead in residential yields (3.5-4.5%). Mumbai remains low (2-2.5%) due to extremely high property valuations.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the impact of vacancy on yield?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty">Vacancy is a yield killer. Even one month of vacancy per year reduces your annual yield by 8.3%. Investors usually factor in a 5% "vacancy reserve" in net calculations.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Are REITs better than physical property?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty text-pretty">REITs offer commercial-grade yields (6-8%) with professional management and zero maintenance headache. They are often better for small-ticket investors.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty text-pretty text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Does the tenant profile affect yield?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Yes. Corporate leases often pay slightly less than individuals but are more stable and pay on time, reducing your management and vacancy risk.</div></details>
                 </div>
             </section>
         </div>
@@ -989,17 +1011,17 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const pValue = parseFloat(elements.pValueIn.value) || 1;
-            const mRent = parseFloat(elements.mRentIn.value) || 0;
-            const maintenance = parseFloat(elements.maintIn.value) || 0;
-            const tax = parseFloat(elements.taxIn.value) || 0;
+            const pValue = Math.max(0, parseFloat(elements.pValueIn.value) || 0);
+            const mRent = Math.max(0, parseFloat(elements.mRentIn.value) || 0);
+            const maintenance = Math.max(0, parseFloat(elements.maintIn.value) || 0);
+            const tax = Math.max(0, parseFloat(elements.taxIn.value) || 0);
 
             const annualGrossRent = mRent * 12;
             const totalAnnualExpenses = maintenance + tax;
             const annualNetIncome = Math.max(0, annualGrossRent - totalAnnualExpenses);
 
-            const grossYield = (annualGrossRent / pValue) * 100;
-            const netYield = (annualNetIncome / pValue) * 100;
+            const grossYield = pValue > 0 ? (annualGrossRent / pValue) * 100 : 0;
+            const netYield = pValue > 0 ? (annualNetIncome / pValue) * 100 : 0;
 
             // Results Display
             elements.netYieldDisp.textContent = netYield.toFixed(2) + "%";
@@ -1017,6 +1039,12 @@ International Money Transfer
             
             elements.incomeLab.textContent = `Net Income: ${incomePct.toFixed(0)}%`;
             elements.expenseLab.textContent = `Expenses: ${expensePct.toFixed(0)}%`;
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const statusNote = netYield >= 6 ? 'Commercial-grade cash yield (comparable to REITs).' : (netYield >= 3.5 ? 'Healthy residential yield for Tier-1 Indian metros.' : 'Typical low residential yield — total return relies heavily on capital appreciation.');
+                insightsBox.innerHTML = `<p><strong>Pre-Tax Yield Verdict (${netYield.toFixed(2)}% net):</strong> ${statusNote} Remember to include stamp duty/registration in Property Value for true ROI, and budget ~1 month vacancy reserve (8.3% annual drag).</p>`;
+            }
 
             renderTable(annualNetIncome, pValue);
         }

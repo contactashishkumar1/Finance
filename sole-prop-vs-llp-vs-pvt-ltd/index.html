@@ -350,7 +350,7 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-xs sm:text-sm border-collapse text-left">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                        <tr><th class="p-3 font-semibold">Book Profit Slab</th><th class="p-3 font-semibold">Old Limit (Up to FY 2024-25)</th><th class="p-3 font-semibold">Revised Limit (FY 2025-26 &amp; 2026-27)</th></tr>
+                        <tr><th class="p-3 font-semibold">Book Profit Slab</th><th class="p-3 font-semibold">Old Limit (Up to FY 2023-24)</th><th class="p-3 font-semibold">Revised Limit (FY 2024-25 &amp; 2025-26+)</th></tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-slate-600">
                         <tr><td class="p-3 font-medium text-slate-900">First ₹3,00,000 (or loss)</td><td class="p-3">₹1,50,000 or 90% (whichever higher)</td><td class="p-3 font-semibold text-emerald-700">₹3,00,000 or 90% (on first ₹6,00,000!)</td></tr>
@@ -365,7 +365,7 @@
             <h2 class="text-xl font-bold text-slate-900">Worked Example: ₹85L Profit Agency (2 Co-Founders, Retain 70%)</h2>
             <p class="text-sm text-slate-600 leading-relaxed">Suppose a digital agency generates ₹1.1 Cr turnover and ₹85L actual pre-tax profit (past the ₹75L Section 44ADA limit). With 2 working founders drawing ₹12L salary each and retaining 70% of corporate PAT:</p>
             <ul class="list-disc pl-5 text-sm text-slate-600 space-y-1.5">
-                <li><strong>Sole Proprietorship (1 owner, actual books):</strong> Entire ₹85L taxed at New Regime individual slabs + 10% surcharge + 4% cess → roughly <strong>₹25L+ tax</strong> (effective ~30%+).</li>
+                <li><strong>Sole Proprietorship (1 owner, actual books):</strong> Entire ₹85L taxed at New Regime individual slabs + 10% surcharge + 4% cess → roughly <strong>₹24.37L tax</strong> (effective ~28.7%).</li>
                 <li><strong>LLP (2 partners):</strong> ₹24L split as partner salary (taxed at ₹0 each under FY 2026-27 ₹12L rebate!) + ₹61L taxed at 31.2% = ₹19.03L + ₹45K CA fees → <strong>~₹19.5L total cost</strong> (remaining cash distributed 100% tax-free u/s 10(2A)!).</li>
                 <li><strong>Pvt Ltd (Sec 115BAA, 30% dividend payout):</strong> ₹24L director salary (₹0 personal tax after ₹75K std deduction + 87A rebate!) + ₹61L taxed at 25.17% = ₹15.35L + small dividend tax + ₹85K ROC fees → <strong>lowest immediate tax outflow</strong>, keeping huge working capital inside the business!</li>
             </ul>
@@ -383,7 +383,29 @@
         </article>
 
         <!-- FAQs -->
-        <section id="faqs" class="space-y-4">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Sole Proprietorship vs LLP vs Private Limited Company</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Gross Receipts / Turnover (₹)</strong> and <strong>Actual Pre-Tax Profit (₹/yr)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Sole Prop Tax Method</strong> and <strong>Individual Tax Regime</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+    </section>
+
+    <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -815,7 +837,7 @@ International Money Transfer
             }
             // Surcharge
             let surRate = 0;
-            if (inc > 20000000) surRate = isDividendOnlyCap ? 0.15 : (regime === "new" ? 0.25 : 0.25);
+            if (inc > 20000000) surRate = isDividendOnlyCap ? 0.15 : (regime === "new" ? 0.25 : (inc > 50000000 ? 0.37 : 0.25));
             else if (inc > 10000000) surRate = 0.15;
             else if (inc > 5000000) surRate = 0.10;
             return tax * (1 + surRate) * 1.04;

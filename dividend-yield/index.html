@@ -106,7 +106,7 @@
       "name": "3. Are dividends tax-free in India in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Dividend income is added to your total income and taxed as per your individual income tax slab rates. Also, companies deduct a 10% TDS (Tax Deducted at Source) if the annual dividend exceeds ₹5,000."
+        "text": "No. Dividend income is added to your total income and taxed as per your individual income tax slab rates. Also, under Section 194, companies deduct 10% TDS if your annual dividend from a single company exceeds ₹10,000 (effective FY 2025-26 onwards)."
       }
     },
     {
@@ -414,7 +414,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Dividend per Share (₹)</label>
+                            <label for="divInput" class="text-sm font-medium text-slate-600">Dividend per Share (₹)</label>
                             <input type="number" inputmode="decimal" id="divInput" value="50" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="divRange" min="0" max="5000" step="5" value="50" class="w-full py-2 cursor-pointer" aria-label="Dividend per Share (₹) slider">
@@ -422,7 +422,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Stock Price per Share (₹)</label>
+                            <label for="priceInput" class="text-sm font-medium text-slate-600">Stock Price per Share (₹)</label>
                             <div class="relative w-full sm:w-32">
                                 <input type="number" inputmode="decimal" id="priceInput" value="1000" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                             </div>
@@ -432,7 +432,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Number of Shares</label>
+                            <label for="sharesInput" class="text-sm font-medium text-slate-600">Number of Shares</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="sharesInput" value="100" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                             </div>
@@ -494,7 +494,7 @@
                             </div>
                             <div class="flex items-center">
                                 <div class="w-3 h-3 bg-slate-300 rounded-sm mr-2"></div>
-                                <span class="text-[10px] sm:text-xs text-slate-500" id="returnsLabel">Price: ₹1000</span>
+                                <span class="text-[10px] sm:text-xs text-slate-500" id="returnsLabel">Price: ₹1,000</span>
                             </div>
                         </div>
                     </div>
@@ -508,7 +508,7 @@
                             Analysis Insight
                         </h4>
                         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs md:text-sm text-blue-800 font-medium">
-                            <li class="flex items-center gap-2">✅ Compare against Savings Interest (4%)</li>
+                            <li class="flex items-center gap-2">✅ Compare against Savings Interest (2.7%–3.5%)</li>
                             <li class="flex items-center gap-2">📊 Track quarterly income growth</li>
                             <li class="flex items-center gap-2">⚖️ Evaluate PSU vs Blue-chip yield</li>
                             <li class="flex items-center gap-2">📈 Yield increases if price drops</li>
@@ -653,7 +653,7 @@
 <section class="max-w-4xl mx-auto px-4 mb-10">
     <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Dividend Yield Quick Reference (Annual Income on ₹10 Lakh Invested)</h2>
-        <p class="text-sm text-slate-600 mb-4 leading-relaxed"><strong>Formula:</strong> <code>Dividend Yield (%) = (Annual Dividend per Share ÷ Share Price) × 100</code>. Remember dividends are taxed at your income tax slab in India (10% TDS if > ₹5,000/yr from a single company).</p>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed"><strong>Formula:</strong> <code>Dividend Yield (%) = (Annual Dividend per Share ÷ Share Price) × 100</code>. Remember dividends are taxed at your income tax slab in India (under Section 194, 10% TDS applies if dividends exceed ₹10,000/yr from a single company, effective FY 2025-26).</p>
         <div class="overflow-x-auto">
             <table class="w-full text-xs sm:text-sm border-collapse text-left">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-700"><tr><th class="p-3 font-semibold">Annual Dividend Yield</th><th class="p-3 font-semibold">Pre-Tax Income on ₹10 Lakh</th><th class="p-3 font-semibold">Monthly Equivalent</th></tr></thead>
@@ -669,7 +669,29 @@
     </div>
 </section>
 <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Dividend Yield Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Dividend per Share (₹)</strong> and <strong>Stock Price per Share (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Number of Shares</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Dividend Yield Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
@@ -696,7 +718,7 @@
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            No. Dividend income is added to your total income and taxed as per your individual income tax slab rates. Also, companies deduct a 10% TDS (Tax Deducted at Source) if the annual dividend exceeds ₹5,000.
+                            No. Dividend income is added to your total income and taxed as per your individual income tax slab rates. Also, under Section 194, companies deduct 10% TDS if your annual dividend from a single company exceeds ₹10,000 (effective FY 2025-26 onwards).
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
@@ -1046,9 +1068,20 @@ International Money Transfer
         };
 
         function updateCalculations() {
-            const divPerShare = parseFloat(elements.divIn.value) || 0;
-            const price = parseFloat(elements.priceIn.value) || 1;
-            const shares = parseFloat(elements.sharesIn.value) || 0;
+            const divPerShare = Math.max(0, parseFloat(elements.divIn.value) || 0);
+            const price = Math.max(0, parseFloat(elements.priceIn.value) || 0);
+            const shares = Math.max(0, parseFloat(elements.sharesIn.value) || 0);
+
+            if (price <= 0) {
+                elements.yieldDisp.textContent = "—";
+                elements.assessment.textContent = "Enter Share Price > 0";
+                elements.mobileTotal.textContent = "₹0";
+                elements.mobileIncome.textContent = "₹" + (divPerShare * shares).toLocaleString('en-IN');
+                elements.iBar.style.width = "0%";
+                elements.rBar.style.width = "100%";
+                elements.table.innerHTML = "";
+                return;
+            }
 
             const yieldVal = (divPerShare / price) * 100;
             const totalInvestment = price * shares;
@@ -1065,10 +1098,10 @@ International Money Transfer
             elements.mobileTotal.textContent = "₹" + totalInvestment.toLocaleString('en-IN');
             elements.mobileIncome.textContent = "₹" + annualIncome.toLocaleString('en-IN');
 
-            // Visualization
-            const percent = Math.min(100, yieldVal * 10); // Scale for visual
-            elements.iBar.style.width = `${yieldVal}%`;
-            elements.rBar.style.width = `${100 - yieldVal}%`;
+            // Visualization (clamped cleanly to 0–100%)
+            const barPct = Math.min(100, Math.max(0, yieldVal));
+            elements.iBar.style.width = `${barPct}%`;
+            elements.rBar.style.width = `${100 - barPct}%`;
             
             elements.iLab.textContent = `Div: ₹${divPerShare}`;
             elements.rLab.textContent = `Price: ₹${price}`;

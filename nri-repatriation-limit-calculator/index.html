@@ -89,7 +89,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is the USD 1 Million Scheme?",
+      "name": "What is the USD 1 Million Scheme?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Under the Foreign Exchange Management Act (FEMA), Non-Resident Indians (NRIs) and Persons of Indian Origin (PIOs) can remit up to USD 1,000,000 per financial year out of balances held in their Non-Resident Ordinary (NRO) accounts."
@@ -97,7 +97,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What happens if I need to remit more than USD 1 Million?",
+      "name": "What happens if I need to remit more than USD 1 Million?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "If you wish to remit more than USD 1 Million in a single financial year, you must obtain prior special approval from the Reserve Bank of India (RBI)."
@@ -105,7 +105,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Does this limit apply to NRE accounts?",
+      "name": "Does this limit apply to NRE accounts?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. Funds held in an NRE (Non-Resident External) or FCNR account are freely repatriable. There is no upper limit on transferring funds from an NRE account to a foreign bank account."
@@ -113,7 +113,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Can I transfer the money to my NRE account instead of a foreign account?",
+      "name": "Can I transfer the money to my NRE account instead of a foreign account?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, you can transfer funds from your NRO account to your own NRE account, provided it falls within the USD 1 Million annual limit and you submit the required Form 15CA and 15CB."
@@ -121,7 +121,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. What are Forms 15CA and 15CB?",
+      "name": "What are Forms 15CA and 15CB?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Form 15CB is a certificate issued by a Chartered Accountant in India confirming that appropriate taxes have been paid on the funds being remitted. Form 15CA is a declaration filed by you online on the Income Tax Portal based on the 15CB."
@@ -129,7 +129,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. What sources of income can be repatriated under this limit?",
+      "name": "What sources of income can be repatriated under this limit?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "You can repatriate sale proceeds of immovable property, rent, pension, dividends, interest, and inherited assets held in your NRO account."
@@ -137,7 +137,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Is the limit per calendar year or financial year?",
+      "name": "Is the limit per calendar year or financial year?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The limit is per Financial Year (April 1 to March 31). On April 1st of every year, the USD 1 Million limit is refreshed."
@@ -145,7 +145,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Do I have to pay tax on the remittance itself?",
+      "name": "Do I have to pay tax on the remittance itself?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "There is no 'remittance tax'. However, you must prove that the income you are remitting has already been taxed in India according to the Income Tax Act (e.g., TDS on rent, capital gains tax on property sale)."
@@ -414,16 +414,16 @@
                     </h2>
 
                     <div class="mb-4">
-                        <label class="text-xs font-medium text-slate-600 block mb-1">Financial Year</label>
+                        <label for="inpFy" class="text-xs font-medium text-slate-600 block mb-1">Financial Year</label>
                         <select id="inpFy" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="2025-26">FY 2025-26 (Apr '25 - Mar '26)</option>
-                            <option value="2026-27">FY 2026-27 (Apr '26 - Mar '27)</option>
+                            <option value="2026-27" selected>FY 2026-27 (Apr '26 - Mar '27)</option>
                         </select>
                         <p class="text-[10px] text-slate-400 mt-1">The $1 Million limit resets every April 1st.</p>
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-1">Remittances already made this FY (in USD $)</label>
+                        <label for="inpUsedUSD" class="text-xs font-medium text-slate-600 block mb-1">Remittances already made this FY (in USD $)</label>
                         <input type="number" inputmode="decimal" id="inpUsedUSD" value="200000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm font-bold focus:ring-2 focus:ring-red-500 focus:outline-none bg-red-50 text-red-700" step="any">
                     </div>
 
@@ -433,14 +433,14 @@
                     </h2>
 
                     <div class="mb-4">
-                        <label class="text-xs font-medium text-slate-600 block mb-1">Total Funds Available in NRO Account (in INR ₹)</label>
+                        <label for="inpFundsINR" class="text-xs font-medium text-slate-600 block mb-1">Total Funds Available in NRO Account (in INR ₹)</label>
                         <input type="number" inputmode="decimal" id="inpFundsINR" value="50000000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-emerald-50 text-emerald-700" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Include sale of property, rent, FD maturity, etc.</p>
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-1">Current Exchange Rate (1 USD = ₹)</label>
-                        <input type="number" inputmode="decimal" id="inpRate" value="83.50" step="any" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <label for="inpRate" class="text-xs font-medium text-slate-600 block mb-1">Current Exchange Rate (1 USD = ₹)</label>
+                        <input type="number" inputmode="decimal" id="inpRate" value="85.00" step="any" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                     </div>
 
                     <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100 flex items-center justify-center gap-2">
@@ -583,12 +583,34 @@
                 </ul>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the NRI Repatriation Calculator (NRO)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Financial Year</strong> and <strong>Remittances already made this FY (in USD $)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Total Funds Available in NRO Account (in INR ₹)</strong> and <strong>Current Exchange Rate (1 USD = ₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is the USD 1 Million Scheme?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the USD 1 Million Scheme?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -597,7 +619,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. What happens if I need to remit more than USD 1 Million?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What happens if I need to remit more than USD 1 Million?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -606,7 +628,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does this limit apply to NRE accounts?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does this limit apply to NRE accounts?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -615,7 +637,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. Can I transfer the money to my NRE account instead of a foreign account?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I transfer the money to my NRE account instead of a foreign account?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -624,7 +646,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. What are Forms 15CA and 15CB?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What are Forms 15CA and 15CB?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -633,7 +655,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. What sources of income can be repatriated under this limit?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What sources of income can be repatriated under this limit?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -642,7 +664,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Is the limit per calendar year or financial year?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is the limit per calendar year or financial year?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -651,7 +673,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Do I have to pay tax on the remittance itself?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Do I have to pay tax on the remittance itself?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -944,9 +966,9 @@ International Money Transfer
         function runRepatriationCalc() {
             const fyEl = document.getElementById('inpFy');
             const fyLabel = fyEl ? fyEl.options[fyEl.selectedIndex].text.split('(')[0].trim() : 'FY 2026-27';
-            const usedUSD = parseFloat(document.getElementById('inpUsedUSD').value) || 0;
-            const fundsINR = parseFloat(document.getElementById('inpFundsINR').value) || 0;
-            const rate = parseFloat(document.getElementById('inpRate').value) || 83.50;
+            const usedUSD = Math.max(0, parseFloat(document.getElementById('inpUsedUSD').value) || 0);
+            const fundsINR = Math.max(0, parseFloat(document.getElementById('inpFundsINR').value) || 0);
+            const rate = Math.max(1, parseFloat(document.getElementById('inpRate').value) || 85.00);
 
             const ANNUAL_LIMIT_USD = 1000000;
             
@@ -955,12 +977,7 @@ International Money Transfer
             const remainingINR = remainingUSD * rate;
 
             // 2. Calculate Max Remittable Now
-            let maxRemitINR = 0;
-            if(fundsINR > remainingINR) {
-                maxRemitINR = remainingINR;
-            } else {
-                maxRemitINR = fundsINR;
-            }
+            const maxRemitINR = Math.min(fundsINR, remainingINR);
             const maxRemitUSD = maxRemitINR / rate;
 
             // Update Breakdown
@@ -975,13 +992,24 @@ International Money Transfer
             document.getElementById('resMaxRemitUSD').innerText = `($${formatUSD(maxRemitUSD)})`;
 
             const rbiWarning = document.getElementById('rbiWarning');
+            const ib = document.getElementById('insightsBox');
             if (fundsINR > remainingINR) {
                 rbiWarning.style.display = 'flex';
                 document.getElementById('statusMsg').innerText = `[${fyLabel}] You have ₹${formatIndian(fundsINR - remainingINR)} left over that cannot be remitted this year without RBI approval.`;
+                if (ib) ib.textContent = `Excess balance of ₹${formatIndian(fundsINR - remainingINR)} can be rolled into the next FY (limit resets Apr 1) or remitted with prior RBI approval. Form 15CA/15CB required.`;
             } else {
                 rbiWarning.style.display = 'none';
                 document.getElementById('statusMsg').innerText = `[${fyLabel}] Your NRO balance is well within your remaining $1M limit.`;
+                if (ib) ib.textContent = `Full NRO balance of ₹${formatIndian(fundsINR)} fits within your remaining $${formatUSD(remainingUSD)} limit for ${fyLabel} (update USD/INR to your bank's live TT rate).`;
             }
+        }
+
+        function resetCalculator() {
+            document.getElementById('inpFy').value = '2026-27';
+            document.getElementById('inpUsedUSD').value = 200000;
+            document.getElementById('inpFundsINR').value = 50000000;
+            document.getElementById('inpRate').value = 85.00;
+            runRepatriationCalc();
         }
 
         document.getElementById('calcBtn').addEventListener('click', runRepatriationCalc);

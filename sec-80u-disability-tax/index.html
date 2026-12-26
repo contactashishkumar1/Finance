@@ -405,11 +405,11 @@
                 <!-- Annual Income & Tax Slab -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Annual Gross Taxable Income (₹)</label>
+                        <label for="grossIncome" class="block text-xs font-semibold text-slate-600 mb-1.5">Annual Gross Taxable Income (₹)</label>
                         <input type="number" inputmode="decimal" id="grossIncome" placeholder="1000000" value="1000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Applicable Tax Slab Rate (%)</label>
+                        <label for="taxSlab" class="block text-xs font-semibold text-slate-600 mb-1.5">Applicable Tax Slab Rate (%)</label>
                         <input type="number" inputmode="decimal" id="taxSlab" placeholder="30" value="30" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -544,7 +544,29 @@
         </section>
 
         <!-- FAQs -->
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Section 80U Disability Tax Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Certified Disability Severity Level</strong> and <strong>Annual Gross Taxable Income (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Applicable Tax Slab Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Verify statutory cap &amp; regime eligibility</strong> — most deductions apply only under the Old Tax Regime.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Regime &amp; Cap Check</th><th class="p-3 font-semibold">Eligibility Status</th><th class="p-3 font-semibold">Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Old Tax Regime + valid proofs</td><td class="p-3 font-bold text-emerald-700">Full Eligible Saving</td><td class="p-3 text-slate-700">Save receipts, certificates, and bank transfer proofs (cash limits apply!).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Exceeding statutory limit</td><td class="p-3 font-bold text-amber-700">Capped Automatically</td><td class="p-3 text-slate-700">Extra spend above the legal ceiling gives ₹0 additional tax deduction.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">New Tax Regime selected</td><td class="p-3 font-bold text-rose-700">Usually ₹0 Benefit</td><td class="p-3 text-slate-700">Most Chapter VI-A deductions don't apply in New Regime (80CCD(2) is an exception).</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Never spend ₹1 just to save ₹0.30:</strong> Compare your full year's tax under both regimes on the <a href='/income-tax/' class='text-blue-700 underline font-semibold'>Income Tax Calculator</a>.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -872,16 +894,19 @@ International Money Transfer
 
         function calculate() {
             const level = document.querySelector('input[name="disabilityLevel"]:checked').value;
+            const grossIncome = Math.max(0, parseFloat(incomeInput.value) || 0);
             const _sr = parseFloat(slabInput.value); const slabRate = Math.max(0, Number.isFinite(_sr) ? _sr : 30) / 100;
-            const deduction = level === 'severe' ? 125000 : 75000;
+            const statutoryCap = level === 'severe' ? 125000 : 75000;
+            const deduction = Math.min(grossIncome, statutoryCap);
             const taxSaved = deduction * slabRate * 1.04; // including 4% cess
 
             const categoryText = level === 'severe' ? 'Severe Disability (80%+)' : 'Standard Disability (40%-79%)';
+            const capNote = grossIncome < statutoryCap ? ` (capped at gross income ${fmt(grossIncome)})` : '';
 
             lastResult = { level, deduction, taxSaved, categoryText };
 
             document.getElementById('resTaxSaved').textContent = fmt(taxSaved);
-            document.getElementById('resDeductionSubtext').textContent = 'Allowed 80U Deduction: ' + fmt(deduction) + ` (@ ${slabRate*100}% slab + 4% cess)`;
+            document.getElementById('resDeductionSubtext').textContent = 'Allowed 80U Deduction: ' + fmt(deduction) + capNote + ` (@ ${slabRate*100}% slab + 4% cess)`;
             document.getElementById('resCategory').textContent = categoryText;
             document.getElementById('resDeductionVal').textContent = fmt(deduction);
         }

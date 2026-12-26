@@ -289,7 +289,13 @@
             
         <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 card-shadow space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">The Hidden "Dead Cost" of Upgrading Homes in India</h2>
-            <p class="text-sm text-slate-600 leading-relaxed">Moving from an ₹85L 2BHK to a ₹1.45 Cr 3BHK isn't a ₹60L gap. Once you add brokerage on selling (~1.5%), stamp duty &amp; registration (~7%), fresh interiors (~₹15L), and shifting costs, the true gap jumps to <strong>₹86L+</strong> — over <strong>₹11L+ vanishes instantly as non-recoverable transaction cost</strong>.</p>
+            <p class="text-sm text-slate-600 leading-relaxed">Moving from an ₹85L 2BHK to a ₹1.45 Cr 3BHK isn't a ₹60L gap. Once you add brokerage on selling (~1.5%), stamp duty &amp; registration (~7%), fresh interiors (~₹15L), and shifting costs (~₹1L), the true gap jumps to <strong>₹87.4L</strong> — over <strong>₹12.4L vanishes instantly as non-recoverable transaction cost</strong>.</p>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">How to Use This Decision Tool</h3>
+            <ol class="list-decimal pl-5 text-sm text-slate-600 space-y-1.5">
+                <li><strong>Enter current home value and a realistic renovation budget</strong> (add 10% buffer for plumbing/electrical surprises).</li>
+                <li><strong>Enter the upgrade flat price, state stamp duty %, and fresh interior/shifting costs.</strong></li>
+                <li><strong>Check dead switching cost &amp; extra EMI:</strong> if renovation solves most needs for under 20% of the upgrade gap, renovating usually wins financially.</li>
+            </ol>
             <div class="overflow-x-auto">
                 <table class="w-full text-xs sm:text-sm border-collapse text-left">
                     <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
@@ -306,7 +312,25 @@
         </article>
 
         <!-- FAQs -->
-        <section id="faqs" class="space-y-4">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your Renovate Current Home vs Sell &amp; Upgrade to Larger Flat Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+    </section>
+
+    <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden card-shadow">
@@ -642,12 +666,12 @@ International Money Transfer
         const ids = ["curHome","renoCost","newHome","stampPct","newInt","loanRate"];
         let lastSummary = "";
         function calc() {
-            const cur = Number(document.getElementById("curHome").value) || 0;
-            const reno = Number(document.getElementById("renoCost").value) || 0;
-            const nw = Number(document.getElementById("newHome").value) || 0;
-            const st = (Number(document.getElementById("stampPct").value) || 0) / 100;
-            const nInt = Number(document.getElementById("newInt").value) || 0;
-            const lr = (Number(document.getElementById("loanRate").value) || 0) / 100;
+            const cur = Math.max(0, Number(document.getElementById("curHome").value) || 0);
+            const reno = Math.max(0, Number(document.getElementById("renoCost").value) || 0);
+            const nw = Math.max(0, Number(document.getElementById("newHome").value) || 0);
+            const st = Math.max(0, Number(document.getElementById("stampPct").value) || 0) / 100;
+            const nInt = Math.max(0, Number(document.getElementById("newInt").value) || 0);
+            const lr = Math.max(0, Number(document.getElementById("loanRate").value) || 0) / 100;
 
             const sellBrok = cur * 0.015;
             const stamp = nw * st;
@@ -655,7 +679,7 @@ International Money Transfer
             const totalUpgradeCash = (nw - cur) + deadCost + nInt;
             const extraDiff = Math.max(0, totalUpgradeCash - reno);
             const r = lr / 12;
-            const extraEmi15 = extraDiff > 0 ? extraDiff * r * Math.pow(1+r, 180) / (Math.pow(1+r, 180) - 1) : 0;
+            const extraEmi15 = extraDiff > 0 ? (r > 0 ? extraDiff * r * Math.pow(1+r, 180) / (Math.pow(1+r, 180) - 1) : extraDiff / 180) : 0;
 
             document.getElementById("decisionVerdictTitle").textContent = `Upgrading requires ${ArthDecision.formatINR(extraDiff, {compact:true})} extra`;
             document.getElementById("decisionVerdictSub").textContent = `You lose ${ArthDecision.formatINR(deadCost, {compact:true})} immediately to non-recoverable stamp duty, brokerage & shifting. Financing the extra gap costs ~${ArthDecision.formatINR(extraEmi15)}/mo over 15 yrs.`;

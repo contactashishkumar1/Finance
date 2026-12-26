@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quick Ratio Calculator: Acid-Test Liquidity Analysis</title>
-    <meta name="description" content="Calculate quick ratio (acid-test ratio) to measure instant liquidity excluding inventory. Evaluate quick assets against current liabilities."s immediate liquidity excluding inventory. Analyze financial strength instantly (2026).">
+    <meta name="description" content="Calculate quick ratio (acid-test ratio) to measure immediate liquidity excluding inventory against current liabilities. Free balance sheet tool.">
     <meta name="author" content="ArthCalculator">
     <meta name="last-modified" content="2026-04-25">
     <meta name="robots" content="index, follow">
@@ -384,7 +384,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Current Assets (₹)</label>
+                            <label for="assetsInput" class="text-sm font-medium text-slate-600">Current Assets (₹)</label>
                             <input type="number" inputmode="decimal" id="assetsInput" value="500000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="assetsRange" min="0" max="10000000" step="10000" value="500000" class="w-full py-2 cursor-pointer" aria-label="Current Assets (₹) slider">
@@ -392,7 +392,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Inventory (₹)</label>
+                            <label for="inventoryInput" class="text-sm font-medium text-slate-600">Inventory (₹)</label>
                             <input type="number" inputmode="decimal" id="inventoryInput" value="150000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="inventoryRange" min="0" max="5000000" step="5000" value="150000" class="w-full py-2 cursor-pointer" aria-label="Inventory (₹) slider">
@@ -400,7 +400,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Current Liabilities (₹)</label>
+                            <label for="liabilitiesInput" class="text-sm font-medium text-slate-600">Current Liabilities (₹)</label>
                             <input type="number" inputmode="decimal" id="liabilitiesInput" value="250000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="liabilitiesRange" min="0" max="10000000" step="10000" value="250000" class="w-full py-2 cursor-pointer" aria-label="Current Liabilities (₹) slider">
@@ -481,9 +481,6 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -535,7 +532,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Quick Ratio Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Assets (₹)</strong> and <strong>Inventory (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Current Liabilities (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is quick ratio?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">The quick ratio is an indicator of short-term liquidity that excludes inventory from current assets because inventory is the least liquid current asset.</div></details>
@@ -545,7 +564,7 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">What if quick ratio is less than 1?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">It means the company does not have enough liquid assets to pay its current liabilities. It must generate sales from inventory or raise more cash to meet its debts.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">Industry differences?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Retailers often have very low quick ratios because a huge chunk of their assets is inventory. Service companies usually have high quick ratios.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty text-pretty">How to improve quick ratio?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">You can improve it by selling slow-moving inventory to raise cash, collecting accounts receivable faster, or lengthening payment terms with suppliers.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Why does the Quick Ratio exclude inventory from current assets?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Inventory is excluded because it cannot be converted into cash instantly without potentially taking a steep loss or discount, making the Quick Ratio a more stringent test of immediate liquidity.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why does the Quick Ratio exclude inventory from current assets?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Inventory is excluded because it cannot be converted into cash instantly without potentially taking a steep loss or discount, making the Quick Ratio a more stringent test of immediate liquidity.</div></details>
                 </div>
             </section>
 
@@ -855,9 +874,9 @@ International Money Transfer
     }
 
     function calculateRatio() {
-        const assets = parseFloat(elements.assetsInput.value) || 0;
-        const inventory = parseFloat(elements.inventoryInput.value) || 0;
-        const liabilities = parseFloat(elements.liabilitiesInput.value) || 0;
+        const assets = Math.max(0, parseFloat(elements.assetsInput.value) || 0);
+        const inventory = Math.max(0, parseFloat(elements.inventoryInput.value) || 0);
+        const liabilities = Math.max(0, parseFloat(elements.liabilitiesInput.value) || 0);
 
         // Check for Zero Case
         if (assets === 0 && inventory === 0 && liabilities === 0) {
@@ -944,7 +963,17 @@ International Money Transfer
         }
 
         elements.verdictSummary.textContent = verdict;
-        elements.insightText.innerHTML = insight;
+        elements.insightText.innerHTML = `${insight}<div class="mt-2 pt-2 border-t border-blue-200"><strong>Benchmark Guide:</strong> Standard healthy acid-test ratio is <strong>≥ 1.0x</strong>. Exclude prepaid expenses as well if material on your balance sheet for the strictest liquidity test.</div>`;
+    }
+
+    function resetCalculator() {
+        elements.assetsInput.value = 500000;
+        elements.assetsRange.value = 500000;
+        elements.inventoryInput.value = 150000;
+        elements.inventoryRange.value = 150000;
+        elements.liabilitiesInput.value = 250000;
+        elements.liabilitiesRange.value = 250000;
+        calculateRatio();
     }
 
     function setupSync(input, range) {

@@ -603,7 +603,25 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your E-Way Bill Validity Calculator Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
@@ -976,36 +994,31 @@ International Money Transfer
             }
         }
 
-        elements.cargoType.addEventListener('change', updateUI);
+        elements.cargoType.addEventListener('change', () => { updateUI(); calculate(); });
 
         function calculate() {
-            elements.loadingOverlay.classList.remove('hidden');
-            elements.loadingOverlay.classList.add('flex');
+            let distance = parseFloat(elements.distanceInput.value);
+            if (!Number.isFinite(distance) || distance < 1) distance = 1;
+            const type = elements.cargoType.value;
+            if (distance > 4000) distance = 4000;
 
-            setTimeout(() => {
-                let distance = parseFloat(elements.distanceInput.value) || 0;
-                const type = elements.cargoType.value;
-                
-                if(distance > 4000) distance = 4000;
+            let validDays = 1;
+            let ruleStr = "";
 
-                let validDays = 0;
-                let ruleStr = "";
+            if (type === 'normal') {
+                validDays = Math.ceil(distance / 200);
+                ruleStr = "1 Day per 200 km (or part thereof)";
+            } else {
+                validDays = Math.ceil(distance / 20);
+                ruleStr = "1 Day per 20 km (or part thereof)";
+            }
 
-                if(type === 'normal') {
-                    validDays = Math.ceil(distance / 200);
-                    ruleStr = "1 Day per 200 km (or part thereof)";
-                } else {
-                    validDays = Math.ceil(distance / 20);
-                    ruleStr = "1 Day per 20 km (or part thereof)";
-                }
-
-                // Calculate expiry timestamp
-                let expiryStr = "Please enter valid date";
-                if(elements.genDate.value) {
-                    let genDateObj = new Date(elements.genDate.value);
-                    
+            // Calculate expiry timestamp
+            let expiryStr = "Please enter valid date";
+            if (elements.genDate.value) {
+                let genDateObj = new Date(elements.genDate.value);
+                if (!isNaN(genDateObj.getTime())) {
                     // Validity ends at midnight of the Nth next day.
-                    // If generated today, 1 day validity ends TOMORROW midnight.
                     genDateObj.setDate(genDateObj.getDate() + validDays);
                     genDateObj.setHours(23, 59, 59, 999);
                     
@@ -1019,17 +1032,29 @@ International Money Transfer
                         hour12: true
                     });
                 }
+            }
 
-                elements.resDays.innerText = `${validDays} Day${validDays > 1 ? 's' : ''}`;
-                elements.resDistance.innerText = `${distance} km`;
-                elements.resRule.innerText = ruleStr;
-                elements.resExpiry.innerText = expiryStr;
-
-                elements.loadingOverlay.classList.add('hidden');
-                elements.loadingOverlay.classList.remove('flex');
-            }, 300);
+            elements.resDays.innerText = `${validDays} Day${validDays > 1 ? 's' : ''}`;
+            elements.resDistance.innerText = `${distance} km`;
+            elements.resRule.innerText = ruleStr;
+            elements.resExpiry.innerText = expiryStr;
+            elements.loadingOverlay.classList.add('hidden');
+            elements.loadingOverlay.classList.remove('flex');
         }
 
+        function resetCalculator() {
+            elements.distanceInput.value = 450;
+            elements.cargoType.value = 'normal';
+            const n = new Date();
+            n.setMinutes(n.getMinutes() - n.getTimezoneOffset());
+            elements.genDate.value = n.toISOString().slice(0,16);
+            updateUI();
+            calculate();
+        }
+
+        elements.distanceInput.addEventListener('input', calculate);
+        elements.genDate.addEventListener('input', calculate);
+        elements.genDate.addEventListener('change', calculate);
         elements.calcBtn.addEventListener('click', calculate);
         
         window.addEventListener('DOMContentLoaded', () => {

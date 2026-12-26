@@ -110,7 +110,7 @@
       "name": "Is notice period buyout reimbursement from the NEW employer taxable?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "YES. Any notice period buyout amount paid by the new employer to you (or paid directly to your old employer on your behalf) is treated as a perquisite/prerequisite under 'Profits in lieu of Salary' and is 100% taxable as per your income tax slab!"
+        "text": "YES. Any notice period buyout amount paid by the new employer to you (or paid directly to your old employer on your behalf) is treated as a perquisite under 'Profits in lieu of Salary' and is 100% taxable as per your income tax slab!"
       }
     },
     {
@@ -382,11 +382,11 @@
                 <!-- Monthly Basic Salary & Days Shortfall -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Basic Salary (or Gross) (₹)</label>
+                        <label for="monthlySalary" class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Basic Salary (or Gross) (₹)</label>
                         <input type="number" inputmode="decimal" id="monthlySalary" placeholder="80000" value="80000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Notice Period Shortfall (Unserved Days)</label>
+                        <label for="shortfallDays" class="block text-xs font-semibold text-slate-600 mb-1.5">Notice Period Shortfall (Unserved Days)</label>
                         <input type="number" inputmode="numeric" id="shortfallDays" placeholder="45" value="45" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
                     </div>
                 </div>
@@ -394,18 +394,18 @@
                 <!-- Earned Leave Adjusted & Reimbursement -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Earned Leaves (PL/EL) Adjusted (Days)</label>
+                        <label for="leaveDays" class="block text-xs font-semibold text-slate-600 mb-1.5">Earned Leaves (PL/EL) Adjusted (Days)</label>
                         <input type="number" inputmode="numeric" id="leaveDays" placeholder="15" value="15" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Reimbursement Paid by New Employer (₹)</label>
+                        <label for="reimbursementAmount" class="block text-xs font-semibold text-slate-600 mb-1.5">Reimbursement Paid by New Employer (₹)</label>
                         <input type="number" inputmode="decimal" id="reimbursementAmount" placeholder="80000" value="80000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <!-- Income Tax Slab Rate -->
                 <div class="mb-6">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate (New Employer)</label>
+                    <label for="taxSlab" class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate (New Employer)</label>
                     <select id="taxSlab" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
                         <option value="31.2">30% Tax Slab (+ 4% Cess = 31.2%)</option>
                         <option value="20.8" selected>20% Tax Slab (+ 4% Cess = 20.8%)</option>
@@ -547,7 +547,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Notice Period Pay Buyout Tax &amp; Cost Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly Basic Salary (or Gross) (₹)</strong> and <strong>Notice Period Shortfall (Unserved Days)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Earned Leaves (PL/EL) Adjusted (Days)</strong> and <strong>Reimbursement Paid by New Employer (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -560,7 +582,7 @@
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">Is notice period buyout reimbursement from the NEW employer taxable?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
-                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">YES. Any notice period buyout amount paid by the new employer to you (or paid directly to your old employer on your behalf) is treated as a perquisite/prerequisite under 'Profits in lieu of Salary' and is 100% taxable as per your income tax slab!</div>
+                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">YES. Any notice period buyout amount paid by the new employer to you (or paid directly to your old employer on your behalf) is treated as a perquisite under 'Profits in lieu of Salary' and is 100% taxable as per your income tax slab!</div>
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">How is Notice Pay Shortfall calculated?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
@@ -866,23 +888,25 @@ International Money Transfer
         [monthlyInput, shortfallInput, leaveInput, reimbInput, taxSlabSelect].forEach(i => i.addEventListener('input', calculate));
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             monthlyInput.value = 80000;
             shortfallInput.value = 45;
             leaveInput.value = 15;
             reimbInput.value = 80000;
             taxSlabSelect.value = "20.8";
             calculate();
-        });
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
-            const monthlySal = parseFloat(monthlyInput.value) || 0;
-            const shortfallDays = parseFloat(shortfallInput.value) || 0;
-            const leaveDays = parseFloat(leaveInput.value) || 0;
-            const reimbAmount = parseFloat(reimbInput.value) || 0;
-            const _ts = parseFloat(taxSlabSelect.value); const taxSlabPct = isNaN(_ts) ? 20.8 : _ts;
+            const monthlySal = Math.max(0, parseFloat(monthlyInput.value) || 0);
+            const shortfallDays = Math.max(0, parseFloat(shortfallInput.value) || 0);
+            const leaveDays = Math.max(0, parseFloat(leaveInput.value) || 0);
+            const reimbAmount = Math.max(0, parseFloat(reimbInput.value) || 0);
+            const _ts = parseFloat(taxSlabSelect.value); const taxSlabPct = isNaN(_ts) ? 20.8 : Math.max(0, _ts);
 
             const dailySal = monthlySal / 30;
             const grossBuyout = dailySal * shortfallDays;
@@ -901,6 +925,12 @@ International Money Transfer
             document.getElementById('resNetPayableOld').textContent = fmt(netPayableOld);
             document.getElementById('resTaxOnReimbursement').textContent = fmt(taxOnReimbursement) + ' (' + taxSlabPct.toFixed(1) + '%)';
             document.getElementById('resReimbursementVal').textContent = fmt(reimbAmount);
+
+            const ib = document.getElementById('insightsBox');
+            if (ib) {
+                const surplusNote = netOutofPocketCost < 0 ? ` After tax on reimbursement, you keep ${fmt(Math.abs(netOutofPocketCost))} surplus.` : ` Notice recovery cannot be deducted from taxable salary, so the tax bite of ${fmt(taxOnReimbursement)} comes out of pocket.`;
+                ib.textContent = `Payable to old employer after leave credit: ${fmt(netPayableOld)} (0% GST per CBIC Circular 178/10/2022).${surplusNote}`;
+            }
         }
 
         function copyResults() {

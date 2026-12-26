@@ -375,7 +375,7 @@
                     </div>
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div><label for="unpaidDaysInput" class="block text-xs font-medium text-slate-600 mb-1">Unpaid Days Off / Yr</label><input type="number" inputmode="numeric" id="unpaidDaysInput" value="10" min="0" max="260" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
-                        <div><label for="taxPctInput" class="block text-xs font-medium text-slate-600 mb-1">Effective Tax Rate (%)</label><input type="number" inputmode="decimal" id="taxPctInput" value="20" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
+                        <div><label for="taxPctInput" class="block text-xs font-medium text-slate-600 mb-1">Effective Tax Rate (%)</label><input type="number" inputmode="decimal" id="taxPctInput" value="20" min="0" max="99" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-right font-semibold"></div>
                     </div>
                     <button type="button" id="calcBtn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-100">Convert Hourly to Salary</button>
                 </div>
@@ -404,7 +404,7 @@
                         <div class="flex items-center bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 whitespace-nowrap">
                             <div class="h-8 w-1 bg-blue-600 rounded-full mr-3"></div>
                             <div>
-                                <p class="text-[10px] text-slate-500 uppercase font-bold">Effective Hourly After PTO</p>
+                                <p class="text-[10px] text-slate-500 uppercase font-bold">Net Hourly (After Tax)</p>
                                 <p id="sideBadgeVal" class="font-bold text-slate-800 text-sm">—</p>
                             </div>
                         </div>
@@ -435,7 +435,25 @@
 
         <div class="space-y-12 mb-12 text-pretty">
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow" id="about-tool">
-                <h2 class="text-2xl font-bold text-slate-900 mb-4">How Hourly Wages Convert to Annual Salaries</h2>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Hourly-to-Salary Conversion</h2>
+                <ol class="list-decimal ml-5 space-y-2 text-slate-600 text-sm mb-6">
+                    <li><strong>Pick Mode &amp; Currency:</strong> Choose <em>Hourly → Salary</em> to price an annual job offer or <em>Salary → Hourly</em> to check what a CTC/salaried offer pays per hour.</li>
+                    <li><strong>Enter Rate, Weekly Hours &amp; Unpaid Days Off:</strong> Contractors and shift workers should enter unpaid holidays, sick days, and vacation so annual hours reflect real billable time (not a flat 2,080).</li>
+                    <li><strong>Set Effective Tax %:</strong> Enter your blended income/payroll tax rate to compare gross vs after-tax take-home across daily, bi-weekly, monthly, and annual periods.</li>
+                </ol>
+                <div class="overflow-x-auto mb-6">
+                    <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                        <thead class="bg-slate-50">
+                            <tr><th class="p-3 border-b font-bold text-slate-700">Work Pattern</th><th class="p-3 border-b font-bold text-slate-700">Paid Annual Hours</th><th class="p-3 border-b font-bold text-slate-700">What It Means</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr><td class="p-3 font-semibold text-slate-800">Salaried (40 hr/wk, 0 unpaid)</td><td class="p-3">2,080 hrs/yr</td><td class="p-3 text-slate-600">Standard full-time baseline with paid holidays &amp; PTO</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-800">Contractor (10 unpaid days)</td><td class="p-3">2,000 hrs/yr</td><td class="p-3 text-slate-600">Deducts 80 hrs (−3.8% annual pay vs 2,080 hrs)</td></tr>
+                            <tr><td class="p-3 font-semibold text-slate-800">6-Day Week (48 hr/wk, 0 unpaid)</td><td class="p-3">2,496 hrs/yr</td><td class="p-3 text-slate-600">Common retail/manufacturing schedule (+20% hours vs 40h/wk)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-3">How Hourly Wages Convert to Annual Salaries</h3>
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
                     <p>Standard US/global conversion multiplies hourly wage by <strong>2,080 hours</strong> (40 hours × 52 weeks). However, contractors, freelancers, and shift workers who receive unpaid time off (e.g., 15 holidays/sick days) actually work fewer billable weeks—substantially reducing true annual pay compared to salaried staff with paid PTO. Also explore <a href="/overtime-pay-calculator/" class="text-blue-600 underline font-medium">Overtime Pay Calculator</a> and <a href="/freelance-rate-calculator/" class="text-blue-600 underline font-medium">Freelance Rate Calculator</a>.</p>
                 </div>
@@ -762,9 +780,10 @@ International Money Transfer
             els.primarySub.textContent = `${Math.round(paidHours).toLocaleString()} Paid Hours / Year | Monthly Take-Home: ${fmt(annualNet/12)}`;
             els.sideBadgeVal.textContent = fmt(hourlyGross*(1-tax), 2) + ' / hr Net';
 
+            const hrsDay = hrsWk / 5;
             els.resultTableBody.innerHTML = [
                 ['Hourly', hourlyGross, hourlyGross*(1-tax), 2],
-                ['Daily (8h eq.)', hourlyGross*(hrsWk/5), hourlyGross*(hrsWk/5)*(1-tax), 0],
+                [`Daily (${Number(hrsDay.toFixed(1))}h)`, hourlyGross*hrsDay, hourlyGross*hrsDay*(1-tax), 0],
                 ['Weekly', annualGross/52, annualNet/52, 0],
                 ['Bi-Weekly (26x)', annualGross/26, annualNet/26, 0],
                 ['Monthly (12x)', annualGross/12, annualNet/12, 0],

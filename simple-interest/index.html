@@ -98,7 +98,7 @@
       "name": "How do you calculate simple interest?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Use the formula (P × R × T) / 100. For monthly calculations, divide the resulting amount by 12."
+        "text": "Use the formula (P × R × T) / 100. For monthly calculations on a 1-year term, divide the resulting interest by 12 (or use T = months / 12 in the formula)."
       }
     },
     {
@@ -381,7 +381,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Principal Amount (₹)</label>
+                            <label for="principalInput" class="text-sm font-medium text-slate-600">Principal Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="principalInput" value="100000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="principalRange" min="0" max="10000000" step="50000" value="100000" class="w-full" aria-label="Principal Amount (₹) slider">
@@ -389,7 +389,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="10" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="1" max="30" step="0.1" value="10" class="w-full" aria-label="Interest Rate (%) slider">
@@ -397,7 +397,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Time Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Time Period (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="5" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="50" step="1" value="5" class="w-full" aria-label="Time Period (Years) slider">
@@ -565,11 +565,33 @@
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Simple Interest Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Principal Amount (₹)</strong> and <strong>Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Time Period (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is simple interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">It is a basic way of calculating interest where returns are generated only on the original principal amount, regardless of the time elapsed.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do you calculate simple interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Use the formula (P × R × T) / 100. For monthly calculations, divide the resulting amount by 12.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do you calculate simple interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Use the formula (P × R × T) / 100. For monthly calculations on a 1-year term, divide the resulting interest by 12 (or use T = months / 12 in the formula).</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the difference between simple interest and compound interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Simple interest stays constant on the original principal, whereas compound interest earns returns on prior interest and grows faster each year.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Where is simple interest used?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">It is commonly used for personal loans between friends/family, short-term business credit, car loans (in some cases), and consumer durable loans.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is principal amount?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The principal is the starting sum of money that you either borrow from a lender or invest into a financial product.</div></details>
@@ -887,9 +909,9 @@ International Money Transfer
             elements.investedLabel.textContent = "Principal: " + formatCompact(P);
             elements.returnsLabel.textContent = "Interest: " + formatCompact(SI);
 
-            const pPerc = (P / totalAmount) * 100 || 0;
+            const pPerc = totalAmount > 0 ? Math.max(0, Math.min(100, (P / totalAmount) * 100)) : 0;
             elements.investedBar.style.width = pPerc + "%";
-            elements.returnsBar.style.width = (100 - pPerc) + "%";
+            elements.returnsBar.style.width = (totalAmount > 0 ? (100 - pPerc) : 0) + "%";
 
             elements.insightsBox.innerHTML = `
                 <p>💡 <strong>Insight:</strong> By borrowing or investing ${formatInr(P)} at ${r}% per annum, you will incur/earn <strong>${formatInr(SI)}</strong> in interest over ${t} years.</p>

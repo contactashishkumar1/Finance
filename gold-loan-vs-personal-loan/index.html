@@ -144,10 +144,10 @@
     },
     {
       "@type": "Question",
-      "name": "Is a gold loan cheaper than a personal loan in India?",
+      "name": "Are gold loan processing fees taxable under GST?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, because gold loans are secured by physical 22K/24K gold collateral, interest rates typically range from 8.5% to 12%, compared to unsecured personal loans which usually range from 11% to 18%."
+        "text": "Yes. Both gold loans and personal loans attract 18% GST on processing fees, valuation charges, and foreclosure fees—never on the principal or interest paid on regular EMIs."
       }
     }
   ]
@@ -377,7 +377,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Required Amount (₹)</label>
+                            <label for="loanAmount" class="text-sm font-medium text-slate-600">Required Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="loanAmount" value="300000" min="10000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="loanAmountRange" min="10000" max="2500000" step="10000" value="300000" class="w-full py-2 cursor-pointer" aria-label="Required Amount (₹) slider">
@@ -385,7 +385,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Tenure (Months)</label>
+                            <label for="tenure" class="text-sm font-medium text-slate-600">Tenure (Months)</label>
                             <input type="number" inputmode="numeric" id="tenure" value="12" min="1" class="w-full sm:w-24 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <input type="range" id="tenureRange" min="1" max="60" step="1" value="12" class="w-full py-2 cursor-pointer" aria-label="Tenure (Months) slider">
@@ -396,11 +396,11 @@
                         <h3 class="text-xs font-bold text-amber-700 uppercase mb-4 tracking-wider">Gold Loan (Secured)</h3>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Weight (Grams)</label>
+                                <label for="goldWeight" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Weight (Grams)</label>
                                 <input type="number" inputmode="decimal" id="goldWeight" value="50" min="1" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Purity</label>
+                                <label for="goldPurity" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Purity</label>
                                 <select id="goldPurity" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold bg-white">
                                     <option value="0.95">24K (Pure)</option>
                                     <option value="0.87" selected>22K (Standard)</option>
@@ -410,11 +410,11 @@
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Interest Rate (%)</label>
+                                <label for="goldRate" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Interest Rate (%)</label>
                                 <input type="number" inputmode="decimal" id="goldRate" value="9.5" step="any" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Processing Fee (₹)</label>
+                                <label for="goldProcFee" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Processing Fee (₹)</label>
                                 <input type="number" inputmode="decimal" id="goldProcFee" value="1000" min="0" class="w-full px-3 py-2 border border-amber-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
@@ -425,11 +425,11 @@
                         <h3 class="text-xs font-bold text-blue-700 uppercase mb-4 tracking-wider">Personal Loan (Unsecured)</h3>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Interest Rate (%)</label>
+                                <label for="plRate" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Interest Rate (%)</label>
                                 <input type="number" inputmode="decimal" id="plRate" value="13.5" step="any" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Processing Fee (%)</label>
+                                <label for="plProcFee" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Processing Fee (%)</label>
                                 <input type="number" inputmode="decimal" id="plProcFee" value="1.5" step="any" class="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm font-semibold">
                             </div>
                         </div>
@@ -525,9 +525,6 @@
                         </p>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -620,7 +617,29 @@
                 </p>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Gold Loan vs. Personal Loan Optimizer (2026 India Edition)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Required Amount (₹)</strong> and <strong>Tenure (Months)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Weight (Grams)</strong> and <strong>Purity</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Loan Cost / Tenure Check</th><th class="p-3 font-semibold">Assessment</th><th class="p-3 font-semibold">Smart Move</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">EMI ≤ 10%–15% of net pay, ≤ 4–5 yrs</td><td class="p-3 font-bold text-emerald-700">Well Sized</td><td class="p-3 text-slate-700">Keeps total interest reasonable on depreciating assets like cars.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Interest rate &gt; 11%–13% p.a.</td><td class="p-3 font-bold text-amber-700">High-Cost Debt</td><td class="p-3 text-slate-700">Avoid stretching tenure; prioritize extra cash to close this before low-yield FDs.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Processing fee + GST + pre-closure fee</td><td class="p-3 font-bold text-rose-700">Hidden Cost</td><td class="p-3 text-slate-700">Compare effective APR rather than only the advertised flat or headline rate.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Before taking a high-interest personal loan, check whether a secured alternative or smaller down payment gap lowers total outflow.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Is a gold loan cheaper than a personal loan in 2026?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Generally, yes. Since a gold loan is secured by collateral, interest rates range from 8.5% to 12%. Personal loans, being unsecured, range from 11% to 18% depending on your CIBIL score.</div></details>
@@ -630,7 +649,7 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Which is better for a 6-month emergency?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">For short-term emergencies, gold loans are better as they have lower processing fees and no prepayment penalties, unlike personal loans which may have lock-in periods.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Are housewives and students eligible?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes. Since gold loans are fully secured, banks do not require proof of income, making them accessible to students, housewives, and non-salaried individuals.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What are the documents required for an instant gold loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">You only need 1. Identity Proof (Aadhaar/PAN), 2. Address Proof, and 3. Passport size photographs. No salary slips or IT returns are needed.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Is a gold loan cheaper than a personal loan in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, because gold loans are secured by physical 22K/24K gold collateral, interest rates typically range from 8.5% to 12%, compared to unsecured personal loans which usually range from 11% to 18%.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Are gold loan processing fees taxable under GST?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes. Both gold loans and personal loans attract 18% GST on processing fees, valuation charges, and foreclosure fees—never on the principal or interest paid on regular EMIs.</div></details>
                 </div>
             </section>
         </div>
@@ -947,35 +966,35 @@ International Money Transfer
     }
 
     function calculate() {
-        const amt = parseFloat(elements.loanAmount.value) || 0;
-        const n = parseFloat(elements.tenure.value) || 1;
+        const amt = Math.max(0, parseFloat(elements.loanAmount.value) || 0);
+        const n = Math.max(1, parseFloat(elements.tenure.value) || 1);
         
         // Gold Loan Logic (Realistic Bank Valuation with 5% Haircut)
-        const weight = parseFloat(elements.goldWeight.value) || 0;
+        const weight = Math.max(0, parseFloat(elements.goldWeight.value) || 0);
         const purityFactor = parseFloat(elements.goldPurity.value) || 0.87; 
         const goldPrice2026 = 8500; // Expected 24K market price per gram
         const totalGoldValue = weight * goldPrice2026 * purityFactor;
         
         // 2026 Tiered LTV Logic
         let ltvLimit = 0.75;
-        if (amt < 250000) ltvLimit = 0.85;
+        if (amt <= 250000) ltvLimit = 0.85;
         else if (amt <= 500000) ltvLimit = 0.80;
 
         const maxLoanPossible = totalGoldValue * ltvLimit;
         const ltvUsage = (amt / (totalGoldValue || 1)) * 100;
 
-        const glRate = parseFloat(elements.goldRate.value) || 0;
+        const glRate = Math.max(0, parseFloat(elements.goldRate.value) || 0);
         const glEmi = calculateEMI(amt, glRate, n);
-        const glProcFeeBase = parseFloat(elements.goldProcFee.value) || 0;
+        const glProcFeeBase = Math.max(0, parseFloat(elements.goldProcFee.value) || 0);
         const glValuationFee = 500;
         const glGst = (glProcFeeBase + glValuationFee) * 0.18;
         const glTotalFees = glProcFeeBase + glValuationFee + glGst;
         const glTotalOutflow = (glEmi * n) + glTotalFees;
 
         // Personal Loan Logic (Includes 18% GST on Processing Fees)
-        const plRate = parseFloat(elements.plRate.value) || 0;
+        const plRate = Math.max(0, parseFloat(elements.plRate.value) || 0);
         const plEmi = calculateEMI(amt, plRate, n);
-        const plProcFeePct = (parseFloat(elements.plProcFee.value) || 0) / 100;
+        const plProcFeePct = Math.max(0, parseFloat(elements.plProcFee.value) || 0) / 100;
         const plProcFeeBase = amt * plProcFeePct;
         const plGst = plProcFeeBase * 0.18; 
         const plTotalFees = plProcFeeBase + plGst;
@@ -1000,7 +1019,7 @@ International Money Transfer
 
         // LTV Logic with Visual Alerts
         elements.ltvBar.style.width = Math.min(100, ltvUsage) + "%";
-        let subtextMsg = `Bank valuation: ${formatINR(totalGoldValue)}. Max Loan: ${formatINR(maxLoanPossible)}.`;
+        let subtextMsg = `Bank valuation (at ~₹8,500/g 24K less 5% haircut): ${formatINR(totalGoldValue)}. Max Loan (${Math.round(ltvLimit*100)}% LTV): ${formatINR(maxLoanPossible)}.`;
         
         if (amt > maxLoanPossible) {
             elements.ltvBar.className = "h-full bg-rose-500 transition-all duration-700 ease-out";
@@ -1042,6 +1061,20 @@ International Money Transfer
         `).join('');
     }
 
+    function resetCalculator() {
+        elements.loanAmount.value = 300000;
+        elements.loanAmountRange.value = 300000;
+        elements.tenure.value = 12;
+        elements.tenureRange.value = 12;
+        elements.goldWeight.value = 50;
+        elements.goldPurity.value = '0.87';
+        elements.goldRate.value = 9.5;
+        elements.goldProcFee.value = 1000;
+        elements.plRate.value = 13.5;
+        elements.plProcFee.value = 1.5;
+        calculate();
+    }
+
     function setupSync(input, range) {
         input.addEventListener('input', () => { range.value = input.value; calculate(); });
         range.addEventListener('input', () => { input.value = range.value; calculate(); });
@@ -1053,6 +1086,7 @@ International Money Transfer
         
         [elements.goldWeight, elements.goldPurity, elements.goldRate, elements.goldProcFee, elements.plRate, elements.plProcFee].forEach(el => {
             el.addEventListener('input', calculate);
+            el.addEventListener('change', calculate);
         });
 
         document.getElementById('calcBtn').addEventListener('click', calculate);

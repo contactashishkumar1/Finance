@@ -366,28 +366,28 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">P2P Investment Details</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Total P2P Portfolio Amount (₹)</label>
+                    <label for="portfolioInput" class="font-semibold text-slate-700 text-xs block mb-1">Total P2P Portfolio Amount (₹)</label>
                     <input type="number" inputmode="decimal" id="portfolioInput" value="500000" min="25000" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Stated Gross Interest Rate (% p.a.)</label>
+                        <label for="grossRateInput" class="font-semibold text-slate-700 block mb-1">Stated Gross Interest Rate (% p.a.)</label>
                         <input type="number" inputmode="decimal" id="grossRateInput" value="12.0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Expected NPA Default Loss (%)</label>
+                        <label for="npaRateInput" class="font-semibold text-slate-700 block mb-1">Expected NPA Default Loss (%)</label>
                         <input type="number" inputmode="decimal" id="npaRateInput" value="1.5" min="0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Your Income Tax Slab Rate (%)</label>
+                    <label for="slabRateSelect" class="font-semibold text-slate-700 text-xs block mb-1">Your Income Tax Slab Rate (%)</label>
                     <select id="slabRateSelect" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
-                        <option value="0.30" selected>30% Slab (+ Cess = 31.2%)</option>
-                        <option value="0.20">20% Slab</option>
-                        <option value="0.15">15% Slab</option>
-                        <option value="0.10">10% Slab</option>
+                        <option value="0.30" selected>30% Slab (+ 4% Cess = 31.2%)</option>
+                        <option value="0.20">20% Slab (+ 4% Cess = 20.8%)</option>
+                        <option value="0.15">15% Slab (+ 4% Cess = 15.6%)</option>
+                        <option value="0.10">10% Slab (+ 4% Cess = 10.4%)</option>
                         <option value="0.0">0% Slab (Non-Taxable)</option>
                     </select>
                 </div>
@@ -398,12 +398,12 @@
                 
                 <div class="bg-blue-600 text-white rounded-2xl p-6 md:p-8 card-shadow lg:sticky lg:top-6">
                     <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-2">Net Post-Tax Annualized Yield</p>
-                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="netYieldVal">7.22% p.a.</h3>
+                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="netYieldVal">6.76% p.a.</h3>
                     
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p class="text-blue-200 text-xs">Net Post-Tax Profit (1 Year)</p>
-                            <p class="text-xl font-bold text-white mt-1" id="netProfitVal">₹36,120</p>
+                            <p class="text-xl font-bold text-white mt-1" id="netProfitVal">₹33,780</p>
                         </div>
                         <div>
                             <p class="text-blue-200 text-xs">Expected NPA Default Loss</p>
@@ -438,8 +438,8 @@
                         <span class="font-bold text-slate-800" id="grossInterestVal">₹60,000</span>
                     </div>
                     <div class="flex justify-between text-xs border-t pt-2">
-                        <span class="text-slate-600">Income Tax Liability on P2P Interest</span>
-                        <span class="font-bold text-rose-600" id="taxLiabilityVal">₹16,380</span>
+                        <span class="text-slate-600">Income Tax Liability on Gross P2P Interest</span>
+                        <span class="font-bold text-rose-600" id="taxLiabilityVal">₹18,720</span>
                     </div>
                 </div>
             </div>
@@ -471,11 +471,11 @@
                         </tr>
                         <tr>
                             <td class="p-3.5 font-bold text-blue-600">Income Tax Slab Drag</td>
-                            <td class="p-3.5 text-rose-600 font-bold">-31.2% tax on net interest for 30% slab</td>
+                            <td class="p-3.5 text-rose-600 font-bold">-31.2% tax on gross interest for 30% slab (retail individuals)</td>
                         </tr>
                         <tr>
                             <td class="p-3.5 font-bold text-blue-600">Net Realized Yield</td>
-                            <td class="p-3.5 text-emerald-600 font-bold">~ 7.0% - 7.5% p.a. post-tax</td>
+                            <td class="p-3.5 text-emerald-600 font-bold">~ 6.5% - 7.0% p.a. post-tax</td>
                         </tr>
                     </tbody>
                 </table>
@@ -487,9 +487,11 @@
                 <li><strong>Automated Fractional Diversification:</strong> Platforms split your ₹1 Lakh investment across 500+ borrowers (₹200 per borrower) to minimize single-default risk.</li>
             </ul>
 
-            <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Limitations & RBI Capital Limits (2026)</h3>
+            <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Limitations &amp; RBI NBFC-P2P Rules (Aug 2024 Master Direction)</h3>
             <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-                <li><strong>₹50 Lakh Maximum Exposure Cap:</strong> RBI limits total P2P lending investment to ₹50 Lakhs per individual across all platforms.</li>
+                <li><strong>No Assured Returns or Instant Liquidity:</strong> Per RBI circular RBI/2024-25/63 (Aug 16, 2024), platforms cannot advertise assured returns, use credit-enhancement pools, or offer instant withdrawals/auto-pooled portfolios.</li>
+                <li><strong>T+1 Escrow Settlement:</strong> Funds cannot stay in lender/borrower escrow accounts for more than T+1 bank working days.</li>
+                <li><strong>₹50 Lakh Aggregate / ₹50K Single-Borrower Cap:</strong> Total P2P lending is capped at ₹50 Lakhs across all platforms (CA net-worth certificate required above ₹10L), and ₹50,000 per single borrower.</li>
                 <li><strong>Zero DICGC Guarantee:</strong> Unsecured P2P loans carry zero bank deposit insurance.</li>
             </ul>
 
@@ -597,7 +599,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        For a 30% slab rate investor, a 12% stated gross P2P interest rate shrinks to ~7.5% post-tax yield after accounting for 31.2% tax and 1.0% NPA default drag.
+                        For a 30% slab rate retail investor, a 12% gross P2P interest rate shrinks to ~6.76% post-tax yield (assuming 1.5% NPA loss and 31.2% tax on gross interest).
                     </div>
                 </details>
             </div>
@@ -605,6 +607,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the P2P Lending Net Return Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total P2P Portfolio Amount (₹)</strong> and <strong>Stated Gross Interest Rate (% p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected NPA Default Loss (%)</strong> and <strong>Your Income Tax Slab Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -890,17 +914,18 @@ International Money Transfer
         }
 
         function calculateP2pYield() {
-            const portfolio = parseFloat(elements.portfolioInput.value) || 0;
-            const grossRate = (parseFloat(elements.grossRateInput.value) || 0) / 100;
-            const npaRate = (parseFloat(elements.npaRateInput.value) || 0) / 100;
-            const _sr = parseFloat(elements.slabRateSelect.value); const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
+            const portfolio = Math.max(0, parseFloat(elements.portfolioInput.value) || 0);
+            const grossRate = Math.max(0, (parseFloat(elements.grossRateInput.value) || 0) / 100);
+            const npaRate = Math.max(0, (parseFloat(elements.npaRateInput.value) || 0) / 100);
+            const _sr = parseFloat(elements.slabRateSelect.value);
+            const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
             const effectiveSlab = slabRate * 1.04;
 
             const grossInterest = portfolio * grossRate;
             const npaLoss = portfolio * npaRate;
-            const netBeforeTaxInterest = Math.max(0, grossInterest - npaLoss);
-            const taxLiability = netBeforeTaxInterest * effectiveSlab;
-            const netProfit = netBeforeTaxInterest - taxLiability;
+            // Retail individuals are taxed on GROSS P2P interest under Income from Other Sources
+            const taxLiability = grossInterest * effectiveSlab;
+            const netProfit = grossInterest - npaLoss - taxLiability;
 
             const netYield = portfolio > 0 ? (netProfit / portfolio) * 100 : 0;
 
@@ -909,6 +934,19 @@ International Money Transfer
             elements.npaLossVal.textContent = formatIndian(npaLoss);
             elements.grossInterestVal.textContent = formatIndian(grossInterest);
             elements.taxLiabilityVal.textContent = formatIndian(taxLiability);
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                insightsEl.innerHTML = `<strong>Tax &amp; Risk Reality:</strong> Retail individuals are taxed on <strong>gross interest (${formatIndian(grossInterest)})</strong> under Income from Other Sources (NPA write-off u/s 36(1)(vii) applies only to business lenders). After ${(effectiveSlab * 100).toFixed(1)}% tax and ${formatIndian(npaLoss)} default drag, your net yield is <strong>${netYield.toFixed(2)}% p.a.</strong>`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.portfolioInput.value = 500000;
+            elements.grossRateInput.value = 12.0;
+            elements.npaRateInput.value = 1.5;
+            elements.slabRateSelect.value = "0.30";
+            calculateP2pYield();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

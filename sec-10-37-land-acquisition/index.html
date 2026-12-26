@@ -150,7 +150,7 @@
       "name": "How to report Section 10(37) in Income Tax Return (ITR)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Report the total compensation received under 'Exempt Income' (Schedule EI) in ITR-2 or ITR-1 to ensure proper reporting while paying ZERO capital gains tax."
+        "text": "Report the total compensation received under 'Exempt Income' (Schedule EI) in ITR-2 or ITR-3 (ITR-1 caps exempt agricultural income at ₹5,000) to ensure proper reporting while paying ZERO capital gains tax."
       }
     }
   ]
@@ -382,11 +382,11 @@
                 <!-- Total Compensation & Cost -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Government Compensation Awarded (₹)</label>
+                        <label for="compensationValue" class="block text-xs font-semibold text-slate-600 mb-1.5">Government Compensation Awarded (₹)</label>
                         <input type="number" inputmode="decimal" id="compensationValue" placeholder="10000000" value="10000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Indexed Acquisition Cost (₹)</label>
+                        <label for="indexedCost" class="block text-xs font-semibold text-slate-600 mb-1.5">Acquisition Cost (₹, non-indexed for 12.5% LTCG)</label>
                         <input type="number" inputmode="decimal" id="indexedCost" placeholder="3000000" value="3000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -546,7 +546,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Section 10(37) Compulsory Land Acquisition Exemption</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Government Compensation Awarded (₹)</strong> and <strong>Acquisition Cost (₹, non-indexed for 12.5% LTCG)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Acquisition Type</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Tax Comparison Outcome</th><th class="p-3 font-semibold">Read</th><th class="p-3 font-semibold">What to Do</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">New Regime lower or equal</td><td class="p-3 font-bold text-emerald-700">Default Best Pick</td><td class="p-3 text-slate-700">Simpler filing, fewer receipts required, lower slab rates up to ₹24L.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Old Regime saves &lt; ₹15,000/yr</td><td class="p-3 font-bold text-amber-700">Marginal Gain</td><td class="p-3 text-slate-700">Confirm all deductions (80C/80D/HRA/Sec 24) are fully documented before opting in.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Old Regime saves ₹15,000+/yr</td><td class="p-3 font-bold text-blue-700">Worth Filing Old</td><td class="p-3 text-slate-700">Keep proofs, landlord PAN (if rent &gt; ₹1L/yr), and investment receipts organized.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Check:</strong> Employer NPS (Sec 80CCD(2)) up to 14% of Basic is allowed even in the New Tax Regime for FY 2026-27.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -579,7 +601,7 @@
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">How to report Section 10(37) in Income Tax Return (ITR)?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
-                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">Report the total compensation received under 'Exempt Income' (Schedule EI) in ITR-2 or ITR-1 to ensure proper reporting while paying ZERO capital gains tax.</div>
+                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">Report the total compensation received under 'Exempt Income' (Schedule EI) in ITR-2 or ITR-3 (ITR-1 caps exempt agricultural income at ₹5,000) to ensure proper reporting while paying ZERO capital gains tax.</div>
                 </details>
             </div>
         </section>
@@ -879,7 +901,7 @@ International Money Transfer
 
             const grossGain = Math.max(0, comp - cost);
             const exemptAmount = isCompulsory ? grossGain : 0;
-            const taxPayable = isCompulsory ? 0 : grossGain * 0.125;
+            const taxPayable = isCompulsory ? 0 : grossGain * 0.13;
 
             lastResult = { comp, grossGain, exemptAmount, taxPayable, isCompulsory };
 

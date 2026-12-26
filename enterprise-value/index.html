@@ -393,7 +393,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Market Capitalization (₹)</label>
+                            <label for="mcapInput" class="text-sm font-medium text-slate-600">Market Capitalization (₹)</label>
                             <input type="number" inputmode="decimal" id="mcapInput" value="50000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="mcapRange" min="0" max="1000000000" step="5000000" value="50000000" class="w-full py-2 cursor-pointer" aria-label="Market Capitalization (₹) slider">
@@ -401,7 +401,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Total Debt (₹)</label>
+                            <label for="debtInput" class="text-sm font-medium text-slate-600">Total Debt (₹)</label>
                             <input type="number" inputmode="decimal" id="debtInput" value="10000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="debtRange" min="0" max="500000000" step="500000" value="10000000" class="w-full py-2 cursor-pointer" aria-label="Total Debt (₹) slider">
@@ -409,7 +409,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Cash & Equivalents (₹)</label>
+                            <label for="cashInput" class="text-sm font-medium text-slate-600">Cash & Equivalents (₹)</label>
                             <input type="number" inputmode="decimal" id="cashInput" value="5000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="cashRange" min="0" max="200000000" step="500000" value="5000000" class="w-full py-2 cursor-pointer" aria-label="Cash & Equivalents (₹) slider">
@@ -417,11 +417,11 @@
 
                     <div class="mb-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100 space-y-4">
                         <div class="flex justify-between items-center text-pretty">
-                            <label class="text-xs font-bold text-blue-600 uppercase">Minority Interest (₹)</label>
+                            <label for="minorityInput" class="text-xs font-bold text-blue-600 uppercase">Minority Interest (₹)</label>
                             <input type="number" inputmode="decimal" id="minorityInput" value="0" step="any" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
                         </div>
                         <div class="flex justify-between items-center border-t border-blue-100 pt-3 text-pretty">
-                            <label class="text-xs font-bold text-blue-600 uppercase">Preferred Shares (₹)</label>
+                            <label for="preferredInput" class="text-xs font-bold text-blue-600 uppercase">Preferred Shares (₹)</label>
                             <input type="number" inputmode="decimal" id="preferredInput" value="0" step="any" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
                         </div>
                     </div>
@@ -452,7 +452,7 @@
                         <div class="w-full text-pretty">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider">Total Enterprise Value (EV)</h2>
                             <div class="mt-1">
-                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="evValue">₹5,50,0,000</span>
+                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="evValue">₹5,50,00,000</span>
                             </div>
                         </div>
                         <div class="flex items-center bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 whitespace-nowrap">
@@ -581,7 +581,29 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Enterprise Value Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Market Capitalization (₹)</strong> and <strong>Total Debt (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Cash &amp; Equivalents (₹)</strong> and <strong>Minority Interest (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">1. What is Enterprise Value (EV)?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Enterprise Value is a measure of a company's total value, often used as a more complete measure to equity market capitalization. It includes the market cap but also adds debt, minority interest, and preferred shares, while subtracting cash.</div></details>
@@ -901,9 +923,9 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const mcap = parseFloat(elements.mcapIn.value) || 0;
-            const debt = parseFloat(elements.debtIn.value) || 0;
-            const cash = parseFloat(elements.cashIn.value) || 0;
+            const mcap = Math.max(0, parseFloat(elements.mcapIn.value) || 0);
+            const debt = Math.max(0, parseFloat(elements.debtIn.value) || 0);
+            const cash = Math.max(0, parseFloat(elements.cashIn.value) || 0);
             const minority = parseFloat(elements.minorityIn.value) || 0;
             const preferred = parseFloat(elements.preferredIn.value) || 0;
 
@@ -920,13 +942,17 @@ International Money Transfer
             else if (netDebt > mcap) status = "High Leverage";
             elements.statusDisp.textContent = status;
 
-            // Visualization
-            const totalCapital = mcap + Math.abs(netDebt) || 1;
-            const equityWeight = (mcap / totalCapital) * 100;
-            const debtWeight = 100 - equityWeight;
+            // Visualization (show 100% equity bar when Net Cash Positive)
+            let equityWeight = 100;
+            let debtWeight = 0;
+            if (netDebt > 0) {
+                const totalCapital = mcap + netDebt || 1;
+                equityWeight = Math.max(0, Math.min(100, (mcap / totalCapital) * 100));
+                debtWeight = 100 - equityWeight;
+            }
             
-            elements.equityBar.style.width = `${Math.max(0, Math.min(100, equityWeight))}%`;
-            elements.debtBar.style.width = `${Math.max(0, Math.min(100, debtWeight))}%`;
+            elements.equityBar.style.width = `${equityWeight}%`;
+            elements.debtBar.style.width = `${debtWeight}%`;
             
             elements.equityLab.textContent = `Equity: ${formatCompact(mcap)}`;
             elements.debtLab.textContent = `Debt (Net): ${formatCompact(netDebt)}`;
@@ -960,6 +986,15 @@ International Money Transfer
                 `;
                 elements.table.appendChild(row);
             });
+        }
+
+        function resetCalculator() {
+            elements.mcapIn.value = 50000000; elements.mcapRan.value = 50000000;
+            elements.debtIn.value = 10000000; elements.debtRan.value = 10000000;
+            elements.cashIn.value = 5000000; elements.cashRan.value = 5000000;
+            elements.minorityIn.value = 0;
+            elements.preferredIn.value = 0;
+            updateCalculations();
         }
 
         function setupSync(input, range) {

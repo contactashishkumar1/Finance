@@ -87,7 +87,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is the basic definition of Opportunity Cost?",
+      "name": "What is the basic definition of Opportunity Cost?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It is the value of the next best alternative that you give up when you make a specific choice or decision."
@@ -95,7 +95,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. Is Opportunity Cost the same as ROI?",
+      "name": "Is Opportunity Cost the same as ROI?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. ROI (Return on Investment) measures the gain from a specific investment. Opportunity Cost compares that gain to what could have been earned elsewhere."
@@ -103,7 +103,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Can Opportunity Cost be negative?",
+      "name": "Can Opportunity Cost be negative?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Mathematically, if your current choice is the best one, the opportunity cost compared to other options is zero or negative (meaning you didn't miss out). Usually, we use the term to represent missed gains."
@@ -111,7 +111,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. How do businesses use this concept?",
+      "name": "How do businesses use this concept?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Businesses use it for capital budgeting. If they have ₹1 Crore, they decide whether to launch a new product or pay off debt by comparing the potential returns of both."
@@ -421,7 +421,7 @@
                     <!-- Option A Return -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Option A Return (₹)</label>
+                            <label for="optionAInput" class="text-sm font-medium text-slate-600">Option A Return (₹)</label>
                             <input type="number" inputmode="decimal" id="optionAInput" value="500000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="optionARange" min="0" max="10000000" step="50000" value="500000" class="w-full py-2 cursor-pointer" aria-label="Option A Return (₹) slider">
@@ -430,7 +430,7 @@
                     <!-- Option B Return -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Option B Return (₹)</label>
+                            <label for="optionBInput" class="text-sm font-medium text-slate-600">Option B Return (₹)</label>
                             <input type="number" inputmode="decimal" id="optionBInput" value="450000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="optionBRange" min="0" max="10000000" step="50000" value="450000" class="w-full py-2 cursor-pointer" aria-label="Option B Return (₹) slider">
@@ -439,7 +439,7 @@
                     <!-- Investment Period -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Period (Years) - Optional</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Period (Years) - Optional</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="5" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -587,12 +587,34 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Opportunity Cost Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Option A Return (₹)</strong> and <strong>Option B Return (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Period (Years) - Optional</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Opportunity Cost FAQs</h2>
                 <div class="space-y-4" id="faqContainer">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is the basic definition of Opportunity Cost?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the basic definition of Opportunity Cost?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -601,7 +623,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. Is Opportunity Cost the same as ROI?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is Opportunity Cost the same as ROI?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -610,7 +632,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Can Opportunity Cost be negative?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can Opportunity Cost be negative?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -619,17 +641,17 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. How do businesses use this concept?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How do businesses use this concept?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
                             Businesses use it for capital budgeting. If they have ₹1 Crore, they decide whether to launch a new product or pay off debt by comparing the potential returns of both.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What is Opportunity Cost in everyday financial decisions?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Opportunity Cost is the potential benefit an investor or business misses out on when choosing one alternative over another (e.g. buying a luxury car vs investing in equity index funds).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. How does keeping cash in a zero-interest savings account incur opportunity cost?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Keeping surplus cash in savings accounts (earning 3% interest) when debt mutual funds or arbitrage funds yield 7% incurs an annual opportunity loss of 4% plus inflation erosion.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Why is Opportunity Cost important in corporate capital budgeting?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">When allocating limited capital among competing projects, evaluating opportunity cost ensures companies invest only in ventures that exceed their hurdle rate and maximize shareholder value.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can time have an economic opportunity cost?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, spending 2 hours daily on low-value operational tasks that could be outsourced for ₹500/hour incurs an opportunity cost if your professional hourly earning capacity is ₹2,000/hour.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Opportunity Cost in everyday financial decisions?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Opportunity Cost is the potential benefit an investor or business misses out on when choosing one alternative over another (e.g. buying a luxury car vs investing in equity index funds).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does keeping cash in a zero-interest savings account incur opportunity cost?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Keeping surplus cash in savings accounts (earning 3% interest) when debt mutual funds or arbitrage funds yield 7% incurs an annual opportunity loss of 4% plus inflation erosion.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is Opportunity Cost important in corporate capital budgeting?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">When allocating limited capital among competing projects, evaluating opportunity cost ensures companies invest only in ventures that exceed their hurdle rate and maximize shareholder value.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can time have an economic opportunity cost?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, spending 2 hours daily on low-value operational tasks that could be outsourced for ₹500/hour incurs an opportunity cost if your professional hourly earning capacity is ₹2,000/hour.</div></details>
                 </div>
             </section>
 
@@ -928,7 +950,8 @@ International Money Transfer
             tableValB: document.getElementById('tableValB'),
             tableDiffA: document.getElementById('tableDiffA'),
             tableDiffB: document.getElementById('tableDiffB'),
-            calcBtn: document.getElementById('calcBtn')
+            calcBtn: document.getElementById('calcBtn'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val, withDenom = true) {
@@ -945,6 +968,7 @@ International Money Transfer
         function updateCalculations() {
             const valA = parseFloat(elements.optionAInput.value) || 0;
             const valB = parseFloat(elements.optionBInput.value) || 0;
+            const years = Math.max(1, parseFloat(elements.yearsInput.value) || 1);
             
             const diff = Math.abs(valA - valB);
             const best = valA >= valB ? "Option A" : "Option B";
@@ -954,12 +978,18 @@ International Money Transfer
             elements.diffVal.textContent = formatIndian(diff);
             elements.bestChoiceVal.textContent = best;
             
-            // Progress Bar
-            const total = valA + valB;
-            const percentA = total > 0 ? (valA / total) * 100 : 50;
-            const percentB = total > 0 ? (valB / total) * 100 : 50;
+            // Progress Bar (clamp non-negative for visual width)
+            const barValA = Math.max(0, valA);
+            const barValB = Math.max(0, valB);
+            const total = barValA + barValB;
+            const percentA = total > 0 ? (barValA / total) * 100 : 50;
+            const percentB = total > 0 ? (barValB / total) * 100 : 50;
             elements.barA.style.width = percentA + "%";
             elements.barB.style.width = percentB + "%";
+
+            if (elements.insightsBox) {
+                elements.insightsBox.textContent = `Choosing ${best} avoids ${formatIndian(diff)} in missed gains (${formatIndian(diff / years, false)}/year average over ${years} year${years !== 1 ? 's' : ''}). Compare risk and liquidity before deciding.`;
+            }
 
             // Table Updates
             elements.tableValA.textContent = formatIndian(valA);
@@ -987,6 +1017,13 @@ International Money Transfer
         function setupSync(input, range) {
             input.addEventListener('input', () => { range.value = input.value; updateCalculations(); });
             range.addEventListener('input', () => { input.value = range.value; updateCalculations(); });
+        }
+
+        function resetCalculator() {
+            elements.optionAInput.value = 500000; elements.optionARange.value = 500000;
+            elements.optionBInput.value = 450000; elements.optionBRange.value = 450000;
+            elements.yearsInput.value = 5; elements.yearsRange.value = 5;
+            updateCalculations();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

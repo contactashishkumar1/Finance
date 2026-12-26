@@ -381,40 +381,40 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Current Cost Today (₹)</label>
-                            <input type="number" inputmode="decimal" id="costInput" value="1500000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="costInput" class="text-sm font-medium text-slate-600">Current Cost Today (₹)</label>
+                            <input type="number" inputmode="decimal" id="costInput" value="1500000" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="costRange" min="50000" max="50000000" step="50000" value="1500000" class="w-full" aria-label="Current Cost Today (₹) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Years Until Admission</label>
-                            <input type="number" inputmode="numeric" id="yearsInput" value="15" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Years Until Admission</label>
+                            <input type="number" inputmode="numeric" id="yearsInput" value="15" min="1" max="30" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="25" step="1" value="15" class="w-full" aria-label="Years Until Admission slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Education Inflation (%)</label>
-                            <input type="number" inputmode="decimal" id="inflationInput" value="10" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="inflationInput" class="text-sm font-medium text-slate-600">Education Inflation (%)</label>
+                            <input type="number" inputmode="decimal" id="inflationInput" value="10" min="0" max="25" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="inflationRange" min="1" max="20" step="0.1" value="10" class="w-full" aria-label="Education Inflation (%) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Expected Return (%)</label>
-                            <input type="number" inputmode="decimal" id="returnInput" value="12" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="returnInput" class="text-sm font-medium text-slate-600 text-pretty">Expected Return (%)</label>
+                            <input type="number" inputmode="decimal" id="returnInput" value="12" min="0" max="25" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="returnRange" min="1" max="25" step="0.1" value="12" class="w-full" aria-label="Expected Return (%) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Current Savings (₹)</label>
-                            <input type="number" inputmode="decimal" id="savingsInput" value="200000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="savingsInput" class="text-sm font-medium text-slate-600">Current Savings (₹)</label>
+                            <input type="number" inputmode="decimal" id="savingsInput" value="200000" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="savingsRange" min="0" max="50000000" step="50000" value="200000" class="w-full" aria-label="Current Savings (₹) slider">
                     </div>
@@ -554,7 +554,29 @@
     </div>
 </section>
 <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Education Cost Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Cost Today (₹)</strong> and <strong>Years Until Admission</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Education Inflation (%)</strong> and <strong>Expected Return (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Education Planning FAQs</h2>
                 <div class="space-y-4 text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How much will college cost in 15 years?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">At a 10% inflation rate, college costs will roughly double every 7.2 years. In 15 years, you can expect the cost to be 4 times the current price.</div></details>
@@ -588,7 +610,7 @@
                         <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Premier Indian MBA (IIM / XLRI)</td><td class="px-4 py-3">₹28,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">₹72,62,000</td><td class="px-4 py-3 font-bold text-red-600">₹1,16,96,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹23,200 / mo (15-yr)</td></tr>
                         <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Private Indian Medical (MBBS)</td><td class="px-4 py-3">₹60,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">₹1,55,62,000</td><td class="px-4 py-3 font-bold text-red-600">₹2,50,63,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹49,700 / mo (15-yr)</td></tr>
                         <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Private Engineering (B.Tech)</td><td class="px-4 py-3">₹16,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">₹41,50,000</td><td class="px-4 py-3 font-bold text-red-600">₹66,83,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹13,250 / mo (15-yr)</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Overseas Masters (US / UK / Canada)</td><td class="px-4 py-3">₹75,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">₹1,94,53,000</td><td class="px-4 py-3 font-bold text-red-600">₹3,13,29,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹62,150 / mo (15-yr)</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">Overseas Masters (US / UK / Canada)</td><td class="px-4 py-3">₹75,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">₹1,94,53,000</td><td class="px-4 py-3 font-bold text-red-600">₹3,13,29,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹62,090 / mo (15-yr)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -889,19 +911,23 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
-            const CC = parseFloat(elements.costInp.value) || 0;
+            const CC = Math.max(0, parseFloat(elements.costInp.value) || 0);
             const years = parseFloat(elements.yearsInp.value) || 0;
-            const iAnnual = (parseFloat(elements.inflationInp.value) || 0) / 100;
-            let rAnnual = parseFloat(elements.returnInp.value) || 0;
-            const currentSavings = parseFloat(elements.savingsInp.value) || 0;
-
-            // Return validation (1% to 25% constraint)
-            if (rAnnual < 1) rAnnual = 1;
-            if (rAnnual > 25) rAnnual = 25;
+            const iAnnual = Math.max(0, parseFloat(elements.inflationInp.value) || 0) / 100;
+            const rawR = parseFloat(elements.returnInp.value);
+            const rAnnual = Number.isFinite(rawR) ? Math.min(25, Math.max(0, rawR)) : 0;
+            const currentSavings = Math.max(0, parseFloat(elements.savingsInp.value) || 0);
             const rAnnualDecimal = rAnnual / 100;
 
             if (years <= 0) {
-                elements.insightsBox.innerHTML = "⚠️ Time must be greater than 0.";
+                elements.futureCostDisp.textContent = formatInr(CC);
+                elements.requiredMonthlySIP.textContent = "—";
+                elements.totalInvestedDisp.textContent = "₹0";
+                elements.growthDisp.textContent = "₹0";
+                elements.investedBar.style.width = "50%";
+                elements.returnsBar.style.width = "50%";
+                elements.insightsBox.innerHTML = "⚠️ Years until admission must be greater than 0.";
+                elements.insightsBox.className = "bg-rose-50 p-4 rounded-xl border border-rose-100 text-sm text-rose-600 leading-relaxed mb-4";
                 return;
             }
 
@@ -955,6 +981,15 @@ International Money Transfer
                 `;
                 elements.insightsBox.className = "bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4";
             }
+        }
+
+        function resetCalculator() {
+            elements.costInp.value = 1500000; elements.costRng.value = 1500000;
+            elements.yearsInp.value = 15; elements.yearsRng.value = 15;
+            elements.inflationInp.value = 10; elements.inflationRng.value = 10;
+            elements.returnInp.value = 12; elements.returnRng.value = 12;
+            elements.savingsInp.value = 200000; elements.savingsRng.value = 200000;
+            updateCalculations();
         }
 
         function setupSync(i, r) {

@@ -395,7 +395,7 @@
 
                     <div class="space-y-6 text-pretty text-pretty">
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-2">City Type (Appreciation Dropdown)</label>
+                            <label for="citySelect" class="text-xs font-bold text-slate-500 uppercase block mb-2">City Type (Appreciation Dropdown)</label>
                             <select id="citySelect" onchange="handleCityChange()" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 transition-all bg-white cursor-pointer text-sm">
                                 <option value="custom">Custom Values</option>
                                 <option value="tier1">Tier 1 (Metro - High Appreciation)</option>
@@ -404,30 +404,30 @@
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Property Price (₹)</label>
+                            <label for="propPrice" class="text-xs font-bold text-slate-500 uppercase block mb-2">Property Price (₹)</label>
                             <input type="number" inputmode="decimal" id="propPrice" value="8000000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none" step="any">
                         </div>
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Down Payment (₹)</label>
+                            <label for="downPayment" class="text-xs font-bold text-slate-500 uppercase block mb-2">Down Payment (₹)</label>
                             <input type="number" inputmode="decimal" id="downPayment" value="2000000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none" step="any">
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Loan Rate (%)</label>
+                                <label for="loanRate" class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Loan Rate (%)</label>
                                 <input type="number" inputmode="decimal" id="loanRate" value="8.5" step="any" class="w-full px-3 py-2 border rounded-lg font-bold text-sm">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Tenure (Yrs)</label>
+                                <label for="tenure" class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Tenure (Yrs)</label>
                                 <input type="number" inputmode="numeric" id="tenure" value="20" class="w-full px-3 py-2 border rounded-lg font-bold text-sm">
                             </div>
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Appreciation (%)</label>
+                                <label for="appreciation" class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Appreciation (%)</label>
                                 <input type="number" inputmode="decimal" id="appreciation" value="5" step="any" class="w-full px-3 py-2 border rounded-lg font-bold text-sm">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Maintenance (%)</label>
+                                <label for="maintenance" class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Maintenance (%)</label>
                                 <input type="number" inputmode="decimal" id="maintenance" value="1" step="any" class="w-full px-3 py-2 border rounded-lg font-bold text-sm">
                             </div>
                         </div>
@@ -442,7 +442,7 @@
                     </h2>
                     <div class="space-y-6">
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Investment Strategy</label>
+                            <label for="portfolioSelect" class="text-xs font-bold text-slate-500 uppercase block mb-2">Investment Strategy</label>
                             <select id="portfolioSelect" onchange="handlePortfolioChange()" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 transition-all bg-white cursor-pointer text-sm text-pretty">
                                 <option value="custom">Custom Return</option>
                                 <option value="cons">Conservative (Debt/FD - 7%)</option>
@@ -451,16 +451,16 @@
                             </select>
                         </div>
                         <div>
-                            <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Monthly Rent (₹)</label>
+                            <label for="monthlyRent" class="text-xs font-bold text-slate-500 uppercase block mb-2">Monthly Rent (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyRent" value="25000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 text-sm outline-none" step="any">
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2 text-pretty">Annual Rent Inc (%)</label>
+                                <label for="rentInc" class="text-[10px] font-bold text-slate-500 uppercase block mb-2 text-pretty">Annual Rent Inc (%)</label>
                                 <input type="number" inputmode="decimal" id="rentInc" value="5" step="any" class="w-full px-3 py-2 border rounded-lg font-bold text-sm">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Invest Return (%)</label>
+                                <label for="investReturn" class="text-[10px] font-bold text-slate-500 uppercase block mb-2">Invest Return (%)</label>
                                 <input type="number" inputmode="decimal" id="investReturn" value="10" step="any" class="w-full px-3 py-2 border rounded-lg font-bold text-sm text-pretty">
                             </div>
                         </div>
@@ -616,7 +616,29 @@
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Rent vs Buy Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter City Type (Appreciation Dropdown)</strong> and <strong>Property Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Down Payment (₹)</strong> and <strong>Loan Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is renting better than buying in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">It depends on the Price-to-Rent ratio. In most Indian metros, rental yields are low (2-3%), making renting cheaper monthly, but buying wins if you plan to stay for 15+ years due to appreciation.</div></details>
@@ -967,16 +989,16 @@ International Money Transfer
         function formatInr(val) { return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(val))); }
 
         function calculate() {
-            const P_price = parseFloat(elements.propPrice.value) || 0;
-            const DP = parseFloat(elements.downPayment.value) || 0;
-            const L_rate = parseFloat(elements.loanRate.value) || 0;
-            const T_years = parseFloat(elements.tenure.value) || 0;
-            const Appr = (parseFloat(elements.appreciation.value) || 0) / 100;
-            const MaintRate = (parseFloat(elements.maintenance.value) || 0) / 100;
+            const P_price = Math.max(0, parseFloat(elements.propPrice.value) || 0);
+            const DP = Math.max(0, parseFloat(elements.downPayment.value) || 0);
+            const L_rate = Math.max(0, parseFloat(elements.loanRate.value) || 0);
+            const T_years = Math.max(0, parseFloat(elements.tenure.value) || 0);
+            const Appr = Math.max(-99, parseFloat(elements.appreciation.value) || 0) / 100;
+            const MaintRate = Math.max(0, parseFloat(elements.maintenance.value) || 0) / 100;
             
-            const R_start = parseFloat(elements.monthlyRent.value) || 0;
-            const R_inc = (parseFloat(elements.rentInc.value) || 0) / 100;
-            const I_return = (parseFloat(elements.investReturn.value) || 0) / 100;
+            const R_start = Math.max(0, parseFloat(elements.monthlyRent.value) || 0);
+            const R_inc = Math.max(-99, parseFloat(elements.rentInc.value) || 0) / 100;
+            const I_return = Math.max(-99, parseFloat(elements.investReturn.value) || 0) / 100;
 
             if (P_price <= 0 || T_years <= 0) return;
 
@@ -1037,9 +1059,15 @@ International Money Transfer
         }
 
         function resetCalculator() {
-            elements.propPrice.value = 5000000;
-            elements.downPayment.value = 1000000;
-            elements.monthlyRent.value = 15000;
+            elements.propPrice.value = 8000000;
+            elements.downPayment.value = 2000000;
+            elements.loanRate.value = 8.5;
+            elements.tenure.value = 20;
+            elements.appreciation.value = 5;
+            elements.maintenance.value = 1;
+            elements.monthlyRent.value = 25000;
+            elements.rentInc.value = 5;
+            elements.investReturn.value = 10;
             elements.citySelect.value = "tier2";
             elements.portfolioSelect.value = "mod";
             calculate();
@@ -1052,6 +1080,7 @@ International Money Transfer
             elements.tenure.value = 20;
             elements.appreciation.value = 5;
             elements.investReturn.value = 11;
+            elements.portfolioSelect.value = "custom";
             calculate();
         }
 

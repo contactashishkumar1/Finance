@@ -189,7 +189,7 @@
       "@id": "https://arthcalculator.in/step-up-loan-calculator/#webpage",
       "url": "https://arthcalculator.in/step-up-loan-calculator/",
       "name": "Step-Up Loan EMI Calculator India – Increasing EMI Plan",
-      "description": "Calculate Step-Up Loan EMI where monthly installments rise with salary growth. Compare initial EMI relief, interest difference &amp; SBI FlexiPay payoff.",
+      "description": "Calculate Step-Up Loan EMI where monthly installments rise with salary growth. Compare initial EMI relief, interest difference & SBI FlexiPay payoff.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -203,7 +203,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Step-Up Loan EMI & Repayment Optimizer Calculator",
-      "description": "Calculate Step-Up Loan EMI where monthly installments rise with salary growth. Compare initial EMI relief, interest difference &amp; SBI FlexiPay payoff.",
+      "description": "Calculate Step-Up Loan EMI where monthly installments rise with salary growth. Compare initial EMI relief, interest difference & SBI FlexiPay payoff.",
       "step": [
         {
           "@type": "HowToStep",
@@ -387,7 +387,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
+                            <label for="loanInput" class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="loanInput" value="5000000" min="100000" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-blue-600">
                         </div>
                         <input type="range" id="loanRange" min="500000" max="25000000" step="100000" value="5000000" class="w-full py-2 cursor-pointer" aria-label="Loan Amount (₹) slider">
@@ -395,11 +395,11 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Interest Rate (%)</label>
+                            <label for="rateInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Interest Rate (%)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="9.0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Tenure (Years)</label>
+                            <label for="tenureInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Tenure (Years)</label>
                             <input type="number" inputmode="numeric" id="tenureInput" value="20" min="5" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                     </div>
@@ -417,7 +417,7 @@
                             </div>
                             <div>
                                 <div class="flex justify-between mb-2">
-                                    <label class="text-xs font-medium text-slate-600 uppercase">Annual Step-Up (%)</label>
+                                    <label for="stepRange" class="text-xs font-medium text-slate-600 uppercase">Annual Step-Up (%)</label>
                                     <span class="text-xs font-bold text-indigo-600" id="stepLabel">5%</span>
                                 </div>
                                 <input type="range" id="stepRange" min="0" max="15" step="1" value="5" class="w-full py-2 cursor-pointer" aria-label="Annual Step-Up (%) slider">
@@ -447,7 +447,7 @@
                     <div class="p-6 bg-slate-900 rounded-2xl border border-slate-800 mb-10 text-center">
                         <h4 class="text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">Total Interest Difference</h4>
                         <div class="text-4xl sm:text-5xl font-extrabold text-white" id="interestPenaltyDisplay">₹0</div>
-                        <p class="text-sm text-rose-400 mt-2 font-medium" id="penaltySubtext">Extra interest paid over standard loan</p>
+                        <p class="text-sm text-rose-400 mt-2 font-medium" id="penaltySubtext">Interest difference vs standard loan (negative = saved)</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
@@ -510,9 +510,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Next Logical Step -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
                         <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Home Loan Borrowers</p>
@@ -647,17 +644,39 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Step-Up Loan EMI &amp; Repayment Optimizer</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Loan Amount (₹)</strong> and <strong>Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> and <strong>Initial EMI Multiplier (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Step-Up Loan FAQs</h2>
                 <div class="space-y-4 text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Who is eligible for a Step-Up home loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Most banks offer this to salaried individuals aged 21-45 years with a stable income and high career growth potential. It is very popular among IT professionals and Government employees.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the 'FlexiPay' scheme?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">FlexiPay is SBI's version of a step-up loan. It allows borrowers to pay only the interest for the first few years (moratorium), followed by stepped-up EMIs, helping them buy a more expensive house earlier in life.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I prepay a Step-Up loan without penalty?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Yes. As per RBI rules, there are no foreclosure or part-payment penalties on floating-rate home loans for individual borrowers, even if it is a Step-Up scheme.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What happens if my salary doesn't increase?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">This is the biggest risk. Since the EMI increases annually regardless of your actual hike, you must ensure you have a financial buffer. If it becomes unmanageable, consider a <a href="/home-loan-balance-transfer/" class="underline">Balance Transfer</a> to a standard loan.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What is a Step-Up Home Loan and who uses it?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A Step-Up loan starts with lower EMIs in the early years and increases incrementally (e.g., 3-5% annually) as the borrower's career and salary progress. It fits young professionals who expect steady salary growth potential.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Does a step-up loan cost more interest overall than a regular flat EMI loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, because principal repayment is slower during the initial lower-EMI years, total compound interest over the full tenure is slightly higher than a standard flat EMI loan unless prepayments are made.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Can I convert a step-up loan into regular EMIs or prepay without penalties?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, under RBI rules, individual floating-rate borrowers can make partial prepayments or switch repayment structures without foreclosure penalties.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. How do banks determine the step-up percentage each year?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Banks establish predefined step-up slabs (e.g. 5% annual increase every 12 to 24 months) clearly agreed upon in the sanction letter based on your anticipated career trajectory.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a Step-Up Home Loan and who uses it?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A Step-Up loan starts with lower EMIs in the early years and increases incrementally (e.g., 3-5% annually) as the borrower's career and salary progress. It fits young professionals who expect steady salary growth potential.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does a step-up loan cost more interest overall than a regular flat EMI loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, because principal repayment is slower during the initial lower-EMI years, total compound interest over the full tenure is slightly higher than a standard flat EMI loan unless prepayments are made.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I convert a step-up loan into regular EMIs or prepay without penalties?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, under RBI rules, individual floating-rate borrowers can make partial prepayments or switch repayment structures without foreclosure penalties.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How do banks determine the step-up percentage each year?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Banks establish predefined step-up slabs (e.g. 5% annual increase every 12 to 24 months) clearly agreed upon in the sanction letter based on your anticipated career trajectory.</div></details>
                 </div>
             </section>
 
@@ -1026,7 +1045,7 @@ International Money Transfer
         }
 
         // UI Results
-        const penalty = Math.max(0, totalInterestStepUp - totalInterestStandard);
+        const penalty = totalInterestStepUp - totalInterestStandard;
         elements.interestPenaltyDisplay.textContent = formatINR(penalty);
         elements.startEmiDisplay.textContent = formatINR(startEMI);
         elements.endEmiDisplay.textContent = formatINR(finalEMI);

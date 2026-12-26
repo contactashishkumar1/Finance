@@ -374,10 +374,10 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Annual Investment -->
                 <div>
-                    <label class="font-semibold text-slate-700 block mb-2">Annual 80C Investment</label>
+                    <label for="annualInv" class="font-semibold text-slate-700 block mb-2">Annual 80C Investment</label>
                     <div class="relative">
                         <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                        <input type="number" inputmode="decimal" id="annualInv" value="150000" min="10000" max="150000" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
+                        <input type="number" inputmode="decimal" id="annualInv" value="150000" min="0" max="150000" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-3 pl-7 font-bold text-lg">
                     </div>
                     <p class="text-xs text-slate-500 mt-2">Max limit for Section 80C is ₹1.5 Lakhs per year.</p>
                 </div>
@@ -398,16 +398,16 @@
                 <h3 class="text-sm font-bold text-slate-800 mb-4 uppercase">Assumed Annual Returns (%)</h3>
                 <div class="grid grid-cols-3 gap-4">
                     <div>
-                        <label class="text-xs font-bold text-emerald-700 block mb-1">ELSS (Equity)</label>
-                        <input type="number" inputmode="decimal" id="elssRate" value="12" step="any" class="w-full text-center bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-lg p-2">
+                        <label for="elssRate" class="text-xs font-bold text-emerald-700 block mb-1">ELSS (Equity)</label>
+                        <input type="number" inputmode="decimal" id="elssRate" value="12" min="0" step="any" class="w-full text-center bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold rounded-lg p-2">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-blue-700 block mb-1">PPF (Fixed)</label>
-                        <input type="number" inputmode="decimal" id="ppfRate" value="7.1" step="any" class="w-full text-center bg-blue-50 border border-blue-200 text-blue-900 font-bold rounded-lg p-2">
+                        <label for="ppfRate" class="text-xs font-bold text-blue-700 block mb-1">PPF (Fixed)</label>
+                        <input type="number" inputmode="decimal" id="ppfRate" value="7.1" min="0" step="any" class="w-full text-center bg-blue-50 border border-blue-200 text-blue-900 font-bold rounded-lg p-2">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-rose-700 block mb-1">Tax-Saving FD</label>
-                        <input type="number" inputmode="decimal" id="fdRate" value="7.0" step="any" class="w-full text-center bg-rose-50 border border-rose-200 text-rose-900 font-bold rounded-lg p-2">
+                        <label for="fdRate" class="text-xs font-bold text-rose-700 block mb-1">Tax-Saving FD</label>
+                        <input type="number" inputmode="decimal" id="fdRate" value="7.0" min="0" step="any" class="w-full text-center bg-rose-50 border border-rose-200 text-rose-900 font-bold rounded-lg p-2">
                     </div>
                 </div>
             </div>
@@ -700,6 +700,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ELSS vs PPF vs FD Comparison 2026</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Annual 80C Investment</strong> and <strong>Your Income Tax Slab</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set ELSS (Equity)</strong> and <strong>PPF (Fixed)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -1015,13 +1037,13 @@ International Money Transfer
         }
 
         function calculateComparison() {
-            const annual = parseFloat(elements.annualInv.value) || 0;
+            const annual = Math.max(0, parseFloat(elements.annualInv.value) || 0);
             const years = 15;
             const totalInvested = annual * years;
             
-            const r_elss = parseFloat(elements.elssRate.value) || 0;
-            const r_ppf = parseFloat(elements.ppfRate.value) || 0;
-            const r_fd = parseFloat(elements.fdRate.value) || 0;
+            const r_elss = Math.max(0, parseFloat(elements.elssRate.value) || 0);
+            const r_ppf = Math.max(0, parseFloat(elements.ppfRate.value) || 0);
+            const r_fd = Math.max(0, parseFloat(elements.fdRate.value) || 0);
 
             // PPF Calculation (Tax-free)
             const ppfGross = calculateFV(annual, r_ppf, years);
@@ -1056,6 +1078,16 @@ International Money Transfer
             elements.fdGross.textContent = formatIndian(fdGross);
             elements.fdTax.textContent = "- " + formatIndian(fdTax);
             elements.fdFinal.textContent = formatIndian(fdFinal);
+        }
+
+        function resetCalculator() {
+            elements.annualInv.value = 150000;
+            elements.elssRate.value = 12;
+            elements.ppfRate.value = 7.1;
+            elements.fdRate.value = 7.0;
+            currentTaxSlab = 30;
+            elements.taxBtns.forEach(b => b.classList.toggle('active', b.dataset.tax === '30'));
+            calculateComparison();
         }
 
         elements.annualInv.addEventListener('input', calculateComparison);

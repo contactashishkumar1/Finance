@@ -89,7 +89,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Is Leave Encashment received during service taxable?",
+      "name": "Is Leave Encashment received during service taxable?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Any leave encashment received while you are still in service is FULLY taxable for ALL employees (both Government and Private sector). The Section 10(10AA) exemption only applies at the time of retirement or resignation."
@@ -97,7 +97,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What is the new maximum limit for leave encashment exemption?",
+      "name": "What is the new maximum limit for leave encashment exemption?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For non-government employees retiring or resigning on or after 1st April 2023, the maximum statutory limit for tax exemption on leave encashment was increased from ₹3 Lakhs to ₹25 Lakhs."
@@ -105,7 +105,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. How is leave encashment taxed for Government Employees?",
+      "name": "How is leave encashment taxed for Government Employees?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For Central and State Government employees, leave encashment received at the time of retirement or superannuation is 100% EXEMPT from tax, without any upper limit."
@@ -113,7 +113,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. How is 'Average Salary' calculated for this exemption?",
+      "name": "How is 'Average Salary' calculated for this exemption?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Average Salary is the average of your Basic Salary + Dearness Allowance (DA) drawn during the 10 months immediately preceding your retirement or resignation."
@@ -121,7 +121,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. What if my company allows 40 days of leave per year?",
+      "name": "What if my company allows 40 days of leave per year?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Even if your employer grants you 40 days of leave per year, the Income Tax Act restricts the calculation to a maximum of 30 days of earned leave per year of completed service for the purpose of the exemption formula."
@@ -129,7 +129,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. Does this exemption apply on resignation?",
+      "name": "Does this exemption apply on resignation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes! The exemption under Section 10(10AA) applies whether you leave employment due to superannuation (retirement) or resignation."
@@ -137,7 +137,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. What happens in case of the death of the employee?",
+      "name": "What happens in case of the death of the employee?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "If leave encashment is received by the legal heirs of a deceased employee, the entire amount is fully tax-free. It does not form part of the total income of the deceased or the legal heirs."
@@ -145,7 +145,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Can I claim the ₹25 Lakhs limit multiple times?",
+      "name": "Can I claim the ₹25 Lakhs limit multiple times?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. The limit of ₹25 Lakhs is a lifetime limit for non-government employees. If you claimed an exemption of ₹5 Lakhs from a previous employer, the limit available for your next resignation/retirement will be reduced to ₹20 Lakhs."
@@ -416,7 +416,7 @@
                     </h2>
 
                     <div class="mb-4">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Type of Employee</label>
+                        <label for="inpEmpType" class="text-xs font-medium text-slate-600 block mb-2">Type of Employee</label>
                         <select id="inpEmpType" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
                             <option value="private">Non-Government (Private / PSU)</option>
                             <option value="govt">Government (State / Central)</option>
@@ -424,7 +424,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">When was it received?</label>
+                        <label for="inpTiming" class="text-xs font-medium text-slate-600 block mb-2">When was it received?</label>
                         <select id="inpTiming" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
                             <option value="retirement">At Retirement / Resignation</option>
                             <option value="service">During Employment (While Serving)</option>
@@ -438,33 +438,33 @@
 
                     <div id="privateInputsBlock">
                         <div class="mb-4">
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Total Leave Encashment Received (₹)</label>
+                            <label for="inpReceived" class="text-xs font-medium text-slate-600 block mb-1">Total Leave Encashment Received (₹)</label>
                             <input type="number" inputmode="decimal" id="inpReceived" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         </div>
                         <div class="mb-4">
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Average Monthly Salary of Last 10 Months (₹)</label>
+                            <label for="inpSalary" class="text-xs font-medium text-slate-600 block mb-1">Average Monthly Salary of Last 10 Months (₹)</label>
                             <input type="number" inputmode="decimal" id="inpSalary" value="70000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                             <p class="text-[10px] text-slate-400 mt-1">Include Basic Pay + Dearness Allowance (DA).</p>
                         </div>
                         <div class="grid grid-cols-2 gap-4 mb-4">
                             <div>
-                                <label class="text-xs font-medium text-slate-600 block mb-1">Years of Service</label>
+                                <label for="inpYears" class="text-xs font-medium text-slate-600 block mb-1">Years of Service</label>
                                 <input type="number" inputmode="numeric" id="inpYears" value="15" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                             </div>
                             <div>
-                                <label class="text-xs font-medium text-slate-600 block mb-1">Leave Earned per year</label>
+                                <label for="inpLeavePerYear" class="text-xs font-medium text-slate-600 block mb-1">Leave Earned per year</label>
                                 <input type="number" inputmode="decimal" id="inpLeavePerYear" value="30" max="365" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                             </div>
                         </div>
                         <div class="mb-6">
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Total Leaves already availed/encashed during service (Days)</label>
+                            <label for="inpLeaveAvailed" class="text-xs font-medium text-slate-600 block mb-1">Total Leaves already availed/encashed during service (Days)</label>
                             <input type="number" inputmode="decimal" id="inpLeaveAvailed" value="100" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         </div>
                     </div>
 
                     <div id="govtInputsBlock" style="display:none;">
                         <div class="mb-6">
-                            <label class="text-xs font-medium text-slate-600 block mb-1">Total Leave Encashment Received (₹)</label>
+                            <label for="inpReceivedGovt" class="text-xs font-medium text-slate-600 block mb-1">Total Leave Encashment Received (₹)</label>
                             <input type="number" inputmode="decimal" id="inpReceivedGovt" value="800000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none" step="any">
                         </div>
                     </div>
@@ -608,12 +608,34 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Leave Encashment Exemption Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Type of Employee</strong> and <strong>When was it received?</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Total Leave Encashment Received (₹)</strong> and <strong>Average Monthly Salary of Last 10 Months (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Is Leave Encashment received during service taxable?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is Leave Encashment received during service taxable?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -622,7 +644,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. What is the new maximum limit for leave encashment exemption?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the new maximum limit for leave encashment exemption?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -631,7 +653,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. How is leave encashment taxed for Government Employees?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How is leave encashment taxed for Government Employees?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -640,7 +662,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. How is 'Average Salary' calculated for this exemption?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How is 'Average Salary' calculated for this exemption?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -649,7 +671,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. What if my company allows 40 days of leave per year?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What if my company allows 40 days of leave per year?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -658,7 +680,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. Does this exemption apply on resignation?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does this exemption apply on resignation?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -667,7 +689,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. What happens in case of the death of the employee?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What happens in case of the death of the employee?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -676,7 +698,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Can I claim the ₹25 Lakhs limit multiple times?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I claim the ₹25 Lakhs limit multiple times?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -982,75 +1004,104 @@ International Money Transfer
             return new Intl.NumberFormat('en-IN').format(Math.round(val));
         }
 
-        document.getElementById('calcBtn').addEventListener('click', () => {
+        function calculate() {
             const isGovt = inpEmpType.value === 'govt';
             const isDuringService = inpTiming.value === 'service';
             
             const calcBreakdown = document.getElementById('calcBreakdown');
             const govtMessage = document.getElementById('govtMessage');
             const serviceMessage = document.getElementById('serviceMessage');
+            const insightsBox = document.getElementById('insightsBox');
             
             let received = 0;
-            if(isDuringService || isGovt) {
-                received = parseFloat(document.getElementById('inpReceivedGovt').value) || 0;
+            if (isDuringService || isGovt) {
+                received = Math.max(0, parseFloat(document.getElementById('inpReceivedGovt').value) || 0);
             } else {
-                received = parseFloat(document.getElementById('inpReceived').value) || 0;
+                received = Math.max(0, parseFloat(document.getElementById('inpReceived').value) || 0);
             }
 
             let exempt = 0;
             let taxable = 0;
+            let insightHtml = '';
 
             if (isDuringService) {
-                // Fully taxable for all
                 exempt = 0;
                 taxable = received;
                 calcBreakdown.style.display = 'none';
                 govtMessage.style.display = 'none';
                 serviceMessage.style.display = 'block';
+                insightHtml = `<strong>Tax Summary:</strong> Encashment during active employment is <strong>100% taxable</strong> (₹${formatIndian(taxable)}) at slab rate under both Old &amp; New Regimes.`;
             } 
             else if (isGovt) {
-                // Fully exempt at retirement for Govt
                 exempt = received;
                 taxable = 0;
                 calcBreakdown.style.display = 'none';
                 serviceMessage.style.display = 'none';
                 govtMessage.style.display = 'block';
+                insightHtml = `<strong>Tax Summary:</strong> Central/State Govt retirement leave encashment is <strong>100% tax-exempt</strong> under Sec 10(10AA) with no upper cap.`;
             } 
             else {
-                // Private Employee at Retirement/Resignation
                 calcBreakdown.style.display = 'block';
                 serviceMessage.style.display = 'none';
                 govtMessage.style.display = 'none';
 
-                const salary = parseFloat(document.getElementById('inpSalary').value) || 0;
-                const years = Math.floor(parseFloat(document.getElementById('inpYears').value) || 0); // Complete years only
-                let leavePerYear = parseFloat(document.getElementById('inpLeavePerYear').value) || 0;
-                const availed = parseFloat(document.getElementById('inpLeaveAvailed').value) || 0;
+                const salary = Math.max(0, parseFloat(document.getElementById('inpSalary').value) || 0);
+                const years = Math.max(0, Math.floor(parseFloat(document.getElementById('inpYears').value) || 0));
+                let leavePerYear = Math.max(0, parseFloat(document.getElementById('inpLeavePerYear').value) || 0);
+                const availed = Math.max(0, parseFloat(document.getElementById('inpLeaveAvailed').value) || 0);
 
-                // IT Act limits entitlement to 30 days max
                 if (leavePerYear > 30) leavePerYear = 30;
 
                 const leavesEntitled = years * leavePerYear;
                 const unavailed = Math.max(0, leavesEntitled - availed);
                 const cashEquiv = (unavailed / 30) * salary;
                 const tenMonths = 10 * salary;
-                const maxLimit = 2500000; // 25 Lakhs limit
+                const maxLimit = 2500000;
 
-                exempt = Math.min(received, maxLimit, tenMonths, cashEquiv);
+                const factors = [
+                    { label: 'Actual Amount Received', val: received },
+                    { label: '₹25L Lifetime Cap', val: maxLimit },
+                    { label: '10 Months Avg Salary', val: tenMonths },
+                    { label: 'Cash Equiv. of Unavailed Leaves', val: cashEquiv }
+                ].sort((a, b) => a.val - b.val);
+
+                exempt = factors[0].val;
                 taxable = Math.max(0, received - exempt);
 
                 document.getElementById('resActual').innerText = `₹${formatIndian(received)}`;
                 document.getElementById('res10Months').innerText = `₹${formatIndian(tenMonths)}`;
                 document.getElementById('resCashEquiv').innerText = `₹${formatIndian(cashEquiv)}`;
+                insightHtml = `<strong>Tax Summary:</strong> Capped by <strong>${factors[0].label}</strong> (${unavailed} unavailed days under 30-day/yr rule). ₹25L is a lifetime cap across employers &amp; applies under both Old &amp; New Regimes.`;
             }
 
             document.getElementById('resExempt').innerText = `₹${formatIndian(exempt)}`;
             document.getElementById('resTaxable').innerText = `₹${formatIndian(taxable)}`;
+            if (insightsBox) insightsBox.innerHTML = insightHtml;
+        }
+
+        function resetCalculator() {
+            inpEmpType.value = 'private';
+            inpTiming.value = 'retirement';
+            document.getElementById('inpReceived').value = 800000;
+            document.getElementById('inpReceivedGovt').value = 800000;
+            document.getElementById('inpSalary').value = 70000;
+            document.getElementById('inpYears').value = 15;
+            document.getElementById('inpLeavePerYear').value = 30;
+            document.getElementById('inpLeaveAvailed').value = 100;
+            toggleInputs();
+            calculate();
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', calculate);
+        inpEmpType.addEventListener('change', calculate);
+        inpTiming.addEventListener('change', calculate);
+        ['inpReceived', 'inpReceivedGovt', 'inpSalary', 'inpYears', 'inpLeavePerYear', 'inpLeaveAvailed'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
         });
 
         window.addEventListener('DOMContentLoaded', () => {
             toggleInputs();
-            document.getElementById('calcBtn').click();
+            calculate();
         });
     </script>
 </body>

@@ -130,7 +130,7 @@
       "name": "How much to save monthly for a ₹30 Lakh wedding?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you have 5 years, a monthly SIP of ₹35,000 at 12% returns will help you reach a ₹30 Lakh goal. Use our calculator above to adjust for inflation."
+        "text": "If you have 5 years, a monthly SIP of ₹36,370 at 12% returns will help you reach a ₹30 Lakh goal (₹35,000/mo reaches ~₹28.87L). Use our calculator above to adjust for inflation."
       }
     },
     {
@@ -378,7 +378,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Today's Estimated Cost (₹)</label>
+                            <label for="baseCost" class="text-sm font-medium text-slate-600">Today's Estimated Cost (₹)</label>
                             <input type="number" inputmode="decimal" id="baseCost" value="1500000" min="100000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="baseCostRange" min="500000" max="25000000" step="100000" value="1500000" class="w-full py-2 cursor-pointer" aria-label="Today's Estimated Cost (₹) slider">
@@ -386,7 +386,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Planned Wedding Year</label>
+                            <label for="targetYear" class="text-sm font-medium text-slate-600">Planned Wedding Year</label>
                             <div class="relative w-full sm:w-28 text-pretty">
                                 <input type="number" inputmode="numeric" id="targetYear" value="2030" min="2026" max="2045" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500">
                             </div>
@@ -396,7 +396,7 @@
 
                     <div class="mb-6 text-pretty">
                         <div class="flex justify-between mb-2">
-                            <label class="text-sm font-medium text-slate-600">Annual Wedding Inflation (%)</label>
+                            <label for="inflationRate" class="text-sm font-medium text-slate-600">Annual Wedding Inflation (%)</label>
                             <span class="text-sm font-bold text-blue-600" id="inflationLabel">10%</span>
                         </div>
                         <input type="range" id="inflationRate" min="5" max="20" step="0.5" value="10" class="w-full py-2 cursor-pointer" aria-label="Annual Wedding Inflation (%) slider">
@@ -487,9 +487,6 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -577,7 +574,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Wedding Expense &amp; Inflation Planner (2026 India Edition)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Select Wedding Tier</strong> and <strong>Today&#x27;s Estimated Cost (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Planned Wedding Year</strong> and <strong>Annual Wedding Inflation (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty text-pretty text-pretty">Wedding Planning FAQs</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty text-pretty text-pretty text-pretty">
@@ -622,7 +641,7 @@
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">
-                            If you have 5 years, a monthly SIP of ₹35,000 at 12% returns will help you reach a ₹30 Lakh goal. Use our calculator above to adjust for inflation.
+                            If you have 5 years, a monthly SIP of ₹36,370 at 12% returns will help you reach a ₹30 Lakh goal (₹35,000/mo reaches ~₹28.87L). Use our calculator above to adjust for inflation.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty text-pretty">
@@ -634,8 +653,8 @@
                             Only as a last resort. Wedding loans are usually high-interest personal loans (11% - 16%). It is far better to start a systematic investment early to avoid starting your marriage with a heavy debt burden.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is the typical wedding inflation rate in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Wedding expenses (venues, catering, jewelry, and photography) historically experience an inflation rate of 10% to 12% annually in India, significantly outpacing standard retail inflation.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Which investment asset class is best suited for a wedding goal 3 to 5 years away?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">For a 3 to 5-year timeline, balanced advantage funds, multi-asset allocation funds, or equity savings funds offer a prudent blend of inflation-beating growth with lower drawdown risk than pure equity funds.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the typical wedding inflation rate in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Wedding expenses (venues, catering, jewelry, and photography) historically experience an inflation rate of 10% to 12% annually in India, significantly outpacing standard retail inflation.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Which investment asset class is best suited for a wedding goal 3 to 5 years away?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">For a 3 to 5-year timeline, balanced advantage funds, multi-asset allocation funds, or equity savings funds offer a prudent blend of inflation-beating growth with lower drawdown risk than pure equity funds.</div></details>
                 </div>
             </section>
         </div>
@@ -970,7 +989,7 @@ International Money Transfer
         const futurePct = 100 - basePct;
         
         elements.baseBar.style.width = basePct + "%";
-        elements.futureBar.style.width = "100%"; // Future bar is total
+        elements.futureBar.style.width = `${Math.max(0, Math.min(100, 100 - todayWeight))}%`;
         
         elements.baseBarText.textContent = `${basePct}% Current Budget`;
         elements.futureBarText.textContent = `+${futurePct}% Inflation Gap`;

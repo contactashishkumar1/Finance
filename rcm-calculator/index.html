@@ -89,7 +89,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is Reverse Charge Mechanism (RCM)?",
+      "name": "What is Reverse Charge Mechanism (RCM)?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Typically, the supplier of goods or services pays the GST. Under RCM, the liability to pay GST shifts from the supplier to the recipient of the goods or services."
@@ -97,7 +97,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What are common services under RCM?",
+      "name": "What are common services under RCM?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Common services include Goods Transport Agency (GTA), Legal Services by advocates, Sponsorship services, Security services, and Renting of motor vehicles."
@@ -105,7 +105,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. What is the RCM rate for Goods Transport Agency (GTA)?",
+      "name": "What is the RCM rate for Goods Transport Agency (GTA)?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "If the GTA does not charge forward charge GST, the recipient must pay 5% GST under RCM. The recipient can claim ITC on this 5% payment."
@@ -113,7 +113,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. What is the RCM rate for Legal Services?",
+      "name": "What is the RCM rate for Legal Services?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Legal services provided by an individual advocate or senior advocate to a business entity are subject to 18% GST under RCM."
@@ -121,7 +121,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Can I claim Input Tax Credit (ITC) for RCM paid?",
+      "name": "Can I claim Input Tax Credit (ITC) for RCM paid?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, a registered person who pays tax under RCM can claim ITC for that amount in the same month, provided the goods or services are used for business purposes."
@@ -129,7 +129,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. Can I use ITC to pay RCM liabilities?",
+      "name": "Can I use ITC to pay RCM liabilities?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No! RCM liabilities MUST be paid in cash (using the electronic cash ledger). You cannot use your existing Input Tax Credit balance to pay off RCM."
@@ -137,7 +137,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Does a composition dealer have to pay RCM?",
+      "name": "Does a composition dealer have to pay RCM?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, composition dealers must also pay tax under RCM if they purchase applicable goods/services. However, they CANNOT claim ITC for the RCM paid."
@@ -145,7 +145,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Do I need to issue an invoice for RCM?",
+      "name": "Do I need to issue an invoice for RCM?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, if you purchase from an unregistered supplier and pay RCM, you must issue a 'Self-Invoice' and a Payment Voucher under Section 31 of the CGST Act."
@@ -428,7 +428,7 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Service Type</label>
+                        <label for="serviceType" class="text-xs font-medium text-slate-600 block mb-2">Service Type</label>
                         <select id="serviceType" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none bg-blue-50">
                             <option value="5">Goods Transport Agency (GTA) - 5%</option>
                             <option value="18">Legal Services by Advocate - 18%</option>
@@ -439,15 +439,15 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Location of Supplier</label>
+                        <label for="locationType" class="text-xs font-medium text-slate-600 block mb-2">Location of Supplier</label>
                         <select id="locationType" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                            <option value="intra">Same State (Intra-State) -> CGST + SGST</option>
-                            <option value="inter">Different State (Inter-State) -> IGST</option>
+                            <option value="intra">Same State (Intra-State) → CGST + SGST</option>
+                            <option value="inter">Different State (Inter-State) → IGST</option>
                         </select>
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Transaction Value (Bill Amount ₹)</label>
+                        <label for="billValue" class="text-xs font-medium text-slate-600 block mb-2">Transaction Value (Bill Amount ₹)</label>
                         <input type="number" inputmode="decimal" id="billValue" value="50000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                     </div>
 
@@ -630,12 +630,30 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your GST RCM Calculator Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is Reverse Charge Mechanism (RCM)?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is Reverse Charge Mechanism (RCM)?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -644,7 +662,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. What are common services under RCM?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What are common services under RCM?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -653,7 +671,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. What is the RCM rate for Goods Transport Agency (GTA)?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the RCM rate for Goods Transport Agency (GTA)?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -662,7 +680,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. What is the RCM rate for Legal Services?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the RCM rate for Legal Services?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -671,7 +689,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Can I claim Input Tax Credit (ITC) for RCM paid?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I claim Input Tax Credit (ITC) for RCM paid?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -680,7 +698,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. Can I use ITC to pay RCM liabilities?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I use ITC to pay RCM liabilities?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -689,7 +707,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Does a composition dealer have to pay RCM?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does a composition dealer have to pay RCM?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -698,7 +716,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Do I need to issue an invoice for RCM?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Do I need to issue an invoice for RCM?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1021,7 +1039,7 @@ International Money Transfer
               try {
                 const serviceVal = elements.serviceType.value;
                 const location = elements.locationType.value;
-                const bill = parseFloat(elements.billValue.value) || 0;
+                const bill = Math.max(0, parseFloat(elements.billValue.value) || 0);
 
                 let rate = 0;
                 if(serviceVal === '5' || serviceVal === '5_rent') {
@@ -1043,11 +1061,24 @@ International Money Transfer
                 } else {
                     elements.resIGST.innerText = `₹${formatIndian(totalTax)}`;
                 }
+
+                const insightsBox = document.getElementById('insightsBox');
+                if (insightsBox) {
+                    insightsBox.innerHTML = `<p><strong>Compliance Rule:</strong> Pay <strong>₹${formatIndian(totalTax)}</strong> via the <strong>Electronic Cash Ledger</strong> in GSTR-3B (you cannot offset RCM with existing ITC). Issue a self-invoice if the supplier is unregistered, and claim eligible ITC in the same tax period.</p>`;
+                }
               } finally {
                 elements.loadingOverlay.classList.add('hidden');
                 elements.loadingOverlay.classList.remove('flex');
               }
             }, 300);
+        }
+
+        function resetCalculator() {
+            elements.serviceType.selectedIndex = 0;
+            elements.locationType.value = 'intra';
+            elements.billValue.value = 50000;
+            updateBoxes();
+            calculate();
         }
 
         elements.calcBtn.addEventListener('click', calculate);

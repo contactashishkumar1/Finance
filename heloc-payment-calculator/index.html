@@ -446,7 +446,33 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-4">HELOC Available Equity &amp; Payment Formula</h2>
                 <div class="formula-box text-blue-800 text-center mb-6 text-sm">Max HELOC Line = Max(0, Home Value × CLTV% − Current Mortgage Balance)<br>Draw Payment = Drawn Amount × (APR ÷ 1200) &nbsp;|&nbsp; Repay P&I = Drawn × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup>−1)</div>
                 <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
-                    <p class='font-bold mb-2'>Example: $500k Home, $260k Mortgage (85% CLTV → $165k Max Line), $80,000 Drawn @ 8.5% APR (10-Yr Draw / 20-Yr Repay)</p><ul class='list-disc ml-5 space-y-1'><li>Draw Period Interest-Only: <strong>$567/mo</strong> ($68k interest over 10 yrs).</li><li>Repayment Period (20 yrs P&I): Jumps to <strong>$694/mo</strong> (or <strong>$990/mo</strong> on a 10-yr repayment)!</li></ul>
+                    <p class="font-bold mb-2">Example: $500k Home, $260k Mortgage (85% CLTV → $165k Max Line), $80,000 Drawn @ 8.5% APR (10-Yr Draw)</p>
+                    <ul class="list-disc ml-5 space-y-1">
+                        <li>Draw Period Interest-Only: <strong>$567/mo</strong> ($68,000 interest over 10 yrs).</li>
+                        <li>15-Yr Repayment (default above): <strong>$788/mo</strong> (+39% jump; $61,802 repay interest).</li>
+                        <li>20-Yr Repayment: <strong>$694/mo</strong> (+23% jump) &nbsp;|&nbsp; 10-Yr Repayment: <strong>$992/mo</strong> (+75% jump).</li>
+                    </ul>
+                </div>
+                <div class="mt-6 space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">How to Use This HELOC Calculator</h3>
+                    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5">
+                        <li><strong>Enter your Home Value and current Mortgage Balance</strong> plus lender Max CLTV % (usually 80%–85%) to see your credit line limit.</li>
+                        <li><strong>Input your planned Draw Amount and current variable APR %</strong> — interest applies only to the drawn balance, not the full limit.</li>
+                        <li><strong>Adjust Draw Years and Repay Years</strong> (default 10-yr draw / 15-yr repay) to stress-test the monthly bill when amortization starts.</li>
+                    </ol>
+                    <h3 class="text-lg font-bold text-slate-900 pt-2">How to Read Your Payment Shock Jump</h3>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                                <tr><th class="p-3 font-semibold">Draw → Repay Jump</th><th class="p-3 font-semibold">Risk Level</th><th class="p-3 font-semibold">Suggested Action</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr><td class="p-3 font-semibold">Under +25%</td><td class="p-3 font-bold text-emerald-700">Manageable</td><td class="p-3">Longer repayment term softens the step-up; keep a buffer for Prime Rate hikes.</td></tr>
+                                <tr><td class="p-3 font-semibold">+25% to +50%</td><td class="p-3 font-bold text-amber-600">Moderate Shock</td><td class="p-3">Start paying small voluntary principal amounts during the Draw period to cut reset risk.</td></tr>
+                                <tr><td class="p-3 font-semibold">Over +50%</td><td class="p-3 font-bold text-red-600">High Shock</td><td class="p-3">Budget now for the P&amp;I amount or consider locking a fixed-rate Home Equity Loan.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
             

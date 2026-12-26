@@ -434,6 +434,25 @@
             <p>Indian banks (SBI, HDFC, ICICI, Axis) apply two key checks: <strong>FOIR (Fixed Obligation to Income Ratio)</strong>—usually 50% for lower salaries (₹25K–₹35K) and 60%–65% for salaries above ₹50K—and <strong>LTV (Loan-to-Value)</strong>, where RBI caps bank funding at 75%–90% of property cost (requiring 10%–25% down payment from you).</p>
             <h3>Worked Example: ₹75,000 Monthly Salary</h3>
             <p>At 60% FOIR and ₹0 existing EMIs, max affordable EMI = <code>₹45,000/month</code>. Over 20 years at 8.5% p.a., that unlocks a maximum loan of <strong>₹51.85 Lakh</strong>, letting you buy up to a <strong>~₹64.8 Lakh home</strong> with a 20% down payment.</p>
+            <h3>How to Use This Calculator</h3>
+            <ol>
+                <li><strong>Enter net monthly in-hand salary</strong> (plus any earning co-applicant's salary to boost household eligibility).</li>
+                <li><strong>Subtract existing monthly EMIs</strong> (car, personal, or education loans) that eat into your FOIR limit.</li>
+                <li><strong>Adjust rate, tenure, and FOIR %</strong> (50% for lower incomes, 60%–65% for higher incomes) to compare bank offers.</li>
+            </ol>
+            <h3>How to Read Your Eligibility &amp; Avoid Rejection</h3>
+            <div class="overflow-x-auto not-prose">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr><th class="p-3 font-bold text-slate-700">Checkpoint</th><th class="p-3 font-bold text-slate-700">Safe Target</th><th class="p-3 font-bold text-slate-700">Why It Matters</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-slate-800">FOIR (Total EMIs ÷ Income)</td><td class="p-3 font-bold text-emerald-700">Under 45%–50%</td><td class="p-3">Max approval may hit 60%, but lower EMI leaves room for savings and rate hikes.</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">RBI LTV Cap</td><td class="p-3 font-bold text-blue-700">75% – 90%</td><td class="p-3">90% up to ₹30L, 80% for ₹30L–₹75L, 75% above ₹75L (budget stamp duty separately).</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">CIBIL Score</td><td class="p-3 font-bold text-amber-600">750+</td><td class="p-3">Lower scores face higher spreads or tighter LTV caps.</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </article>
 
         <!-- FAQs Section -->
@@ -795,7 +814,7 @@ International Money Transfer
         }
 
         function calculate() {
-            const totalSal = (parseFloat(salInp.value) || 0) + (parseFloat(coInp.value) || 0);
+            const totalSal = Math.max(0, parseFloat(salInp.value) || 0) + Math.max(0, parseFloat(coInp.value) || 0);
             const existing = Math.max(0, parseFloat(emiInp.value) || 0);
             const _rr = parseFloat(rateInp.value); const rate = Math.max(0, Number.isFinite(_rr) ? _rr : 8.5);
             const yrs = Math.max(1, Math.min(35, parseInt(yrsInp.value, 10) || 20));
@@ -803,7 +822,7 @@ International Money Transfer
 
             const availEmi = Math.max(0, totalSal * foir - existing);
             const r = rate / 12 / 100, n = yrs * 12;
-            const loan = availEmi / ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
+            const loan = r > 0 ? availEmi / ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)) : availEmi * n;
             const prop = loan / 0.80;
             const down = prop - loan;
 

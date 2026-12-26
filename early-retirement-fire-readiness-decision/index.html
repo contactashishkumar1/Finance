@@ -306,7 +306,29 @@
         </article>
 
         <!-- FAQs -->
-        <section id="faqs" class="space-y-4">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Can I Retire Early? Indian FIRE Readiness Decision Maker</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Age</strong> and <strong>Current Investable Corpus (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Current Monthly Expenses (₹)</strong> and <strong>Kids Edu / Big One-Time Goals (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+    </section>
+
+    <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 text-center">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden card-shadow">
@@ -655,22 +677,25 @@ International Money Transfer
             const swr = freeCorp > 0 ? (expYr / freeCorp) * 100 : 99;
 
             // Simulate survival to age 90
-            let bal = freeCorp, runOutAge = 90, e = expYr;
+            let bal = freeCorp, runOutAge = 90, ranOut = false, e = expYr;
             for (let a = age; a <= 90; a++) {
                 bal = bal * (1 + r) - e;
-                if (bal <= 0) { runOutAge = a; break; }
+                if (bal <= 0) { runOutAge = a; ranOut = true; break; }
                 e *= (1 + inf);
             }
-            const ready = freeCorp >= target33 && runOutAge >= 90;
+            const ready = freeCorp >= target33 && !ranOut;
+            const longevityLabel = ranOut ? `Age ${runOutAge}` : 'Age 90+';
 
             document.getElementById("decisionVerdictTitle").textContent = ready
                 ? `FIRE Ready! Corpus lasts past age 90`
-                : `Not Yet — ${ArthDecision.formatINR(gap, {compact:true})} short of 33× FIRE`;
-            document.getElementById("decisionVerdictSub").textContent = `After carving out ${ArthDecision.formatINR(goals, {compact:true})} for one-time goals, your working corpus is ${ArthDecision.formatINR(freeCorp, {compact:true})} (implied withdrawal rate: ${swr.toFixed(2)}%, lasts to age ${runOutAge >= 90 ? '90+' : runOutAge}).`;
+                : (!ranOut && freeCorp < target33
+                    ? `Lasts to 90+ — ${ArthDecision.formatINR(gap, {compact:true})} below 33× buffer`
+                    : `Not Yet — ${ArthDecision.formatINR(gap, {compact:true})} short of 33× FIRE`);
+            document.getElementById("decisionVerdictSub").textContent = `After carving out ${ArthDecision.formatINR(goals, {compact:true})} for one-time goals, your working corpus is ${ArthDecision.formatINR(freeCorp, {compact:true})} (implied withdrawal rate: ${swr.toFixed(2)}%, lasts to ${longevityLabel.toLowerCase()}).`;
             document.getElementById("decisionMetrics").innerHTML = `
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">33× FIRE Target</p><p class="text-lg font-extrabold text-blue-700">${ArthDecision.formatINR(target33, {compact:true})}</p></div>
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Current SWR</p><p class="text-lg font-extrabold ${swr <= 3.3 ? 'text-emerald-700' : 'text-rose-600'}">${swr.toFixed(2)}%</p></div>
-                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Money Lasts To</p><p class="text-lg font-extrabold text-amber-700">Age ${runOutAge >= 90 ? '90+' : runOutAge}</p></div>
+                <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Money Lasts To</p><p class="text-lg font-extrabold text-amber-700">${longevityLabel}</p></div>
             `;
             ArthDecision.renderBars("decisionBars", [
                 { label: "Your Corpus (Excl. Goals)", value: Math.max(1, freeCorp), winner: ready, tone: "blue", note: `Current withdrawal rate: ${swr.toFixed(2)}%` },
@@ -679,9 +704,9 @@ International Money Transfer
             document.getElementById("decisionBreakdownBody").innerHTML = `
                 <tr><td class="p-3 font-medium text-slate-900">Net Investable Corpus</td><td class="p-3 text-right font-bold">${ArthDecision.formatINR(freeCorp)}</td><td class="p-3 text-right">${ArthDecision.formatINR(target33)}</td></tr>
                 <tr><td class="p-3 font-medium text-slate-900">Withdrawal Rate (SWR)</td><td class="p-3 text-right font-bold">${swr.toFixed(2)}%</td><td class="p-3 text-right">≤ 3.0% – 3.3%</td></tr>
-                <tr><td class="p-3 font-medium text-slate-900">Portfolio Longevity</td><td class="p-3 text-right font-bold">Age ${runOutAge >= 90 ? '90+' : runOutAge}</td><td class="p-3 text-right">Age 90+</td></tr>
+                <tr><td class="p-3 font-medium text-slate-900">Portfolio Longevity</td><td class="p-3 text-right font-bold">${longevityLabel}</td><td class="p-3 text-right">Age 90+</td></tr>
             `;
-            lastSummary = `Indian FIRE Test (Age ${age}): Corpus ${ArthDecision.formatINR(freeCorp, {compact:true})} vs Target ${ArthDecision.formatINR(target33, {compact:true})} (SWR ${swr.toFixed(2)}%, lasts to ${runOutAge >= 90 ? '90+' : 'age ' + runOutAge}).`;
+            lastSummary = `Indian FIRE Test (Age ${age}): Corpus ${ArthDecision.formatINR(freeCorp, {compact:true})} vs Target ${ArthDecision.formatINR(target33, {compact:true})} (SWR ${swr.toFixed(2)}%, lasts to ${longevityLabel.toLowerCase()}).`;
         }
         ArthDecision.bindDecisionTool({ slug: "early-retirement-fire-readiness-decision", title: "Indian FIRE Readiness Test", inputIds: ids, defaults: presets[0].values, presets, presetContainerId: "decisionPresets", savedContainerId: "decisionSavedList", onCalculate: calc, getSummary: () => lastSummary });
         

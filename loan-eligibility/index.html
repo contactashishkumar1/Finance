@@ -400,7 +400,7 @@
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Employment Type</label>
+                        <label for="empTypeSelect" class="text-sm font-medium text-slate-600 block mb-2 text-pretty">Employment Type</label>
                         <select id="empTypeSelect" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 transition-all bg-white cursor-pointer">
                             <option value="salaried" selected>Salaried Professional</option>
                             <option value="self">Self-Employed / Business</option>
@@ -410,7 +410,7 @@
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
                             <!-- Label ID for dynamic text switching -->
-                            <label id="incomeLabelText" class="text-sm font-medium text-slate-600">Net Monthly Salary (₹)</label>
+                            <label for="salaryInput" id="incomeLabelText" class="text-sm font-medium text-slate-600">Net Monthly Salary (₹)</label>
                             <input type="number" inputmode="decimal" id="salaryInput" value="75000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="salaryRange" min="10000" max="1000000" step="1000" value="75000" class="w-full" aria-label="Net Monthly Salary (₹) slider">
@@ -418,7 +418,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Existing EMIs (₹)</label>
+                            <label for="existingInput" class="text-sm font-medium text-slate-600">Existing EMIs (₹)</label>
                             <input type="number" inputmode="decimal" id="existingInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="existingRange" min="0" max="200000" step="1000" value="0" class="w-full" aria-label="Existing EMIs (₹) slider">
@@ -426,7 +426,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="5" max="20" step="0.1" value="8.5" class="w-full" aria-label="Interest Rate (%) slider">
@@ -434,7 +434,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Tenure (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Tenure (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="20" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="30" value="20" class="w-full" aria-label="Tenure (Years) slider">
@@ -621,7 +621,29 @@
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Loan Eligibility Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Employment Type</strong> and <strong>Net Monthly Salary (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Existing EMIs (₹)</strong> and <strong>Interest Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What salary is required for ₹50 lakh home loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Assuming 8.5% interest and 20-year tenure, the net monthly salary required is approx ₹75,000 to ₹85,000 if you have no other debts.</div></details>
@@ -931,10 +953,10 @@ International Money Transfer
 
         function updateCalculations() {
             const isSalaried = elements.empType.value === 'salaried';
-            const income = parseFloat(elements.salaryInp.value) || 0;
-            const existingEmi = parseFloat(elements.existingInp.value) || 0;
-            const annualRate = parseFloat(elements.rateInp.value) || 0;
-            const years = parseFloat(elements.yearsInp.value) || 0;
+            const income = Math.max(0, parseFloat(elements.salaryInp.value) || 0);
+            const existingEmi = Math.max(0, parseFloat(elements.existingInp.value) || 0);
+            const annualRate = Math.max(0, parseFloat(elements.rateInp.value) || 0);
+            const years = Math.min(50, Math.max(0, parseFloat(elements.yearsInp.value) || 0));
 
             // DYNAMIC LABEL UPDATE
             elements.salaryLabel.textContent = isSalaried ? "Net Monthly Salary (₹)" : "Net Monthly Income (₹)";
@@ -1006,6 +1028,10 @@ International Money Transfer
             elements.calcBtn.addEventListener('click', updateCalculations);
             updateCalculations();
         });
+
+        function resetCalculator() {
+            applyEligPreset(75000, 0, 8.5, 20);
+        }
 
         function applyEligPreset(sal, existing, rate, yrs) {
             elements.empType.value = 'salaried';
