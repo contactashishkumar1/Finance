@@ -278,12 +278,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -297,11 +297,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -414,7 +416,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Gross Monthly Income (₹)</label>
+                            <label for="incomeInput" class="text-sm font-medium text-slate-600">Gross Monthly Income (₹)</label>
                             <input type="number" inputmode="decimal" id="incomeInput" value="150000" min="10000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="incomeRange" min="10000" max="1000000" step="1000" value="150000" class="w-full py-2 cursor-pointer" aria-label="Gross Monthly Income (₹) slider">
@@ -422,7 +424,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Total Down Payment (₹)</label>
+                            <label for="downpaymentInput" class="text-sm font-medium text-slate-600">Total Down Payment (₹)</label>
                             <input type="number" inputmode="decimal" id="downpaymentInput" value="1000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="downpaymentRange" min="0" max="50000000" step="50000" value="1000000" class="w-full py-2 cursor-pointer" aria-label="Total Down Payment (₹) slider">
@@ -430,7 +432,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Existing Monthly Debts (₹)</label>
+                            <label for="debtInput" class="text-sm font-medium text-slate-600">Existing Monthly Debts (₹)</label>
                             <input type="number" inputmode="decimal" id="debtInput" value="10000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="debtRange" min="0" max="200000" step="500" value="10000" class="w-full py-2 cursor-pointer" aria-label="Existing Monthly Debts (₹) slider">
@@ -438,7 +440,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -449,7 +451,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Loan Tenure (Years)</label>
+                            <label for="tenureInput" class="text-sm font-medium text-slate-600">Loan Tenure (Years)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="tenureInput" value="20" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -670,26 +672,26 @@
 
             <!-- FAQ Section -->
             <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Home Affordability Limit</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Net Monthly Take-Home Income</strong> (not Gross CTC) and subtract all existing EMIs (car, personal, education, credit card dues).</li>
-            <li><strong>Set Interest Rate, Loan Tenure, and Ready Down Payment</strong> — banks typically approve EMIs up to 40%–50% of net monthly income (FOIR).</li>
-            <li><strong>Leave a buffer for upfront cash:</strong> don't put 100% of your savings into down payment — keep 8%–10% extra for stamp duty, registration, and interiors.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Total EMIs ÷ Take-Home Pay</th><th class="p-3 font-semibold">Comfort Zone</th><th class="p-3 font-semibold">Practical Advice</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Bank will likely approve smoothly, and you can still invest via SIPs.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Stretched</td><td class="p-3 text-slate-700">Bank may approve, but keep at least 6 months of EMIs in an emergency fund.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Over 45% – 50%</td><td class="p-3 font-bold text-rose-700">High Risk</td><td class="p-3 text-slate-700">Even a 1% floating rate hike hurts cash flow — clear existing loans or buy lower.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Bank approval ≠ personal comfort:</strong> Never borrow the absolute maximum number a lender offers — price your home on a stress-tested +1.5% interest rate.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Home Affordability Limit</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Net Monthly Take-Home Income</strong> (not Gross CTC) and subtract all existing EMIs (car, personal, education, credit card dues).</li>
+      <li><strong>Set Interest Rate, Loan Tenure, and Ready Down Payment</strong> — banks typically approve EMIs up to 40%–50% of net monthly income (FOIR).</li>
+      <li><strong>Leave a buffer for upfront cash:</strong> don't put 100% of your savings into down payment — keep 8%–10% extra for stamp duty, registration, and interiors.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Total EMIs ÷ Take-Home Pay</th><th class="p-3 font-semibold">Comfort Zone</th><th class="p-3 font-semibold">Practical Advice</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Bank will likely approve smoothly, and you can still invest via SIPs.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Stretched</td><td class="p-3 text-slate-700">Bank may approve, but keep at least 6 months of EMIs in an emergency fund.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Over 45% – 50%</td><td class="p-3 font-bold text-rose-700">High Risk</td><td class="p-3 text-slate-700">Even a 1% floating rate hike hurts cash flow — clear existing loans or buy lower.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Bank approval ≠ personal comfort:</strong> Never borrow the absolute maximum number a lender offers — price your home on a stress-tested +1.5% interest rate.</div>
+  </section>
 
     <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Home Affordability FAQs</h2>
@@ -822,7 +824,7 @@
                 </a>
                 <a href="/loan-affordability/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💰</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Loan Affordability Calculator</h4>
                         </div>
@@ -838,7 +840,7 @@
                 </a>
                 <a href="/20-4-10-car-affordability-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🚙</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🚗</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">20/4/10 Car Affordability</h4>
                         </div>
@@ -854,7 +856,7 @@
                 </a>
                 <a href="/home-loan-sip-offset-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏡</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Home Loan SIP Offset</h4>
                         </div>
@@ -886,7 +888,7 @@
                 </a>
                 <a href="/sbi-home-loan-emi-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏦</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">SBI Home Loan EMI Calculator</h4>
                         </div>
@@ -902,7 +904,7 @@
                 </a>
                 <a href="/hdfc-home-loan-emi-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏦</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">HDFC Home Loan EMI Calculator</h4>
                         </div>
@@ -928,7 +930,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

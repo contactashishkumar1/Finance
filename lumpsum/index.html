@@ -267,12 +267,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -286,11 +286,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -399,7 +401,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Initial Investment (₹)</label>
+                            <label for="principalInput" class="text-sm font-medium text-slate-600">Initial Investment (₹)</label>
                             <input type="number" inputmode="decimal" id="principalInput" value="100000" min="500" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="principalRange" min="0" max="100000000" step="100000" value="100000" class="w-full" aria-label="Initial Investment (₹) slider">
@@ -408,7 +410,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Expected Return (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected Return (% p.a)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="1" max="30" step="0.1" value="12" class="w-full" aria-label="Expected Return (% p.a) slider">
@@ -421,7 +423,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Tenure (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Tenure (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="40" value="10" class="w-full" aria-label="Tenure (Years) slider">
@@ -579,26 +581,26 @@
 
             <!-- FAQ Section -->
             <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Lumpsum Projection</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter your one-time Investment Amount</strong>, expected annual return (10%–12% for diversified equity funds; 6%–7% for debt), and holding period in years.</li>
-            <li><strong>Compare Total Invested vs Wealth Gained</strong> and notice how compounding accelerates steeply in the final 3–5 years.</li>
-            <li><strong>Account for taxes &amp; inflation:</strong> equity LTCG above ₹1.25L/yr is taxed at 12.5%, and 6% inflation roughly halves money's buying power every 12 years.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Time Horizon</th><th class="p-3 font-semibold">Recommended Fund Category</th><th class="p-3 font-semibold">Realistic Return Expectation</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-emerald-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">~6% – 7.5% (protect capital first).</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">3 – 5 years</td><td class="p-3 font-bold text-amber-700">Balanced Advantage / Hybrid</td><td class="p-3 text-slate-700">~8% – 10% (lower drawdown risk).</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-blue-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">~10% – 12% (use STP if market feels high).</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Nervous about timing a big bonus?</strong> Park it in a liquid fund and drip into equity over 6–12 months using the <a href='/stp-calculator/' class='text-blue-700 underline font-semibold'>STP Calculator</a>.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Lumpsum Projection</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter your one-time Investment Amount</strong>, expected annual return (10%–12% for diversified equity funds; 6%–7% for debt), and holding period in years.</li>
+      <li><strong>Compare Total Invested vs Wealth Gained</strong> and notice how compounding accelerates steeply in the final 3–5 years.</li>
+      <li><strong>Account for taxes &amp; inflation:</strong> equity LTCG above ₹1.25L/yr is taxed at 12.5%, and 6% inflation roughly halves money's buying power every 12 years.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Time Horizon</th><th class="p-3 font-semibold">Recommended Fund Category</th><th class="p-3 font-semibold">Realistic Return Expectation</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-emerald-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">~6% – 7.5% (protect capital first).</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">3 – 5 years</td><td class="p-3 font-bold text-amber-700">Balanced Advantage / Hybrid</td><td class="p-3 text-slate-700">~8% – 10% (lower drawdown risk).</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-blue-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">~10% – 12% (use STP if market feels high).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Nervous about timing a big bonus?</strong> Park it in a liquid fund and drip into equity over 6–12 months using the <a href='/stp-calculator/' class='text-blue-700 underline font-semibold'>STP Calculator</a>.</div>
+  </section>
 
     <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
@@ -653,7 +655,7 @@
                 </a>
                 <a href="/sip-vs-stp-vs-lumpsum-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Lumpsum vs 6-Mo STP vs 12-Mo STP Decision</h4>
                         </div>
@@ -701,7 +703,7 @@
                 </a>
                 <a href="/goal-portfolio/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Goal Based Portfolio Rebalancing Planner</h4>
                         </div>
@@ -717,7 +719,7 @@
                 </a>
                 <a href="/goal-sip-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📈</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Goal SIP Calculator</h4>
                         </div>
@@ -775,7 +777,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

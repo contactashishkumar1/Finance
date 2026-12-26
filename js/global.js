@@ -169,7 +169,7 @@
 
   function trackRecentCalculator() {
     try {
-      const isCalcPage = Boolean(document.querySelector('#calculator-actions, script[src*="calculator-actions.js"]'));
+      const isCalcPage = Boolean(document.querySelector('#calculator-actions, script[src*="calculator-actions.js"], script[src*="decision-engine.js"]'));
       if (!isCalcPage) return;
       let path = window.location.pathname || "/";
       if (!path.endsWith("/")) path += "/";
@@ -184,7 +184,7 @@
       const existing = JSON.parse(localStorage.getItem(key) || "[]");
       const filtered = (Array.isArray(existing) ? existing : []).filter((item) => item && item.url !== path && item.name);
       filtered.unshift({ name, url: path });
-      localStorage.setItem(key, JSON.stringify(filtered.slice(0, 4)));
+      localStorage.setItem(key, JSON.stringify(filtered.slice(0, 6)));
     } catch (_) {}
   }
 

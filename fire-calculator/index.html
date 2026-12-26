@@ -259,12 +259,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -278,11 +278,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -381,18 +383,18 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-1 uppercase tracking-tighter">Current Age</label>
+                            <label for="currentAge" class="text-xs font-medium text-slate-600 block mb-1 uppercase tracking-tighter">Current Age</label>
                             <input type="number" inputmode="numeric" id="currentAge" value="30" min="1" max="100" class="w-full px-3 py-2 border rounded-lg font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-1 uppercase tracking-tighter">Desired FIRE Age</label>
+                            <label for="fireAge" class="text-xs font-medium text-slate-600 block mb-1 uppercase tracking-tighter">Desired FIRE Age</label>
                             <input type="number" inputmode="numeric" id="fireAge" value="45" min="1" max="100" class="w-full px-3 py-2 border rounded-lg font-bold focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Annual Expenses (Today ₹)</label>
+                            <label for="expenseInput" class="text-sm font-medium text-slate-600">Annual Expenses (Today ₹)</label>
                             <input type="number" inputmode="decimal" id="expenseInput" value="600000" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="expenseRange" min="50000" max="10000000" step="50000" value="600000" class="w-full" aria-label="Annual Expenses (Today ₹) slider">
@@ -400,7 +402,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Current Savings (₹)</label>
+                            <label for="savingsInput" class="text-sm font-medium text-slate-600">Current Savings (₹)</label>
                             <input type="number" inputmode="decimal" id="savingsInput" value="1000000" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="savingsRange" min="0" max="100000000" step="100000" value="1000000" class="w-full" aria-label="Current Savings (₹) slider">
@@ -408,7 +410,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Monthly SIP / Investment (₹)</label>
+                            <label for="sipInput" class="text-sm font-medium text-slate-600">Monthly SIP / Investment (₹)</label>
                             <input type="number" inputmode="decimal" id="sipInput" value="50000" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="sipRange" min="0" max="1000000" step="5000" value="50000" class="w-full" aria-label="Monthly SIP / Investment (₹) slider">
@@ -416,7 +418,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Expected Investment Return (%)</label>
+                            <label for="returnInput" class="text-sm font-medium text-slate-600">Expected Investment Return (%)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="12" min="0.1" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="returnRange" min="0.1" max="30" step="0.1" value="12" class="w-full" aria-label="Expected Investment Return (%) slider">
@@ -622,25 +624,36 @@
     
 
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your FIRE Number</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter your Annual Living Expense (today's ₹)</strong> and choose a Safe Withdrawal Rate: <strong>3%–3.5%</strong> is safer for India (higher inflation, 40+ yr retirement), while 4% is the classic US rule.</li>
-            <li><strong>Add your current invested portfolio</strong> (exclude your primary residence you live in) and realistic monthly investing capacity.</li>
-            <li><strong>Read the Years to FI &amp; Shortfall:</strong> test how trimming expenses by 15% reduces <em>both</em> your target corpus and your timeline at the same time.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">India SWR Choice</th><th class="p-3 font-semibold">Multiplier (Annual Expense)</th><th class="p-3 font-semibold">Safety Margin</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">4.0% SWR</td><td class="p-3 font-bold text-amber-700">25× Annual Expense</td><td class="p-3 text-slate-700">Standard for 30-yr retirements; tighter for early retirees aged 35–45 in India.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">3.5% SWR</td><td class="p-3 font-bold text-blue-700">~28.6× Annual Expense</td><td class="p-3 text-slate-700">Balanced Indian FIRE target with reasonable equity-debt mix.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">3.0% SWR</td><td class="p-3 font-bold text-emerald-700">~33.3× Annual Expense</td><td class="p-3 text-slate-700">Very resilient against sequence-of-returns crashes &amp; long retirements.</td></tr>
-                </tbody>
-            </table>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your FIRE Number</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter your Annual Living Expense (today's ₹)</strong> and choose a Safe Withdrawal Rate: <strong>3%–3.5%</strong> is safer for India (higher inflation, 40+ yr retirement), while 4% is the classic US rule.</li>
+      <li><strong>Add your current invested portfolio</strong> (exclude your primary residence you live in) and realistic monthly investing capacity.</li>
+      <li><strong>Read the Years to FI &amp; Shortfall:</strong> test how trimming expenses by 15% reduces <em>both</em> your target corpus and your timeline at the same time.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">India SWR Choice</th><th class="p-3 font-semibold">Multiplier (Annual Expense)</th><th class="p-3 font-semibold">Safety Margin</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">4.0% SWR</td><td class="p-3 font-bold text-amber-700">25× Annual Expense</td><td class="p-3 text-slate-700">Standard for 30-yr retirements; tighter for early retirees aged 35–45 in India.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">3.5% SWR</td><td class="p-3 font-bold text-blue-700">~28.6× Annual Expense</td><td class="p-3 text-slate-700">Balanced Indian FIRE target with reasonable equity-debt mix.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">3.0% SWR</td><td class="p-3 font-bold text-emerald-700">~33.3× Annual Expense</td><td class="p-3 text-slate-700">Very resilient against sequence-of-returns crashes &amp; long retirements.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Always hold 2–3 years of expenses in liquid/arbitrage/FD funds outside equity so market crashes don't force selling at the bottom.</div>
+  
+        <div id="arthWorkedExampleNext" class="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Worked Numerical Example</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">On <strong>₹60,000/month expenses (₹7.20 L/year)</strong>, a classic 4% US rule gives <strong>₹1.80 Cr</strong> (25×), while a safer Indian <strong>3.5% SWR</strong> sets the target at <strong>₹2.06 Cr</strong> (₹2,05,71,429).</p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-blue-50/50 border border-blue-100 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">What to Do Next</h3>
+                <div class="flex flex-wrap gap-2"><a href="/swp/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Model Monthly SWP →</a><a href="/early-retirement-fire-readiness-decision/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">FIRE Readiness Check →</a><a href="/step-up-sip/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Boost With Step-Up →</a></div>
+            </div>
         </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Always hold 2–3 years of expenses in liquid/arbitrage/FD funds outside equity so market crashes don't force selling at the bottom.</div>
     </section>
 
     <section class="max-w-4xl mx-auto py-10" id="faqs">
@@ -690,7 +703,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/coast-fire-barista-fire-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🌴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Coast & Barista FIRE</h4>
                         </div>
@@ -706,7 +719,7 @@
                 </a>
                 <a href="/early-retirement-fire-readiness-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🔥</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Can I Retire Early? Indian FIRE Readiness Test</h4>
                         </div>
@@ -738,7 +751,7 @@
                 </a>
                 <a href="/early-retirement/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">👴</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Early Retirement Planner</h4>
                         </div>
@@ -828,7 +841,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1095,5 +1108,6 @@ International Money Transfer
 
 
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

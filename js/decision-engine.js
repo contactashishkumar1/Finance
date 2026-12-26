@@ -107,6 +107,50 @@
         `;
       })
       .join("");
+
+    // Render live Decision Confidence & Flip-Point Check inside the verdict card
+    if (items.length >= 2) {
+      const sorted = items
+        .map((it) => ({ label: it.label || "Option", val: Number(it.value) || 0, winner: Boolean(it.winner) }))
+        .sort((a, b) => (b.winner - a.winner) || (b.val - a.val));
+      const top = sorted[0];
+      const second = sorted[1];
+      const denom = Math.max(Math.abs(top.val), Math.abs(second.val), 1);
+      const absGap = Math.abs(top.val - second.val);
+      const pctGap = (absGap / denom) * 100;
+
+      const isClose = pctGap < 5;
+      const isMod = pctGap >= 5 && pctGap < 15;
+      const confLabel = isClose ? "Close Call (<5% gap)" : isMod ? "Moderate Lead (5–15%)" : "Clear Winner (>15%)";
+      const confCls = isClose
+        ? "bg-amber-100 text-amber-800 border-amber-200"
+        : isMod
+        ? "bg-blue-100 text-blue-800 border-blue-200"
+        : "bg-emerald-100 text-emerald-800 border-emerald-200";
+      const flipText = isClose
+        ? `Only a ${pctGap.toFixed(1)}% spread separates <strong>${top.label}</strong> and <strong>${second.label}</strong>. Small changes in returns, taxes, or convenience can flip this verdict — test your top assumption below before deciding.`
+        : isMod
+        ? `<strong>${top.label}</strong> leads by ${pctGap.toFixed(1)}%. Check whether taxes, liquidity, or a ±1%–2% shift in your main rate/growth input narrows the gap.`
+        : `<strong>${top.label}</strong> leads decisively by ${pctGap.toFixed(1)}%. Only major changes to your core assumptions (or non-financial constraints) would flip this result.`;
+
+      const anchor = document.getElementById("decisionMetrics") || document.getElementById("decisionVerdictSub");
+      if (anchor && anchor.parentElement) {
+        let flipBox = document.getElementById("decisionFlipBox");
+        if (!flipBox) {
+          flipBox = document.createElement("div");
+          flipBox.id = "decisionFlipBox";
+          flipBox.className = "mt-4 rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 text-xs text-slate-700 leading-relaxed";
+          anchor.insertAdjacentElement("afterend", flipBox);
+        }
+        flipBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-slate-800">What Could Flip This Verdict?</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold border ${confCls}">${confLabel}</span>
+          </div>
+          <p>${flipText}</p>
+        `;
+      }
+    }
   }
 
   function storageKey(slug) {

@@ -1,4 +1,4 @@
-const CACHE_VERSION = "arth-v5";
+const CACHE_VERSION = "arth-v6";
 const CORE_ASSETS = [
   "/",
   "/calculators/",
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   "/js/related-tools.js",
   "/js/calculator-actions.js",
   "/js/calculator-pro.js",
+  "/js/decision-engine.js",
   "/js/embed-widget.js",
   "/data/search-index.json",
   "/data/related-index.json",
@@ -49,6 +50,23 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match(req).then((r) => r || caches.match("/404.html")))
+    );
+    return;
+  }
+
+  const isCodeOrData = /\.(js|css|json)$/i.test(url.pathname);
+  if (isCodeOrData) {
+    // Network-first for JS/CSS/JSON so formula, tax-rule, and UX updates apply immediately
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

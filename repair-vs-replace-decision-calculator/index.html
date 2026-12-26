@@ -70,12 +70,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -89,11 +89,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -210,37 +212,37 @@
                 </div></div>
             <div>
                     <label for="replacePrice" class="block text-xs font-semibold text-slate-700 mb-1">New Replacement Price (₹)</label>
-                    <input id="replacePrice" type="number" value="42000" step="1000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="replacePrice" type="number" inputmode="decimal" value="42000" step="1000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="repairCost" class="block text-xs font-semibold text-slate-700 mb-1">Quoted Repair Cost (₹)</label>
-                    <input id="repairCost" type="number" value="16000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="repairCost" type="number" inputmode="decimal" value="16000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="ageYrs" class="block text-xs font-semibold text-slate-700 mb-1">Current Age (Years)</label>
-                    <input id="ageYrs" type="number" value="7" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="ageYrs" type="number" inputmode="decimal" value="7" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="expLife" class="block text-xs font-semibold text-slate-700 mb-1">Expected Lifespan (Years)</label>
-                    <input id="expLife" type="number" value="10" step="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="expLife" type="number" inputmode="decimal" value="10" step="1" min="1" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="futureRepairs" class="block text-xs font-semibold text-slate-700 mb-1">Est. Future Repairs (₹)</label>
-                    <input id="futureRepairs" type="number" value="8000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="futureRepairs" type="number" inputmode="decimal" value="8000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">Next 2–3 yrs if kept.</p>
                 </div>
             <div>
                     <label for="resaleVal" class="block text-xs font-semibold text-slate-700 mb-1">Resale / Exchange Now (₹)</label>
-                    <input id="resaleVal" type="number" value="4000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="resaleVal" type="number" inputmode="decimal" value="4000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="annualSavings" class="block text-xs font-semibold text-slate-700 mb-1">New Item Savings (₹/yr)</label>
-                    <input id="annualSavings" type="number" value="3600" step="200" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="annualSavings" type="number" inputmode="decimal" value="3600" step="200" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">Electricity / fuel / maint.</p>
                 </div>
             <div>
@@ -263,7 +265,7 @@
                         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended Verdict</p>
                         <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-emerald-200">Best Option</span>
                     </div>
-                    <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Calculating...</div>
+                    <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug" aria-live="polite">Calculating...</div>
                     <p id="decisionVerdictSub" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
                     <div id="decisionMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5"></div>
                 </div>
@@ -348,26 +350,26 @@
 
         <!-- FAQs -->
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Repair vs Replace Decision Calculator (50% Rule)</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Item Being Evaluated</strong> and <strong>New Replacement Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Quoted Repair Cost (₹)</strong> and <strong>Current Age (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Repair vs Replace Decision Calculator (50% Rule)</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Item Being Evaluated</strong> and <strong>New Replacement Price (₹)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Quoted Repair Cost (₹)</strong> and <strong>Current Age (Years)</strong> to match your actual timeframe.</li>
+      <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+  </section>
 
     <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
@@ -529,7 +531,7 @@
                 </a>
                 <a href="/break-even-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Break Even Calculator</h4>
                         </div>
@@ -545,7 +547,7 @@
                 </a>
                 <a href="/cash-conversion-cycle/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Cash Conversion Cycle CCC Calculator</h4>
                         </div>
@@ -561,7 +563,7 @@
                 </a>
                 <a href="/commission-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Commission Calculator</h4>
                         </div>
@@ -577,7 +579,7 @@
                 </a>
                 <a href="/contribution-margin/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Contribution Margin Calculator</h4>
                         </div>
@@ -593,7 +595,7 @@
                 </a>
                 <a href="/current-ratio/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Current Ratio Calculator</h4>
                         </div>
@@ -625,7 +627,7 @@
                 </a>
                 <a href="/inventory-turnover/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📦</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Inventory Turnover Ratio Calculator</h4>
                         </div>
@@ -651,7 +653,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

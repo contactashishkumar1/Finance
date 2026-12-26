@@ -251,12 +251,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -270,11 +270,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -368,7 +370,7 @@
                 <!-- Current Score -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Current CIBIL Score</label>
+                        <label for="currentScoreInput" class="font-semibold text-slate-700">Current CIBIL Score</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="currentScoreInput" value="720" min="300" max="900" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 font-bold">
                         </div>
@@ -392,7 +394,7 @@
 
                 <!-- Action 3: Credit Card Utilization -->
                 <div>
-                    <label class="font-semibold text-slate-700 text-sm block mb-1">Credit Card Limit Utilization</label>
+                    <label for="utilizationSelect" class="font-semibold text-slate-700 text-sm block mb-1">Credit Card Limit Utilization</label>
                     <select id="utilizationSelect" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-blue-500 focus:border-blue-500">
                         <option value="good" selected>Below 30% (Recommended)</option>
                         <option value="high">50% to 70% (High)</option>
@@ -402,7 +404,7 @@
 
                 <!-- Action 4: Hard Inquiries -->
                 <div>
-                    <label class="font-semibold text-slate-700 text-sm block mb-1">New Credit Cards / Loans Applied</label>
+                    <label for="inquiriesSelect" class="font-semibold text-slate-700 text-sm block mb-1">New Credit Cards / Loans Applied</label>
                     <select id="inquiriesSelect" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-blue-500 focus:border-blue-500">
                         <option value="0" selected>0 New Applications</option>
                         <option value="2">1 - 2 Applications (Minor Impact)</option>
@@ -629,25 +631,37 @@
 
     <!-- Global JS Hooks for Linking & Search -->
     <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the CIBIL Score Simulator</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Current CIBIL Score</strong> and <strong>Credit Card Limit Utilization</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set New Credit Cards / Loans Applied</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
-                </tbody>
-            </table>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the CIBIL Score Simulator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Current CIBIL Score</strong> and <strong>Credit Card Limit Utilization</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set New Credit Cards / Loans Applied</strong> from your latest credit report or card statement.</li>
+      <li><strong>Match your simulated score against the CIBIL bands below</strong> — pay particular attention to keeping utilization under 30% and spacing out loan inquiries.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">CIBIL Score Band</th><th class="p-3 font-semibold">Approval &amp; Rate Impact</th><th class="p-3 font-semibold">Practical Action</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">750 – 900</td><td class="p-3 font-bold text-emerald-700">Excellent (Best Rates)</td><td class="p-3 text-slate-700">Qualifies for lowest home/car loan spreads and premium credit cards.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">700 – 749</td><td class="p-3 font-bold text-blue-700">Good (Standard Approval)</td><td class="p-3 text-slate-700">Keep card utilization under 30% and pay on time to push above 750.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">650 – 699</td><td class="p-3 font-bold text-amber-700">Fair (Stricter Terms)</td><td class="p-3 text-slate-700">Avoid new hard inquiries for 3–6 months and clear revolving card balances.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Below 650</td><td class="p-3 font-bold text-rose-700">Subprime / High Rejection</td><td class="p-3 text-slate-700">Focus on 100% on-time payments and secured cards to rebuild over 6–12 months.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+  
+        <div id="arthWorkedExampleNext" class="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+            <div class="md:col-span-7 rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">Worked Numerical Example</h3>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Dropping credit card utilization from <strong>65% to under 30%</strong> before the statement date and avoiding new hard inquiries for 6 months typically helps move a borderline 710 score closer to the <strong>750+ best-rate tier</strong>.</p>
+            </div>
+            <div class="md:col-span-5 rounded-xl bg-blue-50/50 border border-blue-100 p-4">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-2">What to Do Next</h3>
+                <div class="flex flex-wrap gap-2"><a href="/credit-utilization-calculator/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Card Utilization % →</a><a href="/debt-consolidation-calculator/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Debt Consolidation →</a><a href="/home-loan/" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-semibold text-slate-700 hover:text-blue-700 transition-colors">Home Loan EMI →</a></div>
+            </div>
         </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
     </section>
 
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
@@ -669,7 +683,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/home-affordability/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Advanced Home Affordability Calculator</h4>
                         </div>
@@ -685,7 +699,7 @@
                 </a>
                 <a href="/balance-transfer-vs-personal-loan/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Balance Transfer vs Personal Loan Calculator</h4>
                         </div>
@@ -701,7 +715,7 @@
                 </a>
                 <a href="/business-loan-emi/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Business Loan EMI Calculator</h4>
                         </div>
@@ -733,7 +747,7 @@
                 </a>
                 <a href="/debt-consolidation-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Debt Consolidation Calculator</h4>
                         </div>
@@ -749,7 +763,7 @@
                 </a>
                 <a href="/debt-to-income/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Debt to Income Ratio Calculator</h4>
                         </div>
@@ -807,7 +821,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -1024,5 +1038,6 @@ International Money Transfer
             simulateCibil();
         });
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

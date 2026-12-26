@@ -70,12 +70,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -89,11 +89,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -206,75 +208,75 @@
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-blue-700">Option A: Plot + Self-Construction</div>
             <div>
                     <label for="plotPrice" class="block text-xs font-semibold text-slate-700 mb-1">Plot Agreement Value (₹)</label>
-                    <input id="plotPrice" type="number" value="4500000" step="100000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="plotPrice" type="number" inputmode="decimal" value="4500000" step="100000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="plotStampPct" class="block text-xs font-semibold text-slate-700 mb-1">Plot Stamp Duty + Reg (%)</label>
-                    <input id="plotStampPct" type="number" value="7" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="plotStampPct" type="number" inputmode="decimal" value="7" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="builtArea" class="block text-xs font-semibold text-slate-700 mb-1">Built-Up Area (sq.ft)</label>
-                    <input id="builtArea" type="number" value="1800" step="100" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="builtArea" type="number" inputmode="decimal" value="1800" step="100" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="constRate" class="block text-xs font-semibold text-slate-700 mb-1">Base Construction (₹/sq.ft)</label>
-                    <input id="constRate" type="number" value="2100" step="50" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="constRate" type="number" inputmode="decimal" value="2100" step="50" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="constBufPct" class="block text-xs font-semibold text-slate-700 mb-1">Contingency Buffer (%)</label>
-                    <input id="constBufPct" type="number" value="15" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="constBufPct" type="number" inputmode="decimal" value="15" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">Approvals, compound wall, overruns.</p>
                 </div>
             <div>
                     <label for="plotLoanPct" class="block text-xs font-semibold text-slate-700 mb-1">Plot Loan LTV (%)</label>
-                    <input id="plotLoanPct" type="number" value="70" step="5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="plotLoanPct" type="number" inputmode="decimal" value="70" step="5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">Banks typically cap plot loans at 60%–75%.</p>
                 </div>
             <div>
                     <label for="landAppPct" class="block text-xs font-semibold text-slate-700 mb-1">Land Appreciation (% p.a.)</label>
-                    <input id="landAppPct" type="number" value="9" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="landAppPct" type="number" inputmode="decimal" value="9" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="structDepPct" class="block text-xs font-semibold text-slate-700 mb-1">Structure Depreciation (% p.a.)</label>
-                    <input id="structDepPct" type="number" value="2.5" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="structDepPct" type="number" inputmode="decimal" value="2.5" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="plotMaintMo" class="block text-xs font-semibold text-slate-700 mb-1">Own Upkeep / Tax (₹/mo)</label>
-                    <input id="plotMaintMo" type="number" value="2000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="plotMaintMo" type="number" inputmode="decimal" value="2000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
 
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-indigo-700 pt-2 border-t border-slate-100">Option B: Apartment Flat</div>
             <div>
                     <label for="flatPrice" class="block text-xs font-semibold text-slate-700 mb-1">Apartment Flat Price (₹)</label>
-                    <input id="flatPrice" type="number" value="9500000" step="100000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="flatPrice" type="number" inputmode="decimal" value="9500000" step="100000" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="flatStampPct" class="block text-xs font-semibold text-slate-700 mb-1">Stamp Duty + Reg (+ GST %) </label>
-                    <input id="flatStampPct" type="number" value="7" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="flatStampPct" type="number" inputmode="decimal" value="7" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="flatLoanPct" class="block text-xs font-semibold text-slate-700 mb-1">Home Loan LTV (%)</label>
-                    <input id="flatLoanPct" type="number" value="80" step="5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="flatLoanPct" type="number" inputmode="decimal" value="80" step="5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     <p class="text-[11px] text-slate-500 mt-1">RBI cap: 90% ≤₹30L, 80% ≤₹75L, 75% &gt;₹75L.</p>
                 </div>
             <div>
                     <label for="flatAppPct" class="block text-xs font-semibold text-slate-700 mb-1">Flat Appreciation (% p.a.)</label>
-                    <input id="flatAppPct" type="number" value="5.5" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="flatAppPct" type="number" inputmode="decimal" value="5.5" step="0.5" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div class="col-span-2">
                 <div>
                     <label for="flatMaintMo" class="block text-xs font-semibold text-slate-700 mb-1">Society Maintenance Today (₹/mo, grows 5%/yr)</label>
-                    <input id="flatMaintMo" type="number" value="6000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="flatMaintMo" type="number" inputmode="decimal" value="6000" step="500" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             </div>
@@ -282,12 +284,12 @@
             <div class="col-span-2 text-xs font-bold uppercase tracking-wider text-slate-500 pt-2 border-t border-slate-100">Common Loan Terms</div>
             <div>
                     <label for="loanRate" class="block text-xs font-semibold text-slate-700 mb-1">Interest Rate (% p.a.)</label>
-                    <input id="loanRate" type="number" value="8.75" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="loanRate" type="number" inputmode="decimal" value="8.75" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
             <div>
                     <label for="loanYrs" class="block text-xs font-semibold text-slate-700 mb-1">Loan Tenure (Years)</label>
-                    <input id="loanYrs" type="number" value="20" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
+                    <input id="loanYrs" type="number" inputmode="decimal" value="20" step="1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white">
                     
                 </div>
         </div>
@@ -305,7 +307,7 @@
                         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended Verdict</p>
                         <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-emerald-200">Best Option</span>
                     </div>
-                    <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">Calculating...</div>
+                    <div id="decisionVerdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug" aria-live="polite">Calculating...</div>
                     <p id="decisionVerdictSub" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
                     <div id="decisionMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5"></div>
                 </div>
@@ -402,26 +404,26 @@
 
         <!-- FAQs -->
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Plot + Self-Construction vs Apartment Flat</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Plot Agreement Value (₹)</strong> and <strong>Plot Stamp Duty + Reg (%)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Built-Up Area (sq.ft)</strong> and <strong>Base Construction (₹/sq.ft)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Plot + Self-Construction vs Apartment Flat</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Plot Agreement Value (₹)</strong> and <strong>Plot Stamp Duty + Reg (%)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Built-Up Area (sq.ft)</strong> and <strong>Base Construction (₹/sq.ft)</strong> using your actual scenario inputs.</li>
+      <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+  </section>
 
     <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
@@ -567,7 +569,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/house-construction-material/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏗️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Construction Material Calculator</h4>
                         </div>
@@ -583,7 +585,7 @@
                 </a>
                 <a href="/home-construction-cost/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏗️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Home Construction Cost Calculator</h4>
                         </div>
@@ -599,7 +601,7 @@
                 </a>
                 <a href="/under-construction-vs-ready-flat/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏗️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Under-Construction vs Ready vs Resale Flat</h4>
                         </div>
@@ -615,7 +617,7 @@
                 </a>
                 <a href="/property-area-converter/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📐</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Property Area & Plot Size Converter</h4>
                         </div>
@@ -631,7 +633,7 @@
                 </a>
                 <a href="/sq-ft-to-gaj-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📐</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Sq Ft to Gaj Calculator</h4>
                         </div>
@@ -647,7 +649,7 @@
                 </a>
                 <a href="/katha-to-sq-ft-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📐</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Katha to Sq Ft Calculator</h4>
                         </div>
@@ -663,7 +665,7 @@
                 </a>
                 <a href="/kanal-to-acre-sq-ft-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📐</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Kanal to Acre & Sq Ft Calculator</h4>
                         </div>
@@ -679,7 +681,7 @@
                 </a>
                 <a href="/biswa-to-sq-ft-gaj-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏠</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📐</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Biswa to Sq Ft & Gaj Calculator</h4>
                         </div>
@@ -705,7 +707,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

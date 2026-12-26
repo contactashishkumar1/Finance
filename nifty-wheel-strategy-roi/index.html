@@ -259,12 +259,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -278,11 +278,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -538,26 +540,26 @@
     
 
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Option Wheel Strategy (CSP + Covered Call) ROI</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Target Stock / Index Strike Price (₹)</strong> and <strong>Lot Size (Number of Shares)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Monthly Put Premium Collected per Share (₹)</strong> and <strong>Monthly Call Premium Collected per Share (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Option Wheel Strategy (CSP + Covered Call) ROI</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Target Stock / Index Strike Price (₹)</strong> and <strong>Lot Size (Number of Shares)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Monthly Put Premium Collected per Share (₹)</strong> and <strong>Monthly Call Premium Collected per Share (₹)</strong> using your actual scenario inputs.</li>
+      <li><strong>Match your time horizon and</strong> expected return against the guidance table below.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+  </section>
 
     <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
@@ -757,7 +759,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>

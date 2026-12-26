@@ -251,12 +251,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -270,11 +270,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -368,7 +370,7 @@
                 <!-- Total Revenue -->
                 <div>
                     <div class="flex justify-between mb-1">
-                        <label class="font-semibold text-slate-700 text-sm">Total Revenue (Sales)</label>
+                        <label for="revenueInput" class="font-semibold text-slate-700 text-sm">Total Revenue (Sales)</label>
                         <div class="relative">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">₹</span>
                             <input type="number" inputmode="decimal" id="revenueInput" value="200000000" min="1000000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-lg block p-1.5 pl-6 font-bold">
@@ -379,7 +381,7 @@
                 <!-- Net Income / PAT -->
                 <div>
                     <div class="flex justify-between mb-1">
-                        <label class="font-semibold text-slate-700 text-sm">Net Profit After Tax (PAT)</label>
+                        <label for="netIncomeInput" class="font-semibold text-slate-700 text-sm">Net Profit After Tax (PAT)</label>
                         <div class="relative">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">₹</span>
                             <input type="number" inputmode="decimal" id="netIncomeInput" value="25000000" min="100000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-lg block p-1.5 pl-6 font-bold">
@@ -390,7 +392,7 @@
                 <!-- Total Assets -->
                 <div>
                     <div class="flex justify-between mb-1">
-                        <label class="font-semibold text-slate-700 text-sm">Total Assets</label>
+                        <label for="assetsInput" class="font-semibold text-slate-700 text-sm">Total Assets</label>
                         <div class="relative">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">₹</span>
                             <input type="number" inputmode="decimal" id="assetsInput" value="150000000" min="1000000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-lg block p-1.5 pl-6 font-bold">
@@ -401,7 +403,7 @@
                 <!-- Shareholders' Equity -->
                 <div>
                     <div class="flex justify-between mb-1">
-                        <label class="font-semibold text-slate-700 text-sm">Shareholders' Equity</label>
+                        <label for="equityInput" class="font-semibold text-slate-700 text-sm">Shareholders' Equity</label>
                         <div class="relative">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">₹</span>
                             <input type="number" inputmode="decimal" id="equityInput" value="100000000" min="1000000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-xs rounded-lg block p-1.5 pl-6 font-bold">
@@ -633,26 +635,26 @@
 
     <!-- Global JS Hooks for Linking & Search -->
     <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the DuPont Analysis Calculator</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Total Revenue (Sales)</strong> and <strong>Net Profit After Tax (PAT)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Total Assets</strong> and <strong>Shareholders&#x27; Equity</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the DuPont Analysis Calculator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Total Revenue (Sales)</strong> and <strong>Net Profit After Tax (PAT)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Total Assets</strong> and <strong>Shareholders&#x27; Equity</strong> from the company's latest financial statement.</li>
+      <li><strong>Look at which of the three DuPont levers is actually driving ROE below</strong> — margin/turnover strength is far safer than high leverage.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Primary Driver of ROE</th><th class="p-3 font-semibold">Quality Assessment</th><th class="p-3 font-semibold">What to Inspect</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">High Net Profit Margin</td><td class="p-3 font-bold text-emerald-700">Pricing Power / Moat</td><td class="p-3 text-slate-700">Strongest ROE driver—verify margin sustainability and competition.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">High Asset Turnover</td><td class="p-3 font-bold text-blue-700">Operational Efficiency</td><td class="p-3 text-slate-700">Typical of strong retail/distribution models; watch inventory/asset health.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">High Equity Multiplier (Leverage)</td><td class="p-3 font-bold text-amber-700">Debt-Boosted ROE</td><td class="p-3 text-slate-700">Riskiest driver—check Interest Coverage and Debt-to-Equity before buying.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+  </section>
 
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
@@ -673,7 +675,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/altman-z-score/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Altman Z-Score Calculator</h4>
                         </div>
@@ -721,7 +723,7 @@
                 </a>
                 <a href="/dcf/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">DCF Stock Valuation</h4>
                         </div>
@@ -753,7 +755,7 @@
                 </a>
                 <a href="/dscr/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">DSCR Calculator</h4>
                         </div>
@@ -769,7 +771,7 @@
                 </a>
                 <a href="/ebitda/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💼</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">📊</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">EBITDA Calculator</h4>
                         </div>
@@ -811,7 +813,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
@@ -988,5 +990,6 @@ International Money Transfer
             calculateDupont();
         });
     </script>
+    <script src="/js/live-interpret.js" defer></script>
 </body>
 </html>

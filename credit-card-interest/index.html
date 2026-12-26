@@ -266,12 +266,12 @@
         <input type="text" id="desktopSearchTrigger" placeholder="Search tools..." readonly class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 placeholder-slate-400 cursor-pointer hover:bg-white hover:border-blue-300 hover:shadow-sm focus:outline-none transition-all shadow-sm">
       </div>
 
-      <div class="hidden md:flex items-center gap-4 lg:gap-5 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
+      <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 text-sm font-medium text-slate-600 shrink-0">
         <a href="/calculators/" class="nav-link">All Calculators</a>
         <a href="/financial-decisions/" class="nav-link">Decisions</a>
         <a href="/blog/" class="nav-link">Financial Guides</a>
         <a href="/money-transfer/" class="nav-link">Money Transfer</a>
-        <a href="/financial-goal-planner/" class="nav-link">Goal Planner</a>
+        <a href="/financial-goal-planner/" class="nav-link hidden lg:inline-block">Goal Planner</a>
         
         <div class="relative group" id="popularCalcDropdown">
           <button type="button" id="popularCalcBtn" aria-expanded="false" aria-haspopup="true" aria-controls="popularCalcMenu" class="nav-link flex items-center gap-1 focus:outline-none pb-[4px]">
@@ -285,11 +285,13 @@
               <a href="/emi/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">EMI Calculator</a>
               <a href="/income-tax/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">Income Tax Calculator</a>
               <a href="/ppf/" class="px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">PPF Calculator</a>
+              <a href="/financial-goal-planner/" class="lg:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors border-t border-slate-100">Goal Planner</a>
+              <a href="/about/" class="xl:hidden px-4 py-2.5 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">About</a>
             </div>
           </div>
         </div>
 
-        <a href="/about/" class="nav-link">About</a>
+        <a href="/about/" class="nav-link hidden xl:inline-block">About</a>
 
         <button type="button" id="themeToggleBtn" data-theme-toggle="1" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle Dark Mode" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-blue-600 transition-colors focus:outline-none">
           <svg class="w-4 h-4 theme-icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
@@ -399,7 +401,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-1">
-                            <label class="text-sm font-medium text-slate-600">Statement Balance (₹)</label>
+                            <label for="balanceInput" class="text-sm font-medium text-slate-600">Statement Balance (₹)</label>
                             <input type="number" inputmode="decimal" id="balanceInput" value="50000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">The total unpaid amount from your credit card bill.</p>
@@ -408,7 +410,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-1 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (APR % p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (APR % p.a)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="36" step="any" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">Yearly interest charged by your bank (Typical: 36% to 42%).</p>
@@ -417,7 +419,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex justify-between items-center mb-1">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Minimum Due (%)</label>
+                            <label for="minPercInput" class="text-sm font-medium text-slate-600 text-pretty">Minimum Due (%)</label>
                             <input type="number" inputmode="decimal" id="minPercInput" value="5" step="any" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">Smallest % required to pay to avoid late fees (Standard: 5%).</p>
@@ -426,7 +428,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-1 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Fixed Monthly Payment (₹)</label>
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Fixed Monthly Payment (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="2500" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">The amount you plan to pay every month to clear this debt.</p>
@@ -435,7 +437,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-1 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Days Late / Interest Period</label>
+                            <label for="daysInput" class="text-sm font-medium text-slate-600">Days Late / Interest Period</label>
                             <input type="number" inputmode="numeric" id="daysInput" value="0" step="1" class="w-20 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <p class="text-[10px] text-slate-400 mb-3 font-normal">Days past your due date used to calculate immediate daily interest.</p>
@@ -612,26 +614,26 @@
     
 
         <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Credit Card Interest Calculator</h2>
-        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
-            <li><strong>Enter Statement Balance (₹)</strong> and <strong>Interest Rate (APR % p.a)</strong> using your latest statement, quote, or realistic estimate.</li>
-            <li><strong>Set Minimum Due (%)</strong> and <strong>Fixed Monthly Payment (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
-            <li><strong>Compare total interest paid and payoff months</strong> across payment amounts to see how fast extra payments clear debt.</li>
-        </ol>
-        <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr><th class="p-3 font-semibold">Payment Behavior</th><th class="p-3 font-semibold">Effective Cost</th><th class="p-3 font-semibold">Action Required</th></tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    <tr><td class="p-3 font-semibold text-slate-800">Paying 100% Total Amount Due</td><td class="p-3 font-bold text-emerald-700">₹0 Interest</td><td class="p-3 text-slate-700">Use rewards &amp; interest-free grace period cleanly without revolving debt.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Paying Fixed Amount Above Min Due</td><td class="p-3 font-bold text-amber-700">Drains Cash Fast</td><td class="p-3 text-slate-700">Revolving card balances charge ~36%–42% APR + 18% GST — clear ASAP.</td></tr>
-                    <tr><td class="p-3 font-semibold text-slate-800">Paying Only 5% Minimum Due</td><td class="p-3 font-bold text-rose-700">Debt Trap</td><td class="p-3 text-slate-700">Compounds monthly on full balance with zero grace period — stop new spends immediately.</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rule:</strong> Never treat credit card reward points or cashback as free money if you ever carry an unpaid balance past the due date.</div>
-    </section>
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Credit Card Interest Calculator</h2>
+    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+      <li><strong>Enter Statement Balance (₹)</strong> and <strong>Interest Rate (APR % p.a)</strong> using your actual figures or realistic estimate.</li>
+      <li><strong>Set Minimum Due (%)</strong> and <strong>Fixed Monthly Payment (₹)</strong> using your current or expected figures.</li>
+      <li><strong>Compare total interest paid and payoff months</strong> across payment amounts to see how fast extra payments clear debt.</li>
+    </ol>
+    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+          <tr><th class="p-3 font-semibold">Payment Behavior</th><th class="p-3 font-semibold">Effective Cost</th><th class="p-3 font-semibold">Action Required</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="p-3 font-semibold text-slate-800">Paying 100% Total Amount Due</td><td class="p-3 font-bold text-emerald-700">₹0 Interest</td><td class="p-3 text-slate-700">Use rewards &amp; interest-free grace period cleanly without revolving debt.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Paying Fixed Amount Above Min Due</td><td class="p-3 font-bold text-amber-700">Drains Cash Fast</td><td class="p-3 text-slate-700">Revolving card balances charge ~36%–42% APR + 18% GST — clear ASAP.</td></tr>
+          <tr><td class="p-3 font-semibold text-slate-800">Paying Only 5% Minimum Due</td><td class="p-3 font-bold text-rose-700">Debt Trap</td><td class="p-3 text-slate-700">Compounds monthly on full balance with zero grace period — stop new spends immediately.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rule:</strong> Never treat credit card reward points or cashback as free money if you ever carry an unpaid balance past the due date.</div>
+  </section>
 
     <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
@@ -670,7 +672,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 <a href="/credit-card-balance-transfer-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Credit Card Balance Transfer Calculator</h4>
                         </div>
@@ -686,7 +688,7 @@
                 </a>
                 <a href="/credit-card-minimum-due/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Credit Card Minimum Due Calculator</h4>
                         </div>
@@ -702,7 +704,7 @@
                 </a>
                 <a href="/credit-card-rewards/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Credit Card Reward Calculator</h4>
                         </div>
@@ -718,7 +720,7 @@
                 </a>
                 <a href="/credit-card-reward-points-rupee/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🏛️</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Credit Card Reward Points to Rupee Calculator</h4>
                         </div>
@@ -750,7 +752,7 @@
                 </a>
                 <a href="/debt-snowball-vs-avalanche-calculator/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⚖️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Debt Snowball vs Debt Avalanche Calculator</h4>
                         </div>
@@ -782,7 +784,7 @@
                 </a>
                 <a href="/bnpl-late-fee-apr/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💳</span>
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">⏰</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">BNPL Late Fee Annualized APR Calculator</h4>
                         </div>
@@ -808,7 +810,7 @@
                         <p class="text-slate-500 text-xs sm:text-sm mt-1">Most-used calculators for tax, investments, loans, and salary.</p>
                     </div>
                     <a href="/calculators/" class="text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-blue-50/80 hover:bg-blue-100/80 px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap flex items-center gap-1.5 group">
-                        Explore All 500 Tools
+                        Explore All 550+ Tools
                         <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
                         </svg>
