@@ -887,7 +887,7 @@ International Money Transfer
             if (!lastResult.gain) return;
             const r = lastResult;
             const text = `Section 54EC Bond Result (ArthCalculator.in)\nTotal Real Estate LTCG: ${fmt(r.gain)}\n54EC Bond Investment: ${fmt(r.eligibleBondInvestment)}\nLTCG Tax Saved: ${fmt(r.taxSaved)}\nRemaining Tax Payable: ${fmt(r.netTaxPayable)}\nAnnual Bond Interest (5.25%): ${fmt(r.annualInterest)} / year`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

@@ -911,7 +911,7 @@ International Money Transfer
             if (!lastResult.loan) return;
             const r = lastResult;
             const text = `Section 80EEB EV Result (ArthCalculator.in)\nEV Loan Amount: ${fmt(r.loan)}\nAnnual Interest Paid: ${fmt(r.rawInterest)}\nAllowed 80EEB Deduction: ${fmt(r.eligibleDeduction)}\nTax Saved: ${fmt(r.taxSaved)}\nEffective Interest Rate: ${r.effectiveIntRate.toFixed(2)}% p.a.`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

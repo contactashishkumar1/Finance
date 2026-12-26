@@ -957,7 +957,7 @@ International Money Transfer
             if (!lastResult.totalGift) return;
             const r = lastResult;
             const text = `Gift Tax Calculation (ArthCalculator.in)\nTotal Gift Value: ${fmt(r.totalGift)}\nTax-Free Exempt: ${fmt(r.exemptVal)}\nTaxable Amount: ${fmt(r.taxableVal)}\nEstimated Tax Payable: ${fmt(r.taxPayable)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

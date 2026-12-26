@@ -935,7 +935,8 @@ International Money Transfer
             const rp = parseFloat(elements.portIn.value) || 0;
             const rf = parseFloat(elements.rfIn.value) || 0;
             const rm = parseFloat(elements.mktIn.value) || 0;
-            const beta = parseFloat(elements.betaIn.value) || 1;
+            const _b = parseFloat(elements.betaIn.value);
+            const beta = isNaN(_b) ? 1 : _b;
 
             // CAPM Expected Return = Rf + Beta * (Rm - Rf)
             const capmReturn = rf + beta * (rm - rf);
@@ -978,8 +979,8 @@ International Money Transfer
                 const a = rp - exp;
                 const isCurrent = Math.abs(b - currentBeta) < 0.05;
                 
-                let assessment = a > 0 ? "Efficient" : "Inefficient";
-                let colorClass = a > 0 ? "text-emerald-600" : "text-red-500";
+                let assessment = a > 0 ? "Efficient" : (Math.abs(a) < 0.005 ? "Neutral" : "Inefficient");
+                let colorClass = a > 0 ? "text-emerald-600" : (Math.abs(a) < 0.005 ? "text-slate-600" : "text-red-500");
 
                 const row = document.createElement('tr');
                 row.className = `hover:bg-slate-50 transition-colors ${isCurrent ? 'bg-blue-50 font-bold' : ''}`;

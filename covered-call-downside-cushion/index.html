@@ -893,7 +893,7 @@ International Money Transfer
             if (!lastResult.stockPrice) return;
             const r = lastResult;
             const text = `Covered Call Result (ArthCalculator.in)\nStock Price: ₹${r.stockPrice}\nCall Premium: ₹${r.callPrem}\nDownside Cushion: ${r.cushionPct.toFixed(2)}%\nBreak-Even Price: ₹${Math.round(r.breakeven)}\nMax Capped Profit: ${fmt(r.maxProfitTotal)} (${r.maxRoi.toFixed(2)}% ROI)`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

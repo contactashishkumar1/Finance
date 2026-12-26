@@ -388,20 +388,30 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Duration (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Duration (Years)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="yearsInput" value="15" min="15" max="50" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 transition-all">
+                                <input type="number" inputmode="numeric" id="yearsInput" value="15" min="15" max="50" step="1" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
                             </div>
                         </div>
                         <input type="range" id="yearsRange" min="15" max="50" step="1" value="15" class="w-full py-2 cursor-pointer" aria-label="Years slider">
                     </div>
 
+                    <div class="mb-6">
+                        <label for="depositMode" class="text-sm font-medium text-slate-600 block mb-2">Deposit Timing</label>
+                        <select id="depositMode" class="w-full px-3 py-2.5 border border-slate-200 rounded-lg font-semibold text-sm bg-white focus:ring-2 focus:ring-blue-500">
+                            <option value="annual_apr5" selected>Annual Lump Sum (by April 5 — Max Interest)</option>
+                            <option value="monthly_by5">Monthly Deposits (on or before 5th)</option>
+                            <option value="monthly_after5">Monthly Deposits (after 5th of month)</option>
+                        </select>
+                        <p class="text-[10px] text-slate-400 mt-1">PPF calculates interest on the lowest balance between the 5th and last day of each month.</p>
+                    </div>
+
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="7.1" step="any" readonly class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-left sm:text-right font-semibold text-slate-500 cursor-not-allowed">
+                                <input type="number" inputmode="decimal" id="rateInput" value="7.1" step="any" readonly class="w-full pl-3 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-lg text-left sm:text-right font-semibold text-slate-500 cursor-not-allowed">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -490,7 +500,7 @@
                     </div>
                 
                     <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -954,20 +964,39 @@ International Money Transfer
             return "₹" + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(val));
         }
 
+        function calcPpfAnnualApr5(annualP, years, rate) {
+            let bal = 0;
+            for (let i = 1; i <= years; i++) bal = (bal + annualP) * (1 + rate);
+            return bal;
+        }
+
         function runCalculations() {
-            let annualP = parseFloat(elements.annualInput.value) || 0;
+            let annualP = Math.max(0, parseFloat(elements.annualInput.value) || 0);
+            const rawYears = parseInt(elements.yearsInput.value) || 15;
+            const depositMode = document.getElementById('depositMode')?.value || 'annual_apr5';
             
             // Limit Validation Logic
+            const warnings = [];
             if (annualP > 150000) {
                 annualP = 150000;
                 elements.annualInput.value = 150000;
+                warnings.push('Maximum PPF investment allowed is ₹1,50,000 per financial year.');
+            } else if (annualP > 0 && annualP < 500) {
+                warnings.push('Minimum ₹500/year is required to keep a PPF account active.');
+            }
+            const years = Math.max(1, Math.min(50, rawYears));
+            if (rawYears < 15) {
+                warnings.push('PPF has a mandatory 15-year lock-in period (extensions happen in 5-year blocks).');
+            }
+            if (warnings.length) {
+                elements.limitWarning.textContent = warnings.join(' ');
                 elements.limitWarning.classList.remove('hidden');
             } else {
                 elements.limitWarning.classList.add('hidden');
             }
 
-            const years = parseInt(elements.yearsInput.value) || 15;
             const rate = 0.071; // 7.1%
+            const monthlyRate = rate / 12;
 
             let balance = 0;
             let totalInvested = 0;
@@ -979,9 +1008,26 @@ International Money Transfer
                 const opening = balance;
                 const deposit = annualP;
                 totalInvested += deposit;
-                
-                // PPF Formula Logic: Interest is calculated on (Balance + Deposit)
-                const interestThisYear = (opening + deposit) * rate;
+                let interestThisYear = 0;
+
+                if (depositMode === 'annual_apr5') {
+                    // Full annual deposit before April 5 earns interest for all 12 months
+                    interestThisYear = (opening + deposit) * rate;
+                } else {
+                    // Official 5th-to-end-of-month minimum balance rule
+                    const mDep = deposit / 12;
+                    let running = opening;
+                    for (let m = 1; m <= 12; m++) {
+                        if (depositMode === 'monthly_by5') {
+                            running += mDep;
+                            interestThisYear += running * monthlyRate;
+                        } else {
+                            // Deposited after 5th: earns interest starting next month
+                            interestThisYear += running * monthlyRate;
+                            running += mDep;
+                        }
+                    }
+                }
                 balance = opening + deposit + interestThisYear;
                 totalInterestAccumulated += interestThisYear;
                 yearlyData.push({ year: i, invested: totalInvested, interest: totalInterestAccumulated });
@@ -1004,6 +1050,19 @@ International Money Transfer
             // Additional Result Cards
             elements.avgInterestDisp.textContent = formatInr(years > 0 ? totalInterestAccumulated / years : 0);
             elements.monthlyEquivalentDisp.textContent = formatInr(annualP / 12);
+
+            // Timing insight
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                const maxApr5 = calcPpfAnnualApr5(annualP, years, rate);
+                const gap = Math.max(0, maxApr5 - balance);
+                insightsEl.classList.remove('hidden');
+                if (depositMode === 'annual_apr5') {
+                    insightsEl.innerHTML = `<p><strong>Deposit Timing Tip:</strong> You are seeing the <strong>maximum possible PPF maturity</strong> (full deposit before April 5). Switching to monthly deposits lowers this slightly by <strong>~${formatInr(annualP > 0 ? maxApr5 - balance : 0)}</strong> — try the Deposit Timing dropdown to compare.</p>`;
+                } else {
+                    insightsEl.innerHTML = `<p><strong>Deposit Timing Impact:</strong> Depositing monthly (${depositMode === 'monthly_by5' ? 'by 5th' : 'after 5th'}) yields <strong>${formatInr(gap)} less</strong> over ${years} years than depositing the same ${formatInr(annualP)} lump sum before April 5 each year.</p>`;
+                }
+            }
 
             // Update Progress Bar
             const investedPerc = balance > 0 ? (totalInvested / balance) * 100 : 0;
@@ -1051,6 +1110,8 @@ International Money Transfer
         window.addEventListener('DOMContentLoaded', () => {
             setupSync(elements.annualInput, elements.annualRange);
             setupSync(elements.yearsInput, elements.yearsRange);
+            const depMode = document.getElementById('depositMode');
+            if (depMode) depMode.addEventListener('change', runCalculations);
             elements.calcBtn.addEventListener('click', runCalculations);
             runCalculations();
         });

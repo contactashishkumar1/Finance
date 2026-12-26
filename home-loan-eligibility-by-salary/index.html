@@ -797,7 +797,7 @@ International Money Transfer
         function calculate() {
             const totalSal = (parseFloat(salInp.value) || 0) + (parseFloat(coInp.value) || 0);
             const existing = Math.max(0, parseFloat(emiInp.value) || 0);
-            const rate = Math.max(0.1, parseFloat(rateInp.value) || 8.5);
+            const _rr = parseFloat(rateInp.value); const rate = Math.max(0, Number.isFinite(_rr) ? _rr : 8.5);
             const yrs = Math.max(1, Math.min(35, parseInt(yrsInp.value, 10) || 20));
             const foir = Math.max(10, Math.min(80, parseFloat(foirInp.value) || 60)) / 100;
 

@@ -1008,6 +1008,10 @@ International Money Transfer
         }
 
         elements.calcBtn.addEventListener('click', calculate);
+        ['taxCurrentWith', 'taxCurrentWithout', 'taxPastWith', 'taxPastWithout'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) { el.addEventListener('input', calculate); el.addEventListener('change', calculate); }
+        });
         
         window.addEventListener('DOMContentLoaded', () => {
             calculate();

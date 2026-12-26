@@ -1053,41 +1053,41 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const entry = parseFloat(elements.entryIn.value) || 0;
-            const exit = parseFloat(elements.exitIn.value) || 0;
-            const qty = parseFloat(elements.qtyIn.value) || 0;
-            const margin = parseFloat(elements.marginIn.value) || 1;
+            const entry = Math.max(0, parseFloat(elements.entryIn.value) || 0);
+            const exit = Math.max(0, parseFloat(elements.exitIn.value) || 0);
+            const qty = Math.max(0, parseFloat(elements.qtyIn.value) || 0);
+            const margin = Math.max(0, parseFloat(elements.marginIn.value) || 0);
 
-            let diff = 0;
-            if (currentPositionType === 'buy') {
-                diff = exit - entry;
-            } else {
-                diff = entry - exit;
-            }
-
-            const netPnl = diff * qty;
-            const roi = (netPnl / margin) * 100;
+            const diff = currentPositionType === 'buy' ? (exit - entry) : (entry - exit);
+            const grossPnl = diff * qty;
+            const roi = margin > 0 ? (grossPnl / margin) * 100 : 0;
             const exposure = entry * qty;
-            const leverage = (exposure / margin).toFixed(1);
+            const leverage = margin > 0 ? (exposure / margin).toFixed(1) : '—';
 
             // Display Results
-            elements.profitVal.textContent = formatIndian(netPnl);
-            elements.profitVal.className = `text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight block break-words ${netPnl >= 0 ? 'text-emerald-600' : 'text-red-600'}`;
+            elements.profitVal.textContent = formatIndian(grossPnl);
+            elements.profitVal.className = `text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight block break-words ${grossPnl >= 0 ? 'text-emerald-600' : 'text-red-600'}`;
             
-            elements.roiDisp.textContent = roi.toFixed(1) + "%";
+            elements.roiDisp.textContent = margin > 0 ? roi.toFixed(1) + "%" : "—";
             elements.exposureCard.textContent = formatIndian(exposure);
-            elements.leverageCard.textContent = leverage + "x";
+            elements.leverageCard.textContent = leverage === '—' ? '—' : leverage + "x";
 
             // Visuals
-            elements.pointsLabel.textContent = `Points: ${Math.abs(diff)}`;
-            elements.profitLabel.textContent = `Net: ${formatIndian(netPnl)}`;
+            elements.pointsLabel.textContent = `Points: ${Math.abs(diff)} (₹${qty.toLocaleString('en-IN')}/pt)`;
+            elements.profitLabel.textContent = `Gross: ${formatIndian(grossPnl)}`;
             
-            // Bar logic
-            const barWidth = Math.min(100, Math.abs(roi) * 2); // Scale ROI for visualization
+            const barWidth = Math.min(100, Math.abs(roi) * 2);
             elements.profitBar.style.width = `${barWidth}%`;
-            elements.profitBar.className = `h-full transition-all duration-700 ease-out ${netPnl >= 0 ? 'bg-emerald-400' : 'bg-red-400'}`;
+            elements.profitBar.className = `h-full transition-all duration-700 ease-out ${grossPnl >= 0 ? 'bg-emerald-400' : 'bg-red-400'}`;
 
-            renderTable(entry, qty, margin);
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                ins.innerHTML = `<p><strong>Gross P&amp;L (Before Charges):</strong> Every 1-point move changes P&amp;L by <strong>₹${qty.toLocaleString('en-IN')}</strong>. Deduct brokerage, STT, GST &amp; exchange fees (~0.05% STT on sell) for net profit — see our <a href="/zerodha-brokerage-calculator/" class="underline font-semibold">Zerodha F&amp;O Charges Calculator</a>.</p>`;
+            }
+
+            renderTable(entry, qty, margin || 1);
         }
 
         function renderTable(entry, qty, margin) {

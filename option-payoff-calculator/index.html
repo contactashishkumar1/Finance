@@ -901,7 +901,7 @@ International Money Transfer
         document.getElementById('resetBtn').addEventListener('click', () => {
             strikeInput.value = 24000;
             premiumInput.value = 150;
-            lotSizeInput.value = 25;
+            lotSizeInput.value = 75;
             numLotsInput.value = 1;
             targetSpotInput.value = 24300;
             document.querySelector('input[name="tradeAction"][value="buy"]').checked = true;
@@ -942,9 +942,9 @@ International Money Transfer
                 pnlPerShare = isBuy ? (intrinsicAtSpot - premium) : (premium - intrinsicAtSpot);
                 if (isBuy) {
                     maxLossText = fmt(totalOutlay);
-                    maxProfitText = fmt((strike - premium) * totalQty);
+                    maxProfitText = fmt(Math.max(0, strike - premium) * totalQty);
                 } else {
-                    maxLossText = fmt((strike - premium) * totalQty);
+                    maxLossText = fmt(Math.max(0, strike - premium) * totalQty);
                     maxProfitText = fmt(totalOutlay);
                 }
             }
@@ -965,7 +965,7 @@ International Money Transfer
                 pnlCard.className = 'bg-gradient-to-br from-rose-600 to-red-700 rounded-2xl card-shadow p-6 text-white animate-slide';
                 resPnlAmt.textContent = '-' + fmt(Math.abs(totalPnl));
             }
-            resPnlPct.textContent = `ROI on Premium: ${roiPct.toFixed(1)}% | At Spot ₹${targetSpot.toLocaleString('en-IN')}`;
+            resPnlPct.textContent = `${isBuy ? 'ROI on Premium Paid' : 'P&L vs Credit Received'}: ${roiPct.toFixed(1)}% | At Spot ₹${targetSpot.toLocaleString('en-IN')}`;
 
             document.getElementById('resBreakeven').textContent = fmt(breakeven);
             document.getElementById('resMaxLoss').textContent = maxLossText;
@@ -978,7 +978,9 @@ International Money Transfer
             if (!lastResult.strike) return;
             const r = lastResult;
             const text = `Option Payoff Result (ArthCalculator.in)\n${r.isBuy?'Long':'Short'} ${r.isCall?'Call':'Put'} @ Strike ₹${r.strike}\nPremium: ₹${r.premium} | Qty: ${r.totalQty}\nBreakeven Price: ₹${r.breakeven}\nP&L at Spot ₹${r.targetSpot}: ${r.totalPnl >= 0 ? '+' : ''}${fmt(r.totalPnl)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => {
+                if (window.ArthUI) window.ArthUI.toast('Option payoff copied!', 'success');
+            });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

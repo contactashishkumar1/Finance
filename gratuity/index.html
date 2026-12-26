@@ -971,14 +971,20 @@ International Money Transfer
         }
 
         function runCalculations() {
-            const salary = parseFloat(elements.salaryInput.value) || 0;
-            const yearsRaw = parseInt(elements.yearsInput.value) || 0;
-            const monthsRaw = parseInt(elements.monthsInput.value) || 0;
+            const salary = Math.max(0, parseFloat(elements.salaryInput.value) || 0);
+            const yearsRaw = Math.max(0, parseInt(elements.yearsInput.value) || 0);
+            const monthsRaw = Math.max(0, Math.min(11, parseInt(elements.monthsInput.value) || 0));
             const type = elements.gratuityType.value;
 
-            // Service Rounding Logic
+            // Payment of Gratuity Act rule:
+            // Covered (>=10 employees): >6 months rounds up to next full year.
+            // Not Covered (<10 employees): only fully completed years count!
             let effectiveYears = yearsRaw;
-            if (monthsRaw > 6) { effectiveYears += 1; }
+            if (type === 'act' && monthsRaw > 6) { effectiveYears += 1; }
+
+            // Eligibility check: 5 continuous years required (except death/disability)
+            const totalMonthsWorked = yearsRaw * 12 + monthsRaw;
+            const isEligible = totalMonthsWorked >= 56 && yearsRaw >= 5 || (type === 'act' && yearsRaw === 4 && monthsRaw > 6);
 
             // Formula selection
             const divisor = (type === 'act') ? 26 : 30;
@@ -996,16 +1002,27 @@ International Money Transfer
             elements.exemptAmountDisp.textContent = formatInr(exemptPortion);
             elements.taxableAmountDisp.textContent = formatInr(taxablePortion);
             
-            elements.yearsConsideredDisp.textContent = effectiveYears + " Years";
+            elements.yearsConsideredDisp.textContent = effectiveYears + (isEligible ? " Years" : " Yrs (Not Eligible <5Y)");
             elements.salaryBaseDisp.textContent = formatInr(salary);
 
             // Progress Bar Logic (Exempt vs Taxable)
-            const exemptPerc = (exemptPortion / totalGratuity) * 100 || 100;
+            const exemptPerc = totalGratuity > 0 ? (exemptPortion / totalGratuity) * 100 : 100;
             elements.exemptBar.style.width = exemptPerc + "%";
             elements.taxableBar.style.width = (100 - exemptPerc) + "%";
 
             elements.exemptLabel.textContent = "Exempt: " + formatInr(exemptPortion);
             elements.taxableLabel.textContent = "Taxable: " + formatInr(taxablePortion);
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                insightsEl.dataset.customInsight = 'true';
+                insightsEl.classList.remove('hidden');
+                if (!isEligible && totalGratuity > 0) {
+                    insightsEl.innerHTML = `<p><strong>⚠️ 5-Year Rule Check:</strong> You generally need <strong>5 continuous years</strong> of service to receive gratuity (exceptions apply for death/disability). The figure shown is only for projection once you qualify.</p>`;
+                } else {
+                    insightsEl.innerHTML = `<p><strong>Rule Applied:</strong> ${type === 'act' ? 'Covered under Act (15/26 formula; >6 extra months rounded up).' : 'Not Covered under Act (15/30 formula; only completed full years count).'} Private employees get tax exemption up to ₹20 Lakh.</p>`;
+                }
+            }
 
             // Status Styling
             if (window.ArthPro) {

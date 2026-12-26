@@ -950,12 +950,7 @@ International Money Transfer
 
     function exportPlan() {
         const text = `EV Battery Replacement Plan 2026 (ArthCalculator)\n------------------------------\nBattery Size: ${elements.batteryInput.value} kWh\nTimeline: ${elements.yearsInput.value} Years\nTarget Fund: ${elements.costFuture.innerText}\nMonthly SIP: ${elements.monthlySipDisplay.innerText}\nResale Credit: 20%\n------------------------------\nPlan at arthcalculator.in/ev-battery-fund-planner/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand("copy");
-        document.body.removeChild(dummy);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         
         const btn = document.querySelector('button[onclick="exportPlan()"]');
         const orig = btn.innerHTML;

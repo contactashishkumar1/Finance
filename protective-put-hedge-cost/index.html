@@ -890,7 +890,7 @@ International Money Transfer
             if (!lastResult.portVal) return;
             const r = lastResult;
             const text = `Protective Put Result (ArthCalculator.in)\nPortfolio Value: ${fmt(r.portVal)}\nHedging Insurance Cost: ${r.hedgeCostPct.toFixed(2)}% (${fmt(r.totalHedgeCost)})\nPortfolio Floor Level: ${fmt(r.floorValueTotal)}\nMax Capped Loss: ${fmt(r.maxMonetaryLoss)} (${r.maxLossPct.toFixed(2)}%)`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

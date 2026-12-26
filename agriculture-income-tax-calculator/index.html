@@ -1008,94 +1008,100 @@ International Money Transfer
             return tax;
         }
 
+        function calcSurcharge(tax, taxableIncome, regime) {
+            let rate = 0;
+            if (taxableIncome > 50000000) rate = regime === 'new' ? 0.25 : 0.37;
+            else if (taxableIncome > 20000000) rate = 0.25;
+            else if (taxableIncome > 10000000) rate = 0.15;
+            else if (taxableIncome > 5000000) rate = 0.10;
+            return tax * rate;
+        }
+
         function calculate() {
-            elements.loadingOverlay.classList.remove('hidden');
-            elements.loadingOverlay.classList.add('flex');
+            const nonAgri = Math.max(0, parseFloat(elements.inpNonAgri.value) || 0);
+            const agri = Math.max(0, parseFloat(elements.inpAgri.value) || 0);
+            const regime = elements.inpRegime.value;
+            const age = elements.inpAge.value;
 
-            setTimeout(() => {
-                const nonAgri = parseFloat(elements.inpNonAgri.value) || 0;
-                const agri = parseFloat(elements.inpAgri.value) || 0;
-                const regime = elements.inpRegime.value;
-                const age = elements.inpAge.value;
+            let exemptLimit = 400000; // New Regime FY 2026-27
+            if(regime === 'old') {
+                if(age === 'senior') exemptLimit = 300000;
+                else if(age === 'super') exemptLimit = 500000;
+                else exemptLimit = 250000;
+            }
 
-                let exemptLimit = 400000; // New Regime FY 2025-26
-                if(regime === 'old') {
-                    if(age === 'senior') exemptLimit = 300000;
-                    else if(age === 'super') exemptLimit = 500000;
-                    else exemptLimit = 250000;
-                }
+            elements.resExempt.innerText = `₹${formatIndian(exemptLimit)}`;
 
-                elements.resExempt.innerText = `₹${formatIndian(exemptLimit)}`;
+            const applies = agri > 5000 && nonAgri > exemptLimit;
 
-                let applies = false;
-                if(agri > 5000 && nonAgri > exemptLimit) {
-                    applies = true;
-                }
-
-                let tax1 = 0; // Tax on Non-Agri + Agri
-                let tax2 = 0; // Tax on Exempt + Agri
-                let normalTax = 0; // Tax without agri income for comparison
-
-                if(regime === 'new') {
-                    normalTax = calcNewRegimeTax(nonAgri);
-                    if(applies) {
-                        tax1 = calcNewRegimeTax(nonAgri + agri);
-                        tax2 = calcNewRegimeTax(exemptLimit + agri);
-                    } else {
-                        tax1 = normalTax;
-                        tax2 = 0;
-                    }
+            let tax1 = 0, tax2 = 0, normalTax = 0;
+            if(regime === 'new') {
+                normalTax = calcNewRegimeTax(nonAgri);
+                if(applies) {
+                    tax1 = calcNewRegimeTax(nonAgri + agri);
+                    tax2 = calcNewRegimeTax(exemptLimit + agri);
                 } else {
-                    normalTax = calcOldRegimeTax(nonAgri, exemptLimit);
-                    if(applies) {
-                        tax1 = calcOldRegimeTax(nonAgri + agri, exemptLimit);
-                        tax2 = calcOldRegimeTax(exemptLimit + agri, exemptLimit);
-                    } else {
-                        tax1 = normalTax;
-                        tax2 = 0;
-                    }
+                    tax1 = normalTax;
                 }
+            } else {
+                normalTax = calcOldRegimeTax(nonAgri, exemptLimit);
+                if(applies) {
+                    tax1 = calcOldRegimeTax(nonAgri + agri, exemptLimit);
+                    tax2 = calcOldRegimeTax(exemptLimit + agri, exemptLimit);
+                } else {
+                    tax1 = normalTax;
+                }
+            }
 
-                let grossTax = Math.max(0, tax1 - tax2);
-                
-                // 87A Rebate logic — Budget 2025 updated limits
-                if(regime === 'new' && nonAgri <= 1200000) {
+            let grossTax = Math.max(0, tax1 - tax2);
+            
+            // Sec 87A Rebate + Marginal Relief (FY 2026-27)
+            if(regime === 'new') {
+                if(nonAgri <= 1200000) {
                     grossTax = Math.max(0, grossTax - 60000);
                     normalTax = Math.max(0, normalTax - 60000);
-                } else if(regime === 'old' && nonAgri <= 500000) {
-                    grossTax = Math.max(0, grossTax - 12500);
-                    normalTax = Math.max(0, normalTax - 12500);
-                }
-
-                let cess = grossTax * 0.04;
-                let finalTax = grossTax + cess;
-
-                let normalCess = normalTax * 0.04;
-                let finalNormalTax = normalTax + normalCess;
-
-                let extra = finalTax - finalNormalTax;
-
-                elements.resTax1.innerText = `₹${formatIndian(tax1)}`;
-                elements.resTax2.innerText = `₹${formatIndian(tax2)}`;
-                elements.resGross.innerText = `₹${formatIndian(grossTax)}`;
-                elements.resCess.innerText = `+ ₹${formatIndian(cess)}`;
-                elements.resTax.innerText = `₹${formatIndian(finalTax)}`;
-
-                elements.resNormalTax.innerText = `₹${formatIndian(finalNormalTax)}`;
-                elements.resExtra.innerText = `₹${formatIndian(extra)}`;
-
-                if(applies) {
-                    elements.integrationStatus.innerText = "Partial Integration Applied ✅";
-                    elements.integrationStatus.className = "text-[10px] text-emerald-600 mt-2 font-bold uppercase tracking-wider";
                 } else {
-                    elements.integrationStatus.innerText = "Integration Not Applicable ❌";
-                    elements.integrationStatus.className = "text-[10px] text-slate-500 mt-2 font-bold uppercase tracking-wider";
-                    elements.resTax2.innerText = `₹0 (Not required)`;
+                    const excess = nonAgri - 1200000;
+                    if(grossTax > excess) grossTax = excess;
+                    if(normalTax > excess) normalTax = excess;
                 }
+            } else if(regime === 'old' && nonAgri <= 500000) {
+                grossTax = Math.max(0, grossTax - 12500);
+                normalTax = Math.max(0, normalTax - 12500);
+            }
 
-                elements.loadingOverlay.classList.add('hidden');
-                elements.loadingOverlay.classList.remove('flex');
-            }, 300);
+            // Surcharge above ₹50L
+            grossTax += calcSurcharge(grossTax, nonAgri, regime);
+            normalTax += calcSurcharge(normalTax, nonAgri, regime);
+
+            const cess = grossTax * 0.04;
+            const finalTax = grossTax + cess;
+
+            const normalCess = normalTax * 0.04;
+            const finalNormalTax = normalTax + normalCess;
+
+            const extra = finalTax - finalNormalTax;
+
+            elements.resTax1.innerText = `₹${formatIndian(tax1)}`;
+            elements.resTax2.innerText = `₹${formatIndian(tax2)}`;
+            elements.resGross.innerText = `₹${formatIndian(grossTax)}`;
+            elements.resCess.innerText = `+ ₹${formatIndian(cess)}`;
+            elements.resTax.innerText = `₹${formatIndian(finalTax)}`;
+
+            elements.resNormalTax.innerText = `₹${formatIndian(finalNormalTax)}`;
+            elements.resExtra.innerText = `₹${formatIndian(extra)}`;
+
+            if(applies) {
+                elements.integrationStatus.innerText = "Partial Integration Applied ✅";
+                elements.integrationStatus.className = "text-[10px] text-emerald-600 mt-2 font-bold uppercase tracking-wider";
+            } else {
+                elements.integrationStatus.innerText = "Integration Not Applicable ❌";
+                elements.integrationStatus.className = "text-[10px] text-slate-500 mt-2 font-bold uppercase tracking-wider";
+                elements.resTax2.innerText = `₹0 (Not required)`;
+            }
+
+            elements.loadingOverlay.classList.add('hidden');
+            elements.loadingOverlay.classList.remove('flex');
         }
 
         elements.calcBtn.addEventListener('click', calculate);

@@ -944,7 +944,7 @@ International Money Transfer
             if (!lastResult.interest) return;
             const r = lastResult;
             const text = `Section 80EEA Home Loan Tax Result (ArthCalculator.in)\nTotal Interest Paid: ${fmt(r.interest)}\nSec 24(b) Deduction: ${fmt(r.sec24b)}\nSec 80EEA Extra Deduction: ${fmt(r.sec80eea)}\nTotal Tax Deduction: ${fmt(r.totalDeduction)}\nTotal Tax Saved: ${fmt(r.totalTaxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

@@ -922,37 +922,40 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
-            const balance = parseFloat(elements.balanceInp.value) || 0;
-            const apr = parseFloat(elements.rateInp.value) || 0;
-            const minPerc = parseFloat(elements.minPercInp.value) || 0;
-            const monthlyPay = parseFloat(elements.monthlyInp.value) || 0;
-            const daysLate = parseFloat(elements.daysInp.value) || 0;
+            const balance = Math.max(0, parseFloat(elements.balanceInp.value) || 0);
+            const apr = Math.max(0, parseFloat(elements.rateInp.value) || 0);
+            const minPerc = Math.max(0, parseFloat(elements.minPercInp.value) || 0);
+            const monthlyPay = Math.max(0, parseFloat(elements.monthlyInp.value) || 0);
+            const daysLate = Math.max(0, parseFloat(elements.daysInp.value) || 0);
+            const gstMult = 1.18; // 18% GST on credit card interest in India
 
             const dailyRate = apr / 365 / 100;
             const monthlyRate = apr / 12 / 100;
 
-            // 1. Immediate interest charged (monthly logic)
-            const monthlyInterest = balance * monthlyRate;
-            const lateInterest = balance * dailyRate * daysLate;
+            // 1. Immediate interest charged (incl. 18% GST). If daysLate > 0, add daily extra interest.
+            const monthlyInterest = balance * monthlyRate * gstMult;
+            const lateInterest = daysLate > 0 ? balance * dailyRate * daysLate * gstMult : 0;
             const totalImmediateInterest = monthlyInterest + lateInterest;
 
-            // 2. Minimum Payment Due
-            const minDueAmount = balance * (minPerc / 100);
+            // 2. Minimum Payment Due (typically max of ₹500 or minPerc% of bill)
+            const minDueAmount = balance > 0 ? Math.min(balance, Math.max(500, balance * (minPerc / 100))) : 0;
 
-            // 3. Payoff simulation
+            // 3. Payoff simulation (includes 18% GST on interest each month!)
             let tempBalance = balance;
             let totalInterestAccumulated = 0;
             let monthCount = 0;
 
-            // Scenario: Paying fixed amount
-            // If monthlyPay < interest, it will never be paid off
-            if (monthlyPay <= monthlyInterest && monthlyPay !== 0) {
+            elements.insightsBox.dataset.customInsight = 'true';
+            if (balance === 0) {
+                elements.payoffTimeDisp.textContent = "0 Months";
+                elements.insightsBox.innerHTML = `<p>Enter your unpaid credit card balance to estimate monthly interest (+ 18% GST) and payoff time.</p>`;
+            } else if (monthlyPay <= monthlyInterest) {
                 elements.payoffTimeDisp.textContent = "Never (Trap)";
-                elements.insightsBox.innerHTML = `⚠️ <strong>Warning:</strong> Your monthly payment of ${formatInr(monthlyPay)} is not enough to cover the monthly interest. Your debt will grow forever.`;
+                elements.insightsBox.innerHTML = `⚠️ <strong>Debt Trap Warning:</strong> Your monthly payment of <strong>${formatInr(monthlyPay)}</strong> does not cover Month 1 interest + 18% GST (<strong>${formatInr(monthlyInterest)}</strong>). Your balance will grow every single month.`;
             } else {
-                while (tempBalance > 0 && monthCount < 600) {
+                while (tempBalance > 0.5 && monthCount < 600) {
                     monthCount++;
-                    const currentInterest = tempBalance * monthlyRate;
+                    const currentInterest = tempBalance * monthlyRate * gstMult;
                     totalInterestAccumulated += currentInterest;
                     tempBalance = (tempBalance + currentInterest) - monthlyPay;
                     if (tempBalance < 0) tempBalance = 0;
@@ -960,27 +963,29 @@ International Money Transfer
                 
                 elements.payoffTimeDisp.textContent = monthCount < 600 ? `${monthCount} Months` : "50+ Years";
                 
-                if (monthlyPay < (balance * 0.1)) {
-                    elements.insightsBox.innerHTML = `💡 <strong>Alert:</strong> Paying only ${formatInr(monthlyPay)} will cost you <strong>${formatInr(totalInterestAccumulated)}</strong> in total interest. Try increasing your payment to clear debt faster.`;
+                if (monthCount >= 600) {
+                    elements.insightsBox.innerHTML = `⚠️ <strong>Warning:</strong> At ${formatInr(monthlyPay)}/mo (with 18% GST on interest), this balance takes over 50 years to clear.`;
+                } else if (monthlyPay < (balance * 0.1)) {
+                    elements.insightsBox.innerHTML = `💡 <strong>Alert:</strong> Paying ${formatInr(monthlyPay)}/mo costs you <strong>${formatInr(totalInterestAccumulated)}</strong> in interest + 18% GST over ${monthCount} months. Increasing your payment cuts this sharply.`;
                 } else {
-                    elements.insightsBox.innerHTML = `✅ <strong>Good Move:</strong> Paying ${formatInr(monthlyPay)} monthly will clear your debt in ${monthCount} months with total interest of ${formatInr(totalInterestAccumulated)}.`;
+                    elements.insightsBox.innerHTML = `✅ <strong>Good Move:</strong> Paying ${formatInr(monthlyPay)}/mo clears your debt in <strong>${monthCount} months</strong> (total interest + 18% GST: <strong>${formatInr(totalInterestAccumulated)}</strong>).`;
                 }
             }
 
             // UI Updates
             elements.interestAmtDisp.textContent = formatInr(totalImmediateInterest);
             elements.minDueDisp.textContent = formatInr(minDueAmount);
-            elements.dailyInterestDisp.textContent = formatInr(balance * dailyRate);
-            elements.totalPaidDisp.textContent = formatInr(balance + totalInterestAccumulated);
+            elements.dailyInterestDisp.textContent = formatInr(balance * dailyRate * gstMult);
+            elements.totalPaidDisp.textContent = (balance > 0 && monthlyPay <= monthlyInterest) ? "Growing" : formatInr(balance + totalInterestAccumulated);
 
             // Visual Bar: Principal vs Total Interest
             elements.investedLabel.textContent = "Initial: " + formatCompact(balance);
-            elements.returnsLabel.textContent = "Future Int: " + formatCompact(totalInterestAccumulated);
+            elements.returnsLabel.textContent = "Int + GST: " + formatCompact(totalInterestAccumulated);
             
             const totalOutflow = balance + totalInterestAccumulated;
-            const pPerc = (balance / totalOutflow) * 100 || 0;
+            const pPerc = totalOutflow > 0 ? (balance / totalOutflow) * 100 : 0;
             elements.investedBar.style.width = pPerc + "%";
-            elements.returnsBar.style.width = (100 - pPerc) + "%";
+            elements.returnsBar.style.width = (totalOutflow > 0 ? (100 - pPerc) : 0) + "%";
         }
 
         function setupSync(i, r) {

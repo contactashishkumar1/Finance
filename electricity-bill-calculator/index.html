@@ -11,7 +11,7 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Electricity Bill &amp; Appliance kWh Power Calculator India </title>
+    <title>Electricity Bill &amp; Appliance kWh Power Calculator India</title>
     <meta name="description" content="Calculate monthly home electricity units (kWh) and estimated power bill from AC, geyser, fridge, lighting wattage, daily run hours, and tariff rates.">
     <meta name="author" content="ArthCalculator">
     <meta name="last-modified" content="2026-12-21">
@@ -757,12 +757,18 @@ International Money Transfer
                     <div class="col-span-12 sm:col-span-5"><label class="block text-[10px] font-semibold text-slate-500">Appliance</label><input type="text" data-i="${i}" data-f="name" value="${a.name}" class="a-fld w-full px-2 py-1 border border-slate-200 rounded bg-white text-xs font-semibold"></div>
                     <div class="col-span-4 sm:col-span-2"><label class="block text-[10px] font-semibold text-slate-500">Watts</label><input type="number" inputmode="decimal" step="any" min="0" data-i="${i}" data-f="w" value="${a.w}" class="a-fld w-full px-1.5 py-1 border border-slate-200 rounded bg-white text-xs text-right font-semibold"></div>
                     <div class="col-span-3 sm:col-span-2"><label class="block text-[10px] font-semibold text-slate-500">Qty</label><input type="number" inputmode="numeric" step="1" min="0" data-i="${i}" data-f="q" value="${a.q}" class="a-fld w-full px-1.5 py-1 border border-slate-200 rounded bg-white text-xs text-right font-semibold"></div>
-                    <div class="col-span-4 sm:col-span-2"><label class="block text-[10px] font-semibold text-slate-500">Hrs/Day</label><input type="number" inputmode="decimal" step="any" min="0" data-i="${i}" data-f="h" value="${a.h}" class="a-fld w-full px-1.5 py-1 border border-slate-200 rounded bg-white text-xs text-right font-semibold"></div>
+                    <div class="col-span-4 sm:col-span-2"><label class="block text-[10px] font-semibold text-slate-500">Hrs/Day</label><input type="number" inputmode="decimal" step="any" min="0" max="24" data-i="${i}" data-f="h" value="${a.h}" class="a-fld w-full px-1.5 py-1 border border-slate-200 rounded bg-white text-xs text-right font-semibold"></div>
                     <div class="col-span-1 flex justify-end">${apps.length>1?`<button type="button" data-del="${i}" class="a-del text-rose-500 font-bold px-1">×</button>`:''}</div>
                 </div>`).join('');
             document.querySelectorAll('.a-fld').forEach(el=>el.addEventListener('input',()=>{
                 const i=+el.dataset.i, f=el.dataset.f;
-                apps[i][f] = f==='name'?el.value:Math.max(0,parseFloat(el.value)||0);
+                if (f === 'name') {
+                    apps[i][f] = el.value;
+                } else {
+                    let v = Math.max(0, parseFloat(el.value) || 0);
+                    if (f === 'h') { v = Math.min(24, v); if (parseFloat(el.value) > 24) el.value = 24; }
+                    apps[i][f] = v;
+                }
                 calc();
             }));
             document.querySelectorAll('.a-del').forEach(b=>b.addEventListener('click',()=>{
@@ -782,7 +788,7 @@ International Money Transfer
             const totBill = energyBill + fix;
             const topApp = rows.slice().sort((a,b)=>b.kwh-a.kwh)[0];
 
-            els.kpi1Val.textContent = Math.round(totKwh).toLocaleString() + ' kWh';
+            els.kpi1Val.textContent = Math.round(totKwh).toLocaleString(els.currSelect.value==='INR'?'en-IN':'en-US') + ' kWh';
             els.kpi2Val.textContent = fmt(energyBill);
             els.primaryVal.textContent = fmt(totBill) + ' / mo';
             els.primarySub.textContent = `Annual Projected Electricity Spend: ${fmt(totBill * 12)}`;
@@ -796,14 +802,18 @@ International Money Transfer
                 ? `<p><strong>Usage Audit:</strong> <strong>${topApp.name}</strong> drives <strong>${totKwh>0?((topApp.kwh/totKwh)*100).toFixed(0):'0'}%</strong> of your energy units (${topApp.kwh.toFixed(0)} kWh/mo = ${fmt(topApp.cost)}).</p>`
                 : '';
         }
-        function resetDefaults(){
+        function applyCurrencyRates(){
             const c = els.currSelect.value;
-            apps = JSON.parse(JSON.stringify(DEFS));
             els.tariffInput.value = c==='USD'?'0.17':c==='GBP'?'0.24':'8.0';
             els.fixedInput.value = c==='USD'?'15':c==='GBP'?'18':'250';
-            renderApps(); calc();
+            calc();
         }
-        els.currSelect.addEventListener('change',resetDefaults);
+        function resetDefaults(){
+            apps = JSON.parse(JSON.stringify(DEFS));
+            renderApps();
+            applyCurrencyRates();
+        }
+        els.currSelect.addEventListener('change',applyCurrencyRates);
         els.addAppBtn.addEventListener('click',()=>{apps.push({name:'Washing Machine',w:500,q:1,h:1});renderApps();calc();});
         [els.tariffInput,els.fixedInput].forEach(x=>x.addEventListener('input',calc));
         document.getElementById('resetBtn').addEventListener('click',resetDefaults);

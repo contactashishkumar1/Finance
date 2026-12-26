@@ -888,11 +888,19 @@ International Money Transfer
         };
 
         function calculateCcc() {
-            const rev = parseFloat(elements.revenueInput.value) || 1;
-            const cogs = parseFloat(elements.cogsInput.value) || 1;
-            const inv = parseFloat(elements.invInput.value) || 0;
-            const rec = parseFloat(elements.recInput.value) || 0;
-            const pay = parseFloat(elements.payInput.value) || 0;
+            const rev = Math.max(0, parseFloat(elements.revenueInput.value) || 0);
+            const cogs = Math.max(0, parseFloat(elements.cogsInput.value) || 0);
+            const inv = Math.max(0, parseFloat(elements.invInput.value) || 0);
+            const rec = Math.max(0, parseFloat(elements.recInput.value) || 0);
+            const pay = Math.max(0, parseFloat(elements.payInput.value) || 0);
+
+            if (rev <= 0 || cogs <= 0) {
+                elements.dioVal.textContent = "—";
+                elements.dsoVal.textContent = "—";
+                elements.dpoVal.textContent = "—";
+                elements.cccRatingVal.textContent = "Enter Revenue & COGS > 0";
+                return;
+            }
 
             const dio = (inv / cogs) * 365;
             const dso = (rec / rev) * 365;

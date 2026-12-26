@@ -406,9 +406,9 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Basic Salary (%)</label>
+                            <label for="basicInput" class="text-sm font-medium text-slate-600">Basic Salary (% of CTC)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="basicInput" value="50" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="basicInput" value="50" min="0" max="100" step="any" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -417,9 +417,9 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">HRA (%)</label>
+                            <label for="hraInput" class="text-sm font-medium text-slate-600">HRA (% of CTC)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="hraInput" value="20" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="hraInput" value="20" min="0" max="50" step="any" class="w-full pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -454,6 +454,7 @@
                     <div id="oldRegimeDedWrapper" class="hidden mb-6">
                         <label for="oldExtraDedInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">Additional Old Regime Deductions (HRA, 80D, etc. excl. EPF) (₹/yr)</label>
                         <input type="number" inputmode="decimal" id="oldExtraDedInput" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
+                        <p class="text-[10px] text-slate-400 mt-1">Need your exact HRA exemption? Check it with our <a href="/hra/" class="text-blue-600 underline">HRA Calculator</a> and paste it here.</p>
                     </div>
 
                     <label class="flex items-center gap-2.5 mb-6 cursor-pointer text-xs font-medium text-slate-600">
@@ -546,8 +547,8 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <!-- Smart Financial Insights Box (hidden: using #insightText above) -->
+                    <div id="insightsBox" data-custom-insight="true" class="hidden"></div>
 
                     <!-- Next Logical Step -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
@@ -557,7 +558,7 @@
                             <a href="/12-lpa-in-hand-salary/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">12 LPA Breakdown →</a>
                             <a href="/15-lpa-in-hand-salary/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">15 LPA Breakdown →</a>
                             <a href="/salary-breakup/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">CTC Component Structure →</a>
-                            <a href="/ctc-to-in-hand/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Bonus &amp; Old/New Tax View →</a>
+                            <a href="/ctc-to-in-hand/" class="px-2.5 py-1 bg-white border border-slate-200 rounded-lg text-blue-700 font-semibold hover:border-blue-400 transition-colors">Offer Letter Fixed vs Bonus Breakdown →</a>
                         </div>
                     </div>
 
@@ -1124,12 +1125,14 @@ International Money Transfer
         
         elements.insightText.innerHTML = `You retain <strong>${netPercentage.toFixed(1)}%</strong> of your CTC as take-home pay. Total deductions (including employer PF) account for <strong>${totalLossPercentage.toFixed(1)}%</strong>. ${tip}`;
 
-        // Detailed Table Breakdown
+        // Detailed Table Breakdown (adds Special Allowance so components reconcile to Gross!)
+        const specialAllowanceAnnual = Math.max(0, annualGross - basicAnnual - hraAnnual - (monthlyOther * 12));
         const rows = [
             ["Basic Salary", formatINR(basicAnnual / 12)],
             ["HRA", formatINR(hraAnnual / 12)],
             ["Monthly Allowances", formatINR(monthlyOther)],
-            ["Employer PF (CTC Part)", "-" + formatINR(employerPFAnnual / 12)],
+            ["Special / Balancing Allowance", formatINR(specialAllowanceAnnual / 12)],
+            ["Employer PF (CTC Part, excluded from Gross)", "-" + formatINR(employerPFAnnual / 12)],
             ["Gross Monthly Salary", "<strong>" + formatINR(monthlyGross) + "</strong>"],
             ["Employee PF Contribution", "-" + formatINR(employeePFAnnual / 12)],
             ["Monthly Income Tax", "-" + formatINR(annualTax / 12)],

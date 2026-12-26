@@ -876,10 +876,12 @@ International Money Transfer
         const ebit = totalContrib - fc;
         
         let dol = 0;
+        let isNegativeLoss = ebit < 0;
         if (ebit === 0) {
             dol = "Infinity";
         } else {
-            dol = (totalContrib / ebit).toFixed(2);
+            const rawDol = totalContrib / ebit;
+            dol = Math.abs(rawDol) < 0.005 ? "0.00" : rawDol.toFixed(2);
         }
 
         // Warning Logic
@@ -910,33 +912,36 @@ International Money Transfer
         }
         elements.progressLeverage.style.width = leveragePct + "%";
         
-        // Color coding for progress bar
-        if (parseFloat(dol) > 3) {
+        // Color coding for progress bar (NEVER turn green during an operating loss!)
+        const numDolBar = parseFloat(dol);
+        if (isNegativeLoss || dol === "Infinity" || numDolBar > 3) {
             elements.progressLeverage.className = "h-full bg-rose-500 transition-all duration-700 ease-out";
-        } else if (parseFloat(dol) < 1.5) {
+        } else if (numDolBar < 1.5) {
             elements.progressLeverage.className = "h-full bg-emerald-500 transition-all duration-700 ease-out";
         } else {
             elements.progressLeverage.className = "h-full bg-blue-500 transition-all duration-700 ease-out";
         }
 
-        // Insight Logic
+        // Insight Logic (+ Break-Even Units & 10% sensitivity!)
         let insight = "";
         const numDol = parseFloat(dol);
+        const bepUnits = contribUnit > 0 ? Math.ceil(fc / contribUnit) : null;
+        const bepNote = bepUnits !== null ? ` Break-even point: <strong>${bepUnits.toLocaleString('en-IN')} units</strong>.` : '';
 
         if (ebit < 0) {
-            insight = `You are currently operating at a loss. Your DOL is negative, which indicates high operational risk. A decrease in units sold will exacerbate losses quickly.`;
+            insight = `Operating at a loss. Fixed costs exceed total contribution, so fewer sales widen losses quickly.${bepNote}`;
             elements.summaryNotice.textContent = "Operating at a loss.";
         } else if (ebit === 0 || numDol > 5) {
-            insight = `<strong>Extreme operating leverage detected.</strong> Your fixed costs are nearly equal to your contribution. A tiny dip in sales will wipe out your profits completely.`;
+            insight = `<strong>Extreme operating leverage.</strong> Fixed costs nearly equal your contribution — a small sales dip wipes out profit.${bepNote}`;
             elements.summaryNotice.textContent = "High business risk structure.";
         } else if (numDol >= 2.5) {
-            insight = `<strong>High operating leverage.</strong> Small sales changes will significantly impact profit. For every 1% sales growth, your profit will grow by ${numDol}%. High risk, high reward.`;
+            insight = `<strong>High operating leverage.</strong> A 10% sales change moves EBIT by ~<strong>${(numDol * 10).toFixed(0)}%</strong>.${bepNote}`;
             elements.summaryNotice.textContent = "Aggressive leverage structure.";
         } else if (numDol > 1.5) {
-            insight = `<strong>Moderate operating leverage.</strong> Your business has a balanced cost structure. Profitability is responsive to volume changes but manageable.`;
+            insight = `<strong>Moderate operating leverage.</strong> A 10% sales change moves EBIT by ~<strong>${(numDol * 10).toFixed(0)}%</strong>.${bepNote}`;
             elements.summaryNotice.textContent = "Balanced risk structure.";
         } else {
-            insight = `<strong>Low operating leverage.</strong> Most of your costs are variable. Your business is stable and well-protected against sales dips, but profits won't explode quickly either.`;
+            insight = `<strong>Low operating leverage.</strong> Most costs are variable, keeping profits steadier if sales dip.${bepNote}`;
             elements.summaryNotice.textContent = "Low-risk cost structure.";
         }
         elements.insightText.innerHTML = insight;

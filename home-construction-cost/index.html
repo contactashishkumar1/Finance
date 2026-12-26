@@ -374,12 +374,13 @@
                 <!-- Built-up Area in Sq Ft -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Total Built-Up Area</label>
+                        <label for="areaInput" class="font-semibold text-slate-700">Built-Up Area <span class="text-xs font-normal text-slate-500">(Per Floor)</span></label>
                         <div class="relative">
-                            <input type="number" inputmode="decimal" id="areaInput" value="1200" min="200" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Sq Ft</span>
+                            <input type="number" inputmode="decimal" id="areaInput" value="1200" min="200" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-12 font-bold">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs pointer-events-none">Sq Ft</span>
                         </div>
                     </div>
+                    <p class="text-[11px] text-slate-400 mb-2">Enter 1 floor's built-up area — it gets multiplied by Number of Floors below.</p>
                     <input type="range" id="areaRange" min="200" max="10000" step="50" value="1200" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Area slider">
                 </div>
 
@@ -396,10 +397,10 @@
                 <!-- Number of Floors -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Floors (G+)</label>
+                        <label for="floorsInput" class="font-semibold text-slate-700">Total Floors to Build <span class="text-xs font-normal text-slate-500">(1 = Ground, 2 = G+1)</span></label>
                         <div class="relative">
-                            <input type="number" inputmode="numeric" id="floorsInput" value="1" min="1" max="5" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Flr</span>
+                            <input type="number" inputmode="numeric" id="floorsInput" value="1" min="1" max="5" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-9 font-bold">
+                            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs pointer-events-none">Flr</span>
                         </div>
                     </div>
                 </div>
@@ -409,7 +410,8 @@
             <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
                 
                 <div class="bg-blue-600 text-white rounded-2xl p-6 md:p-8 card-shadow lg:sticky lg:top-6">
-                    <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-2">Total Estimated Construction Cost</p>
+                    <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-1">Total Estimated Construction Cost</p>
+                    <p id="computedAreaLine" class="text-xs text-blue-100 mb-2">1,200 sq ft × 1 floor = 1,200 sq ft @ ₹1,850/sq ft</p>
                     <h3 class="text-4xl md:text-5xl font-black mb-4" id="totalCostVal">₹0</h3>
                     
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
@@ -454,7 +456,7 @@
                         <span class="font-bold text-slate-800" id="laborCostVal">₹0</span>
                     </div>
                     <div class="flex justify-between border-t pt-2">
-                        <span class="font-bold text-slate-800">Architect & Engineer Fees (~10%)</span>
+                        <span class="font-bold text-slate-800">Architect, Approvals &amp; Design (~5%)</span>
                         <span class="font-black text-blue-600 text-base" id="architectCostVal">₹0</span>
                     </div>
                 </div>
@@ -925,8 +927,8 @@ International Money Transfer
         }
 
         function calculateCost() {
-            const area = parseFloat(elements.areaInput.value) || 0;
-            const floors = parseInt(elements.floorsInput.value) || 1;
+            const area = Math.max(0, parseFloat(elements.areaInput.value) || 0);
+            const floors = Math.max(1, parseInt(elements.floorsInput.value) || 1);
 
             const totalArea = area * floors;
             const totalCost = totalArea * ratePerSqFt;
@@ -934,9 +936,14 @@ International Money Transfer
             const civilCost = totalCost * 0.65;
             const finishingCost = totalCost * 0.35;
 
-            const materialCost = totalCost * 0.60;
-            const laborCost = totalCost * 0.30;
-            const architectCost = totalCost * 0.10;
+            const materialCost = totalCost * 0.62;
+            const laborCost = totalCost * 0.33;
+            const architectCost = totalCost * 0.05;
+
+            const areaLine = document.getElementById('computedAreaLine');
+            if (areaLine) {
+                areaLine.textContent = `${Math.round(area).toLocaleString('en-IN')} sq ft × ${floors} floor${floors > 1 ? 's' : ''} = ${Math.round(totalArea).toLocaleString('en-IN')} sq ft @ ₹${ratePerSqFt.toLocaleString('en-IN')}/sq ft`;
+            }
 
             elements.totalCostVal.textContent = formatIndian(totalCost);
             elements.civilCostVal.textContent = formatIndian(civilCost);
@@ -945,6 +952,22 @@ International Money Transfer
             elements.laborCostVal.textContent = formatIndian(laborCost);
             elements.architectCostVal.textContent = formatIndian(architectCost);
         }
+
+        window.customResetCalculator = function () {
+            elements.areaInput.value = 1200;
+            elements.areaRange.value = 1200;
+            elements.floorsInput.value = 1;
+            ratePerSqFt = 1850;
+            elements.qualityBtns.forEach(b => {
+                const isStd = b.dataset.rate === '1850';
+                b.classList.toggle('active', isStd);
+                b.classList.toggle('bg-blue-600', isStd);
+                b.classList.toggle('text-white', isStd);
+                b.classList.toggle('bg-slate-50', !isStd);
+                b.classList.toggle('text-slate-700', !isStd);
+            });
+            calculateCost();
+        };
 
         function setupSync(input, range) {
             input.addEventListener('input', () => { range.value = input.value; calculateCost(); });

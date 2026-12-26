@@ -905,7 +905,7 @@ International Money Transfer
             if (!lastResult.don) return;
             const r = lastResult;
             const text = `Section 80GGA Result (ArthCalculator.in)\nDonation Amount: ${fmt(r.don)}\nClaimable 80GGA Deduction: ${fmt(r.deduction)}\nTotal Tax Saved: ${fmt(r.taxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

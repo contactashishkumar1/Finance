@@ -964,11 +964,12 @@ International Money Transfer
             const totalInvested = P * totalMonths;
             const interestEarned = Math.max(0, maturityAmount - totalInvested);
             
-            // FIX 1: Safer Effective Annual Yield Calculation
+            // True Effective Annual Yield from compounding frequency (NOT lumpsum CAGR on recurring deposits!)
             const tenureYears = totalMonths / 12;
-            const effYield = (totalInvested > 0 && tenureYears > 0) 
-                ? (Math.pow((maturityAmount / totalInvested), (1 / tenureYears)) - 1) * 100 
-                : 0;
+            const effYield = r > 0 ? (Math.pow(1 + r / n, n) - 1) * 100 : 0;
+            const poWarning = (type === 'po' && totalMonths !== 60)
+                ? `<p class="text-amber-700 font-semibold">⚠️ Note: Post Office RD has a fixed 5-year (60-month) maturity period (current rate: ~6.7% p.a.).</p>`
+                : '';
 
             // UI Display
             elements.maturityAmountDisp.textContent = formatInr(maturityAmount);
@@ -985,12 +986,14 @@ International Money Transfer
             elements.growthBar.style.width = (100 - pPerc) + "%";
 
             // FIX 3: Add tenure summary in insights box
+            elements.insightsBox.dataset.customInsight = 'true';
             elements.insightsBox.innerHTML = `
                 <div class="space-y-1">
                     <p>💰 <strong>Summary:</strong> You invested <strong>${formatInr(totalInvested)}</strong> over ${totalMonths} months.</p>
                     <p>📅 <strong>Tenure:</strong> Total duration of investment is <strong>${years} years and ${months} months</strong>.</p>
-                    <p>📈 <strong>Earnings:</strong> You earned <strong>${formatInr(interestEarned)}</strong> in interest at an effective yield of ${effYield.toFixed(1)}%.</p>
+                    <p>📈 <strong>Earnings:</strong> You earned <strong>${formatInr(interestEarned)}</strong> in interest at an effective annual yield (APY) of <strong>${effYield.toFixed(2)}%</strong>.</p>
                     <p>🏦 <strong>Final Value:</strong> Your maturity amount is <strong>${formatInr(maturityAmount)}</strong>.</p>
+                    ${poWarning}
                 </div>
             `;
 

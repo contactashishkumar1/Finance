@@ -377,9 +377,14 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Monthly Basic Salary (₹)</label>
-                        <input type="number" inputmode="decimal" id="basicSalary" value="50000" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
+                        <label for="basicSalary" class="text-sm font-medium text-slate-600 block mb-2">Monthly Basic Salary + DA (₹)</label>
+                        <input type="number" inputmode="decimal" id="basicSalary" value="50000" min="0" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all" step="any">
                     </div>
+
+                    <label class="flex items-center gap-2.5 mb-6 p-3 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer text-xs font-semibold text-slate-700">
+                        <input type="checkbox" id="epfCapToggle" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                        <span>Cap PF wage at statutory ₹15,000/mo (₹1,800/mo max)</span>
+                    </label>
 
                     <div class="grid grid-cols-2 gap-4 mb-6">
                         <div>
@@ -480,7 +485,7 @@
                     </div>
                 
                     <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
 
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
@@ -874,55 +879,62 @@ International Money Transfer
         }
 
         function runCalculations() {
-            let salary = parseFloat(elements.basicSalary.value) || 0;
-            const empPct = parseFloat(elements.empPercent.value) / 100;
-            const employerPctTotal = parseFloat(elements.employerPercent.value) / 100;
+            let salary = Math.max(0, parseFloat(elements.basicSalary.value) || 0);
+            const empPct = Math.max(0, parseFloat(elements.empPercent.value) || 0) / 100;
+            const employerPctTotal = Math.max(0, parseFloat(elements.employerPercent.value) || 0) / 100;
+            const capEpf = Boolean(document.getElementById('epfCapToggle')?.checked);
             
-            const incPct = parseFloat(elements.salaryIncrease.value) / 100;
-            const tenure = parseInt(elements.tenure.value) || 0;
-            const annualRate = parseFloat(elements.interestRate.value) / 100;
+            const incPct = Math.max(0, parseFloat(elements.salaryIncrease.value) || 0) / 100;
+            const tenure = Math.max(0, parseInt(elements.tenure.value) || 0);
+            const annualRate = Math.max(0, parseFloat(elements.interestRate.value) || 0) / 100;
             const monthlyRate = annualRate / 12;
 
-            let balance = parseFloat(elements.currentBalance.value) || 0;
+            const startingBalance = Math.max(0, parseFloat(elements.currentBalance.value) || 0);
+            let balance = startingBalance;
             let totalEmpContAccumulated = 0;
             let totalEmployerContAccumulated = 0;
             let totalInterestAccumulated = 0;
+            let firstYearEmpCont = 0;
             let tableHtml = "";
             const yearlyData = [];
 
             for (let year = 1; year <= tenure; year++) {
                 let yearTotalCont = 0;
                 let yearTotalInterest = 0;
+                let yearEmpCont = 0;
 
                 for (let month = 1; month <= 12; month++) {
-                    // Official EPFO Rules
-                    const employeeContribution = salary * empPct;
-                    const employerTotalContribution = salary * employerPctTotal;
+                    // Official EPFO Rules (optionally capped at ₹15,000 statutory wage ceiling)
+                    const pfWage = capEpf ? Math.min(salary, 15000) : salary;
+                    const employeeContribution = pfWage * empPct;
+                    const employerTotalContribution = pfWage * employerPctTotal;
                     
-                    // EPS is 8.33% capped at ₹1250 (15,000 salary cap)
-                    const epsContribution = Math.min(salary * 0.0833, 1250);
+                    // EPS is 8.33% capped at ₹1,250 (and never exceeds employer's contribution!)
+                    const epsContribution = Math.min(employerTotalContribution, pfWage * 0.0833, 1250);
                     
-                    // Employer PF is the remaining amount after EPS
-                    const employerPf = employerTotalContribution - epsContribution;
+                    // Employer EPF is the non-negative remainder after EPS
+                    const employerPf = Math.max(0, employerTotalContribution - epsContribution);
                     
                     const totalMonthlyCont = employeeContribution + employerPf;
                     
+                    yearEmpCont += employeeContribution;
                     totalEmpContAccumulated += employeeContribution;
                     totalEmployerContAccumulated += employerPf;
                     yearTotalCont += totalMonthlyCont;
                     
                     balance += totalMonthlyCont;
                     
-                    // EPF interest accrues monthly but is credited only at year-end.
+                    // EPF interest accrues monthly and compounds annually at year-end.
                     const monthlyInterest = balance * monthlyRate;
                     yearTotalInterest += monthlyInterest;
                 }
+                if (year === 1) firstYearEmpCont = yearEmpCont;
 
                 totalInterestAccumulated += yearTotalInterest;
                 balance += yearTotalInterest;
                 yearlyData.push({
                     year: year,
-                    contributions: totalEmpContAccumulated + totalEmployerContAccumulated,
+                    contributions: startingBalance + totalEmpContAccumulated + totalEmployerContAccumulated,
                     interest: totalInterestAccumulated
                 });
 
@@ -947,24 +959,30 @@ International Money Transfer
             elements.totalInterest.textContent = formatInr(totalInterestAccumulated);
             elements.breakdownBody.innerHTML = tableHtml;
 
-            // Update Progress Bar
-            const totalSum = totalEmpContAccumulated + totalEmployerContAccumulated + totalInterestAccumulated;
-            if (totalSum > 0) {
-                const empW = (totalEmpContAccumulated / totalSum) * 100;
-                const employerW = (totalEmployerContAccumulated / totalSum) * 100;
-                const intW = (totalInterestAccumulated / totalSum) * 100;
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                const taxNote = firstYearEmpCont > 250000
+                    ? ` <span class="text-amber-700 font-semibold">Tax Alert:</span> Your Year-1 employee contribution (${formatInr(firstYearEmpCont)}) crosses ₹2.5L/yr — interest on the excess is taxable at your slab rate.`
+                    : ` Your Year-1 employee contribution (${formatInr(firstYearEmpCont)}) stays within the ₹2.5L/yr tax-free interest limit.`;
+                insightsEl.classList.remove('hidden');
+                insightsEl.innerHTML = `<p><strong>What to note:</strong> EPF accrues interest monthly and credits it once a year (EPS pension up to ₹1,250/mo is separate from this balance).${taxNote}</p>`;
+            }
 
-                elements.empBar.style.width = empW + "%";
-                elements.employerBar.style.width = employerW + "%";
-                elements.interestBar.style.width = intW + "%";
+            // Update Progress Bar (include existing balance!)
+            const empPlusStart = startingBalance + totalEmpContAccumulated;
+            const totalSum = empPlusStart + totalEmployerContAccumulated + totalInterestAccumulated;
+            if (totalSum > 0) {
+                elements.empBar.style.width = ((empPlusStart / totalSum) * 100) + "%";
+                elements.employerBar.style.width = ((totalEmployerContAccumulated / totalSum) * 100) + "%";
+                elements.interestBar.style.width = ((totalInterestAccumulated / totalSum) * 100) + "%";
             }
 
             if (window.ArthPro) {
                 window.ArthPro.render({
                     donut: {
                         title: 'EPF Corpus Composition',
-                        labels: ['Employee EPF', 'Employer EPF', 'Interest Earned'],
-                        values: [totalEmpContAccumulated, totalEmployerContAccumulated, totalInterestAccumulated],
+                        labels: ['Employee + Opening EPF', 'Employer EPF', 'Interest Earned'],
+                        values: [empPlusStart, totalEmployerContAccumulated, totalInterestAccumulated],
                         colors: ['#2563eb', '#6366f1', '#10b981']
                     },
                     series: {
@@ -984,6 +1002,8 @@ International Money Transfer
             elements.calcBtn.addEventListener('click', runCalculations);
             const inputs = [elements.basicSalary, elements.empPercent, elements.employerPercent, elements.currentBalance, elements.salaryIncrease, elements.tenure, elements.interestRate];
             inputs.forEach(i => i.addEventListener('input', runCalculations));
+            const capChk = document.getElementById('epfCapToggle');
+            if (capChk) capChk.addEventListener('change', runCalculations);
             runCalculations();
         });
     </script>

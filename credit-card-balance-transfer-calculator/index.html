@@ -872,31 +872,42 @@ International Money Transfer
 
         let lastResult = {};
 
+        function amortTotalInterest(P, rMo, n) {
+            if (P <= 0 || n <= 0) return { int: 0, emi: 0 };
+            if (rMo <= 0) return { int: 0, emi: P / n };
+            const emi = P * rMo * Math.pow(1 + rMo, n) / (Math.pow(1 + rMo, n) - 1);
+            return { int: Math.max(0, emi * n - P), emi };
+        }
+
         function calculate() {
-            const P = parseFloat(balanceInput.value) || 0;
-            const cRate = (parseFloat(currAprInput.value) || 42) / 100 / 12;
-            const nRate = (parseFloat(newAprInput.value) || 0) / 100 / 12;
-            const months = parseInt(monthsInput.value) || 12;
-            const _fp = parseFloat(feePctInput.value); const feePct = isNaN(_fp) ? 2 : _fp;
+            const P = Math.max(0, parseFloat(balanceInput.value) || 0);
+            const rawCurr = parseFloat(currAprInput.value);
+            const cRate = (isNaN(rawCurr) ? 42 : Math.max(0, rawCurr)) / 100 / 12;
+            const rawNew = parseFloat(newAprInput.value);
+            const nRate = (isNaN(rawNew) ? 0 : Math.max(0, rawNew)) / 100 / 12;
+            const months = Math.max(1, parseInt(monthsInput.value) || 12);
+            const _fp = parseFloat(feePctInput.value); const feePct = isNaN(_fp) ? 2 : Math.max(0, _fp);
 
             // Fee calculation (with 18% GST)
             const feeRaw = P * (feePct / 100);
             const feeWithGst = feeRaw * 1.18;
 
-            // Old card interest cost
-            const oldInterestCost = P * cRate * months;
-
-            // New card interest cost
-            const newInterestCost = P * nRate * months;
+            // True reducing-balance EMI interest over the payoff window
+            const oldAmort = amortTotalInterest(P, cRate, months);
+            const newAmort = amortTotalInterest(P, nRate, months);
+            const oldInterestCost = oldAmort.int;
+            const newInterestCost = newAmort.int;
 
             const grossSavings = oldInterestCost - newInterestCost;
-            const netSavings = Math.max(0, grossSavings - feeWithGst);
-            const monthlyPay = (P + feeWithGst + newInterestCost) / months;
+            const netSavings = grossSavings - feeWithGst;
+            const monthlyPay = newAmort.emi + (feeWithGst / months);
 
             lastResult = { P, oldInterestCost, newInterestCost, feeWithGst, netSavings, monthlyPay, months };
 
             document.getElementById('resNetSavings').textContent = fmt(netSavings);
-            document.getElementById('resSubtext').textContent = 'After deducting ' + fmt(feeWithGst) + ' transfer fee (incl GST)';
+            document.getElementById('resSubtext').textContent = netSavings >= 0
+                ? 'Net saving after deducting ' + fmt(feeWithGst) + ' transfer fee (incl. GST) on reducing balance'
+                : 'Transfer costs ' + fmt(Math.abs(netSavings)) + ' MORE than staying on current card';
             document.getElementById('resOldInterest').textContent = fmt(oldInterestCost);
             document.getElementById('resNewInterest').textContent = fmt(newInterestCost);
             document.getElementById('resFeeAmt').textContent = fmt(feeWithGst) + ` (${feePct}% + 18% GST)`;
@@ -907,7 +918,7 @@ International Money Transfer
             if (!lastResult.P) return;
             const r = lastResult;
             const text = `Credit Card Balance Transfer Result (ArthCalculator.in)\nBalance: ${fmt(r.P)} over ${r.months} months\nOld Interest Cost: ${fmt(r.oldInterestCost)}\nTransfer Fee (incl GST): ${fmt(r.feeWithGst)}\nNet Interest Savings: ${fmt(r.netSavings)}\nMonthly Payment Needed: ${fmt(r.monthlyPay)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

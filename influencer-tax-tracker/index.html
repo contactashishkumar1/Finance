@@ -979,13 +979,8 @@ International Money Transfer
 
     function exportReport() {
         const text = `Creator Tax Audit 2026 (ArthCalculator)\n------------------------------\nGross Revenue: ${formatINR(elements.revenueInput.value)}\nTotal Expenses: ${formatINR(parseFloat(elements.expCreation.value) + parseFloat(elements.expMarketing.value) + parseFloat(elements.expTravel.value) + parseFloat(elements.expOutsource.value))}\nScheme: ${elements.schemeDisplay.innerText}\nNet Profit: ${elements.netProfitDisplay.innerText}\n------------------------------\nTrack yours at arthcalculator.in/influencer-tax-tracker/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
-        alert("Creator Financial Roadmap copied to clipboard!");
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast("Creator Financial Roadmap copied to clipboard!", "success");
     }
 
     window.addEventListener('DOMContentLoaded', () => {

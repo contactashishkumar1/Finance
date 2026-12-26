@@ -917,7 +917,7 @@ International Money Transfer
             if (!lastResult.hourlyRate) return;
             const r = lastResult;
             const text = `Freelance Rate Result (ArthCalculator.in)\nTarget Take-Home: ${fmt(r.netIncomeTarget)}\nBillable Hours/Yr: ${Math.round(r.billableHours)} hrs\nRequired Hourly Rate: ${fmt(r.hourlyRate)} / hr ($${r.usdRate.toFixed(1)}/hr)\nDaily Rate: ${fmt(r.dailyRate)} / day`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

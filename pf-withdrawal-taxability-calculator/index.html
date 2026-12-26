@@ -1037,7 +1037,12 @@ International Money Transfer
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('calcBtn').click();
+            const btn = document.getElementById('calcBtn');
+            ['inpYears', 'inpReason', 'inpAmount', 'inpPan', 'inp15G'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.addEventListener('input', () => btn.click()); el.addEventListener('change', () => btn.click()); }
+            });
+            btn.click();
         });
     </script>
 </body>

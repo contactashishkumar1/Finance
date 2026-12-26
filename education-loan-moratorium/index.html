@@ -927,8 +927,7 @@ International Money Transfer
         }
 
         // Visuals
-        const maxOutflow = Math.max(totalOutflowA, totalOutflowB);
-        elements.barPaid.style.width = (totalOutflowB / totalOutflowA * 100) + "%";
+        elements.barPaid.style.width = (totalOutflowA > 0 ? Math.min(100, (totalOutflowB / totalOutflowA) * 100) : 100) + "%";
 
         // Table
         const rows = [
@@ -949,7 +948,7 @@ International Money Transfer
 
         // Insights
         let insight = "";
-        if (netSavings > principal * 0.15) {
+        if (netSavings > principal * 0.15 && moratoriumMonths > 0) {
             insight = `<strong>Danger: The Capitalization Trap!</strong> By deferring interest, your loan principal has grown to <strong>${formatINR(capitalizedPrincipal)}</strong>. Paying just <strong>${formatINR(simpleInterestMoratorium/moratoriumMonths)}</strong> monthly during your course would save you over <strong>${formatINR(netSavings)}</strong>.`;
         } else {
             insight = `A switch to 'Interest Paid' mode will save you <strong>${formatINR(netSavings)}</strong>. This is effectively an immediate return on your investment during the study period.`;
@@ -958,7 +957,13 @@ International Money Transfer
     }
 
     function copySchedule() {
-        const text = `Education Loan Audit 2026 (ArthCalculator)\n------------------------------\nLoan Amount: ${elements.loanInput.value}\nCapitalized Principal: ${elements.finalLoanDisplay.innerText}\nTotal Interest Saved: ${elements.totalSavings.innerText}\nEMI Reduction: ${formatINR(parseFloat(elements.emiDeferred.innerText.replace(/[^\d]/g,'')) - parseFloat(elements.emiPaid.innerText.replace(/[^\d]/g,'')))}/mo\n------------------------------\nPlan at arthcalculator.in/education-loan-moratorium/`;
+        const principal = parseFloat(elements.loanInput.value) || 0;
+        const rate = parseFloat(elements.rateInput.value) || 0;
+        const moratoriumMonths = ((parseFloat(elements.courseYears.value) || 0) * 12) + (parseFloat(elements.graceMonths.value) || 0);
+        const repayYears = parseFloat(elements.tenureInput.value) || 1;
+        const simpleInt = principal * (rate / 100) * (moratoriumMonths / 12);
+        const emiDiff = calculateEMI(principal + simpleInt, rate, repayYears) - calculateEMI(principal, rate, repayYears);
+        const text = `Education Loan Audit 2026 (ArthCalculator)\n------------------------------\nLoan Amount: ${formatINR(principal)}\nCapitalized Principal: ${elements.finalLoanDisplay.innerText}\nTotal Interest Saved: ${elements.totalSavings.innerText}\nEMI Reduction: ${formatINR(emiDiff)}/mo\n------------------------------\nPlan at arthcalculator.in/education-loan-moratorium/`;
         const dummy = document.createElement("textarea");
         document.body.appendChild(dummy);
         dummy.value = text;

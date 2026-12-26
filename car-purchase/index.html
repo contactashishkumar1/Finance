@@ -1063,17 +1063,12 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            // Input Validation & Sanitization
+            // Input Validation & Sanitization (do NOT overwrite fields mid-typing!)
             const currentBudget = Math.max(0, parseFloat(elements.budgetIn.value) || 0);
             const years = Math.max(1, Math.min(30, parseFloat(elements.yearsIn.value) || 1));
             const inflation = Math.max(0, parseFloat(elements.infIn.value) || 0);
-            const roi = Math.max(0.1, parseFloat(elements.rateIn.value) || 0.1);
-
-            // Sync inputs and ranges to prevent visual drift
-            elements.budgetIn.value = currentBudget;
-            elements.yearsIn.value = years;
-            elements.infIn.value = inflation;
-            elements.rateIn.value = roi;
+            const rawRoi = parseFloat(elements.rateIn.value);
+            const roi = Math.max(0, isNaN(rawRoi) ? 12 : rawRoi);
 
             // 1. Calculate Future Cost (Annual Compounding)
             const futureCost = currentBudget * Math.pow(1 + (inflation / 100), years);
@@ -1112,6 +1107,16 @@ International Money Transfer
             if(elements.iLab) elements.iLab.textContent = `Invested: ₹${formatCompact(totalInvested)}`;
             if(elements.rLab) elements.rLab.textContent = `Gains: ₹${formatCompact(returns)}`;
 
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                const riskNote = years <= 3 && roi > 8
+                    ? ` <span class="text-amber-700 font-semibold">Tip:</span> For a ${years}-year goal, safer debt/FD/arbitrage returns (~6–7%) are more predictable than equity.`
+                    : '';
+                ins.innerHTML = `<p><strong>Goal Summary:</strong> Save <strong>₹${Math.round(requiredSip).toLocaleString('en-IN')}/mo</strong> (total put in: <strong>${formatIndian(totalInvested)}</strong>) to reach <strong>${formatIndian(futureCost)}</strong> in ${years} years without a car loan. Checking loan affordability? Use <a href="/20-4-10-car-affordability-calculator/" class="underline font-semibold">20/4/10 Car Affordability</a>.${riskNote}</p>`;
+            }
+
             renderTable(currentBudget, inflation, requiredSip, i, years);
         }
 
@@ -1131,8 +1136,9 @@ International Money Transfer
                 }
                 
                 const gap = inflatedCost - currentBalance;
-                const status = gap > 0 ? "Underfunded" : "Target Met";
-                const color = gap > 0 ? "text-red-500" : "text-emerald-600";
+                const isFinal = y === totalYears;
+                const status = gap <= 100 ? "Target Met" : (currentBalance >= inflatedCost * (y / totalYears) * 0.85 ? "On Track" : "Building");
+                const color = gap <= 100 ? "text-emerald-600" : "text-blue-600";
 
                 const row = document.createElement('tr');
                 row.className = 'hover:bg-slate-50 transition-colors';

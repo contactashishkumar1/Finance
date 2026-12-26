@@ -872,7 +872,7 @@ International Money Transfer
 
         function calculate() {
             const level = document.querySelector('input[name="disabilityLevel"]:checked').value;
-            const slabRate = (parseFloat(slabInput.value) || 30) / 100;
+            const _sr = parseFloat(slabInput.value); const slabRate = Math.max(0, Number.isFinite(_sr) ? _sr : 30) / 100;
             const deduction = level === 'severe' ? 125000 : 75000;
             const taxSaved = deduction * slabRate * 1.04; // including 4% cess
 
@@ -890,7 +890,7 @@ International Money Transfer
             if (!lastResult.deduction) return;
             const r = lastResult;
             const text = `Section 80U Disability Tax Result (ArthCalculator.in)\nCategory: ${r.categoryText}\nAllowed 80U Deduction: ${fmt(r.deduction)}\nTotal Tax Saved: ${fmt(r.taxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

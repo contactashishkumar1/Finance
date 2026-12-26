@@ -828,7 +828,8 @@ International Money Transfer
         function calculate() {
             const P = Math.max(0, parseFloat(mInp.value) || 0);
             const yrs = Math.max(1, Math.min(40, parseInt(yInp.value, 10) || 1));
-            const rate = Math.max(0.1, parseFloat(rInp.value) || 12);
+            const rawR = parseFloat(rInp.value);
+            const rate = Math.max(0, isNaN(rawR) ? 12 : rawR);
             const step = Math.max(0, parseFloat(sInp.value) || 0);
             const r = rate / 12 / 100;
             let fv = 0, inv = 0, cur = P;
@@ -840,8 +841,9 @@ International Money Transfer
                 cur *= (1 + step / 100);
             }
             const gain = Math.max(0, fv - inv);
-            const ltcg = Math.max(0, gain - 125000) * 0.125;
+            const ltcg = Math.max(0, gain - 125000) * 0.125 * 1.04;
             const postTax = fv - ltcg;
+            const realValue = fv / Math.pow(1.06, yrs);
 
             document.getElementById('primaryResult').textContent = fmtCompact(fv);
             document.getElementById('invVal').textContent = fmtCompact(inv);
@@ -850,7 +852,7 @@ International Money Transfer
             const invPct = fv > 0 ? Math.min(100, (inv / fv) * 100) : 50;
             document.getElementById('invBar').style.width = invPct.toFixed(1) + '%';
             document.getElementById('gainBar').style.width = (100 - invPct).toFixed(1) + '%';
-            document.getElementById('insightsBox').innerHTML = `<strong>Breakdown:</strong> Investing <strong>₹${P.toLocaleString('en-IN')}/mo</strong> for <strong>${yrs} years</strong> at ${rate}% (${step}% step-up) yields <strong>${fmtCompact(fv)}</strong> (${(gain/Math.max(inv,1)).toFixed(1)}x wealth gain on invested capital).`;
+            document.getElementById('insightsBox').innerHTML = `<strong>Breakdown:</strong> Investing <strong>₹${P.toLocaleString('en-IN')}/mo</strong> for <strong>${yrs} years</strong> at ${rate}% (${step}% step-up) yields <strong>${fmtCompact(fv)}</strong> (${(gain/Math.max(inv,1)).toFixed(1)}x wealth gain on invested capital). In today's money (6% inflation), that's worth about <strong>${fmtCompact(realValue)}</strong>.`;
         }
 
         function resetCalculator() { applyPreset(DEF_M, 0, 12, DEF_Y); }

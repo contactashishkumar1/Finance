@@ -1056,26 +1056,28 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const income = parseFloat(elements.incomeIn.value) || 0;
-            const downpayment = parseFloat(elements.downIn.value) || 0;
-            const existingDebt = parseFloat(elements.debtIn.value) || 0;
-            const _ar = parseFloat(elements.rateIn.value); const annualRate = isNaN(_ar) ? 8.5 : _ar;
-            const tenureYears = parseFloat(elements.tenureIn.value) || 20;
+            const income = Math.max(0, parseFloat(elements.incomeIn.value) || 0);
+            const downpayment = Math.max(0, parseFloat(elements.downIn.value) || 0);
+            const existingDebt = Math.max(0, parseFloat(elements.debtIn.value) || 0);
+            const _ar = parseFloat(elements.rateIn.value); const annualRate = Math.max(0, isNaN(_ar) ? 8.5 : _ar);
+            const tenureYears = Math.max(0, parseFloat(elements.tenureIn.value) || 20);
 
-            // FOIR Logic: Banks allow up to 50% of gross income for total debt
+            // FOIR Logic: Banks allow up to 50% of net take-home income for total debt
             const maxFoir = 0.50; 
             const totalAllowedDebt = income * maxFoir;
             const availableForEmi = Math.max(0, totalAllowedDebt - existingDebt);
+            const actualDti = income > 0 ? (existingDebt / income) * 100 : 0;
 
-            // Back-calculate Loan Amount from EMI
-            // EMI = [P x r x (1+r)^n] / [(1+r)^n - 1]
-            // P = EMI / [r x (1+r)^n / ((1+r)^n - 1)]
             const r = annualRate / 12 / 100;
-            const n = tenureYears * 12;
+            const n = Math.round(tenureYears * 12);
             
             let maxLoanAmount = 0;
-            if (r > 0 && n > 0) {
-                maxLoanAmount = availableForEmi / ( (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) );
+            if (n > 0 && availableForEmi > 0) {
+                if (r > 0) {
+                    maxLoanAmount = availableForEmi / ( (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1) );
+                } else {
+                    maxLoanAmount = availableForEmi * n;
+                }
             }
 
             const affordablePrice = maxLoanAmount + downpayment;
@@ -1084,16 +1086,29 @@ International Money Transfer
             elements.propVal.textContent = formatIndian(Math.round(affordablePrice));
             elements.maxLoan.textContent = formatIndian(Math.round(maxLoanAmount), true);
             elements.emiCard.textContent = formatIndian(Math.round(availableForEmi), false);
-            elements.dtiDisp.textContent = "50% FOIR cap";
+            elements.dtiDisp.textContent = existingDebt >= totalAllowedDebt && income > 0
+                ? `${actualDti.toFixed(0)}% DTI (Over 50% Cap)`
+                : "50% FOIR cap";
 
             // Visuals
-            const loanPct = affordablePrice > 0 ? (maxLoanAmount / affordablePrice) * 100 : 80;
-            const downPct = 100 - loanPct;
+            const loanPct = affordablePrice > 0 ? (maxLoanAmount / affordablePrice) * 100 : 0;
+            const downPct = affordablePrice > 0 ? 100 - loanPct : 0;
             elements.downBar.style.width = `${downPct}%`;
             elements.loanBar.style.width = `${loanPct}%`;
             
             elements.downLab.textContent = `Funds: ₹${formatCompact(downpayment)}`;
             elements.loanLab.textContent = `Loan: ₹${formatCompact(maxLoanAmount)}`;
+
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                const ltv = affordablePrice > 0 ? (maxLoanAmount / affordablePrice) * 100 : 0;
+                const ltvWarn = ltv > 85
+                    ? ` <span class="text-amber-700 font-semibold">Note:</span> RBI caps most home loans at 75–90% LTV — keep extra cash for down payment and 6–8% stamp duty/registration.`
+                    : ` Keep an extra 6–8% cash aside for stamp duty &amp; registration (banks rarely fund those).`;
+                ins.innerHTML = `<p><strong>Bank Eligibility Check:</strong> With ${formatIndian(existingDebt, false)} in existing EMIs, banks generally approve up to <strong>${formatIndian(availableForEmi, false)}/mo</strong> for a new home loan.${ltvWarn}</p>`;
+            }
 
             renderTable(availableForEmi, tenureYears, downpayment, annualRate);
         }

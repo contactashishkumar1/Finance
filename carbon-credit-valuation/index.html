@@ -944,12 +944,7 @@ International Money Transfer
 
     function exportReport() {
         const text = `Carbon Credit Audit Report 2026 (ArthCalculator)\n------------------------------\nProject Type: ${elements.projectType.value.toUpperCase()}\nArea: ${elements.areaInput.value} Acres\nTotal Trees: ${parseFloat(elements.areaInput.value) * parseFloat(elements.densityInput.value)}\nCarbon Credits/Yr: ${elements.creditsResult.innerText}\nAnnual Revenue: ${elements.annualRevenue.innerText}\n------------------------------\nGenerate yours at arthcalculator.in/carbon-credit-valuation/`;
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand("copy");
-        document.body.removeChild(dummy);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         
         const btn = document.querySelector('button[onclick="exportReport()"]');
         const originalText = btn.innerHTML;

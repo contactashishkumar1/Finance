@@ -904,7 +904,7 @@ International Money Transfer
             if (!lastResult.deduction) return;
             const r = lastResult;
             const text = `Section 80DDB Critical Illness Result (ArthCalculator.in)\nOut-of-Pocket Expense: ${fmt(r.outOfPocket)}\nAllowed 80DDB Deduction: ${fmt(r.deduction)}\nTotal Tax Saved: ${fmt(r.taxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

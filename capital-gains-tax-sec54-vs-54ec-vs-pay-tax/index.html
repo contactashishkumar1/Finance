@@ -643,11 +643,15 @@ International Money Transfer
             const ar = (Number(document.getElementById("altRet").value) || 0) / 100;
             const Y = Math.max(5, Number(document.getElementById("yrs").value) || 5);
 
-            // Option A: 54EC Bonds (max ₹50L exempt)
+            // Option A: 54EC Bonds (max ₹50L exempt; excess taxed at 13% & invested with exit LTCG applied apples-to-apples)
             const bondCap = Math.min(G, 5000000);
-            const bondTaxNow = (G - bondCap) * 0.13;
+            const excessGain = G - bondCap;
+            const bondTaxNow = excessGain * 0.13;
+            const excessInvested = excessGain - bondTaxNow;
+            const excessGrossEnd = excessInvested * Math.pow(1 + ar, Y);
+            const excessExitLtcg = Math.max(0, excessGrossEnd - excessInvested - (excessInvested > 0 ? 125000 : 0)) * 0.13;
             const bondInterestNet = bondCap * br * (1 - slab) * Y;
-            const bondEnd = bondCap + bondInterestNet + (G - bondCap - bondTaxNow) * Math.pow(1 + ar, Y);
+            const bondEnd = bondCap + bondInterestNet + (excessGrossEnd - excessExitLtcg);
 
             // Option B: Pay 12.5% (+4% cess = 13%) now, invest remainder
             const payTaxNow = G * 0.13;

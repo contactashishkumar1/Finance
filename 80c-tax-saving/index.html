@@ -526,7 +526,7 @@
                     <div>
                         <h3 class="font-bold text-emerald-900 mb-1">Maximum Limit Reached!</h3>
                         <p class="text-sm text-emerald-800 leading-relaxed">
-                            Excellent! You have fully utilized your ₹1.5 Lakh 80C limit. Any additional investments in these instruments will not yield further tax benefits. Consider exploring <a href="#" class="font-bold underline text-indigo-700 hover:text-indigo-800">NPS (Section 80CCD(1B))</a> for an extra ₹50,000 deduction.
+                            Excellent! You have fully utilized your ₹1.5 Lakh 80C limit. Any additional investments in these instruments will not yield further tax benefits. Consider exploring <a href="/nps/" class="font-bold underline text-indigo-700 hover:text-indigo-800">NPS (Section 80CCD(1B))</a> for an extra ₹50,000 deduction.
                         </p>
                     </div>
                 </div>
@@ -1204,17 +1204,34 @@ International Money Transfer
             elements.brkTaxable2.textContent = formatInr(taxable2);
             elements.brkTax2.textContent = formatInr(tax2);
             
-            // Banners
+            // Banners + live New Regime comparison warning
             if (remaining > 0 && extraSavingsPossible > 0) {
                 elements.optimizationAlert.classList.remove('hidden');
                 elements.maxAlert.classList.add('hidden');
-                elements.optimizationText.innerHTML = `You have <strong class="text-amber-900">${formatInr(remaining)}</strong> remaining in your 80C limit. By investing this amount (e.g. in ELSS or PPF), you could save an additional <strong class="text-emerald-700 font-bold bg-emerald-100 px-1.5 py-0.5 rounded">${formatInr(extraSavingsPossible)}</strong> in income tax this year.`;
+                elements.optimizationText.innerHTML = `You have <strong class="text-amber-900">${formatInr(remaining)}</strong> remaining in your 80C limit. By investing this amount (e.g. in ELSS or PPF), you could save an additional <strong class="text-emerald-700 font-bold bg-emerald-100 px-1.5 py-0.5 rounded">${formatInr(extraSavingsPossible)}</strong> in income tax this year (Old Regime only).`;
             } else if (remaining === 0) {
                 elements.optimizationAlert.classList.add('hidden');
                 elements.maxAlert.classList.remove('hidden');
             } else {
                 elements.optimizationAlert.classList.add('hidden');
                 elements.maxAlert.classList.add('hidden');
+            }
+
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                const newTaxable = Math.max(0, gross - 75000);
+                let newTax = 0;
+                if (newTaxable > 1200000) {
+                    const slabsN = [[400000,0],[800000,0.05],[1200000,0.10],[1600000,0.15],[2000000,0.20],[2400000,0.25],[Infinity,0.30]];
+                    let p = 0;
+                    for (const [lim, r] of slabsN) { if (newTaxable > p) { newTax += (Math.min(newTaxable, lim) - p) * r; p = lim; } }
+                    newTax = Math.min(newTax, newTaxable - 1200000) * 1.04;
+                }
+                ins.classList.remove('hidden');
+                ins.innerHTML = newTax < tax2
+                    ? `<p><strong>⚠️ Regime Check:</strong> Under the FY 2026-27 <strong>New Regime</strong>, your tax is <strong>${formatInr(newTax)}</strong> — lower than Old Regime's <strong>${formatInr(tax2)}</strong> even after 80C! Claiming 80C only saves tax if you have enough HRA/80D/Sec 24 deductions to beat the New Regime.</p>`
+                    : `<p><strong>Regime Check:</strong> Your Old Regime tax after 80C (<strong>${formatInr(tax2)}</strong>) is lower than or equal to the New Regime (<strong>${formatInr(newTax)}</strong>).</p>`;
             }
         }
 

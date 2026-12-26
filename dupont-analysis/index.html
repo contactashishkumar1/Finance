@@ -915,27 +915,38 @@ International Money Transfer
         };
 
         function calculateDupont() {
-            const rev = parseFloat(elements.revenueInput.value) || 1;
+            const rev = Math.max(0, parseFloat(elements.revenueInput.value) || 0);
             const netInc = parseFloat(elements.netIncomeInput.value) || 0;
-            const assets = parseFloat(elements.assetsInput.value) || 1;
-            const equity = parseFloat(elements.equityInput.value) || 1;
+            const assets = Math.max(0, parseFloat(elements.assetsInput.value) || 0);
+            const equity = parseFloat(elements.equityInput.value) || 0;
 
-            const netMargin = (netInc / rev);
-            const assetTurnover = (rev / assets);
-            const leverage = (assets / equity);
+            if (rev <= 0 || assets <= 0 || equity <= 0) {
+                elements.dupontRoeVal.textContent = "—";
+                elements.netMarginVal.textContent = rev > 0 ? ((netInc / rev) * 100).toFixed(1) + "%" : "—";
+                elements.assetTurnoverVal.textContent = assets > 0 ? (rev / assets).toFixed(2) + "x" : "—";
+                elements.leverageVal.textContent = equity > 0 ? (assets / equity).toFixed(2) + "x" : "—";
+                elements.factorMarginDisp.textContent = "Enter positive values";
+                elements.factorTurnoverDisp.textContent = "—";
+                elements.factorLeverageDisp.textContent = "—";
+                return;
+            }
 
-            const roe = (netMargin * assetTurnover * leverage) * 100;
+            const netMargin = netInc / rev;
+            const assetTurnover = rev / assets;
+            const leverage = assets / equity;
+            const roa = netMargin * assetTurnover * 100;
+            const roe = roa * leverage;
 
             elements.dupontRoeVal.textContent = roe.toFixed(1) + "%";
             elements.netMarginVal.textContent = (netMargin * 100).toFixed(1) + "%";
             elements.assetTurnoverVal.textContent = assetTurnover.toFixed(2) + "x";
             elements.leverageVal.textContent = leverage.toFixed(2) + "x";
 
-            elements.factorMarginDisp.textContent = (netMargin * 100).toFixed(1) + "%";
+            elements.factorMarginDisp.textContent = (netMargin * 100).toFixed(1) + "% (ROA: " + roa.toFixed(1) + "%)";
             elements.factorTurnoverDisp.textContent = assetTurnover.toFixed(2) + "x";
             
             if (leverage > 3.0) {
-                elements.factorLeverageDisp.textContent = leverage.toFixed(2) + "x (HIGH DEBT LEVERAGE RISK)";
+                elements.factorLeverageDisp.textContent = leverage.toFixed(2) + "x (High Debt Leverage Risk)";
                 elements.factorLeverageDisp.className = "font-bold text-rose-600";
             } else if (leverage >= 1.8) {
                 elements.factorLeverageDisp.textContent = leverage.toFixed(2) + "x (Moderate Debt Leverage)";

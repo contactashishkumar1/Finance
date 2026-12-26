@@ -402,19 +402,24 @@
                     <div class="mb-6">
                         <label for="assetType" class="text-sm font-medium text-slate-600 block mb-2">Asset Type</label>
                         <select id="assetType" aria-label="Select Asset Type" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 transition-all bg-white cursor-pointer text-sm">
-                            <option value="equity">Equity Shares / Equity MFs</option>
-                            <option value="debt">Debt Mutual Funds (Post Apr-23)</option>
-                            <option value="realestate">Real Estate / Immovable Property</option>
-                            <option value="other">Physical Gold / Other Capital Assets</option>
+                            <option value="equity">Listed Equity Shares / Equity MFs (&gt;12M LTCG)</option>
+                            <option value="goldetf">Listed Gold ETF / Gold Mutual Fund (&gt;12M LTCG)</option>
+                            <option value="debt">Debt Mutual Funds (Post Apr-23 — Slab Rate)</option>
+                            <option value="realestate">Real Estate / Immovable Property (&gt;24M LTCG)</option>
+                            <option value="other">Physical Gold / Unlisted Shares (&gt;24M LTCG)</option>
                         </select>
                     </div>
 
                     <div id="slabContainer" class="mb-6 hidden">
-                        <label for="slabRate" class="text-sm font-medium text-slate-600 block mb-2">Your Income Tax Slab</label>
+                        <label for="slabRate" class="text-sm font-medium text-slate-600 block mb-2">Your Income Tax Slab (New or Old Regime)</label>
                         <select id="slabRate" aria-label="Select Income Tax Slab" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 transition-all bg-white cursor-pointer text-sm">
+                            <option value="0">0% Bracket (Exempt / Below Basic Limit)</option>
                             <option value="5">5% Bracket</option>
-                            <option value="20">20% Bracket</option>
-                            <option value="30" selected>30% Bracket (Standard)</option>
+                            <option value="10">10% Bracket (New Regime ₹8L–₹12L)</option>
+                            <option value="15">15% Bracket (New Regime ₹12L–₹16L)</option>
+                            <option value="20">20% Bracket (New ₹16L–₹20L / Old)</option>
+                            <option value="25">25% Bracket (New Regime ₹20L–₹24L)</option>
+                            <option value="30" selected>30% Bracket (Standard / Above ₹24L)</option>
                         </select>
                     </div>
 
@@ -514,12 +519,7 @@
                         </div>
                     </div>
 
-                    <div id="insightsBox" class="bg-blue-50 p-5 rounded-xl border border-blue-100 text-xs sm:text-sm text-blue-800 leading-relaxed mb-6 text-pretty"></div>
-                    
-                    <button id="copyBtn" class="w-full mb-6 py-2 border border-blue-200 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-50 transition-all flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
-                        Copy Calculation Result
-                    </button>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-blue-50 p-5 rounded-xl border border-blue-100 text-xs sm:text-sm text-blue-800 leading-relaxed mb-6 text-pretty"></div>
 
                     <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-pretty">
                         <div class="text-center sm:text-left text-pretty">
@@ -634,11 +634,11 @@
                                     <td class="px-4 py-3">Section 54/54EC rollover available</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50">
-                                    <td class="px-4 py-3 font-bold text-slate-800">Physical Gold & Gold ETFs</td>
-                                    <td class="px-4 py-3 text-center">> 24 Months</td>
+                                    <td class="px-4 py-3 font-bold text-slate-800">Physical Gold / Unlisted Shares</td>
+                                    <td class="px-4 py-3 text-center">&gt; 24 Months</td>
                                     <td class="px-4 py-3 text-center font-semibold">Slab Rate</td>
                                     <td class="px-4 py-3 text-center text-emerald-600 font-semibold">12.5%</td>
-                                    <td class="px-4 py-3">Standard 12.5% LTCG without indexation</td>
+                                    <td class="px-4 py-3">Listed Gold ETFs qualify for LTCG after &gt; 12 Months</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1045,7 +1045,6 @@ International Money Transfer
             holdingDisp: document.getElementById('holdingDisp'),
             taxStatusBadge: document.getElementById('taxStatusBadge'),
             insightsBox: document.getElementById('insightsBox'),
-            copyBtn: document.getElementById('copyBtn'),
             calcBtn: document.getElementById('calcBtn')
         };
 
@@ -1088,7 +1087,7 @@ International Money Transfer
                 return;
             }
 
-            if (assetType === 'debt' || assetType === 'other' || assetType === 'realestate') {
+            if (assetType === 'debt' || assetType === 'other' || assetType === 'realestate' || assetType === 'goldetf') {
                 elements.slabContainer.classList.remove('hidden');
             } else {
                 elements.slabContainer.classList.add('hidden');
@@ -1102,7 +1101,7 @@ International Money Transfer
             elements.holdingDisp.textContent = `${yearsHeld} Years, ${monthsHeld} Months, ${daysHeld} Days`;
 
             const ltcgCutoff = new Date(bDate);
-            ltcgCutoff.setMonth(ltcgCutoff.getMonth() + (assetType === 'equity' ? 12 : 24));
+            ltcgCutoff.setMonth(ltcgCutoff.getMonth() + ((assetType === 'equity' || assetType === 'goldetf') ? 12 : 24));
             const isLtcg = assetType !== 'debt' && sDate > ltcgCutoff;
 
             const grandfatherCutoff = new Date('2024-07-23T00:00:00');
@@ -1248,7 +1247,7 @@ International Money Transfer
             elements.indexationToggle.addEventListener('change', calculate);
             elements.indexedCostInput.addEventListener('input', calculate);
             elements.charges.addEventListener('input', calculate);
-            elements.copyBtn.addEventListener('click', copyResults);
+            if (elements.copyBtn) elements.copyBtn.addEventListener('click', copyResults);
             calculate();
         });
 

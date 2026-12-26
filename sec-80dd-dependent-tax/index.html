@@ -890,7 +890,7 @@ International Money Transfer
             if (!lastResult.deduction) return;
             const r = lastResult;
             const text = `Section 80DD Dependent Tax Result (ArthCalculator.in)\nCategory: ${r.categoryText}\nAllowed 80DD Deduction: ${fmt(r.deduction)}\nTotal Tax Saved: ${fmt(r.taxSaved)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

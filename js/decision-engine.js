@@ -301,6 +301,69 @@
       });
     }
 
+    // Add tactile "Calculate" button feedback across all 50 decision tools (live auto-calc stays ON)
+    if (!document.getElementById("arth-decision-btn-fx")) {
+      const st = document.createElement("style");
+      st.id = "arth-decision-btn-fx";
+      st.textContent = `
+        @keyframes arthDecPulse {
+          0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.35); }
+          50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.12); }
+          100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        .arth-dec-pulse { animation: arthDecPulse 0.65s ease-out; }
+        @keyframes arthDecSpin { to { transform: rotate(360deg); } }
+        .arth-dec-spin {
+          display: inline-block; width: 13px; height: 13px;
+          border: 2px solid currentColor; border-right-color: transparent;
+          border-radius: 9999px; animation: arthDecSpin 0.5s linear infinite;
+          vertical-align: middle; margin-right: 6px;
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    let calcBtn = document.getElementById("decisionCalcBtn");
+    if (!calcBtn && resetBtn && resetBtn.parentElement) {
+      calcBtn = document.createElement("button");
+      calcBtn.type = "button";
+      calcBtn.id = "decisionCalcBtn";
+      calcBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-sm transition cursor-pointer";
+      calcBtn.textContent = "Calculate Verdict";
+      resetBtn.parentElement.insertBefore(calcBtn, resetBtn);
+    }
+    if (calcBtn && !calcBtn.dataset.arthBound) {
+      calcBtn.dataset.arthBound = "1";
+      calcBtn.addEventListener("click", (e) => {
+        runCalc();
+        if (!e.isTrusted || calcBtn.dataset.arthBusy === "1") return;
+        calcBtn.dataset.arthBusy = "1";
+        const origHtml = calcBtn.innerHTML;
+        const origMinW = calcBtn.style.minWidth;
+        calcBtn.style.minWidth = calcBtn.offsetWidth + "px";
+        calcBtn.innerHTML = `<span class="arth-dec-spin" aria-hidden="true"></span><span>Calculating…</span>`;
+        setTimeout(() => {
+          calcBtn.innerHTML = origHtml;
+          calcBtn.style.minWidth = origMinW;
+          calcBtn.dataset.arthBusy = "0";
+          const vEl = document.getElementById("decisionVerdictTitle");
+          const card = vEl ? (vEl.closest(".rounded-2xl") || vEl.parentElement) : null;
+          if (card) {
+            card.classList.remove("arth-dec-pulse");
+            void card.offsetWidth;
+            card.classList.add("arth-dec-pulse");
+            setTimeout(() => card.classList.remove("arth-dec-pulse"), 700);
+            if (window.innerWidth < 1024) {
+              const rect = card.getBoundingClientRect();
+              if (rect.top > window.innerHeight * 0.72 || rect.bottom < 0) {
+                card.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }
+          }
+        }, 260);
+      });
+    }
+
     const printBtn = document.getElementById("decisionPrintBtn");
     if (printBtn) {
       printBtn.addEventListener("click", () => window.print());

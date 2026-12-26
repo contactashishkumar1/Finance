@@ -977,6 +977,22 @@ International Money Transfer
             let equityBalance = 0;
             let months = 0;
             
+            // Guard against perpetual STP (when monthly transfer <= monthly debt interest!)
+            const minMonthlyTransfer = principal * r_debt;
+            if (transfer > 0 && transfer <= minMonthlyTransfer) {
+                elements.monthsVal.textContent = "Never Completes";
+                elements.totalValueDisp.textContent = "Increase Transfer";
+                elements.investmentDisp.textContent = formatIndian(principal);
+                elements.gainsDisp.textContent = "—";
+                elements.bankScenarioVal.textContent = "—";
+                elements.extraWealthVal.textContent = "—";
+                if (elements.transferError) {
+                    elements.transferError.textContent = `Monthly transfer must exceed ${formatIndian(Math.ceil(minMonthlyTransfer) + 1)}/mo (the debt fund's monthly interest), otherwise the source fund never empties.`;
+                    elements.transferError.style.display = "block";
+                }
+                return;
+            }
+
             // STP Simulation
             while (debtBalance > 0 && months < 1200) { // Limit to 100 years
                 months++;

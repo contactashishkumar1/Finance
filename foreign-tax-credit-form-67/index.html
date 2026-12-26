@@ -392,12 +392,12 @@
                 
                 <div class="bg-blue-600 text-white rounded-2xl p-6 md:p-8 card-shadow lg:sticky lg:top-6">
                     <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-2">Form 67 Allowed FTC Tax Credit</p>
-                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="ftcAllowedVal">₹125,000</h3>
+                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="ftcAllowedVal">₹1,25,000</h3>
                     
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p class="text-blue-200 text-xs">Indian Tax Payable on Foreign Income</p>
-                            <p class="text-xl font-bold text-white mt-1" id="indianTaxVal">₹156,000</p>
+                            <p class="text-xl font-bold text-white mt-1" id="indianTaxVal">₹1,56,000</p>
                         </div>
                         <div>
                             <p class="text-blue-200 text-xs">Net Additional Tax Payable in India</p>
@@ -880,7 +880,8 @@ International Money Transfer
         function calculateFtc() {
             const foreignIncome = parseFloat(elements.foreignIncomeInput.value) || 0;
             const foreignTaxPaid = parseFloat(elements.foreignTaxPaidInput.value) || 0;
-            const slabRate = parseFloat(elements.indianSlabSelect.value) || 0.30;
+            const _sr = parseFloat(elements.indianSlabSelect.value);
+            const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
             const effectiveIndianRate = slabRate * 1.04; // Add 4% Cess
 
             const indianTaxPayable = foreignIncome * effectiveIndianRate;

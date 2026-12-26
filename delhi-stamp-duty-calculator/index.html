@@ -768,18 +768,24 @@ International Money Transfer
             const buyer = document.getElementById('buyerSel').value;
             const zone = document.getElementById('zoneSel').value;
             let rate = 6.0;
-            if (buyer === 'female') rate = 4.0;
-            else if (buyer === 'joint') rate = 5.0;
-            if (zone === 'ndmc') rate = buyer === 'female' ? 3.0 : (buyer === 'joint' ? 3.5 : 4.0);
+            if (zone === 'ndmc') {
+                rate = buyer === 'female' ? 3.5 : (buyer === 'joint' ? 4.5 : 5.5);
+            } else {
+                // MCD: higher transfer duty above ₹25L (total 7% Male / 5% Female / 6% Joint)
+                const above25L = p > 2500000;
+                if (buyer === 'female') rate = above25L ? 5.0 : 4.0;
+                else if (buyer === 'joint') rate = above25L ? 6.0 : 5.0;
+                else rate = above25L ? 7.0 : 6.0;
+            }
             const stamp = p * (rate / 100);
-            const reg = p * 0.01;
+            const reg = p * 0.01 + (p > 0 ? 100 : 0);
             const tot = stamp + reg;
             document.getElementById('primaryResult').textContent = fmt(tot);
             document.getElementById('stampVal').textContent = fmt(stamp) + ` (${rate}%)`;
-            document.getElementById('regVal').textContent = fmt(reg) + ' (1%)';
+            document.getElementById('regVal').textContent = fmt(reg) + ' (1% + ₹100)';
             document.getElementById('allInVal').textContent = fmt(p + tot);
             document.getElementById('effPctVal').textContent = p > 0 ? ((tot / p) * 100).toFixed(2) + '%' : '0%';
-            document.getElementById('insightsBox').innerHTML = `<strong>Delhi Registry Summary:</strong> Total ${rate}% duty + 1% registration (${(rate+1).toFixed(0)}% total). Registering solely in a female name saves <strong>${fmt(p * 0.02)}</strong> compared to sole male registration.`;
+            document.getElementById('insightsBox').innerHTML = `<strong>Delhi Registry Summary (${zone.toUpperCase()}):</strong> Total ${rate}% stamp/transfer duty + 1% registration (+ ₹100 pasting fee). Registering solely in a female name saves <strong>${fmt(p * 0.02)}</strong> compared to sole male registration.`;
         }
         function applyVal(v) { document.getElementById('propInp').value = v; document.getElementById('propRng').value = v; calculate(); }
         function resetCalculator() { document.getElementById('buyerSel').value = 'female'; document.getElementById('zoneSel').value = 'mcd'; applyVal(7500000); }

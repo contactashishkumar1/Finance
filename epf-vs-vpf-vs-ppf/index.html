@@ -949,7 +949,7 @@ International Money Transfer
         function copyPfResults() {
             if (!lastPf.epfFV) return;
             const t = `EPF vs VPF vs PPF Comparison (ArthCalculator.in)\nEPF Maturity: ${fmtP(lastPf.epfFV)}\nEPF+VPF Maturity: ${fmtP(lastPf.vpfFV)}\nPPF Maturity: ${fmtP(lastPf.ppfFV)}\nPeriod: ${lastPf.years} years`;
-            navigator.clipboard.writeText(t).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(t).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
 

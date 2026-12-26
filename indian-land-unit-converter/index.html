@@ -917,7 +917,7 @@ International Money Transfer
             if (!lastResult.totalSqft) return;
             const r = lastResult;
             const text = `Indian Land Area Conversion (ArthCalculator.in)\nInput: ${r.qty} ${r.unit}\nTotal Sq Ft: ${r.totalSqft.toLocaleString('en-IN')} sq ft\nGaj: ${r.gaj.toFixed(2)} | Guntha: ${r.guntha.toFixed(2)} | Bigha: ${r.bighaUp.toFixed(3)}\nTotal Property Valuation: ${fmt(r.totalValuation)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

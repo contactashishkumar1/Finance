@@ -989,67 +989,60 @@ International Money Transfer
         }
 
         function calculate() {
-            elements.loadingOverlay.classList.remove('hidden');
-            elements.loadingOverlay.classList.add('flex');
+            // Instant reactive update (no 300ms spinner flash on keystroke!)
+            const sale = Math.max(0, parseFloat(elements.saleInput.value) || 0);
+            const cost = Math.max(0, parseFloat(elements.costInput.value) || 0);
+            const isTds = elements.tdsCheck.checked;
 
-            setTimeout(() => {
-                const sale = parseFloat(elements.saleInput.value) || 0;
-                const cost = parseFloat(elements.costInput.value) || 0;
-                const isTds = elements.tdsCheck.checked;
+            const profit = sale - cost;
+            let tax = 0, cess = 0, totalLiab = 0;
+            const tds = isTds ? (sale * 0.01) : 0;
+            let netPayable = -tds;
 
-                const profit = sale - cost;
+            elements.lossWarning.classList.add('hidden');
+            if (profit > 0) {
+                tax = profit * 0.30;
+                cess = tax * 0.04;
+                totalLiab = tax + cess;
+                netPayable = totalLiab - tds;
+            } else if (profit < 0) {
+                elements.lossWarning.classList.remove('hidden');
+            }
 
-                let tax = 0;
-                let cess = 0;
-                let totalLiab = 0;
-                let tds = isTds ? (sale * 0.01) : 0;
-                let netPayable = 0;
+            elements.resSale.innerText = `₹${formatIndian(sale)}`;
+            elements.resCost.innerText = `- ₹${formatIndian(cost)}`;
+            elements.resProfit.innerText = profit < 0 ? `- ₹${formatIndian(Math.abs(profit))}` : `₹${formatIndian(profit)}`;
+            elements.resProfit.className = profit < 0 ? "font-bold text-red-600" : "font-bold text-emerald-600";
+            elements.resTax.innerText = `₹${formatIndian(tax)}`;
+            elements.resCess.innerText = `+ ₹${formatIndian(cess)}`;
+            elements.resTotalLiab.innerText = `₹${formatIndian(totalLiab)}`;
+            elements.resTDS.innerText = `- ₹${formatIndian(tds)}`;
 
-                elements.lossWarning.classList.add('hidden');
+            if (netPayable < 0) {
+                elements.resNetPayable.innerText = `₹${formatIndian(Math.abs(netPayable))} (Refund)`;
+                elements.resNetPayable.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-600 tracking-tight block break-words";
+            } else {
+                elements.resNetPayable.innerText = `₹${formatIndian(netPayable)}`;
+                elements.resNetPayable.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight block break-words";
+            }
 
-                if(profit > 0) {
-                    tax = profit * 0.30;
-                    cess = tax * 0.04;
-                    totalLiab = tax + cess;
-                    netPayable = totalLiab - tds;
-                } else if(profit < 0) {
-                    elements.lossWarning.classList.remove('hidden');
-                    // Net payable might be negative if TDS was deducted on sale, meaning a refund
-                    netPayable = -tds;
-                } else {
-                    netPayable = -tds;
-                }
-
-                elements.resSale.innerText = `₹${formatIndian(sale)}`;
-                elements.resCost.innerText = `- ₹${formatIndian(cost)}`;
-                
-                if(profit < 0) {
-                    elements.resProfit.innerText = `- ₹${formatIndian(Math.abs(profit))}`;
-                    elements.resProfit.className = "font-bold text-red-600";
-                } else {
-                    elements.resProfit.innerText = `₹${formatIndian(profit)}`;
-                    elements.resProfit.className = "font-bold text-emerald-600";
-                }
-
-                elements.resTax.innerText = `₹${formatIndian(tax)}`;
-                elements.resCess.innerText = `+ ₹${formatIndian(cess)}`;
-                elements.resTotalLiab.innerText = `₹${formatIndian(totalLiab)}`;
-                elements.resTDS.innerText = `- ₹${formatIndian(tds)}`;
-
-                if(netPayable < 0) {
-                    elements.resNetPayable.innerText = `₹${formatIndian(Math.abs(netPayable))} (Refund)`;
-                    elements.resNetPayable.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-600 tracking-tight block break-words";
-                } else {
-                    elements.resNetPayable.innerText = `₹${formatIndian(netPayable)}`;
-                    elements.resNetPayable.className = "text-3xl sm:text-4xl md:text-5xl font-extrabold text-blue-600 tracking-tight block break-words";
-                }
-
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                ins.innerHTML = `<p><strong>Important (Sec 115BBH):</strong> Enter <strong>only winning trades</strong> here. Losses from one coin cannot be offset against profits from another coin or crypto futures — even in the same financial year.</p>`;
+            }
+            if (elements.loadingOverlay) {
                 elements.loadingOverlay.classList.add('hidden');
                 elements.loadingOverlay.classList.remove('flex');
-            }, 300);
+            }
         }
 
         elements.calcBtn.addEventListener('click', calculate);
+        ['saleInput', 'costInput', 'tdsCheck'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) { el.addEventListener('input', calculate); el.addEventListener('change', calculate); }
+        });
         
         window.addEventListener('DOMContentLoaded', () => {
             calculate();

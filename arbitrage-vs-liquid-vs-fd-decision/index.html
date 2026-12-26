@@ -657,7 +657,8 @@ International Money Transfer
             const liqNet = liqG * (1 - slab);
 
             const fdRate = (Number(document.getElementById("fdRate").value)||0)/100;
-            const fdNet = P * (Math.pow(1 + fdRate * (1 - slab), y) - 1);
+            // Bank FDs in India compound quarterly
+            const fdNet = P * (Math.pow(1 + (fdRate * (1 - slab)) / 4, 4 * y) - 1);
 
             const arr = [
                 { name: "Arbitrage Fund", net: arbNet, eff: (Math.pow((P+arbNet)/P, 1/y) - 1)*100 },

@@ -1033,67 +1033,68 @@ International Money Transfer
             }
         }
 
-        elements.sectionSelect.addEventListener('change', updateUI);
+        elements.sectionSelect.addEventListener('change', () => { updateUI(); calculate(); });
+        [elements.netSaleValue, elements.indexedCost, elements.investInput].forEach(el => {
+            if (el) el.addEventListener('input', calculate);
+        });
 
         function calculate() {
-            elements.loadingOverlay.classList.remove('hidden');
-            elements.loadingOverlay.classList.add('flex');
+            const section = elements.sectionSelect.value;
+            const saleValue = Math.max(0, parseFloat(elements.netSaleValue.value) || 0);
+            const cost = Math.max(0, parseFloat(elements.indexedCost.value) || 0);
+            const invest = Math.max(0, parseFloat(elements.investInput.value) || 0);
 
-            setTimeout(() => {
-                const section = elements.sectionSelect.value;
-                const saleValue = parseFloat(elements.netSaleValue.value) || 0;
-                const cost = parseFloat(elements.indexedCost.value) || 0;
-                let invest = parseFloat(elements.investInput.value) || 0;
+            const rawGain = saleValue - cost;
+            const ltcg = Math.max(0, rawGain);
 
-                let ltcg = saleValue - cost;
-                if(ltcg < 0) ltcg = 0; // Capital Loss
+            let exempt = 0;
+            elements.cappingWarning.classList.add('hidden');
 
-                let exempt = 0;
-                elements.cappingWarning.classList.add('hidden');
-
-                if(section === '54') {
-                    let capInvest = invest;
-                    if(capInvest > 100000000) { // 10 Cr cap
-                        capInvest = 100000000;
-                        elements.cappingWarning.classList.remove('hidden');
-                        elements.cappingWarning.innerText = "Exemption capped at ₹10 Crore limit.";
-                    }
-                    exempt = Math.min(ltcg, capInvest);
-                } 
-                else if(section === '54F') {
-                    let capInvest = invest;
-                    if(capInvest > 100000000) { // 10 Cr cap
-                        capInvest = 100000000;
-                        elements.cappingWarning.classList.remove('hidden');
-                        elements.cappingWarning.innerText = "Exemption capped at ₹10 Crore limit.";
-                    }
-                    if(saleValue > 0) {
-                        exempt = (ltcg * capInvest) / saleValue;
-                    }
-                    if(exempt > ltcg) exempt = ltcg;
-                } 
-                else if(section === '54EC') {
-                    let capInvest = invest;
-                    if(capInvest > 5000000) { // 50 Lakh cap
-                        capInvest = 5000000;
-                        elements.cappingWarning.classList.remove('hidden');
-                        elements.cappingWarning.innerText = "Section 54EC investment strictly capped at ₹50 Lakhs.";
-                    }
-                    exempt = Math.min(ltcg, capInvest);
+            if (rawGain < 0) {
+                elements.cappingWarning.classList.remove('hidden');
+                elements.cappingWarning.innerText = `Capital Loss of ₹${formatIndian(Math.abs(rawGain))}. No tax or exemption needed—loss can be carried forward up to 8 AYs.`;
+            } else if(section === '54') {
+                let capInvest = invest;
+                if(capInvest > 100000000) {
+                    capInvest = 100000000;
+                    elements.cappingWarning.classList.remove('hidden');
+                    elements.cappingWarning.innerText = "Exemption capped at ₹10 Crore limit.";
                 }
+                exempt = Math.min(ltcg, capInvest);
+            } 
+            else if(section === '54F') {
+                let capInvest = invest;
+                if(capInvest > 100000000) {
+                    capInvest = 100000000;
+                    elements.cappingWarning.classList.remove('hidden');
+                    elements.cappingWarning.innerText = "Exemption capped at ₹10 Crore limit.";
+                }
+                if(saleValue > 0) {
+                    exempt = (ltcg * capInvest) / saleValue;
+                }
+                if(exempt > ltcg) exempt = ltcg;
+            } 
+            else if(section === '54EC') {
+                let capInvest = invest;
+                if(capInvest > 5000000) {
+                    capInvest = 5000000;
+                    elements.cappingWarning.classList.remove('hidden');
+                    elements.cappingWarning.innerText = "Section 54EC investment strictly capped at ₹50 Lakhs.";
+                }
+                exempt = Math.min(ltcg, capInvest);
+            }
 
-                let taxable = ltcg - exempt;
+            const taxable = Math.max(0, ltcg - exempt);
 
-                elements.resNetSale.innerText = `₹${formatIndian(saleValue)}`;
-                elements.resCost.innerText = `- ₹${formatIndian(cost)}`;
-                elements.resTotalGain.innerText = `₹${formatIndian(ltcg)}`;
-                elements.resInvest.innerText = `₹${formatIndian(invest)}`;
-                elements.resExempt.innerText = `- ₹${formatIndian(exempt)}`;
-                elements.resTaxableGain.innerText = `₹${formatIndian(taxable)}`;
+            elements.resNetSale.innerText = `₹${formatIndian(saleValue)}`;
+            elements.resCost.innerText = `- ₹${formatIndian(cost)}`;
+            elements.resTotalGain.innerText = rawGain < 0 ? `-₹${formatIndian(Math.abs(rawGain))} (Loss)` : `₹${formatIndian(ltcg)}`;
+            elements.resInvest.innerText = `₹${formatIndian(invest)}`;
+            elements.resExempt.innerText = `- ₹${formatIndian(exempt)}`;
+            elements.resTaxableGain.innerText = `₹${formatIndian(taxable)}`;
 
-                elements.loadingOverlay.classList.add('hidden');
-                elements.loadingOverlay.classList.remove('flex');
-            }, 300);
+            elements.loadingOverlay.classList.add('hidden');
+            elements.loadingOverlay.classList.remove('flex');
         }
 
         elements.calcBtn.addEventListener('click', calculate);

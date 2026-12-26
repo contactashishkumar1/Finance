@@ -1115,6 +1115,16 @@ International Money Transfer
             if (elements.iLab) elements.iLab.textContent = `Saved: ₹${formatCompact(totalInvested)}`;
             if (elements.rLab) elements.rLab.textContent = `Growth: ₹${formatCompact(returns)}`;
 
+            const ins = document.getElementById('insightsBox');
+            if (ins) {
+                ins.dataset.customInsight = 'true';
+                ins.classList.remove('hidden');
+                const shortWarn = years <= 3 && roi > 8
+                    ? ` <span class="text-amber-700 font-semibold">Tip:</span> For trips within 3 years, stick to safer RDs, liquid or arbitrage funds (~6–7%) instead of equity.`
+                    : '';
+                ins.innerHTML = `<p><strong>Trip Plan:</strong> Save <strong>₹${Math.round(requiredSip).toLocaleString('en-IN')}/mo</strong> (total put in: <strong>${formatIndian(totalInvested)}</strong>; est. growth: <strong>${formatIndian(returns)}</strong>) to fund your <strong>${formatIndian(futureCost)}</strong> trip debt-free.${shortWarn}</p>`;
+            }
+
             renderTable(currentBudget, inflation, requiredSip, i, years);
         }
 
@@ -1133,8 +1143,9 @@ International Money Transfer
                 }
                 
                 const gap = inflatedCost - currentBalance;
-                const status = gap > 0 ? "Underfunded" : "Trip Ready";
-                const color = gap > 0 ? "text-red-500" : "text-emerald-600";
+                const isFinal = y === totalYears;
+                const status = gap <= 100 ? "Trip Ready" : (currentBalance >= inflatedCost * (y / totalYears) * 0.85 ? "On Track" : "Building");
+                const color = gap <= 100 ? "text-emerald-600" : "text-blue-600";
 
                 const row = document.createElement('tr');
                 row.className = 'hover:bg-slate-50 transition-colors';

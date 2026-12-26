@@ -402,7 +402,7 @@
                             <label class="text-sm font-medium text-slate-600">Initial Investment (₹)</label>
                             <input type="number" inputmode="decimal" id="principalInput" value="100000" min="500" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
-                        <input type="range" id="principalRange" min="0" max="100000000" step="500000" value="100000" class="w-full" aria-label="Initial Investment (₹) slider">
+                        <input type="range" id="principalRange" min="0" max="100000000" step="100000" value="100000" class="w-full" aria-label="Initial Investment (₹) slider">
                         <p class="text-[10px] text-slate-400 mt-2">Max Limit: ₹10 Crores | Step: ₹1 Lakh</p>
                     </div>
 
@@ -463,7 +463,7 @@
                         </div>
                     </div>
 
-                    <div id="insightsBox" class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm text-slate-600 leading-relaxed mb-8"></div>
+                    <div id="insightsBox" data-custom-insight="true" class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm text-slate-600 leading-relaxed mb-8"></div>
 
                     <hr class="border-slate-100 mb-8">
 
@@ -895,9 +895,11 @@ International Money Transfer
         function setRate(rate) { elements.rInp.value = rate; elements.rRng.value = rate; updateCalculations(); }
 
         function updateCalculations() {
-            const P = parseFloat(elements.pInp.value) || 0;
-            const r = (parseFloat(elements.rInp.value) || 0) / 100;
-            const n = parseFloat(elements.yInp.value) || 0;
+            const P = Math.max(0, parseFloat(elements.pInp.value) || 0);
+            const rPct = parseFloat(elements.rInp.value);
+            const safeRPct = isNaN(rPct) ? 0 : Math.max(-99.9, rPct);
+            const r = safeRPct / 100;
+            const n = Math.max(0, parseFloat(elements.yInp.value) || 0);
 
             const FV = P * Math.pow(1 + r, n);
             const wealthGain = FV - P;
@@ -909,13 +911,18 @@ International Money Transfer
             elements.investedLabel.textContent = "Inv: " + formatCompact(P);
             elements.returnsLabel.textContent = "Gain: " + formatCompact(wealthGain);
 
-            const pPerc = (P / FV) * 100 || 100;
+            const pPerc = FV > 0 ? Math.min(100, Math.max(0, (P / FV) * 100)) : (P > 0 ? 100 : 0);
             elements.investedBar.style.width = pPerc + "%";
-            elements.returnsBar.style.width = (100 - pPerc) + "%";
+            elements.returnsBar.style.width = Math.max(0, 100 - pPerc) + "%";
+
+            const ltcgTax = (n > 1 && wealthGain > 125000) ? (wealthGain - 125000) * 0.125 * 1.04 : 0;
+            const postTaxFV = FV - ltcgTax;
+            const realValue = n > 0 ? FV / Math.pow(1.06, n) : FV;
 
             elements.insightsBox.innerHTML = `
-                <p>💡 <strong>Analysis:</strong> A one-time investment of ${formatInr(P)} will grow to <strong>${formatInr(FV)}</strong> in ${n} years at ${elements.rInp.value}% return.</p>
-                <p class="mt-2 text-emerald-600 font-medium">💰 Wealth Creation: You will earn <strong>${formatInr(wealthGain)}</strong> purely as profit.</p>
+                <p>💡 <strong>Analysis:</strong> A one-time investment of ${formatInr(P)} will grow to <strong>${formatInr(FV)}</strong> in ${n} years at ${safeRPct}% p.a.</p>
+                <p class="mt-1.5 text-emerald-700 font-medium">${wealthGain >= 0 ? '💰 Wealth Creation:' : '📉 Capital Loss:'} <strong>${formatInr(Math.abs(wealthGain))}</strong> ${wealthGain >= 0 ? 'in pre-tax profit.' : 'reduction.'}</p>
+                <p class="mt-1.5 text-xs text-slate-500"><strong>Post-Tax (Equity LTCG 12.5% + 4% cess &gt; ₹1.25L):</strong> ${formatInr(postTaxFV)}${ltcgTax > 0 ? ` (est. tax ${formatInr(ltcgTax)})` : ' (₹0 tax)'} &nbsp;|&nbsp; <strong>In Today's Money (6% inflation):</strong> ${formatInr(realValue)}</p>
             `;
 
             renderTable(P, r, n);

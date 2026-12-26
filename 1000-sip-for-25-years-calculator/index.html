@@ -831,7 +831,7 @@ International Money Transfer
         function calculate() {
             const P = Math.max(0, parseFloat(mInp.value) || 0);
             const yrs = Math.max(1, Math.min(40, parseInt(yInp.value, 10) || 1));
-            const rate = Math.max(0.1, parseFloat(rInp.value) || 12);
+            const _rr = parseFloat(rInp.value); const rate = Math.max(0, isNaN(_rr) ? 12 : _rr);
             const step = Math.max(0, parseFloat(sInp.value) || 0);
             const r = rate / 12 / 100;
             let fv = 0, inv = 0, cur = P;

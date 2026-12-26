@@ -1065,8 +1065,8 @@ International Money Transfer
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-pretty">
                         <label class="text-xs font-bold text-slate-400 uppercase block mb-3 text-pretty">Corpus Calculation Logic</label>
                         <div class="flex gap-4 text-pretty text-pretty">
-                            <label class="flex items-center gap-2 cursor-pointer text-pretty"><input type="radio" name="retRule" value="25x" checked class="accent-blue-600"> <span class="text-xs font-bold text-pretty text-pretty text-pretty">25X Rule</span></label>
-                            <label class="flex items-center gap-2 cursor-pointer text-pretty"><input type="radio" name="retRule" value="swr" class="accent-blue-600"> <span class="text-xs font-bold text-pretty text-pretty text-pretty">SWR Rule (4%)</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer text-pretty"><input type="radio" name="retRule" value="25x" checked class="accent-blue-600"> <span class="text-xs font-bold text-pretty text-pretty text-pretty">25× (4% SWR — Standard)</span></label>
+                            <label class="flex items-center gap-2 cursor-pointer text-pretty"><input type="radio" name="retRule" value="swr" class="accent-blue-600"> <span class="text-xs font-bold text-pretty text-pretty text-pretty">30× (3.3% SWR — Safer India)</span></label>
                         </div>
                     </div>
                 </div>`,
@@ -1198,13 +1198,16 @@ International Money Transfer
                 if (currentGoal === 'retirement') {
                     const cur = parseInt(document.getElementById('curAge')?.value || 30);
                     const ret = parseInt(document.getElementById('retAge')?.value || 60);
+                    const lifeExp = parseInt(document.getElementById('lifeExp')?.value || 85);
                     const exp = parseFloat(document.getElementById('monthlyExp')?.value || 0);
                     const inf = (parseFloat(document.getElementById('infRate')?.value) || 0) / 100;
                     const rule = document.querySelector('input[name="retRule"]:checked')?.value || '25x';
                     years = ret - cur;
                     if (years <= 0) throw "Retirement age must be greater than current age.";
                     const futureMonthlyExp = exp * Math.pow(1 + inf, years);
-                    FV = rule === '25x' ? (futureMonthlyExp * 12 * 25) : ((futureMonthlyExp * 12) / 0.04);
+                    const baseYears = Math.max(20, lifeExp - ret);
+                    const multiplier = rule === '25x' ? baseYears : Math.round(baseYears * 1.2);
+                    FV = futureMonthlyExp * 12 * multiplier;
                 } else if (currentGoal === 'education') {
                     const cAge = parseInt(document.getElementById('childAge')?.value || 3), sAge = parseInt(document.getElementById('studyAge')?.value || 18);
                     const cost = parseFloat(document.getElementById('courseCost')?.value || 0), inf = (parseFloat(document.getElementById('eduInf')?.value) || 0) / 100;

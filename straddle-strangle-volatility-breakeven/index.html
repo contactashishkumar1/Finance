@@ -387,7 +387,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Qty)</label>
-                        <input type="number" inputmode="decimal" id="lotSize" placeholder="25" value="25" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
+                        <input type="number" inputmode="decimal" id="lotSize" placeholder="75" value="75" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
@@ -869,7 +869,7 @@ International Money Transfer
         document.getElementById('calculateBtn').addEventListener('click', calculate);
         document.getElementById('resetBtn').addEventListener('click', () => {
             spotInput.value = 24000;
-            lotInput.value = 25;
+            lotInput.value = 75;
             callStrikeInput.value = 24000;
             callPremInput.value = 180;
             putStrikeInput.value = 24000;
@@ -908,7 +908,7 @@ International Money Transfer
             if (!lastResult.spot) return;
             const r = lastResult;
             const text = `Straddle/Strangle Result (ArthCalculator.in)\nSpot Price: ₹${r.spot}\nTotal Net Debit Cost: ${fmt(r.totalCost)}\nUpper Breakeven: ₹${Math.round(r.upperBe)}\nLower Breakeven: ₹${Math.round(r.lowerBe)}\nRequired Movement: ±${r.avgMovePct.toFixed(2)}%`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

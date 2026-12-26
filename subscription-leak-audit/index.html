@@ -511,7 +511,7 @@
                 <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow text-pretty text-pretty">
                     <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">The Opportunity Cost Math</h3>
                     <div class="formula-box text-blue-800 text-center mb-6 text-sm text-pretty">
-                        $FV = MonthlyLeak \times \frac{(1 + r)^n - 1}{r} \times (1 + r)$
+                        FV = MonthlyLeak × [((1 + r)<sup>n</sup> − 1) ÷ r] × (1 + r)
                     </div>
                     <div class="text-sm text-slate-600 space-y-3">
                         <p><strong>Monthly Leak:</strong> The cumulative total of all recurring monthly digital payments.</p>
@@ -961,13 +961,8 @@ International Money Transfer
     function downloadList() {
         const text = `Subscription Audit List 2026 (ArthCalculator)\n------------------------------\nMonthly Entertainment: ₹${elements.subEnt.value}\nMonthly Pro/SaaS: ₹${elements.subPro.value}\nMonthly Lifestyle: ₹${elements.subLife.value}\nMonthly Store: ₹${elements.subStore.value}\n------------------------------\nAnnual Total: ${elements.annualLeakDisplay.innerText}\n10-Year Opportunity Cost: ${elements.recoveryPotential.innerText}\n------------------------------\nAudit Link: arthcalculator.in/subscription-leak-audit/`;
         
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
-        alert("Your Subscription Cancellation List has been copied to your clipboard!");
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+        if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast("Your Subscription Cancellation List has been copied to your clipboard!", "success");
     }
 
     window.addEventListener('DOMContentLoaded', () => {

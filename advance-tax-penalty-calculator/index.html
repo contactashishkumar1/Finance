@@ -1058,10 +1058,15 @@ International Money Transfer
             return isNaN(parsed) ? 0 : parsed;
         }
 
-        function getMonthDifference(date1, date2) {
-            const d1 = new Date(date1);
-            const d2 = new Date(date2);
-            if (d2 <= d1) return 0;
+        function parseLocalDate(str) {
+            if (!str) return null;
+            const parts = str.split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function getMonthDifference(d1, d2) {
+            if (!d1 || !d2 || d2 <= d1) return 0;
             const diff = (d2.getFullYear() - d1.getFullYear()) * 12 + (d2.getMonth() - d1.getMonth());
             return diff + 1; // Part of a month is a full month
         }
@@ -1139,140 +1144,114 @@ International Money Transfer
         });
 
         function calculatePenalties() {
-            overlay.classList.remove('hidden');
+            const totalTax = Math.max(0, parseInput(inpTotalTax.value));
+            const tds = Math.max(0, parseInput(inpTds.value));
+            const assessedTaxRaw = totalTax - tds;
+            const assessedTax = assessedTaxRaw > 0 ? assessedTaxRaw : 0;
             
-            setTimeout(() => {
-                const totalTax = parseInput(inpTotalTax.value);
-                const tds = parseInput(inpTds.value);
-                const assessedTaxRaw = totalTax - tds;
-                const assessedTax = assessedTaxRaw > 0 ? assessedTaxRaw : 0;
-                
-                outAssessedText.innerText = "Assessed Tax Liability: ₹" + formatINR(assessedTax);
+            outAssessedText.innerText = "Assessed Tax Liability: ₹" + formatINR(assessedTax);
 
-                const isSenior = chkSenior.checked;
-                const isPresumptive = chkPresumptive.checked;
-                
-                // Exemption Check
-                if (assessedTax < 10000 || isSenior) {
-                    resultsContent.classList.add('hidden');
-                    msgExempt.classList.remove('hidden');
-                    msgExemptText.innerText = isSenior ? "Senior Citizens without business income are exempt from advance tax." : "Because Assessed Tax is below ₹10,000.";
-                    overlay.classList.add('hidden');
-                    return;
-                } else {
-                    resultsContent.classList.remove('hidden');
-                    msgExempt.classList.add('hidden');
+            const isSenior = chkSenior.checked;
+            const isPresumptive = chkPresumptive.checked;
+            const actFilingStr = inpActFiling.value;
+            const dueStr = inpDueFiling.value;
+            const dueD = parseLocalDate(dueStr);
+            const actD = parseLocalDate(actFilingStr);
+
+            // Parse Payments
+            const p1 = isPresumptive ? 0 : parseInput(inpQ1.value);
+            const p2 = isPresumptive ? 0 : parseInput(inpQ2.value);
+            const p3 = isPresumptive ? 0 : parseInput(inpQ3.value);
+            const p4 = parseInput(inpQ4.value);
+            const p4Late = parseInput(inpQ4Late.value);
+
+            const cumulativeQ1 = p1;
+            const cumulativeQ2 = p1 + p2;
+            const cumulativeQ3 = p1 + p2 + p3;
+            const cumulativeQ4 = p1 + p2 + p3 + p4; // Total paid by 15th March
+            const totalAdvanceTaxPaid = cumulativeQ4 + p4Late; // Total paid by 31st March
+
+            let penalty234C = 0;
+            let penalty234B = 0;
+            let penalty234A = 0;
+
+            const roundedAssessedTax = roundDown100(assessedTax);
+            const advTaxExempt = assessedTax < 10000 || isSenior;
+
+            // --- Section 234A (applies even to Senior Citizens if ITR is filed late) ---
+            if (dueD && actD && actD > dueD) {
+                const start234A = new Date(dueD.getFullYear(), dueD.getMonth(), dueD.getDate() + 1);
+                const months234A = Math.max(1, (actD.getFullYear() - start234A.getFullYear()) * 12 + (actD.getMonth() - start234A.getMonth()) + 1);
+                const shortfall234A = roundedAssessedTax - totalAdvanceTaxPaid;
+                if (shortfall234A > 0) {
+                    penalty234A = roundDown100(shortfall234A) * 0.01 * months234A;
                 }
+            }
 
-                // Parse Payments
-                const p1 = isPresumptive ? 0 : parseInput(inpQ1.value);
-                const p2 = isPresumptive ? 0 : parseInput(inpQ2.value);
-                const p3 = isPresumptive ? 0 : parseInput(inpQ3.value);
-                const p4 = parseInput(inpQ4.value);
-                const p4Late = parseInput(inpQ4Late.value);
+            if (advTaxExempt && penalty234A === 0) {
+                resultsContent.classList.add('hidden');
+                msgExempt.classList.remove('hidden');
+                msgExemptText.innerText = isSenior
+                    ? "Senior Citizens (without business income) are exempt from advance tax (234B/234C). Enter a late Actual Filing Date if you need to check Section 234A."
+                    : "Because Assessed Tax is below ₹10,000, advance tax (234B/234C) does not apply.";
+                overlay.classList.add('hidden');
+                return;
+            } else {
+                resultsContent.classList.remove('hidden');
+                msgExempt.classList.add('hidden');
+            }
 
-                const cumulativeQ1 = p1;
-                const cumulativeQ2 = p1 + p2;
-                const cumulativeQ3 = p1 + p2 + p3;
-                const cumulativeQ4 = p1 + p2 + p3 + p4; // Total paid by 15th March
-                const totalAdvanceTaxPaid = cumulativeQ4 + p4Late; // Total paid by 31st March
-
-                let penalty234C = 0;
-                let penalty234B = 0;
-                let penalty234A = 0;
-
-                const roundedAssessedTax = roundDown100(assessedTax);
-
+            if (!advTaxExempt) {
                 // --- Section 234C ---
                 if (isPresumptive) {
-                    // Only 1 installment: 100% by 15th March
                     const shortfall = roundedAssessedTax - cumulativeQ4;
-                    if (shortfall > 0) {
-                        penalty234C = roundDown100(shortfall) * 0.01 * 1;
-                    }
+                    if (shortfall > 0) penalty234C = roundDown100(shortfall) * 0.01 * 1;
                 } else {
-                    // Q1: 15% (Safe Harbor 12%)
-                    let short1 = (roundedAssessedTax * 0.15) - cumulativeQ1;
-                    if (cumulativeQ1 < (roundedAssessedTax * 0.12) && short1 > 0) {
-                        penalty234C += roundDown100(short1) * 0.01 * 3;
-                    }
-                    
-                    // Q2: 45% (Safe Harbor 36%)
-                    let short2 = (roundedAssessedTax * 0.45) - cumulativeQ2;
-                    if (cumulativeQ2 < (roundedAssessedTax * 0.36) && short2 > 0) {
-                        penalty234C += roundDown100(short2) * 0.01 * 3;
-                    }
-
-                    // Q3: 75%
-                    let short3 = (roundedAssessedTax * 0.75) - cumulativeQ3;
-                    if (short3 > 0) {
-                        penalty234C += roundDown100(short3) * 0.01 * 3;
-                    }
-
-                    // Q4: 100%
-                    let short4 = roundedAssessedTax - cumulativeQ4;
-                    if (short4 > 0) {
-                        penalty234C += roundDown100(short4) * 0.01 * 1;
-                    }
+                    const short1 = (roundedAssessedTax * 0.15) - cumulativeQ1;
+                    if (cumulativeQ1 < (roundedAssessedTax * 0.12) && short1 > 0) penalty234C += roundDown100(short1) * 0.01 * 3;
+                    const short2 = (roundedAssessedTax * 0.45) - cumulativeQ2;
+                    if (cumulativeQ2 < (roundedAssessedTax * 0.36) && short2 > 0) penalty234C += roundDown100(short2) * 0.01 * 3;
+                    const short3 = (roundedAssessedTax * 0.75) - cumulativeQ3;
+                    if (short3 > 0) penalty234C += roundDown100(short3) * 0.01 * 3;
+                    const short4 = roundedAssessedTax - cumulativeQ4;
+                    if (short4 > 0) penalty234C += roundDown100(short4) * 0.01 * 1;
                 }
 
                 // --- Section 234B ---
-                // If total paid by 31 March < 90% of assessed tax
                 if (totalAdvanceTaxPaid < (assessedTax * 0.90)) {
                     const shortfall234B = roundedAssessedTax - totalAdvanceTaxPaid;
-                    if (shortfall234B > 0) {
-                        // Calculate months from April 1st of AY to Date of Filing (or today)
-                        // Assume filing date is in the assessment year. 
-                        const actFilingStr = inpActFiling.value;
-                        if(actFilingStr) {
-                            const actD = new Date(actFilingStr);
-                            // April 1st of AY. (Assuming the user inputs dates correctly)
-                            // We simplify by asking the user to provide the actual filing date.
-                            // If due date was 31 July (AY), April 1 of AY is that same year.
-                            const ayYear = new Date(inpDueFiling.value).getFullYear();
-                            const april1 = new Date(ayYear, 3, 1); // April is month 3
-                            
-                            const months234B = getMonthDifference(april1, actD);
-                            if(months234B > 0) {
-                                penalty234B = roundDown100(shortfall234B) * 0.01 * months234B;
-                            }
+                    if (shortfall234B > 0 && actD && dueD) {
+                        const ayYear = dueD.getFullYear();
+                        const april1 = new Date(ayYear, 3, 1);
+                        const months234B = actD >= april1 ? getMonthDifference(april1, actD) : 0;
+                        if (months234B > 0) {
+                            penalty234B = roundDown100(shortfall234B) * 0.01 * months234B;
                         }
                     }
                 }
+            }
 
-                // --- Section 234A ---
-                const dueStr = inpDueFiling.value;
-                const actStr = inpActFiling.value;
-                if (dueStr && actStr) {
-                    const dueD = new Date(dueStr);
-                    const actD = new Date(actStr);
-                    if (actD > dueD) {
-                        // Start counting from the day AFTER the filing due date (e.g., Jul 31 -> Aug 1 is 1 month, Aug 31 is 1 month, Sep 1 is 2 months)
-                        const start234A = new Date(dueD);
-                        start234A.setDate(start234A.getDate() + 1);
-                        const months234A = Math.max(1, (actD.getFullYear() - start234A.getFullYear()) * 12 + (actD.getMonth() - start234A.getMonth()) + 1);
-                        // Penalty on Assessed Tax - Advance Tax
-                        const shortfall234A = roundedAssessedTax - totalAdvanceTaxPaid;
-                        if (shortfall234A > 0) {
-                            penalty234A = roundDown100(shortfall234A) * 0.01 * months234A;
-                        }
-                    }
-                }
+            const totalPenalty = penalty234A + penalty234B + penalty234C;
 
-                const totalPenalty = penalty234A + penalty234B + penalty234C;
+            // Update UI
+            out234C.innerText = formatINR(penalty234C);
+            out234B.innerText = formatINR(penalty234B) + (!advTaxExempt && !actD && totalAdvanceTaxPaid < assessedTax * 0.90 ? " (set filing date)" : "");
+            out234A.innerText = formatINR(penalty234A) + (!actD ? " (set filing date)" : "");
+            outTotal.innerText = formatINR(totalPenalty);
 
-                // Update UI
-                out234C.innerText = formatINR(penalty234C);
-                out234B.innerText = formatINR(penalty234B);
-                out234A.innerText = formatINR(penalty234A);
-                outTotal.innerText = formatINR(totalPenalty);
+            if (!actD && totalAdvanceTaxPaid < assessedTax * 0.90) {
+                outAssessedText.innerText = `Assessed Tax: ₹${formatINR(assessedTax)} — enter Actual Filing Date to compute 234B & 234A.`;
+            }
 
-                overlay.classList.add('hidden');
-                document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }, 500);
+            overlay.classList.add('hidden');
         }
 
         btnCalculate.addEventListener('click', calculatePenalties);
+        [...moneyInputs, inpDueFiling, inpActFiling].forEach(el => {
+            el.addEventListener('input', calculatePenalties);
+            el.addEventListener('change', calculatePenalties);
+        });
+        [chkSenior, chkPresumptive].forEach(el => el.addEventListener('change', calculatePenalties));
 
         btnReset.addEventListener('click', () => {
             inpTotalTax.value = "5,00,000";

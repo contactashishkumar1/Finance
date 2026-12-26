@@ -383,7 +383,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Qty)</label>
-                        <input type="number" inputmode="decimal" id="lotSize" placeholder="25" value="25" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
+                        <input type="number" inputmode="decimal" id="lotSize" placeholder="75" value="75" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1.5">Spread Width (Points)</label>
@@ -862,7 +862,7 @@ International Money Transfer
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
         document.getElementById('resetBtn').addEventListener('click', () => {
-            lotInput.value = 25;
+            lotInput.value = 75;
             widthInput.value = 300;
             shortPutInput.value = 23500;
             shortCallInput.value = 24500;
@@ -900,7 +900,7 @@ International Money Transfer
             if (!lastResult.lot) return;
             const r = lastResult;
             const text = `Iron Condor Result (ArthCalculator.in)\nMax Defined Profit: ${fmt(r.maxProfitTotal)}\nMax Defined Loss: ${fmt(r.maxLossTotal)}\nProfitable Zone: ₹${Math.round(r.lowerBe)} to ₹${Math.round(r.upperBe)}\nRisk:Reward Ratio: ${r.rrRatio}:1`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

@@ -892,7 +892,7 @@ International Money Transfer
             if (!lastResult.bp) return;
             const r = lastResult;
             const text = `Section 40(b) Remuneration Result (ArthCalculator.in)\nBook Profit: ${fmt(r.bp)}\nMax Statutory Remuneration Limit: ${fmt(r.maxRemuneration)}\nTax Deductible Salary: ${fmt(r.allowedRem)}\nFirm Taxable Profit: ${fmt(r.netTaxableProfit)}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

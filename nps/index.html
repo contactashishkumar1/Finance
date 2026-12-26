@@ -152,7 +152,7 @@
       "name": "Is employer NPS contribution taxable under the New Tax Regime?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Employer contributions under Section 80CCD(2) (up to 14% of salary for central/state government and up to 10% for private employees) are deductible under BOTH the Old and New Tax Regimes, making it a top tax-saving perk."
+        "text": "Employer contributions under Section 80CCD(2) are deductible under BOTH tax regimes: up to 14% of Basic + DA for private and government employees in the New Tax Regime (up to 10% for private in Old Regime)."
       }
     }
   ]
@@ -602,7 +602,7 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I withdraw NPS early?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Partial withdrawals up to 25% of your own contribution are allowed for specific reasons (marriage, medical, house purchase) after 3 years of joining.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is the additional tax deduction under Section 80CCD(1B) for NPS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Section 80CCD(1B) provides an exclusive tax deduction of up to ₹50,000 for voluntary NPS contributions. This is over and above the general ₹1.5 Lakh limit under Section 80C in the Old Tax Regime.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Can I withdraw 100% of my NPS corpus tax-free at age 60?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">At age 60, up to 60% of the accumulated corpus can be withdrawn as a tax-free lumpsum. The remaining 40% must mandatory be invested in an annuity plan from an approved life insurer to provide a taxable monthly pension.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Is employer NPS contribution taxable under the New Tax Regime?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Employer contributions under Section 80CCD(2) (up to 14% of salary for central/state government and up to 10% for private employees) are deductible under BOTH the Old and New Tax Regimes, making it a top tax-saving perk.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Is employer NPS contribution taxable under the New Tax Regime?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Employer contributions under Section 80CCD(2) are deductible under BOTH tax regimes: up to 14% of Basic + DA for private and government employees in the New Tax Regime (up to 10% for private in Old Regime).</div></details>
                 </div>
             </section>
 
@@ -934,8 +934,10 @@ International Money Transfer
                 futureSIPSavings = monthlyContribution * totalMonths;
             }
 
-            // 2. Calculate Growth of existing savings
-            const futureExistingSavings = existingSavings * Math.pow(1 + returns, yearsToRetire);
+            // 2. Growth of existing savings (monthly compounding to match ArthPro chart exactly!)
+            const futureExistingSavings = monthlyRate > 0
+                ? existingSavings * Math.pow(1 + monthlyRate, totalMonths)
+                : existingSavings;
 
             const totalCorpus = futureSIPSavings + futureExistingSavings;
             const lumpSum = totalCorpus * 0.60;
@@ -957,8 +959,9 @@ International Money Transfer
             elements.investedBar.style.width = investedPerc + "%";
             elements.growthBar.style.width = (100 - investedPerc) + "%";
 
+            elements.insightsBox.dataset.customInsight = 'true';
             elements.insightsBox.innerHTML = `
-                <p>💡 <strong>Insight:</strong> By retiring at ${retirementAge}, you can withdraw a tax-free lump sum of <strong>${formatInr(lumpSum)}</strong> and enjoy a regular pension of <strong>${formatInr(monthlyPension)}</strong> per month.</p>
+                <p>💡 <strong>Insight:</strong> Retiring at ${retirementAge} gives a <strong>60% tax-free lump sum (${formatInr(lumpSum)})</strong> and a <strong>40% annuity pension (~${formatInr(monthlyPension)}/month — note: annuity pension is taxable at your slab rate)</strong>.</p>
             `;
 
             if (window.ArthPro) {

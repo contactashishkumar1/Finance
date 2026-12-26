@@ -896,7 +896,7 @@ International Money Transfer
             if (!lastResult.bill) return;
             const r = lastResult;
             const text = `BNPL Late Fee Result (ArthCalculator.in)\nOverdue Bill: ${fmt(r.bill)}\nDays Overdue: ${r.days}\nTotal Penalty Fee: ${fmt(r.totalPenalty)}\nEffective Annualized APR: ${r.effectiveApr.toFixed(1)}%\nCIBIL Impact: ${r.cibilImpact}`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

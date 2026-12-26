@@ -893,7 +893,7 @@ International Money Transfer
             const portfolio = parseFloat(elements.portfolioInput.value) || 0;
             const grossRate = (parseFloat(elements.grossRateInput.value) || 0) / 100;
             const npaRate = (parseFloat(elements.npaRateInput.value) || 0) / 100;
-            const slabRate = parseFloat(elements.slabRateSelect.value) || 0.30;
+            const _sr = parseFloat(elements.slabRateSelect.value); const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
             const effectiveSlab = slabRate * 1.04;
 
             const grossInterest = portfolio * grossRate;

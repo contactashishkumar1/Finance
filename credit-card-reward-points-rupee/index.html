@@ -923,7 +923,7 @@ International Money Transfer
             if (!lastResult.pts) return;
             const r = lastResult;
             const text = `Credit Card Points Result (ArthCalculator.in)\nPoints Accumulated: ${r.pts.toLocaleString()}\nTotal Rupee Cash Value: ${fmt(r.rupeeValue)}\nEffective Cashback Rate: ${r.cashbackPct.toFixed(2)}%`;
-            navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+            navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });
         }
 
         window.addEventListener('DOMContentLoaded', calculate);

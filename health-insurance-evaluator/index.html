@@ -937,12 +937,7 @@ International Money Transfer
     function copySummary() {
         const text = `Health Insurance Audit 2026 (ArthCalculator)\n------------------------------\nTarget Cover: ${formatINR(elements.targetInput.value)}\nBase Plan Only: ${elements.baseOnlyDisplay.innerText}\nSmart Combo: ${elements.comboDisplay.innerText}\nAnnual Savings: ${elements.annualSavingsDisplay.innerText}\nEfficiency Score: ${elements.efficiencyScore.innerText}\n------------------------------\nPlan at arthcalculator.in/health-insurance-evaluator/`;
         
-        const dummy = document.createElement("textarea");
-        document.body.appendChild(dummy);
-        dummy.value = text;
-        dummy.select();
-        document.execCommand('copy');
-        document.body.removeChild(dummy);
+        if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
         
         const orig = elements.copyBtn.innerHTML;
         elements.copyBtn.innerHTML = "✅ Summary Copied";
