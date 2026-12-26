@@ -1947,6 +1947,415 @@
         };
         if (OPT_C[slug]) return OPT_C[slug];
 
+        // ---- NEXT-TIER HIGH-TRAFFIC EXPANSION (32 tools) ----
+        const OPT_D = {
+            "car-loan": () => {
+                const price = num("priceInput", 0);
+                const down = num("downInput", 0);
+                const y = Math.max(1, num("yearsInput", 5));
+                const dpPct = price > 0 ? (down / price) * 100 : 0;
+                const row = dpPct >= 20 && y <= 4 ? 0 : y <= 5 ? 1 : 2;
+                return {
+                    badge: dpPct >= 20 && y <= 4 ? "Follows 20/4/10 Rule" : y > 5 ? "Long Tenure Warning" : "Check Down Payment",
+                    tone: row === 0 ? "green" : row === 1 ? "amber" : "red",
+                    headline: `Down payment is ${dpPct.toFixed(0)}% on a ${y}-yr loan — cars lose ~15%–20% value in Year 1.`,
+                    detail: "Golden rule: ≥20% down payment, ≤4-yr tenure, and EMI + running costs ≤10% of gross monthly pay.",
+                    tip: "Avoid stretching to 7 years just to trim EMI — total interest balloons while resale falls fast.",
+                    row
+                };
+            },
+            "home-affordability": () => {
+                const dti = textPct("dtiDisp", 0);
+                const row = dti <= 35 ? 0 : dti <= 45 ? 1 : 2;
+                return {
+                    badge: `EMI Ratio: ${dti.toFixed(0)}%`,
+                    tone: row === 0 ? "green" : row === 1 ? "amber" : "red",
+                    headline: `This estimate assumes ${dti.toFixed(1)}% of monthly income goes toward total loan EMIs.`,
+                    detail: "Budget an extra 10%–12% beyond property price for stamp duty, registration, interiors, and moving costs.",
+                    tip: "Leave room for floating-rate hikes (+1%) and ongoing SIPs so you don't become house-poor.",
+                    row
+                };
+            },
+            "lumpsum": () => {
+                const y = Math.max(1, num("yearsInput", 10));
+                const r = num("rateInput", 12);
+                const p = num("principalInput", 0);
+                const plus1 = p * Math.pow(1 + (r + 1) / 100, y);
+                const base = p * Math.pow(1 + r / 100, y);
+                const row = y < 3 ? 0 : y <= 7 ? 1 : 2;
+                return {
+                    badge: y < 3 ? "Short (<3 Yrs)" : y <= 7 ? "Medium (3–7 Yrs)" : "Long-Term (7+ Yrs)",
+                    tone: row === 0 ? "amber" : row === 1 ? "blue" : "green",
+                    headline: `A +1% return lift adds ${fmtCompact(Math.max(0, plus1 - base))} over ${y} years.`,
+                    detail: y < 5 ? "Deploying a large equity lump sum for <5 yrs carries timing risk — consider STP over 6–12 months." : "Longer horizons let compounding dominate entry-timing risk.",
+                    tip: "Check real purchasing power after ~6% inflation and LTCG tax (12.5% above ₹1.25L/yr equity gain).",
+                    row
+                };
+            },
+            "nps": () => {
+                const yrs = Math.max(1, num("retirementAge", 60) - num("currentAge", 30));
+                const r = num("returnInput", 10);
+                const row = r >= 10 ? 0 : r >= 8.5 ? 1 : 2;
+                return {
+                    badge: `${yrs} Yrs to Age ${num("retirementAge", 60)}`,
+                    tone: "blue",
+                    headline: `At ${r}% assumed return, your NPS mix aligns with a ${r >= 10 ? "higher-equity (growth)" : r >= 8.5 ? "moderate balanced" : "conservative"} allocation.`,
+                    detail: "At maturity, up to 60% lump sum is tax-free while at least 40% buys a taxable annuity pension.",
+                    tip: "Employer NPS u/s 80CCD(2) (up to 14% of Basic) works under the FY 2026-27 New Tax Regime too.",
+                    row
+                };
+            },
+            "ctc-to-in-hand": () => {
+                const ctc = num("ctcInput", 0);
+                const ann = textNum("annualResult", 0);
+                const pct = ctc > 0 ? (ann / ctc) * 100 : 0;
+                const row = pct >= 80 ? 0 : pct >= 70 ? 1 : 2;
+                return {
+                    badge: `${pct.toFixed(1)}% Cash Take-Home`,
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: `You take home ${pct.toFixed(1)}% of CTC annually (${fmtCompact(Math.max(0, ctc - ann))}/yr locked in tax, PF, or non-cash perks).`,
+                    detail: "Separate guaranteed fixed monthly cash from variable bonus, employer PF, gratuity, and ESOPs.",
+                    tip: "Compare offers on net fixed monthly cash + employer PF, not headline CTC alone.",
+                    row
+                };
+            },
+            "capital-gains-tax": () => {
+                const at = val("assetType");
+                const row = /equity|mf/i.test(at) ? 0 : /property|real|land|gold/i.test(at) ? 1 : 2;
+                return {
+                    badge: "Post-Budget Rules",
+                    tone: "blue",
+                    headline: `Verify holding period & exact purchase date — listed equity (>12 mo) enjoys ₹1.25L/yr LTCG exemption at 12.5%.`,
+                    detail: "Listed equity STCG is 20%; other long-term assets generally attract 12.5% LTCG (pre-23 Jul 2024 property gets grandfathering option).",
+                    tip: "Remember Section 87A rebate does NOT cancel special-rate LTCG (12.5%) or STCG (20%) tax.",
+                    row
+                };
+            },
+            "term-insurance-calculator": () => {
+                const gap = textNum("r_coverGap", 0);
+                const inc = Math.max(1, num("annualIncome", 1));
+                const need = textNum("recCoverAmt", 0);
+                const mult = need / inc;
+                const row = gap <= 0 ? 0 : gap > need * 0.4 ? 2 : 1;
+                return {
+                    badge: gap <= 0 ? "Adequately Covered" : `Gap: ${fmtCompact(gap)}`,
+                    tone: gap <= 0 ? "green" : row === 2 ? "red" : "amber",
+                    headline: gap > 0 ? `Your family needs ${fmtCompact(gap)} more pure term cover (~${mult.toFixed(1)}× annual income total).` : "Existing cover meets your calculated income-replacement and liability target.",
+                    detail: "Employer group life cover ends the day you switch jobs — rely mainly on personal pure term insurance.",
+                    tip: "Pick a simple level pure term plan till age 60–65 instead of return-of-premium or ULIP combos.",
+                    row
+                };
+            },
+            "20-4-10-car-affordability-calculator": () => {
+                const cap = num("capPctInput", 10);
+                const row = cap <= 10 ? 2 : 1;
+                return {
+                    badge: cap <= 10 ? "Strict 20/4/10 Cap" : `Stretched (${cap}%)`,
+                    tone: cap <= 10 ? "green" : "amber",
+                    headline: `All three guardrails keep car EMI + fuel + insurance capped at ${cap}% of monthly income.`,
+                    detail: "Aim for ≥20% down payment so depreciation never pushes loan balance above resale value.",
+                    tip: "Compare the final car budget against your core SIP & emergency-fund goals before upgrading.",
+                    row
+                };
+            },
+            "50-30-20-rule": () => {
+                const savPct = textPct("savingsPctLabel", 20);
+                const row = savPct >= 25 ? 0 : savPct >= 15 ? 1 : 2;
+                return {
+                    badge: `${savPct.toFixed(0)}% Savings Rate`,
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: `Targeting ${savPct.toFixed(0)}% savings puts you on a ${row === 0 ? "strong wealth-building" : row === 1 ? "steady balanced" : "tight — review fixed costs"} trajectory.`,
+                    detail: "Automate SIPs on salary day ('pay yourself first') before discretionary spending begins.",
+                    tip: "In high-rent metros, even temporarily bending Needs to 55% works if Savings stays ≥20%.",
+                    row
+                };
+            },
+            "retirement": () => {
+                const need = Math.max(1, textNum("corpusNeededDisp", 1));
+                const proj = textNum("totalSavingsDisp", 0);
+                const pct = (proj / need) * 100;
+                const row = pct >= 100 ? 0 : pct >= 75 ? 1 : 2;
+                return {
+                    badge: `${pct.toFixed(0)}% Funded`,
+                    tone: row === 0 ? "green" : row === 1 ? "amber" : "red",
+                    headline: proj >= need ? `Projected corpus exceeds target by ${fmtCompact(proj - need)}.` : `Projected shortfall of ${fmtCompact(need - proj)} (${pct.toFixed(0)}% funded).`,
+                    detail: "Even a 10% annual SIP step-up or 2–3 extra working years dramatically closes retirement gaps.",
+                    tip: "Factor separate health insurance / medical buffer because healthcare inflates faster than general CPI.",
+                    row
+                };
+            },
+            "early-retirement": () => {
+                const yrs = Math.max(1, num("retireAgeInput", 45) - num("ageInput", 30));
+                const row = yrs >= 15 ? 0 : yrs >= 8 ? 1 : 2;
+                return {
+                    badge: `${yrs} Yrs to Retire`,
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: `Targeting early retirement in ${yrs} years requires keeping a strong savings rate and realistic SWR.`,
+                    detail: "In India, stress-test 3.0%–3.5% safe withdrawal rates (28×–33× annual expenses) instead of 4%.",
+                    tip: "Keep 2–3 years of expenses in liquid/debt funds at retirement to survive early market drops.",
+                    row
+                };
+            },
+            "solar-rooftop-calculator": () => {
+                const pb = textNum("paybackDisplay", 0);
+                const row = pb > 0 && pb <= 5 ? 0 : pb <= 7 ? 1 : 2;
+                return {
+                    badge: pb > 0 ? `Payback ~${pb.toFixed(1)} Yrs` : "Check Roof Sizing",
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: pb > 0 ? `System recovers net cost in ~${pb.toFixed(1)} years — leaving ~18–20 years of low-cost power.` : "Verify sanctioned load and net-metering rules with your local DISCOM.",
+                    detail: "Check PM Surya Ghar Muft Bijli Yojana subsidy eligibility for residential rooftop installations.",
+                    tip: "Compare actual daytime power use + net-metering export tariff before oversizing the array.",
+                    row
+                };
+            },
+            "ev-vs-petrol": () => {
+                const km = num("monthlyKmInput", 1000);
+                const row = km >= 1200 ? 0 : km >= 700 ? 1 : 2;
+                return {
+                    badge: `${km.toLocaleString("en-IN")} km / mo`,
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: km >= 1200 ? "High monthly usage maximizes EV fuel savings and shortens payback significantly." : km < 600 ? "Low monthly driving stretches EV payback past 6–8 years — check total price premium." : "Moderate usage — home charging access is the biggest swing factor in real-world savings.",
+                    detail: "Factor realistic charging tariffs (home vs public DC fast charger) and Year 6–8 battery warranty.",
+                    tip: "Don't forget lower routine EV servicing costs and state EV road-tax waivers where active.",
+                    row
+                };
+            },
+            "loan-prepayment": () => {
+                const sav = textNum("interestSavedDisp", 0);
+                const row = sav >= 200000 ? 0 : sav > 0 ? 1 : 2;
+                return {
+                    badge: `Interest Saved: ${fmtCompact(sav)}`,
+                    tone: sav > 0 ? "green" : "blue",
+                    headline: `This prepayment saves ${fmtCompact(sav)} in lifetime interest while shrinking your remaining tenure.`,
+                    detail: "Early-tenure prepayments (Years 1–7) save far more because most of your EMI is interest early on.",
+                    tip: "Compare loan APR vs expected post-tax SIP return before emptying long-term investments to prepay.",
+                    row
+                };
+            },
+            "rental-yield": () => {
+                const gy = textPct("grossYieldDisp", 0);
+                const ny = textPct("netYieldDisp", 0);
+                const row = gy >= 4.5 ? 1 : gy >= 2.5 ? 0 : 2;
+                return {
+                    badge: `${gy.toFixed(2)}% Gross · ${ny.toFixed(2)}% Net`,
+                    tone: ny >= 4 ? "green" : ny >= 2.5 ? "blue" : "amber",
+                    headline: `After maintenance & property tax, net rental yield drops to ${ny.toFixed(2)}% p.a.`,
+                    detail: "Indian residential gross yields typically range 2.5%–4% — long-term capital appreciation drives total return.",
+                    tip: "Compare net yield + expected appreciation against a debt/equity portfolio before buying purely for rent.",
+                    row
+                };
+            },
+            "nsc-calculator": () => {
+                const r = num("rateInput", 7.7);
+                const real30 = r * 0.7 - 6;
+                const row = real30 >= 0 ? 0 : r * 0.8 >= 6 ? 1 : 2;
+                return {
+                    badge: `${r.toFixed(1)}% Sovereign 5-Yr`,
+                    tone: row === 0 ? "green" : "amber",
+                    headline: `NSC interest compounds yearly (reinvested Years 1–4 qualify for 80C in Old Regime) and is taxed at slab.`,
+                    detail: "Lock-in is 5 years with no premature closure except under specified conditions.",
+                    tip: "Compare post-tax yield against PPF or bank tax-saver FDs if you're in the 20%–30% tax bracket.",
+                    row
+                };
+            },
+            "kvp-calculator": () => {
+                const r = num("rateInput", 7.5);
+                const yrs = textNum("yearsValue", 9.6);
+                const row = r * 0.7 >= 6 ? 0 : r * 0.8 >= 6 ? 1 : 2;
+                return {
+                    badge: `Doubles in ~${yrs.toFixed(1)} Yrs`,
+                    tone: "blue",
+                    headline: `At ${r.toFixed(2)}% p.a., KVP doubles your lump sum in roughly ${yrs.toFixed(1)} years (interest taxable at slab).`,
+                    detail: "No Section 80C deduction applies; minimum lock-in is 2.5 years (30 months).",
+                    tip: "Confirm current quarterly Ministry of Finance notification before purchasing.",
+                    row
+                };
+            },
+            "pomis-calculator": () => {
+                const r = num("rateInput", 7.4);
+                const row = r * 0.7 >= 6 ? 0 : r * 0.8 >= 6 ? 1 : 2;
+                return {
+                    badge: "Monthly Cash Payout",
+                    tone: "blue",
+                    headline: `Generates steady monthly sovereign-backed income at ${r.toFixed(2)}% p.a. (interest taxable at slab).`,
+                    detail: "Account caps: ₹9 Lakh single account · ₹15 Lakh joint account (5-year tenure).",
+                    tip: "Senior citizens should compare SCSS first (typically higher interest rate & ₹30L cap).",
+                    row
+                };
+            },
+            "fixed-vs-floating-rate": () => {
+                const sav = textNum("savingsDisplay", 0);
+                const row = sav > 0 ? 0 : 1;
+                return {
+                    badge: `Cost Gap: ${fmtCompact(sav)}`,
+                    tone: "blue",
+                    headline: `Net interest difference between fixed and floating paths is ${fmtCompact(sav)} over the tenure.`,
+                    detail: "Floating-rate retail home loans typically carry zero prepayment penalty — fixed loans often charge 2%–4%.",
+                    tip: "Stress-test +1% to +1.5% floating rate hikes before assuming floating always stays cheaper.",
+                    row
+                };
+            },
+            "flat-vs-reducing-rate": () => {
+                const fl = num("flatRateInput", 10);
+                const approxEff = fl * 1.85;
+                return {
+                    badge: `Flat ${fl}% ≈ ${approxEff.toFixed(1)}% Eff.`,
+                    tone: "amber",
+                    headline: `A ${fl}% flat interest rate costs roughly ~${approxEff.toFixed(1)}% p.a. on a true reducing-balance basis.`,
+                    detail: "Flat rates keep charging interest on the original principal even after you've repaid half the loan.",
+                    tip: "Always insist on the lender's KFS (Key Facts Statement) showing true APR before signing.",
+                    row: 1
+                };
+            },
+            "salary-hike": () => {
+                const h = num("hikeInput", 0);
+                const row = h >= 15 ? 0 : h >= 8 ? 1 : 2;
+                return {
+                    badge: `+${h.toFixed(1)}% Nominal Hike`,
+                    tone: h >= 10 ? "green" : h >= 6 ? "blue" : "amber",
+                    headline: `After ~6% inflation, a ${h.toFixed(1)}% raise equals roughly ${h >= 6 ? "+" : ""}${(h - 6).toFixed(1)}% real purchasing-power growth.`,
+                    detail: "Check whether crossing a tax slab or surcharge cliff reduces your net monthly gain.",
+                    tip: "Channel at least 50% of any net monthly raise directly into a Step-Up SIP before lifestyle creep starts.",
+                    row
+                };
+            },
+            "leave-encashment-calculator": () => {
+                const tax = textNum("taxableAmountVal", 0);
+                const ex = textNum("exemptAmountVal", 0);
+                return {
+                    badge: tax === 0 ? "100% Tax-Exempt" : `${fmtCompact(tax)} Taxable`,
+                    tone: tax === 0 ? "green" : "amber",
+                    headline: `Exempt leave encashment is ${fmtINR(ex)} (non-govt retirement lifetime limit: ₹25,00,000).`,
+                    detail: "Encashment taken *while still employed* is fully taxable as salary (except limited relief u/s 89(1)).",
+                    tip: "The ₹25L exemption applies cumulatively across all employers at retirement/resignation.",
+                    row: 0
+                };
+            },
+            "fnf-full-and-final-settlement-calculator": () => {
+                const rec = textNum("recVal", 0);
+                return {
+                    badge: `Est. F&F: ${fmtCompact(rec)}`,
+                    tone: rec >= 0 ? "green" : "red",
+                    headline: rec >= 0 ? `Projected net Full & Final payout is ${fmtINR(rec)} (check notice recovery & TDS lines).` : `Projected shortfall of ${fmtINR(Math.abs(rec))} payable to employer due to notice-period recovery.`,
+                    detail: "Always verify pending earned leave days, pro-rated bonus, gratuity (if 5+ yrs), and loan deductions.",
+                    tip: "Save your final payslip, Form 16, and relieving letter cleanly for your next employer's Form 12B.",
+                    row: 0
+                };
+            },
+            "bonus-calculator": () => {
+                const net = textNum("netBonusResult", 0);
+                const tax = textNum("taxBonusMobile", 0);
+                return {
+                    badge: `Net Bonus: ${fmtCompact(net)}`,
+                    tone: "blue",
+                    headline: `Roughly ${fmtINR(tax)} is deducted at your marginal slab rate — leaving ${fmtINR(net)} in hand.`,
+                    detail: "Bonuses are taxed in the month paid, so a one-off payout can momentarily push your TDS spike higher.",
+                    tip: "Plan your bonus intentionally: clear high-interest debt, fill emergency fund, then invest surplus.",
+                    row: 0
+                };
+            },
+            "esi-calculator": () => {
+                const gross = num("grossInput", 0);
+                const lim = checked("pwdCheck") ? 25000 : 21000;
+                const elig = gross <= lim;
+                return {
+                    badge: elig ? "ESI Eligible" : `Above ₹${(lim / 1000).toFixed(0)}K Cap`,
+                    tone: elig ? "green" : "amber",
+                    headline: elig ? `Gross monthly wage (≤₹${lim.toLocaleString("en-IN")}) qualifies for ESI (0.75% employee + 3.25% employer).` : `Exceeds ₹${lim.toLocaleString("en-IN")}/mo ESI ceiling — verify employer private health insurance.`,
+                    detail: "If your wage crosses ₹21K mid-contribution period, ESI continues till the end of that 6-month cycle.",
+                    tip: "Remember ESI contributions cover medical care for the employee and eligible dependents.",
+                    row: elig ? 0 : 2
+                };
+            },
+            "professional-tax-calculator": () => {
+                const ann = textNum("resAnnual", 0);
+                return {
+                    badge: `₹${Math.round(ann).toLocaleString("en-IN")} / yr`,
+                    tone: ann <= 2500 ? "blue" : "amber",
+                    headline: `Annual Professional Tax is ${fmtINR(ann)} (constitutional state ceiling: ₹2,500/year).`,
+                    detail: "States like Delhi, Haryana, UP, and Rajasthan currently levy ₹0 Professional Tax.",
+                    tip: "Separately deductible u/s 16(iii) ONLY under the Old Tax Regime.",
+                    row: 0
+                };
+            },
+            "credit-card-minimum-due": () => {
+                const mo = textNum("payoffMonthsVal", 0);
+                const ti = textNum("totalInterestPaidVal", 0);
+                return {
+                    badge: mo > 24 ? `Debt Trap (${Math.round(mo)} Mo)` : `${Math.round(mo)} Mo Payoff`,
+                    tone: mo > 24 ? "red" : "amber",
+                    headline: `Paying only minimum due drags payoff to ~${Math.round(mo)} months and costs ${fmtCompact(ti)} in interest.`,
+                    detail: "Revolving card APR typically hits 36%–42% p.a. — plus GST on interest — and eliminates your interest-free grace period.",
+                    tip: "Always pay Total Amount Due (100%) every month; if stuck, convert to a lower-rate personal loan.",
+                    row: 2
+                };
+            },
+            "credit-card-interest": () => {
+                const intr = textNum("interestAmtDisp", 0);
+                const r = num("rateInput", 3.5);
+                return {
+                    badge: `~${(r * 12).toFixed(0)}% Annualized APR`,
+                    tone: "red",
+                    headline: `Carrying this balance incurs ${fmtINR(intr)} in finance charges (before 18% GST on interest).`,
+                    detail: "Any partial payment loses your entire interest-free period — even fresh purchases attract daily interest immediately.",
+                    tip: "Stop putting new swipes on a revolving card until the balance returns cleanly to ₹0.",
+                    row: 2
+                };
+            },
+            "car-lease-vs-buy": () => {
+                const v = (document.getElementById("verdictDesc")?.textContent || "").toLowerCase();
+                const row = v.includes("lease") ? 0 : v.includes("close") ? 1 : 2;
+                return {
+                    badge: row === 0 ? "Lease Favored" : row === 1 ? "Close Call" : "Buy Favored",
+                    tone: row === 0 ? "green" : row === 1 ? "amber" : "blue",
+                    headline: "Check post-tax cash outflow, end-of-lease residual buyout, and how long you plan to keep the car.",
+                    detail: "Leasing typically shines for 30%-slab salaried/business users upgrading every 3–4 years; buying wins over 6–8+ years.",
+                    tip: "Watch mileage caps and excess wear-and-tear clauses before signing a corporate lease.",
+                    row
+                };
+            },
+            "crorepati-calculator": () => {
+                const yrs = num("yearsInput", 15);
+                const r = num("returnInput", 12);
+                const sip = num("sipInput", 0);
+                const row = yrs >= 15 ? 0 : yrs >= 10 ? 1 : 2;
+                return {
+                    badge: `Target Horizon: ${yrs} Yrs`,
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: `Remember ₹1 Crore in ${yrs} years equals ~${fmtCompact(10000000 / Math.pow(1.06, yrs))} in today's purchasing power (at 6% inflation).`,
+                    detail: `At ${r}% p.a., ${fmtINR(sip)}/mo compounds powerfully once returns overtake total contributions around year 8–10.`,
+                    tip: "Add a 10% annual step-up to hit your inflation-adjusted target years sooner.",
+                    row
+                };
+            },
+            "child-education-planner": () => {
+                const yrs = Math.max(1, num("targetAge", 18) - num("currentAge", 5));
+                const inf = num("inflationRate", 8);
+                const row = yrs >= 10 ? 0 : yrs >= 5 ? 1 : 2;
+                return {
+                    badge: `${yrs} Yrs Left · ${inf}% Inf.`,
+                    tone: row === 0 ? "green" : row === 1 ? "blue" : "amber",
+                    headline: `Higher education inflates at ${inf}%/yr — shift gradually toward safer debt 2–3 years before college fees start.`,
+                    detail: "Avoid keeping 100% in equity inside the final 3 years before admission deadlines.",
+                    tip: "Compare dedicated equity SIPs vs Sukanya Samriddhi (girl child) or hybrid funds based on exact horizon.",
+                    row
+                };
+            },
+            "stp-calculator": () => {
+                const ex = textNum("extraWealthVal", 0);
+                const row = ex >= 0 ? 0 : 1;
+                return {
+                    badge: ex >= 0 ? `STP Gain: +${fmtCompact(ex)}` : "Timing Sensitive",
+                    tone: ex >= 0 ? "green" : "blue",
+                    headline: `Systematic Transfer Plan helps park cash in liquid/debt funds while staggering equity entry smoothly.`,
+                    detail: "Each monthly STP transfer out of a debt fund counts as a redemption — factor short-term slab tax on debt gains.",
+                    tip: "6 to 12 monthly STP tranches strike a solid balance between reducing crash risk and avoiding idle cash drag.",
+                    row
+                };
+            }
+        };
+        if (OPT_D[slug]) return OPT_D[slug];
+
         return null;
     }
 

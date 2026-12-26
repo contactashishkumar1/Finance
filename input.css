@@ -1468,6 +1468,17 @@ html.dark #mobileFloatingResultPill {
 
 /* Print safety: always print in clean light colors even if dark mode is active */
 @media print {
+  .no-print,
+  #navbar,
+  #footer,
+  #arthcalculatorLinkingHub,
+  #contextualGuidesBoost,
+  #mobileQuickResultPill,
+  #mobileFloatingResultPill,
+  #arthAutoPresets,
+  #arthProSavedDrawer {
+    display: none !important;
+  }
   html.dark,
   html.dark body {
     color-scheme: light !important;
@@ -1488,6 +1499,13 @@ html.dark #mobileFloatingResultPill {
   html.dark .text-slate-700,
   html.dark .text-slate-600 {
     color: #0f172a !important;
+  }
+  details,
+  tr,
+  #arthLiveInterpretation,
+  #arthWorkedExampleNext {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 
