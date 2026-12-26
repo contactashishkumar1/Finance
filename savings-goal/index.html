@@ -164,7 +164,7 @@
     },
     {
       "@type": "Question",
-      "name": "What is the compounding?",
+      "name": "How does compounding affect a savings goal?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Compounding means earning returns on your earlier returns. Over long timelines, the gains your investments generate begin earning their own returns, speeding up wealth growth."
@@ -395,7 +395,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Target Goal Amount (₹)</label>
+                            <label for="goalInput" class="text-sm font-medium text-slate-600">Target Goal Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="goalInput" value="5000000" step="any" class="w-32 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="goalRange" min="0" max="100000000" step="500000" value="5000000" class="w-full" aria-label="Target Goal Amount (₹) slider">
@@ -403,7 +403,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Current Savings (₹)</label>
+                            <label for="savingsInput" class="text-sm font-medium text-slate-600">Current Savings (₹)</label>
                             <input type="number" inputmode="decimal" id="savingsInput" value="500000" step="any" class="w-32 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="savingsRange" min="0" max="10000000" step="50000" value="500000" class="w-full" aria-label="Current Savings (₹) slider">
@@ -411,7 +411,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Expected Return (%)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected Return (%)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-24 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="1" max="25" step="0.1" value="12" class="w-full" aria-label="Expected Return (%) slider">
@@ -419,7 +419,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Time to Goal (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Time to Goal (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="15" step="1" class="w-24 px-3 py-2 border border-slate-200 rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all text-pretty">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="50" step="1" value="15" class="w-full" aria-label="Time to Goal (Years) slider">
@@ -510,11 +510,11 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
-                        <tr><td class="p-3 font-semibold text-slate-800">₹5 Lakh</td><td class="p-3">₹11,607 / mo</td><td class="p-3">₹6,122 / mo</td><td class="p-3 font-bold text-blue-600">₹2,174 / mo</td><td class="p-3">₹1,001 / mo</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">₹10 Lakh</td><td class="p-3">₹23,214 / mo</td><td class="p-3">₹12,244 / mo</td><td class="p-3 font-bold text-blue-600">₹4,347 / mo</td><td class="p-3">₹2,002 / mo</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">₹25 Lakh</td><td class="p-3">₹58,036 / mo</td><td class="p-3">₹30,611 / mo</td><td class="p-3 font-bold text-blue-600">₹10,868 / mo</td><td class="p-3">₹5,004 / mo</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">₹50 Lakh</td><td class="p-3">₹1,16,072 / mo</td><td class="p-3">₹61,222 / mo</td><td class="p-3 font-bold text-blue-600">₹21,735 / mo</td><td class="p-3">₹10,008 / mo</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">₹1 Crore</td><td class="p-3">₹2,32,143 / mo</td><td class="p-3">₹1,22,444 / mo</td><td class="p-3 font-bold text-blue-600">₹43,471 / mo</td><td class="p-3">₹20,017 / mo</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹5 Lakh</td><td class="p-3">₹11,492 / mo</td><td class="p-3">₹6,062 / mo</td><td class="p-3 font-bold text-blue-600">₹2,152 / mo</td><td class="p-3">₹991 / mo</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹10 Lakh</td><td class="p-3">₹22,984 / mo</td><td class="p-3">₹12,123 / mo</td><td class="p-3 font-bold text-blue-600">₹4,304 / mo</td><td class="p-3">₹1,982 / mo</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹25 Lakh</td><td class="p-3">₹57,461 / mo</td><td class="p-3">₹30,308 / mo</td><td class="p-3 font-bold text-blue-600">₹10,760 / mo</td><td class="p-3">₹4,955 / mo</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹50 Lakh</td><td class="p-3">₹1,14,922 / mo</td><td class="p-3">₹60,616 / mo</td><td class="p-3 font-bold text-blue-600">₹21,520 / mo</td><td class="p-3">₹9,909 / mo</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">₹1 Crore</td><td class="p-3">₹2,29,845 / mo</td><td class="p-3">₹1,21,232 / mo</td><td class="p-3 font-bold text-blue-600">₹43,041 / mo</td><td class="p-3">₹19,819 / mo</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -617,7 +617,29 @@
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Savings Goal Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Target Goal Amount (₹)</strong> and <strong>Current Savings (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected Return (%)</strong> and <strong>Time to Goal (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a savings goal calculator?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 leading-relaxed">It is a financial tool that tells you the fixed monthly investment needed to reach a specific monetary target within a set timeframe.</div></details>

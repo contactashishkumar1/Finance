@@ -382,11 +382,11 @@
                 <!-- Land Area & Unit Selection -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Enter Land Area Quantity</label>
+                        <label for="landAreaInput" class="block text-xs font-semibold text-slate-600 mb-1.5">Enter Land Area Quantity</label>
                         <input type="number" inputmode="decimal" id="landAreaInput" placeholder="500" value="500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Select Input Unit</label>
+                        <label for="inputUnit" class="block text-xs font-semibold text-slate-600 mb-1.5">Select Input Unit</label>
                         <select id="inputUnit" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm cursor-pointer">
                             <option value="gaj">Gaj (Square Yard) [North India]</option>
                             <option value="bigha_up">Bigha (UP/Rajasthan - 27,225 sq ft)</option>
@@ -404,7 +404,7 @@
 
                 <!-- Rate Per Unit (Optional Price Math) -->
                 <div class="mb-6">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Rate per Selected Unit (₹) [Optional for Valuation]</label>
+                    <label for="ratePerUnit" class="block text-xs font-semibold text-slate-600 mb-1.5">Rate per Selected Unit (₹) [Optional for Valuation]</label>
                     <input type="number" inputmode="decimal" id="ratePerUnit" placeholder="5000" value="5000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-amber-400 outline-none text-sm" step="any">
                 </div>
 
@@ -542,7 +542,29 @@
         </section>
 
         <!-- FAQs -->
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Indian Land Area Unit Converter</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Enter Land Area Quantity</strong> and <strong>Select Input Unit</strong> with your exact figures (currency: ₹).</li>
+            <li><strong>Review the breakdown card &amp; table</strong> that update automatically as you adjust each field.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -869,22 +891,24 @@ International Money Transfer
         const unitSelect = document.getElementById('inputUnit');
         const rateInput = document.getElementById('ratePerUnit');
 
-        [areaInput, unitSelect, rateInput].forEach(i => i.addEventListener('input', calculate));
+        [areaInput, unitSelect, rateInput].forEach(i => { i.addEventListener('input', calculate); i.addEventListener('change', calculate); });
 
-        document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             areaInput.value = 500;
             unitSelect.value = 'sqft';
             rateInput.value = 5000;
             calculate();
-        });
+        }
+
+        document.getElementById('calculateBtn').addEventListener('click', calculate);
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
-            const qty = parseFloat(areaInput.value) || 0;
+            const qty = Math.max(0, parseFloat(areaInput.value) || 0);
             const unit = unitSelect.value;
-            const rate = parseFloat(rateInput.value) || 0;
+            const rate = Math.max(0, parseFloat(rateInput.value) || 0);
 
             const factor = SQFT_FACTORS[unit] || 1;
             const totalSqft = qty * factor;
@@ -911,6 +935,13 @@ International Money Transfer
             document.getElementById('resGround').textContent = (Math.round(ground * 100) / 100).toLocaleString('en-IN') + ' Ground';
             document.getElementById('resKanal').textContent = (Math.round(kanal * 100) / 100).toLocaleString('en-IN') + ' Kanal';
             document.getElementById('resAcre').textContent = (Math.round(acre * 10000) / 10000).toLocaleString('en-IN') + ' Acres';
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                insightsEl.innerHTML = totalSqft > 0
+                    ? `<strong>Quick Check:</strong> ${qty.toLocaleString('en-IN')} ${unit.toUpperCase().replace('_',' ')} equals <strong>${Math.round(totalSqft).toLocaleString('en-IN')} sq ft</strong> (${(Math.round(gaj * 100) / 100).toLocaleString('en-IN')} Gaj). Normalized price: <strong>${fmt(ratePerSqft)}/sq ft</strong>.`
+                    : `<strong>Enter a land area</strong> greater than 0 to convert across regional units and compare rate per sq ft.`;
+            }
         }
 
         function copyResults() {

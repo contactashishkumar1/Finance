@@ -221,25 +221,31 @@
     {
       "@type": "HowTo",
       "name": "How to Use the Home Loan EMI Calculator",
-      "description": "Calculate monthly home loan EMI, total interest outgo, and amortization schedule. See how part-prepayments save lakhs in interest charges.",
+      "description": "Calculate monthly home loan EMI, total interest outgo, and yearly amortization schedule in India.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Enter Financial Inputs",
-          "text": "Enter your amounts, rates, and duration values into the Home Loan EMI Calculator input fields."
+          "name": "Enter Property Value or Loan Amount",
+          "text": "Pick a quick preset (₹25L, ₹50L, ₹75L, ₹1 Cr) or enter your exact property price / loan requirement."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Review Instant Results",
-          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+          "name": "Subtract Down Payment (Optional)",
+          "text": "Add your upfront down payment (typically 10%–20% of property value) to compute the net bank loan."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Copy, Print, or Reset",
-          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+          "name": "Set Interest Rate and Tenure",
+          "text": "Enter your bank's annual floating interest rate (e.g., 8.5%) and repayment tenure (1–30 years)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Review EMI, Interest Split & Amortization",
+          "text": "Compare monthly EMI against your take-home pay, check the principal-to-interest bar, and inspect the yearly balance table."
         }
       ]
     }
@@ -400,32 +406,32 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Property Value / Loan (₹)</label>
-                            <input type="number" inputmode="decimal" id="principalInput" value="5000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="principalInput" class="text-sm font-medium text-slate-600">Property Value / Loan (₹)</label>
+                            <input type="number" inputmode="decimal" id="principalInput" value="5000000" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="principalRange" min="100000" max="50000000" step="100000" value="5000000" class="w-full" aria-label="Property Value / Loan (₹) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Down Payment (Optional ₹)</label>
-                            <input type="number" inputmode="decimal" id="downPaymentInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="downPaymentInput" class="text-sm font-medium text-slate-600">Down Payment (Optional ₹)</label>
+                            <input type="number" inputmode="decimal" id="downPaymentInput" value="0" min="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="downPaymentRange" min="0" max="25000000" step="50000" value="0" class="w-full" aria-label="Down Payment (Optional ₹) slider">
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
-                            <input type="number" inputmode="decimal" id="rateInput" value="8.5" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (%)</label>
+                            <input type="number" inputmode="decimal" id="rateInput" value="8.5" min="0" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="5" max="15" step="0.1" value="8.5" class="w-full" aria-label="Interest Rate (%) slider">
                     </div>
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Loan Tenure (Years)</label>
-                            <input type="number" inputmode="numeric" id="yearsInput" value="20" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Loan Tenure (Years)</label>
+                            <input type="number" inputmode="numeric" id="yearsInput" value="20" min="1" max="30" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="30" step="1" value="20" class="w-full" aria-label="Loan Tenure (Years) slider">
                     </div>
@@ -586,7 +592,7 @@
                     <div class="bg-red-50 border border-red-100 p-6 rounded-2xl mt-6">
                         <h4 class="font-bold text-red-900 mb-2 flex items-center gap-2">
                             <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
-                            Important Notice: New Tax Regime (2025-26)
+                            Important Notice: New Tax Regime (FY 2026-27)
                         </h4>
                         <p class="text-red-800 text-xs leading-relaxed">
                             Under the <strong>New Tax Regime</strong>, the deduction for home loan interest on self-occupied property (Section 24b) and the principal repayment deduction (Section 80C) are <strong>not available</strong>. Taxpayers must evaluate both regimes using an <a href="/income-tax/" class="font-bold underline text-red-900">Income Tax Calculator</a> before deciding to switch.
@@ -631,6 +637,27 @@
             </section>
 
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your Home Loan EMI</h2>
+                <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-6">
+                    <li><strong>Enter Property Value (or Loan Amount)</strong> and add any upfront Down Payment (10%–20% is standard).</li>
+                    <li><strong>Set your bank's annual interest rate</strong> (check floating RLLR/EBLR offers) and preferred tenure (15, 20, or 25 years).</li>
+                    <li><strong>Read the Interest Bar &amp; Yearly Schedule:</strong> Early years are interest-heavy, so one extra EMI per year cuts years off your loan.</li>
+                </ol>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                            <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Guidance</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr><td class="p-3 font-semibold">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3">Leaves room for SIPs, emergencies, and occasional prepayments.</td></tr>
+                            <tr><td class="p-3 font-semibold">35% – 45%</td><td class="p-3 font-bold text-amber-600">Tight</td><td class="p-3">Workable if you have dual income or zero other EMIs; keep a 6-month buffer.</td></tr>
+                            <tr><td class="p-3 font-semibold">Over 45%</td><td class="p-3 font-bold text-red-600">Stretched</td><td class="p-3">Rate hikes can strain cash flow; raise down payment or lower property budget.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
                 <h2 class="text-2xl font-bold text-slate-900 mb-6 text-pretty">Example Home Loan Calculation</h2>
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm leading-relaxed space-y-4">
                     <p>Suppose you are buying a home worth <strong>₹50,00,000</strong> with a <strong>20-year tenure</strong> at an interest rate of <strong>8.5%</strong>. If you make zero down payment:</p>
@@ -653,8 +680,8 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty">Should I choose longer tenure or higher EMI?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Choose the highest EMI you can comfortably afford. Shortening the tenure even by 5 years can save you lakhs in total interest.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty">How much down payment is required?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t text-pretty">Typically, banks finance 80-90% of the property value (LTV ratio), so you need 10-20% as a down payment from your own <a href="/sip/" class="text-blue-600">mutual fund savings</a>.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty">Is prepayment allowed in home loans?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t text-pretty">Yes. Most banks allow zero-penalty prepayments on floating-rate loans. This is the most efficient way to reduce your <a href="/cagr/" class="text-blue-600 font-medium">overall loan cost</a>.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is the maximum tax deduction available on home loan principal and interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under Section 24(b) in the Old Tax Regime, you can deduct up to ₹2,00,000 annually on interest paid for a self-occupied property. Under Section 80C, principal repayment up to ₹1,50,000 is eligible for deduction. Note that these deductions are not available under the New Tax Regime.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Does prepaying a home loan attract any penalty in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">According to RBI regulations, commercial banks and housing finance companies cannot charge prepayment or foreclosure penalties on floating-rate home loans sanctioned to individual borrowers.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the maximum tax deduction available on home loan principal and interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under Section 24(b) in the Old Tax Regime, you can deduct up to ₹2,00,000 annually on interest paid for a self-occupied property. Under Section 80C, principal repayment up to ₹1,50,000 is eligible for deduction. Note that these deductions are not available under the New Tax Regime.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does prepaying a home loan attract any penalty in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">According to RBI regulations, commercial banks and housing finance companies cannot charge prepayment or foreclosure penalties on floating-rate home loans sanctioned to individual borrowers.</div></details>
                 </div>
             </section>
 
@@ -965,10 +992,10 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
-            const propertyVal = parseFloat(elements.principalInp.value) || 0;
-            const downPayment = parseFloat(elements.downInp.value) || 0;
-            const annualRate = parseFloat(elements.rateInp.value) || 0;
-            const years = parseFloat(elements.yearsInp.value) || 0;
+            const propertyVal = Math.max(0, parseFloat(elements.principalInp.value) || 0);
+            const downPayment = Math.max(0, parseFloat(elements.downInp.value) || 0);
+            const annualRate = Math.max(0, parseFloat(elements.rateInp.value) || 0);
+            const years = Math.max(0, parseFloat(elements.yearsInp.value) || 0);
 
             const principal = Math.max(0, propertyVal - downPayment);
             const r = annualRate / 12 / 100;
@@ -1077,6 +1104,10 @@ International Money Transfer
             elements.yearsInp.value = yrs;
             elements.yearsRng.value = yrs;
             updateCalculations();
+        }
+
+        function resetCalculator() {
+            applyHomeLoanPreset(5000000, 0, 8.5, 20);
         }
 
         // NAVBAR & FOOTER FETCH

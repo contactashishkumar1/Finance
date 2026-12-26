@@ -382,11 +382,11 @@
                 <!-- Spot Price & Lot Size -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Current Spot Price (₹)</label>
+                        <label for="spotPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Current Spot Price (₹)</label>
                         <input type="number" inputmode="decimal" id="spotPrice" placeholder="24000" value="24000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Qty)</label>
+                        <label for="lotSize" class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Qty)</label>
                         <input type="number" inputmode="decimal" id="lotSize" placeholder="75" value="75" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -394,11 +394,11 @@
                 <!-- Call Strike & Premium -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Purchased Call Strike (₹)</label>
+                        <label for="callStrike" class="block text-xs font-semibold text-slate-600 mb-1.5">Purchased Call Strike (₹)</label>
                         <input type="number" inputmode="decimal" id="callStrike" placeholder="24000" value="24000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Call Premium Paid (₹)</label>
+                        <label for="callPremium" class="block text-xs font-semibold text-slate-600 mb-1.5">Call Premium Paid (₹)</label>
                         <input type="number" inputmode="decimal" id="callPremium" placeholder="180" value="180" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -406,11 +406,11 @@
                 <!-- Put Strike & Premium -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Purchased Put Strike (₹)</label>
+                        <label for="putStrike" class="block text-xs font-semibold text-slate-600 mb-1.5">Purchased Put Strike (₹)</label>
                         <input type="number" inputmode="decimal" id="putStrike" placeholder="24000" value="24000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Put Premium Paid (₹)</label>
+                        <label for="putPremium" class="block text-xs font-semibold text-slate-600 mb-1.5">Put Premium Paid (₹)</label>
                         <input type="number" inputmode="decimal" id="putPremium" placeholder="170" value="170" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -462,7 +462,7 @@
                         <div class="flex justify-between text-slate-600"><span>Max Risk (Total Debit)</span><span id="resMaxRisk" class="font-bold text-rose-600">—</span></div>
                         <div class="border-t border-slate-100 pt-3 flex justify-between font-bold text-slate-800 text-base">
                             <span>Upside & Downside Potential</span>
-                            <span class="text-emerald-600 font-bold">100% UNLIMITED</span>
+                            <span class="text-emerald-600 font-bold">Upside unlimited; downside capped at (Put Strike − Total Premium) × Lot Size</span>
                         </div>
                     </div>
                 </div>
@@ -547,7 +547,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Long Straddle &amp; Strangle Volatility Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Spot Price (₹)</strong> and <strong>Lot Size (Qty)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Purchased Call Strike (₹)</strong> and <strong>Call Premium Paid (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Confirm max loss &amp; Risk:Reward</strong> before placing any order; keep per-trade risk tightly capped.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Risk / Position Metric</th><th class="p-3 font-semibold">Discipline Zone</th><th class="p-3 font-semibold">Rule of Thumb</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk per trade ≤ 1% – 2% of capital</td><td class="p-3 font-bold text-emerald-700">Disciplined</td><td class="p-3 text-slate-700">Lets you survive 10 consecutive losing trades without blowing up.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk : Reward ≥ 1 : 2</td><td class="p-3 font-bold text-blue-700">Positive Expectancy Setup</td><td class="p-3 text-slate-700">Even a 40% win rate stays profitable over time at 1:2 R:R.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk &gt; 3% or undefined short exposure</td><td class="p-3 font-bold text-rose-700">High Blow-Up Risk</td><td class="p-3 text-slate-700">Always factor in slippage, gaps, STT/brokerage, and margin spikes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Safety check:</strong> Never size a trade from margin available — size it from the maximum rupee loss you can calmly accept if your stop-loss hits.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">

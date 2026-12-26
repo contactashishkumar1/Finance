@@ -504,24 +504,6 @@
 
             
             
-        <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Basic vs Diluted Earnings Per Share (EPS)</h3>
-        <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-            <li><strong>Basic EPS:</strong> (Net Profit After Tax - Preferred Dividends) / Weighted Average Outstanding Common Shares.</li>
-            <li><strong>Diluted EPS:</strong> Factors in potential share dilution from convertible debentures, stock options (ESOPs), and warrants.</li>
-        </ul>
-
-        <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Role of EPS in Stock Valuation Metrics</h3>
-        <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-            <li><strong>P/E Ratio Backbone:</strong> Price-to-Earnings = Stock Price / EPS. High EPS growth drives stock price appreciation.</li>
-            <li><strong>Earnings Quality Audit:</strong> Ensure EPS growth is driven by core operational revenue rather than one-off asset sales or share buybacks.</li>
-        </ul>
-
-        <div class="mt-8 p-5 bg-blue-50 border-l-4 border-blue-600 rounded-r-xl not-prose">
-            <h4 class="text-base font-bold text-blue-900 mb-1">EPS Growth Benchmark</h4>
-            <p class="text-xs text-blue-800 leading-relaxed">
-                Target companies demonstrating consistent 15%+ YoY EPS growth over 5 consecutive years for long-term compounder portfolios.
-            </p>
-        </div>
 </article>
 
         <!-- FAQs -->
@@ -596,7 +578,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Yes, early pension can be claimed between ages 50 and 58, but the pension amount is reduced by 4% for every year claimed before 58.
+                        Yes, early pension can be claimed between ages 50 and 57, reduced by 4% per year compounded before age 58 (e.g., ~27.9% lower at age 50 under EPFO Para 12(7)).
                     </div>
                 </details>
 
@@ -628,6 +610,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the EPS Pension Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Pension Scheme Type</strong> and <strong>Average Basic + DA (Last 60 Mos)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Total EPS Service</strong> and <strong>Retirement Age</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Your Income Tax Slab</th><th class="p-3 font-semibold">Post-Tax Real Return</th><th class="p-3 font-semibold">Practical Takeaway</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">0% – 10% slab</td><td class="p-3 font-bold text-emerald-700">Best Fixed-Income Fit</td><td class="p-3 text-slate-700">Keeps most of the nominal interest; ideal for safety &amp; regular income.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">20% slab</td><td class="p-3 font-bold text-amber-700">Moderate Inflation Drag</td><td class="p-3 text-slate-700">Use for short goals (≤ 3 yrs) and emergency reserves.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">30% slab</td><td class="p-3 font-bold text-rose-700">Low Post-Tax Yield</td><td class="p-3 text-slate-700">Compare against PPF (tax-free) or arbitrage funds (equity taxation) for longer parking.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Bank FD/RD interest is taxed yearly on accrual at your slab rate. Check bank TDS thresholds before locking large deposits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -939,28 +943,44 @@ International Money Transfer
         }
 
         function calculateEps() {
-            let rawSalary = parseFloat(elements.salaryInput.value) || 0;
+            let rawSalary = Math.max(0, parseFloat(elements.salaryInput.value) || 0);
             let pensionableSalary = pType === 'standard' ? Math.min(15000, rawSalary) : rawSalary;
             
-            const serviceYears = parseInt(elements.serviceYearsInput.value) || 0;
-            const retireAge = parseInt(elements.retireAgeInput.value) || 58;
+            const serviceYears = Math.max(0, parseInt(elements.serviceYearsInput.value, 10) || 0);
+            const retireAge = Math.min(58, Math.max(50, parseInt(elements.retireAgeInput.value, 10) || 58));
 
             let bonusYears = serviceYears >= 20 ? 2 : 0;
             let effectiveService = Math.min(35, serviceYears + bonusYears);
 
-            let basePension = (pensionableSalary * effectiveService) / 70;
+            let basePension = serviceYears < 10 ? 0 : Math.max(1000, (pensionableSalary * effectiveService) / 70);
 
-            // Early retirement penalty: 4% per year before age 58
+            // Early retirement penalty: EPFO Para 12(7) 4% per year compounded before age 58
             let ageDiff = Math.max(0, 58 - retireAge);
-            let earlyPenaltyPct = ageDiff * 0.04;
-            let finalPension = basePension * (1 - earlyPenaltyPct);
+            let factor = ageDiff > 0 ? Math.pow(0.96, ageDiff) : 1;
+            let finalPension = serviceYears < 10 ? 0 : Math.max(1000, basePension * factor);
 
-            elements.monthlyPensionVal.textContent = formatIndian(finalPension);
+            elements.monthlyPensionVal.textContent = serviceYears < 10 ? "₹0 (Not Eligible)" : formatIndian(finalPension);
             elements.pensionSalaryDisp.textContent = formatIndian(pensionableSalary);
             elements.effectiveServiceDisp.textContent = `${effectiveService} Years (${serviceYears} + ${bonusYears} Bonus)`;
             elements.bonusYearsDisp.textContent = bonusYears > 0 ? "+2 Years Added (≥20 Yrs)" : "0 Years";
-            elements.earlyFactorDisp.textContent = ageDiff > 0 ? `-${ageDiff * 4}% (${ageDiff} Yrs Early)` : "0% (Age 58)";
+            elements.earlyFactorDisp.textContent = ageDiff > 0 ? `-${((1 - factor) * 100).toFixed(1)}% (${ageDiff} Yrs Early)` : "0% (Age 58)";
             elements.annualPensionDisp.textContent = formatIndian(finalPension * 12) + " / year";
+        }
+
+        function resetCalculator() {
+            pType = 'standard';
+            elements.pensionBtns.forEach(b => {
+                const isStd = b.dataset.type === 'standard';
+                b.classList.toggle('active', isStd);
+                b.classList.toggle('bg-blue-600', isStd);
+                b.classList.toggle('text-white', isStd);
+                b.classList.toggle('bg-slate-50', !isStd);
+                b.classList.toggle('text-slate-700', !isStd);
+            });
+            elements.salaryInput.value = 15000; elements.salaryRange.value = 15000;
+            elements.serviceYearsInput.value = 25; elements.serviceYearsRange.value = 25;
+            elements.retireAgeInput.value = 58;
+            calculateEps();
         }
 
         function setupSync(input, range) {

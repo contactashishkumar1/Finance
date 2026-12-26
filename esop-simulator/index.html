@@ -503,9 +503,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -586,7 +583,7 @@
                         </thead>
                         <tbody class="text-sm text-slate-600 divide-y divide-slate-50">
                             <tr><td class="p-4 font-medium">LTCG Period</td><td class="p-4">24 Months</td><td class="p-4">12 Months</td></tr>
-                            <tr><td class="p-4 font-medium">LTCG Rate (2026)</td><td class="p-4 text-emerald-600 font-bold">12.5%</td><td class="p-4 text-emerald-600 font-bold">12.5% (> ₹1.25L)</td></tr>
+                            <tr><td class="p-4 font-medium">LTCG Rate (2026)</td><td class="p-4 text-emerald-600 font-bold">12.5% + 4% cess (13.0%)</td><td class="p-4 text-emerald-600 font-bold">12.5% + cess (&gt; ₹1.25L)</td></tr>
                             <tr><td class="p-4 font-medium">STCG Rate</td><td class="p-4">Slab Rate</td><td class="p-4">20%</td></tr>
                             <tr><td class="p-4 font-medium">Tax Deferral</td><td class="p-4 text-blue-600 font-bold">Available (80-IAC)</td><td class="p-4">No</td></tr>
                         </tbody>
@@ -594,7 +591,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ESOP &amp; RSU Wealth Simulator (2026 Edition)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Options / Shares</strong> and <strong>Exercise Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Current FMV (₹)</strong> and <strong>Tax Slab (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Equity Outcome Check</th><th class="p-3 font-semibold">What to Watch</th><th class="p-3 font-semibold">Key Question to Ask</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Post-dilution stake vs vesting</td><td class="p-3 font-bold text-emerald-700">Real Ownership %</td><td class="p-3 text-slate-700">Always model 1–2 future funding rounds (typically 15%–25% dilution each).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Exercise price vs FMV (ESOP tax)</td><td class="p-3 font-bold text-amber-700">Perquisite Tax Risk</td><td class="p-3 text-slate-700">In India, (FMV − Exercise Price) is taxed as salary perquisite at exercise.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Liquidation preference / exit multiple</td><td class="p-3 font-bold text-rose-700">Paper vs Cash Value</td><td class="p-3 text-slate-700">Treat illiquid startup equity conservatively when planning household expenses.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reminder:</strong> Confirm your vesting schedule, cliff period, and post-termination exercise window before signing an offer.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Equity & ESOP FAQs</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How is Perquisite tax calculated on ESOPs?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">It is calculated as: (FMV on Exercise Date - Exercise Price) × Your Income Tax Slab. Your employer is responsible for deducting this TDS from your regular salary.</div></details>
@@ -603,8 +622,8 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What happens if I resign before vesting?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty text-pretty">Any unvested options are permanently lost and return to the company pool. Vested options usually have a small window (e.g., 90 days) during which you must exercise them, or they too will expire.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">How long to hold for LTCG?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">For unlisted shares, 24 months. For listed shares (after IPO), 12 months. Holding past this period drops your tax rate from your income slab to 12.5%.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">Are US-based RSUs taxed differently?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty text-pretty">In India, they are taxed the same as RSUs from Indian companies (Perquisite + Capital Gains). However, US tax law may require 24% backup withholding, which you can claim back under the Double Taxation Avoidance Agreement (DTAA).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What are the two stages of taxation on employee stock options (ESOPs) in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">ESOPs are taxed twice: first at exercise as a perquisite under 'Income from Salary' on the difference between Fair Market Value (FMV) and Strike Price, and second at sale as Capital Gains (STCG or LTCG) on the difference between Sale Price and FMV.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can startup employees defer ESOP perquisite tax payments?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under Section 192(1C), eligible DPIIT-recognized startups can defer ESOP perquisite tax deduction for up to 5 years, until the employee leaves the company, or until the shares are sold, whichever is earliest.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the two stages of taxation on employee stock options (ESOPs) in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">ESOPs are taxed twice: first at exercise as a perquisite under 'Income from Salary' on the difference between Fair Market Value (FMV) and Strike Price, and second at sale as Capital Gains (STCG or LTCG) on the difference between Sale Price and FMV.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can startup employees defer ESOP perquisite tax payments?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under Section 192(1C), eligible DPIIT-recognized startups can defer ESOP perquisite tax deduction for up to 5 years, until the employee leaves the company, or until the shares are sold, whichever is earliest.</div></details>
                 </div>
             </section>
         </div>
@@ -899,13 +918,13 @@ International Money Transfer
     }
 
     function calculate() {
-        const shares = parseFloat(elements.sharesInput.value) || 0;
-        const strike = parseFloat(elements.strikeInput.value) || 0;
-        const currentFmv = parseFloat(elements.fmvInput.value) || 0;
+        const shares = Math.max(0, parseFloat(elements.sharesInput.value) || 0);
+        const strike = Math.max(0, parseFloat(elements.strikeInput.value) || 0);
+        const currentFmv = Math.max(0, parseFloat(elements.fmvInput.value) || 0);
         const _ts = parseFloat(elements.taxSlab.value);
         const taxSlab = Number.isFinite(_ts) ? Math.max(0, _ts) : 0.312;
-        const holdYrs = parseInt(elements.holdYears.value) || 1;
-        const growth = parseFloat(elements.growthRange.value) / 100;
+        const holdYrs = Math.max(1, parseInt(elements.holdYears.value, 10) || 1);
+        const growth = Math.max(0, parseFloat(elements.growthRange.value) || 0) / 100;
 
         elements.growthLabel.textContent = (growth * 100).toFixed(0) + "%";
 
@@ -921,10 +940,10 @@ International Money Transfer
         // 3. Capital Gains Math
         const capitalGainValue = Math.max(0, exitValueGross - (shares * currentFmv));
         
-        // LTCG Rules (Sec 112 for unlisted ESOPs): flat 12.5% with NO ₹1.25L exemption
+        // LTCG Rules (Sec 112 for unlisted ESOPs): flat 12.5% + 4% cess (13.0%) with NO ₹1.25L exemption
         let gainTax = 0;
         if (holdYrs >= 2) { // Long Term for unlisted
-            gainTax = capitalGainValue * 0.125;
+            gainTax = capitalGainValue * 0.125 * 1.04;
         } else { // Short Term for unlisted
             gainTax = capitalGainValue * taxSlab;
         }
@@ -959,7 +978,7 @@ International Money Transfer
 
         // Insights
         let insight = "";
-        const totalRetention = (netWealth / exitValueGross) * 100;
+        const totalRetention = exitValueGross > 0 ? (netWealth / exitValueGross) * 100 : 0;
         if (totalRetention < 60) {
             insight = `<strong>Tax Trap Alert:</strong> You are losing over 40% of your gains to taxation. Consider exercising early at a lower FMV to shift tax from "Salary Slab" to "LTCG."`;
         } else if (holdYrs < 2) {
@@ -976,6 +995,16 @@ International Money Transfer
         if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast("Roadmap summary copied to clipboard!", "success");
     }
 
+    function resetCalculator() {
+        elements.sharesInput.value = 1000; elements.sharesRange.value = 1000;
+        elements.strikeInput.value = 10;
+        elements.fmvInput.value = 150;
+        elements.taxSlab.value = "0.312";
+        elements.holdYears.value = "3";
+        elements.growthRange.value = 15;
+        calculate();
+    }
+
     function setupSync(input, range) {
         input.addEventListener('input', () => { range.value = input.value; calculate(); });
         range.addEventListener('input', () => { input.value = range.value; calculate(); });
@@ -986,6 +1015,7 @@ International Money Transfer
         
         [elements.strikeInput, elements.fmvInput, elements.taxSlab, elements.holdYears, elements.growthRange].forEach(el => {
             el.addEventListener('input', calculate);
+            el.addEventListener('change', calculate);
         });
 
         document.getElementById('calcBtn').addEventListener('click', calculate);

@@ -386,7 +386,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
-                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Final Annual Dividends</p>
+                        <p class="text-blue-100 text-[10px] sm:text-xs font-medium uppercase mb-1">Final Annual Div (Pre-Tax)</p>
                         <h3 id="kpi1Val" class="text-lg sm:text-xl font-bold leading-tight">—</h3>
                     </div>
                     <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
@@ -420,7 +420,7 @@
                     <div class="overflow-x-auto border border-slate-100 rounded-xl max-h-[360px] mb-6">
                         <table class="w-full text-left text-xs sm:text-sm">
                             <thead class="bg-slate-50 sticky top-0">
-                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Year</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Shares</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Ann. Dividend</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">DRIP Value</th></tr>
+                                <tr><th class="px-3 py-3 font-semibold text-slate-500 border-b">Year</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Shares</th><th class="px-2 py-3 font-semibold text-slate-500 border-b text-right">Pre-Tax Ann. Div</th><th class="px-3 py-3 font-semibold text-slate-500 border-b text-right">DRIP Value</th></tr>
                             </thead>
                             <tbody id="resultTableBody"></tbody>
                         </table>
@@ -449,13 +449,35 @@
                 <h2 class="text-2xl font-bold text-slate-900 mb-4">DRIP Share Compounding Formula</h2>
                 <div class="formula-box text-blue-800 text-center mb-6 text-sm">After-Tax Dividend Rate = Yield% × (1 − DivTax%)<br>Shares<sub>t+1</sub> = Shares<sub>t</sub> + [(Contribution + Net Dividends) ÷ Share Price<sub>t</sub>]</div>
                 <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed" id="example">
-                    <p class='font-bold mb-2'>Example: $50,000 Portfolio @ 3.8% Yield, 6% Div Growth, 5% Share Growth, $3,600/yr Added (20 Yrs, 15% Div Tax)</p><ul class='list-disc ml-5 space-y-1'><li>DRIP grows share count relentlessly—nearly doubling annual passive dividend income compared to spending dividends in cash!</li></ul>
+                    <p class='font-bold mb-2'>Example: $50,000 Portfolio @ 3.8% Yield, 6% Div Growth, 5.5% Share Growth, $3,600/yr Added (20 Yrs, 15% Div Tax)</p><ul class='list-disc ml-5 space-y-1'><li>DRIP ends at <strong>$477,592</strong> vs <strong>$372,372</strong> taking dividends in cash (<strong>+$105,220</strong> extra wealth).</li><li>Final pre-tax annual dividend hits <strong>$19,948/yr</strong> (<strong>16.4% Yield on Cost</strong>) vs <strong>$11,337/yr</strong> without reinvestment.</li></ul>
                 </div>
             </section>
             
             
 
-            <section class="max-w-4xl mx-auto py-6" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the DRIP (Dividend Reinvestment Plan) Calculator (2026)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Initial Investment ($)</strong> and <strong>Annual Addition ($)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Dividend Yield (%)</strong> and <strong>Div Growth (%/yr)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-6" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-6 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a DRIP (Dividend Reinvestment Plan)?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">A DRIP automatically uses cash dividends paid by stocks or ETFs to purchase additional whole or fractional shares instead of paying cash into your bank.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Are reinvested DRIP dividends still taxable in a brokerage account?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes. Unless held inside tax-advantaged accounts (Roth IRA, 401k, ISA), cash dividends remain taxable in the year paid even when automatically reinvested via DRIP—raising your cost basis accordingly.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Yield on Cost (YoC)?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yield on Cost divides today&#x27;s annual dividend income by your original cost basis—showing how 6%–8% annual dividend hikes turn a 3.5% starting yield into 10%+ YoC over decades.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Should I choose DRIP in high-growth low-yield vs high-yield slow-growth stocks?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Moderate 2.5%–4.5% dividend payers with steady 6%–10% payout growth typically outperform ultra-high 8%+ stagnant-payout yield traps over 15–25 years.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does DRIP help during stock market crashes?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes—during market dips, reinvested dividends automatically acquire more shares at discounted prices, speeding up recovery once prices rebound.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I turn DRIP off when I retire?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Yes, with one toggle inside any broker, dividends revert directly into cash payouts for monthly retirement income.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">Do mutual fund IDCW plans work like DRIP?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Mutual Fund IDCW reinvestment plans also suffer tax on every dividend declared—in India, Equity Growth option avoids annual slab taxation until units are sold.</div></details><details class="border border-slate-100 rounded-xl card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50"><span class="font-semibold text-slate-800 text-sm sm:text-base">How often do DRIP shares compound?</span><svg class="w-5 h-5 text-slate-400 shrink-0 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-sm leading-relaxed border-t border-slate-50">Most US ETFs/stocks compound quarterly (4x/yr), while Indian equities usually distribute semi-annually or annually.</div></details>
@@ -796,7 +818,7 @@ International Money Transfer
                     <td class="px-2 py-2 border-b border-slate-100 text-right text-emerald-700">${fmt(r.div)}</td>
                     <td class="px-3 py-2 border-b border-slate-100 text-right font-bold">${fmt(r.val)}</td>
                 </tr>`).join('');
-            els.insightsBox.innerHTML = `<p><strong>Compounding Insight:</strong> Reinvesting dividends generates <strong>${fmt(Math.max(0,dripBonus))} extra wealth</strong> and grows your annual dividend stream to <strong>${fmt(finalAnnDiv)}/yr</strong> (${yoc.toFixed(1)}% Yield on Cost).</p>`;
+            els.insightsBox.innerHTML = `<p><strong>Compounding Insight:</strong> Reinvesting after-tax dividends generates <strong>${fmt(Math.max(0,dripBonus))} extra wealth</strong> and grows your pre-tax annual dividend stream to <strong>${fmt(finalAnnDiv)}/yr</strong> (${yoc.toFixed(1)}% Yield on Cost).</p>`;
         }
         function resetDefaults(){
             els.initInput.value='50000'; els.initRange.value='50000';

@@ -98,7 +98,7 @@
       "name": "Can I extend my SCSS account after 5 years?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, once your initial 5-year tenure is complete, you can extend the account for a single additional block of 3 years. You must submit the application within one year of maturity."
+        "text": "Yes, once your initial 5-year tenure is complete, you can extend the account in blocks of 3 years (multiple extensions permitted as per the 2023 amendment). You must submit the application within one year of maturity."
       }
     },
     {
@@ -114,7 +114,7 @@
       "name": "Is the interest earned from SCSS tax-free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, the interest earned is fully taxable according to your income tax slab. TDS is deducted by the bank or post office if the interest exceeds ₹50,000 in a financial year (under Section 194A)."
+        "text": "No, the interest earned is fully taxable according to your income tax slab. TDS is deducted by the bank or post office if the interest exceeds ₹1,00,000 in a financial year (under Section 194A, effective April 1, 2025 for senior citizens)."
       }
     },
     {
@@ -405,7 +405,7 @@
                     <!-- Interest Rate -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Annual Interest Rate (%)</label>
+                            <label for="rateInput" class="font-semibold text-slate-700">Annual Interest Rate (%)</label>
                             <div class="relative">
                                 <input type="number" inputmode="decimal" id="rateInput" value="8.2" min="1" step="any" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -421,7 +421,7 @@
                     <!-- Tenure -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Tenure (Years)</label>
+                            <label for="tenureInput" class="font-semibold text-slate-700">Tenure (Years)</label>
                             <div class="relative">
                                 <input type="number" inputmode="numeric" id="tenureInput" value="5" min="5" max="8" step="1" readonly class="w-24 text-right bg-slate-100 border border-slate-200 text-slate-600 text-sm rounded-lg block p-2 pr-10 font-bold cursor-not-allowed opacity-80">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">Yrs</span>
@@ -535,7 +535,7 @@
 
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Tax Benefits & Implications</h3>
             <p>
-                Investments made in the SCSS qualify for a tax deduction of up to <strong>₹1.5 Lakh</strong> under Section 80C of the Income Tax Act. However, the interest earned from SCSS is <strong>fully taxable</strong> as per your applicable income tax slab. If the total interest earned across all SCSS accounts exceeds ₹50,000 in a single financial year, TDS (Tax Deducted at Source) will be deducted.
+                Investments made in the SCSS qualify for a tax deduction of up to <strong>₹1.5 Lakh</strong> under Section 80C (Old Tax Regime only) of the Income Tax Act. However, the interest earned from SCSS is <strong>fully taxable</strong> as per your applicable income tax slab. If the total interest earned across all SCSS accounts exceeds ₹1,00,000 in a single financial year (eff. Apr 1, 2025 for seniors), TDS (Tax Deducted at Source) will be deducted.
             </p>
 
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Premature Withdrawal Penalties</h3>
@@ -601,7 +601,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Yes, once your initial 5-year tenure is complete, you can extend the account for a single additional block of 3 years. You must submit the application within one year of maturity.
+                        Yes, once your initial 5-year tenure is complete, you can extend the account in blocks of 3 years (multiple extensions permitted as per the 2023 amendment). You must submit the application within one year of maturity.
                     </div>
                 </details>
 
@@ -625,7 +625,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        No, the interest earned is fully taxable according to your income tax slab. TDS is deducted by the bank or post office if the interest exceeds ₹50,000 in a financial year (under Section 194A).
+                        No, the interest earned is fully taxable according to your income tax slab. TDS is deducted by the bank or post office if the interest exceeds ₹1,00,000 in a financial year (under Section 194A, effective April 1, 2025 for senior citizens).
                     </div>
                 </details>
 
@@ -682,6 +682,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Senior Citizen Savings Scheme SCSS Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Investment Amount</strong> and <strong>Annual Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Your Income Tax Slab</th><th class="p-3 font-semibold">Post-Tax Real Return</th><th class="p-3 font-semibold">Practical Takeaway</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">0% – 10% slab</td><td class="p-3 font-bold text-emerald-700">Best Fixed-Income Fit</td><td class="p-3 text-slate-700">Keeps most of the nominal interest; ideal for safety &amp; regular income.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">20% slab</td><td class="p-3 font-bold text-amber-700">Moderate Inflation Drag</td><td class="p-3 text-slate-700">Use for short goals (≤ 3 yrs) and emergency reserves.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">30% slab</td><td class="p-3 font-bold text-rose-700">Low Post-Tax Yield</td><td class="p-3 text-slate-700">Compare against PPF (tax-free) or arbitrage funds (equity taxation) for longer parking.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Bank FD/RD interest is taxed yearly on accrual at your slab rate. Check bank TDS thresholds before locking large deposits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">

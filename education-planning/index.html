@@ -380,7 +380,7 @@
                 <div class="max-w-3xl">
                     <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Education Planning Calculator India (2026) – Plan Your Child's Future</h1>
                     <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">
-                        Calculate the future cost of higher education in India or abroad. Account for education inflation and determine exactly how much you need to invest monthly to reach your goal by 2026.
+                        Calculate the future cost of higher education in India or abroad. Account for education inflation and determine exactly how much you need to invest monthly to reach your goal in time for admission.
                     </p>
                     
                     <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
@@ -414,7 +414,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Current Education Cost (₹)</label>
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Current Education Cost (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="1000000" min="50000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="monthlyRange" min="50000" max="20000000" step="50000" value="1000000" class="w-full py-2 cursor-pointer" aria-label="Current Education Cost (₹) slider">
@@ -422,9 +422,9 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Years Until Education</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Years Until Education</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="yearsInput" value="10" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" max="30" step="1" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
                             </div>
                         </div>
@@ -433,9 +433,9 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected Inflation (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected Inflation (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="10" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="rateInput" value="10" min="0" max="25" step="any" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -444,9 +444,9 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
+                            <label for="roiInput" class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="roiInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="roiInput" value="12" min="0" max="30" step="any" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -581,8 +581,8 @@
                         If a degree costs <strong>₹10,00,000</strong> today and is needed in <strong>10 years</strong> with <strong>10% inflation</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
                             <li>Future Cost: <strong>₹25,93,742</strong></li>
-                            <li>Monthly Saving (at 12% ROI): <strong>₹11,163</strong></li>
-                            <li>Total Invested: <strong>₹13,39,560</strong></li>
+                            <li>Monthly Saving (at 12% ROI, end-of-month): <strong>₹11,275</strong></li>
+                            <li>Total Invested: <strong>₹13,53,029</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -619,18 +619,18 @@
                         <tbody class="text-sm">
                             <tr>
                                 <td class="p-4 border-b font-medium text-slate-600">15 Years</td>
-                                <td class="p-4 border-b text-emerald-600 font-bold">₹10,000</td>
-                                <td class="p-4 border-b">₹18 Lakhs</td>
+                                <td class="p-4 border-b text-emerald-600 font-bold">₹10,008</td>
+                                <td class="p-4 border-b">₹18.0 Lakhs</td>
                             </tr>
                             <tr>
                                 <td class="p-4 border-b font-medium text-slate-600">10 Years</td>
-                                <td class="p-4 border-b font-semibold">₹21,500</td>
-                                <td class="p-4 border-b">₹25.8 Lakhs</td>
+                                <td class="p-4 border-b font-semibold">₹21,735</td>
+                                <td class="p-4 border-b">₹26.1 Lakhs</td>
                             </tr>
                             <tr>
                                 <td class="p-4 border-b font-medium text-slate-600">5 Years</td>
-                                <td class="p-4 border-b text-red-500 font-bold">₹61,000</td>
-                                <td class="p-4 border-b text-red-500 font-bold">₹36.6 Lakhs</td>
+                                <td class="p-4 border-b text-red-500 font-bold">₹61,222</td>
+                                <td class="p-4 border-b text-red-500 font-bold">₹36.7 Lakhs</td>
                             </tr>
                         </tbody>
                     </table>
@@ -657,7 +657,29 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Education Planning Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Education Cost (₹)</strong> and <strong>Years Until Education</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected Inflation (% p.a)</strong> and <strong>Expected ROI (% p.a)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Education Planning Frequently Asked Questions (2026)</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
@@ -1038,10 +1060,10 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const currentCost = parseFloat(elements.monthlyInput.value) || 0;
-            const years = parseFloat(elements.yearsInput.value) || 0;
-            const inflation = parseFloat(elements.rateInput.value) || 0;
-            const roi = parseFloat(elements.roiInput.value) || 0;
+            const currentCost = Math.max(0, parseFloat(elements.monthlyInput.value) || 0);
+            const years = Math.max(0, parseFloat(elements.yearsInput.value) || 0);
+            const inflation = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const roi = Math.max(0, parseFloat(elements.roiInput.value) || 0);
 
             // 1. Calculate Future Cost
             const futureCost = currentCost * Math.pow(1 + (inflation / 100), years);
@@ -1109,6 +1131,14 @@ International Money Transfer
                 `;
                 elements.projectionTable.appendChild(row);
             }
+        }
+
+        function resetCalculator() {
+            elements.monthlyInput.value = 1000000; elements.monthlyRange.value = 1000000;
+            elements.yearsInput.value = 10; elements.yearsRange.value = 10;
+            elements.rateInput.value = 10; elements.rateRange.value = 10;
+            elements.roiInput.value = 12; elements.roiRange.value = 12;
+            updateCalculations();
         }
 
         function setupSync(input, range) {

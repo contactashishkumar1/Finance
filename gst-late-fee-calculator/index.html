@@ -432,17 +432,17 @@
 
                     <div class="mb-6 grid grid-cols-2 gap-4">
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-2">Original Due Date</label>
+                            <label for="dueDate" class="text-xs font-medium text-slate-600 block mb-2">Original Due Date</label>
                             <input type="date" id="dueDate" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-600 block mb-2">Actual Filing Date</label>
+                            <label for="filingDate" class="text-xs font-medium text-slate-600 block mb-2">Actual Filing Date</label>
                             <input type="date" id="filingDate" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                         </div>
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Return Type</label>
+                        <label for="returnType" class="text-xs font-medium text-slate-600 block mb-2">Return Type</label>
                         <select id="returnType" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="3b">GSTR-3B / GSTR-1</option>
                             <option value="4">GSTR-4 (Composition)</option>
@@ -451,7 +451,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Is it a Nil Return?</label>
+                        <label for="nilReturn" class="text-xs font-medium text-slate-600 block mb-2">Is it a Nil Return?</label>
                         <select id="nilReturn" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="no">No, Normal Return</option>
                             <option value="yes">Yes, Nil Return</option>
@@ -459,7 +459,7 @@
                     </div>
 
                     <div class="mb-6" id="turnoverSection">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Preceding FY Turnover</label>
+                        <label for="turnover" class="text-xs font-medium text-slate-600 block mb-2">Preceding FY Turnover</label>
                         <select id="turnover" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="upto1.5">Up to ₹1.5 Crore</option>
                             <option value="1.5to5">₹1.5 Crore to ₹5 Crore</option>
@@ -469,7 +469,7 @@
 
                     <div class="mb-8" id="taxLiabilitySection">
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-medium text-slate-600">Net Cash Liability (₹)</label>
+                            <label for="taxLiabilityInput" class="text-xs font-medium text-slate-600">Net Cash Liability (₹)</label>
                             <input type="number" inputmode="decimal" id="taxLiabilityInput" value="10000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                         </div>
                         <input type="range" id="taxLiabilityRange" min="0" max="1000000" step="1000" value="10000" class="w-full py-2 cursor-pointer" aria-label="Net Cash Liability (₹) slider">
@@ -685,12 +685,30 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your GST Late Fee &amp; Penalty Calculator Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is the late fee for Nil GSTR-3B?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the late fee for Nil GSTR-3B?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -699,7 +717,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. Is there a late fee for GSTR-1?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is there a late fee for GSTR-1?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -708,7 +726,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Can I pay GST late fees using ITC?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I pay GST late fees using ITC?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -717,7 +735,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. Is interest charged on the gross tax liability?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is interest charged on the gross tax liability?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -726,7 +744,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. What is the maximum late fee for turnover below ₹1.5 Cr?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the maximum late fee for turnover below ₹1.5 Cr?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -735,7 +753,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. How do I calculate delay days?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How do I calculate delay days?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -744,7 +762,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Does the government ever waive these fees?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does the government ever waive these fees?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -753,7 +771,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Is there a penalty for late filing of GSTR-9?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is there a penalty for late filing of GSTR-9?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1069,8 +1087,8 @@ International Money Transfer
         }
 
         function syncInputs(input, range) {
-            input.addEventListener('input', () => { range.value = input.value; updateUI(); });
-            range.addEventListener('input', () => { input.value = range.value; updateUI(); });
+            input.addEventListener('input', () => { range.value = input.value; updateUI(); calculate(); });
+            range.addEventListener('input', () => { input.value = range.value; updateUI(); calculate(); });
         }
         syncInputs(elements.taxLiabilityInput, elements.taxLiabilityRange);
 
@@ -1089,91 +1107,102 @@ International Money Transfer
             }
         }
 
-        elements.nilReturn.addEventListener('change', updateUI);
-        elements.returnType.addEventListener('change', updateUI);
+        elements.nilReturn.addEventListener('change', () => { updateUI(); calculate(); });
+        elements.returnType.addEventListener('change', () => { updateUI(); calculate(); });
+        elements.turnover.addEventListener('change', calculate);
+        elements.dueDate.addEventListener('change', calculate);
+        elements.filingDate.addEventListener('change', calculate);
 
         function calculate() {
-            elements.loadingOverlay.classList.remove('hidden');
-            elements.loadingOverlay.classList.add('flex');
+            const parseLoc = s => { const p = (s || '').split('-').map(Number); return p.length === 3 && !p.some(isNaN) ? new Date(p[0], p[1] - 1, p[2]) : null; };
+            const dueD = parseLoc(elements.dueDate.value);
+            const fileD = parseLoc(elements.filingDate.value);
+            
+            let delayDays = 0;
+            if (dueD && fileD && fileD > dueD) {
+                delayDays = Math.round((fileD - dueD) / (1000 * 60 * 60 * 24));
+            }
 
-            setTimeout(() => {
-                const dueD = new Date(elements.dueDate.value);
-                const fileD = new Date(elements.filingDate.value);
-                
-                let delayDays = 0;
-                if (fileD > dueD) {
-                    const diffTime = Math.abs(fileD - dueD);
-                    delayDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                }
+            const isNil = elements.nilReturn.value === 'yes';
+            const rType = elements.returnType.value;
+            const turn = elements.turnover.value;
+            const taxLia = Math.max(0, parseFloat(elements.taxLiabilityInput.value) || 0);
 
-                const isNil = elements.nilReturn.value === 'yes';
-                const rType = elements.returnType.value;
-                const turn = elements.turnover.value;
-                const taxLia = parseFloat(elements.taxLiabilityInput.value) || 0;
+            let lateFeePerDay = 0;
+            let maxCap = 0;
 
-                let lateFeePerDay = 0;
-                let maxCap = 0;
-
-                if (isNil) {
-                    lateFeePerDay = 20;
-                    maxCap = 500;
-                } else {
-                    if (rType === '3b' || rType === '4') {
-                        lateFeePerDay = 50;
-                        if (rType === '4') maxCap = 500;
-                        else {
-                            if (turn === 'upto1.5') maxCap = 2000;
-                            else if (turn === '1.5to5') maxCap = 5000;
-                            else maxCap = 10000;
-                        }
-                    } else if (rType === '9') {
-                        lateFeePerDay = 200;
-                        maxCap = 10000;
+            if (isNil) {
+                lateFeePerDay = 20;
+                maxCap = 500;
+            } else {
+                if (rType === '3b' || rType === '4') {
+                    lateFeePerDay = 50;
+                    if (rType === '4') maxCap = 500;
+                    else {
+                        if (turn === 'upto1.5') maxCap = 2000;
+                        else if (turn === '1.5to5') maxCap = 5000;
+                        else maxCap = 10000;
                     }
+                } else if (rType === '9') {
+                    lateFeePerDay = 200;
+                    maxCap = 10000; // Illustrative floor; statutory GSTR-9 cap is 0.5% of State/UT turnover
                 }
+            }
 
-                let totalLateFee = delayDays * lateFeePerDay;
-                let capApplied = false;
-                
-                if (totalLateFee > maxCap) {
-                    totalLateFee = maxCap;
-                    capApplied = true;
-                }
+            let totalLateFee = delayDays * lateFeePerDay;
+            let capApplied = false;
+            
+            if (totalLateFee > maxCap) {
+                totalLateFee = maxCap;
+                capApplied = true;
+            }
 
-                const cgst = totalLateFee / 2;
-                const sgst = totalLateFee / 2;
+            const cgst = totalLateFee / 2;
+            const sgst = totalLateFee / 2;
 
-                let interest = 0;
-                if (delayDays > 0 && taxLia > 0) {
-                    interest = (taxLia * 0.18 * delayDays) / 365;
-                }
+            let interest = 0;
+            if (delayDays > 0 && taxLia > 0) {
+                interest = (taxLia * 0.18 * delayDays) / 365;
+            }
 
-                const totalPayable = totalLateFee + interest;
+            const totalPayable = totalLateFee + interest;
 
-                elements.delayDaysMobile.innerText = `${delayDays} Days`;
-                elements.maxCapMobile.innerText = `₹${formatIndian(maxCap)}`;
-                elements.resTotalPayable.innerText = `₹${formatIndian(totalPayable)}`;
-                elements.resCGST.innerText = `₹${formatIndian(cgst)}`;
-                elements.resSGST.innerText = `₹${formatIndian(sgst)}`;
-                elements.resTotalLateFee.innerText = `₹${formatIndian(totalLateFee)}`;
-                elements.resInterest.innerText = `+ ₹${formatIndian(interest)}`;
+            elements.delayDaysMobile.innerText = `${delayDays} Days`;
+            elements.maxCapMobile.innerText = rType === '9' && !isNil ? `₹${formatIndian(maxCap)}* (0.5% T/O)` : `₹${formatIndian(maxCap)}`;
+            elements.resTotalPayable.innerText = `₹${formatIndian(totalPayable)}`;
+            elements.resCGST.innerText = `₹${formatIndian(cgst)}`;
+            elements.resSGST.innerText = `₹${formatIndian(sgst)}`;
+            elements.resTotalLateFee.innerText = `₹${formatIndian(totalLateFee)}`;
+            elements.resInterest.innerText = `+ ₹${formatIndian(interest)}`;
 
-                if (capApplied) elements.capAppliedBadge.classList.remove('hidden');
-                else elements.capAppliedBadge.classList.add('hidden');
+            if (capApplied) elements.capAppliedBadge.classList.remove('hidden');
+            else elements.capAppliedBadge.classList.add('hidden');
 
-                let pLate = 0, pInt = 0;
-                if(totalPayable > 0) {
-                    pLate = (totalLateFee / totalPayable) * 100;
-                    pInt = (interest / totalPayable) * 100;
-                }
-                elements.pctLateFee.innerText = pLate.toFixed(0);
-                elements.pctInterest.innerText = pInt.toFixed(0);
-                elements.barLateFee.style.width = `${pLate}%`;
-                elements.barInterest.style.width = `${pInt}%`;
+            let pLate = 0, pInt = 0;
+            if(totalPayable > 0) {
+                pLate = (totalLateFee / totalPayable) * 100;
+                pInt = (interest / totalPayable) * 100;
+            }
+            elements.pctLateFee.innerText = pLate.toFixed(0);
+            elements.pctInterest.innerText = pInt.toFixed(0);
+            elements.barLateFee.style.width = `${pLate}%`;
+            elements.barInterest.style.width = `${pInt}%`;
 
-                elements.loadingOverlay.classList.add('hidden');
-                elements.loadingOverlay.classList.remove('flex');
-            }, 300);
+            elements.loadingOverlay.classList.add('hidden');
+            elements.loadingOverlay.classList.remove('flex');
+        }
+
+        function resetCalculator() {
+            const now = new Date();
+            elements.filingDate.valueAsDate = now;
+            elements.dueDate.valueAsDate = new Date(now.getFullYear(), now.getMonth(), 20);
+            elements.returnType.value = '3b';
+            elements.nilReturn.value = 'no';
+            elements.turnover.value = 'upto1.5';
+            elements.taxLiabilityInput.value = '10000';
+            elements.taxLiabilityRange.value = '10000';
+            updateUI();
+            calculate();
         }
 
         elements.calcBtn.addEventListener('click', calculate);

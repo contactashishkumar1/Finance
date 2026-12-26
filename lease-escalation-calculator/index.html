@@ -368,7 +368,7 @@
                 <!-- Initial Monthly Rent -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Initial Base Monthly Rent</label>
+                        <label for="baseRentInput" class="font-semibold text-slate-700">Initial Base Monthly Rent</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="baseRentInput" value="100000" min="10000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -380,7 +380,7 @@
                 <!-- Escalation Percentage (%) -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Rent Escalation Rate (%)</label>
+                        <label for="escPctInput" class="font-semibold text-slate-700">Rent Escalation Rate (%)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="escPctInput" value="15.0" min="1" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">%</span>
@@ -391,7 +391,7 @@
 
                 <!-- Escalation Frequency -->
                 <div>
-                    <label class="font-semibold text-slate-700 text-sm block mb-2">Escalation Frequency Interval</label>
+                    <label for="freqSelect" class="font-semibold text-slate-700 text-sm block mb-2">Escalation Frequency Interval</label>
                     <select id="freqSelect" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-blue-500 focus:border-blue-500">
                         <option value="3" selected>Every 3 Years (Standard 15% Commercial Rule)</option>
                         <option value="1">Every 1 Year (Annual Escalation)</option>
@@ -402,7 +402,7 @@
                 <!-- Total Lease Tenure -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Total Lease Tenure</label>
+                        <label for="tenureInput" class="font-semibold text-slate-700">Total Lease Tenure</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="tenureInput" value="9" min="1" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
@@ -417,12 +417,12 @@
                 
                 <div class="bg-blue-600 text-white rounded-2xl p-6 md:p-8 card-shadow lg:sticky lg:top-6">
                     <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-2">Total Rent Collected Over Lease Tenure</p>
-                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="totalRentVal">₹1.32 Cr</h3>
+                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="totalRentVal">₹1.25 Cr</h3>
                     
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p class="text-blue-200 text-xs">Effective Average Monthly Rent</p>
-                            <p class="text-xl font-bold text-white mt-1" id="effectiveMonthlyVal">₹1,22,500 / mo</p>
+                            <p class="text-xl font-bold text-white mt-1" id="effectiveMonthlyVal">₹1,15,750 / mo</p>
                         </div>
                         <div>
                             <p class="text-blue-200 text-xs">Final Year Monthly Rent</p>
@@ -453,15 +453,15 @@
                 <div class="bg-white rounded-2xl p-6 card-shadow border border-slate-100 space-y-3 text-sm">
                     <h4 class="font-bold text-slate-800 border-b pb-2">Rent Escalation Block Summary</h4>
                     <div class="flex justify-between text-xs">
-                        <span class="text-slate-600">Years 1 - 3 Monthly Rent</span>
+                        <span class="text-slate-600" id="block1Lbl">Years 1 - 3 Monthly Rent</span>
                         <span class="font-bold text-slate-800" id="block1Val">₹1,00,000 / mo</span>
                     </div>
                     <div class="flex justify-between text-xs">
-                        <span class="text-slate-600">Years 4 - 6 Monthly Rent (+15%)</span>
+                        <span class="text-slate-600" id="block2Lbl">Years 4 - 6 Monthly Rent (+15%)</span>
                         <span class="font-bold text-slate-800" id="block2Val">₹1,15,000 / mo</span>
                     </div>
                     <div class="flex justify-between text-xs border-t pt-2">
-                        <span class="text-slate-600">Years 7 - 9 Monthly Rent (+15%)</span>
+                        <span class="text-slate-600" id="block3Lbl">Years 7 - 9 Monthly Rent (+15%)</span>
                         <span class="font-bold text-blue-600" id="block3Val">₹1,32,250 / mo</span>
                     </div>
                 </div>
@@ -629,6 +629,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Lease Escalation Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Initial Base Monthly Rent</strong> and <strong>Rent Escalation Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Escalation Frequency Interval</strong> and <strong>Total Lease Tenure</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -918,10 +940,11 @@ International Money Transfer
         }
 
         function calculateLeaseEscalation() {
-            const baseRent = parseFloat(elements.baseRentInput.value) || 0;
-            const escRate = (parseFloat(elements.escPctInput.value) || 0) / 100;
-            const intervalYears = parseInt(elements.freqSelect.value) || 3;
-            const totalYears = parseInt(elements.tenureInput.value) || 1;
+            const baseRent = Math.max(0, parseFloat(elements.baseRentInput.value) || 0);
+            const escPct = Math.max(0, parseFloat(elements.escPctInput.value) || 0);
+            const escRate = escPct / 100;
+            const intervalYears = Math.max(1, parseInt(elements.freqSelect.value, 10) || 3);
+            const totalYears = Math.min(50, Math.max(1, parseInt(elements.tenureInput.value, 10) || 1));
 
             let totalRentCollected = 0;
             let currentMonthlyRent = baseRent;
@@ -943,14 +966,47 @@ International Money Transfer
             }
 
             const effectiveMonthly = totalRentCollected / (totalYears * 12);
+            const shortTotal = totalRentCollected >= 10000000
+                ? "₹" + (totalRentCollected / 10000000).toFixed(2) + " Cr (" + formatIndian(totalRentCollected) + ")"
+                : totalRentCollected >= 100000
+                    ? "₹" + (totalRentCollected / 100000).toFixed(2) + " L (" + formatIndian(totalRentCollected) + ")"
+                    : formatIndian(totalRentCollected);
 
-            elements.totalRentVal.textContent = "₹" + (totalRentCollected / 10000000).toFixed(2) + " Cr (" + formatIndian(totalRentCollected) + ")";
+            elements.totalRentVal.textContent = shortTotal;
             elements.effectiveMonthlyVal.textContent = formatIndian(effectiveMonthly) + " / mo";
             elements.finalMonthlyVal.textContent = formatIndian(currentMonthlyRent) + " / mo";
+
+            const fmtRange = (s, e) => s === e ? `Year ${s}` : `Years ${s} - ${e}`;
+            const b1End = Math.min(intervalYears, totalYears);
+            const b2Start = intervalYears + 1, b2End = Math.min(intervalYears * 2, totalYears);
+            const b3Start = intervalYears * 2 + 1, b3End = Math.min(intervalYears * 3, totalYears);
+
+            document.getElementById('block1Lbl').textContent = `${fmtRange(1, b1End)} Monthly Rent`;
+            document.getElementById('block2Lbl').textContent = `${fmtRange(b2Start, Math.max(b2Start, b2End))} Monthly Rent (+${escPct}%)`;
+            document.getElementById('block3Lbl').textContent = `${fmtRange(b3Start, Math.max(b3Start, b3End))} Monthly Rent (+${escPct}%)`;
 
             elements.block1Val.textContent = formatIndian(b1) + " / mo";
             elements.block2Val.textContent = totalYears > intervalYears ? formatIndian(b2) + " / mo" : "N/A";
             elements.block3Val.textContent = totalYears > (intervalYears * 2) ? formatIndian(b3) + " / mo" : "N/A";
+
+            const cagr = ((Math.pow(1 + escRate, 1 / intervalYears) - 1) * 100).toFixed(2);
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const annualYr1 = baseRent * 12;
+                const gstNote = annualYr1 > 2000000 ? ' 18% GST applies on commercial rent (annual turnover exceeds ₹20L).' : ' 18% GST applies once annual commercial rent exceeds ₹20L.';
+                insightsBox.innerHTML = `<strong>Escalation Insight:</strong> <strong>${escPct}% every ${intervalYears} yr${intervalYears > 1 ? 's' : ''}</strong> equals a <strong>${cagr}% p.a.</strong> effective CAGR. Over ${totalYears} yrs, monthly rent rises from ${formatIndian(baseRent)} to ${formatIndian(currentMonthlyRent)}.${gstNote}`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.baseRentInput.value = 100000;
+            elements.baseRentRange.value = 100000;
+            elements.escPctInput.value = 15.0;
+            elements.escPctRange.value = 15.0;
+            elements.freqSelect.value = '3';
+            elements.tenureInput.value = 9;
+            elements.tenureRange.value = 9;
+            calculateLeaseEscalation();
         }
 
         function setupSync(input, range) {

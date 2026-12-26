@@ -87,7 +87,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is Downside Deviation?",
+      "name": "What is Downside Deviation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Downside deviation is a measure of the volatility of returns that fall below a minimum acceptable return or risk-free rate. Unlike standard deviation, it only counts the \"bad\" variance that leads to losses."
@@ -95,7 +95,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. Why should I use Sortino instead of Sharpe?",
+      "name": "Why should I use Sortino instead of Sharpe?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Use Sortino when your investment has high \"upside volatility.\" For example, if you invest in a crypto asset or high-growth tech stock that often jumps up in value, a Sharpe ratio would penalize these gains as risk, whereas Sortino would ignore them."
@@ -103,7 +103,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Can the Sortino Ratio be negative?",
+      "name": "Can the Sortino Ratio be negative?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. If the investment return is less than the risk-free rate, the ratio becomes negative. This indicates that the investment is performing worse than a guaranteed safe return (like a bank FD or government bond)."
@@ -430,7 +430,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Actual Return (% p.a)</label>
+                            <label for="returnInput" class="text-sm font-medium text-slate-600">Actual Return (% p.a)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="15" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="returnRange" min="-50" max="100" step="0.5" value="15" class="w-full py-2 cursor-pointer" aria-label="Actual Return (% p.a) slider">
@@ -438,7 +438,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Risk-Free Rate (%)</label>
+                            <label for="rfInput" class="text-sm font-medium text-slate-600">Risk-Free Rate (%)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="rfInput" value="6" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -449,7 +449,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Downside Deviation (%)</label>
+                            <label for="ddInput" class="text-sm font-medium text-slate-600">Downside Deviation (%)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="ddInput" value="8" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -667,12 +667,34 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Sortino Ratio Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Actual Return (% p.a)</strong> and <strong>Risk-Free Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Downside Deviation (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is Downside Deviation?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is Downside Deviation?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -681,7 +703,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. Why should I use Sortino instead of Sharpe?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Why should I use Sortino instead of Sharpe?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -690,18 +712,18 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Can the Sortino Ratio be negative?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can the Sortino Ratio be negative?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
                             Yes. If the investment return is less than the risk-free rate, the ratio becomes negative. This indicates that the investment is performing worse than a guaranteed safe return (like a bank FD or government bond).
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">4. Why is the Sortino Ratio superior to the Sharpe Ratio for equity investors?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Sortino Ratio only penalizes downside volatility (harmful losses) while ignoring upside volatility (desirable gains), making it a much more realistic measure of investor risk.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What is Downside Deviation in Sortino calculation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Downside deviation calculates the standard deviation of returns that fall strictly below a minimum acceptable return (MAR) threshold, capturing true loss risk.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is a good Sortino Ratio benchmark?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A Sortino Ratio above 1.5 is considered good for equity mutual funds, and above 2.0 indicates superior downside risk management.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. When is Sortino Ratio particularly useful?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Sortino ratio is ideal when evaluating volatile assets with positive skewness, such as small-cap funds, aggressive hybrid strategies, and quantitative momentum portfolios.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can Sortino Ratio be compared across different asset classes?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, Sortino ratio can compare risk-adjusted returns between equities, real estate, and fixed-income portfolios, provided the same Minimum Acceptable Return (MAR) is applied.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why is the Sortino Ratio superior to the Sharpe Ratio for equity investors?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Sortino Ratio only penalizes downside volatility (harmful losses) while ignoring upside volatility (desirable gains), making it a much more realistic measure of investor risk.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is Downside Deviation in Sortino calculation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Downside deviation calculates the standard deviation of returns that fall strictly below a minimum acceptable return (MAR) threshold, capturing true loss risk.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a good Sortino Ratio benchmark?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A Sortino Ratio above 1.5 is considered good for equity mutual funds, and above 2.0 indicates superior downside risk management.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">When is Sortino Ratio particularly useful?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Sortino ratio is ideal when evaluating volatile assets with positive skewness, such as small-cap funds, aggressive hybrid strategies, and quantitative momentum portfolios.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can Sortino Ratio be compared across different asset classes?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, Sortino ratio can compare risk-adjusted returns between equities, real estate, and fixed-income portfolios, provided the same Minimum Acceptable Return (MAR) is applied.</div></details>
                 </div>
             </section>
         </div>

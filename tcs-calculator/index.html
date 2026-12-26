@@ -144,7 +144,7 @@
       "name": "What is the TCS rate if foreign education is funded by a loan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If foreign education remittance under LRS is funded through an approved education loan from a financial institution under Section 80E, the TCS rate is concessional at 0.5% on amounts exceeding ₹10 Lakhs."
+        "text": "If foreign education remittance under LRS is funded through an approved education loan from a financial institution under Section 80E, the TCS rate is 0% (NIL) under Section 80E (effective April 1, 2025)."
       }
     },
     {
@@ -389,7 +389,7 @@
                     </h2>
 
                     <div class="mb-8">
-                        <label class="text-xs font-bold text-slate-400 uppercase block mb-3">TCS Nature of Transaction</label>
+                        <label for="tcsCategory" class="text-xs font-bold text-slate-400 uppercase block mb-3">TCS Nature of Transaction</label>
                         <select id="tcsCategory" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all bg-white text-slate-700">
                             <optgroup label="Liberalised Remittance Scheme (LRS)">
                                 <option value="lrs_edu_loan" data-rate="0" data-threshold="0">LRS: Education (via Sec 80E Loan) - 0%</option>
@@ -409,7 +409,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Total Transaction Amount (₹)</label>
+                            <label for="amountInput" class="text-sm font-medium text-slate-600">Total Transaction Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="amountInput" value="1000000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="amountRange" min="0" max="5000000" step="10000" value="1000000" class="w-full py-2 cursor-pointer" aria-label="Total Transaction Amount (₹) slider">
@@ -514,7 +514,7 @@
                                     <tr><td class="px-3 py-3 text-slate-600">LRS (Others)</td><td class="px-3 py-3 text-right font-bold text-indigo-600">20%</td><td class="px-3 py-3 text-right">₹10 Lakhs</td></tr>
                                     <tr><td class="px-3 py-3 text-slate-600">Overseas Tour Program</td><td class="px-3 py-3 text-right font-bold">2%</td><td class="px-3 py-3 text-right">No threshold</td></tr>
                                     <tr><td class="px-3 py-3 text-slate-600">Luxury Motor Vehicle</td><td class="px-3 py-3 text-right font-bold">1%</td><td class="px-3 py-3 text-right">₹10 Lakhs</td></tr>
-                                    <tr><td class="px-3 py-3 text-slate-600">Sale of Goods (u/s 206C(1H))</td><td class="px-3 py-3 text-right font-bold">0.1%</td><td class="px-3 py-3 text-right">₹50 Lakhs</td></tr>
+                                    <tr><td class="px-3 py-3 text-slate-600">Sale of Goods (u/s 206C(1H) — abolished Apr 1, 2025)</td><td class="px-3 py-3 text-right font-bold">0%</td><td class="px-3 py-3 text-right">Abolished</td></tr>
                                 </tbody>
                             </table>
                         </div>
@@ -597,7 +597,7 @@
                                 <td class="px-4 py-3 font-bold text-slate-800">Foreign Education (Funded by Bank Loan u/s 80E)</td>
                                 <td class="px-4 py-3 text-center font-medium">Up to ₹10,00,000</td>
                                 <td class="px-4 py-3 text-center text-emerald-600 font-semibold">0% (Nil)</td>
-                                <td class="px-4 py-3 text-center font-semibold text-emerald-700">0.5%</td>
+                                <td class="px-4 py-3 text-center font-semibold text-emerald-700">0% (Nil)</td>
                             </tr>
                             <tr class="hover:bg-slate-50">
                                 <td class="px-4 py-3 font-bold text-slate-800">Overseas Medical Treatment</td>
@@ -652,30 +652,52 @@
                     </p>
                     <h3 class="text-xl font-bold text-slate-800 mt-8">Recent Changes in LRS TCS Rates</h3>
                     <p>
-                        For FY 2026-27, education and medical remittances attract 5% TCS above ₹10L, while other LRS purposes attract 20% on the excess. This makes cash-flow planning essential for global Indian families. Consider starting a <a href="/sip/" class="underline">SIP</a> early to buffer against these costs.
+                        For FY 2026-27 (eff. Apr 1, 2026), self-funded education and medical remittances attract 2% TCS above ₹10L (down from 5%), overseas tour packages attract flat 2% from ₹1, education loans u/s 80E attract 0%, and other LRS purposes attract 20% on the excess. This makes cash-flow planning essential for global Indian families. Consider starting a <a href="/sip/" class="underline">SIP</a> early to buffer against these costs.
                     </p>
                 </div>
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the TCS Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter TCS Nature of Transaction</strong> and <strong>Total Transaction Amount (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Is PAN Available?</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center uppercase tracking-wider text-pretty">TCS Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">1. Can I get a refund of the TCS amount?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. TCS is not a final tax. It is a credit that reflects in your Form 26AS. You can adjust it against your total tax liability during ITR filing. If your total tax is less than the TCS paid, you will receive a refund with interest.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Can I get a refund of the TCS amount?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. TCS is not a final tax. It is a credit that reflects in your Form 26AS. You can adjust it against your total tax liability during ITR filing. If your total tax is less than the TCS paid, you will receive a refund with interest.</div></details>
                     
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">2. What is the limit for TCS on Car Purchase?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Under Section 206C(1F), 1% TCS is applicable on the purchase of any motor vehicle if the value exceeds ₹10 Lakhs. This applies to both luxury cars and commercial vehicles.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the limit for TCS on Car Purchase?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Under Section 206C(1F), 1% TCS is applicable on the purchase of any motor vehicle if the value exceeds ₹10 Lakhs. This applies to both luxury cars and commercial vehicles.</div></details>
                     
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">3. Does the ₹10 Lakh LRS limit apply to each bank?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">No. The ₹10 Lakh threshold is an aggregate limit per financial year across all banks and authorised dealers.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Does the ₹10 Lakh LRS limit apply to each bank?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">No. The ₹10 Lakh threshold is an aggregate limit per financial year across all banks and authorised dealers.</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty text-pretty text-pretty">4. Is TCS applicable on foreign credit card spending?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">As per current 2026 rules, international credit card spending while traveling abroad is currently exempt from the LRS limit and TCS. However, debit card spending is counted under LRS.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty text-pretty text-pretty">Is TCS applicable on foreign credit card spending?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">As per current 2026 rules, international credit card spending while traveling abroad is currently exempt from the LRS limit and TCS. However, debit card spending is counted under LRS.</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">5. What is the difference between TDS and TCS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">TDS (Tax Deducted at Source) is deducted by the payer (e.g., employer paying salary). TCS (Tax Collected at Source) is collected by the receiver/seller (e.g., a car dealer or a bank selling foreign currency).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the difference between TDS and TCS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">TDS (Tax Deducted at Source) is deducted by the payer (e.g., employer paying salary). TCS (Tax Collected at Source) is collected by the receiver/seller (e.g., a car dealer or a bank selling foreign currency).</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">6. What happens if I do not provide a PAN card during TCS deduction?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Under Section 206CC, if the buyer or remitter fails to furnish a valid PAN, TCS is collected at twice the applicable rate or 5%, whichever is higher (up to 20% in LRS categories).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What happens if I do not provide a PAN card during TCS deduction?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Under Section 206CC, if the buyer or remitter fails to furnish a valid PAN, TCS is collected at twice the applicable rate or 5%, whichever is higher (up to 20% in LRS categories).</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">7. What is the TCS rate if foreign education is funded by a loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">If foreign education remittance under LRS is funded through an approved education loan from a financial institution under Section 80E, the TCS rate is concessional at 0.5% on amounts exceeding ₹10 Lakhs.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the TCS rate if foreign education is funded by a loan?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">If foreign education remittance under LRS is funded through an approved education loan from a financial institution under Section 80E, the TCS rate is 0% (NIL) under Section 80E (effective April 1, 2025).</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">8. Can salaried employees adjust TCS against monthly salary TDS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes, under Section 192 amendments, employees can declare TCS collected on foreign remittances or car purchases to their employers, who can adjust it against monthly salary TDS to increase take-home pay.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Can salaried employees adjust TCS against monthly salary TDS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes, under Section 192 amendments, employees can declare TCS collected on foreign remittances or car purchases to their employers, who can adjust it against monthly salary TDS to increase take-home pay.</div></details>
                 </div>
             </section>
 

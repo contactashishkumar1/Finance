@@ -497,9 +497,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -584,7 +581,29 @@
                 </p>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Mutual Fund Portfolio Overlap Estimator (2026 Strategy</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Fund 1 Type</strong> and <strong>Monthly SIP (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Fund 2 Type</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Key Metric Check</th><th class="p-3 font-semibold">Healthy Range</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Withdrawal / Cost Drag</td><td class="p-3 font-bold text-emerald-700">Low / Sustainable</td><td class="p-3 text-slate-700">SWP ≤ 4%–5%/yr or direct-plan TER keeps more money compounding for you.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Borderline Range</td><td class="p-3 font-bold text-amber-700">Monitor Yearly</td><td class="p-3 text-slate-700">5%–7% SWP or moderate overlap/exit-load — review tax lot timing before switching.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">High Drag / Rapid Depletion</td><td class="p-3 font-bold text-rose-700">Action Needed</td><td class="p-3 text-slate-700">High withdrawal rates, overlapping stocks, or frequent switches erode net returns.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> When moving money via STP or switching out of a fund, verify whether exit load (typically 1% within 1 year) or STCG tax (20%) applies.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Mutual Fund Overlap FAQs</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is 50% overlap in mutual funds bad?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">It's a warning sign. 50% overlap means half your investment is buying identical stocks. You are paying expense ratios to two different AMCs for the same result.</div></details>
@@ -603,10 +622,10 @@
                             <span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">Is overlap bad for tax purposes?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
-                        <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Indirectly, yes. If you decide to consolidate redundant funds, you may trigger LTCG tax (12.5% on gains > 1.25L) upon redemption. Plan your rebalancing carefully.</div>
+                        <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Indirectly, yes. If you decide to consolidate redundant funds, you may trigger LTCG tax (12.5% on gains &gt; 1.25L) upon redemption. Plan your rebalancing carefully.</div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What is an acceptable portfolio overlap percentage between two mutual funds?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">An overlap below 20% to 25% is generally considered healthy and provides genuine diversification. An overlap above 40% means you are holding almost identical stock baskets, leading to redundant expense ratios.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Does investing in 10 different mutual funds reduce portfolio risk?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, holding more than 4 to 6 funds typically causes 'over-diversification' without improving returns. If multiple funds hold the same top 20 large-cap stocks, your portfolio simply mimics the broad index while charging higher active management fees.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is an acceptable portfolio overlap percentage between two mutual funds?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">An overlap below 20% to 25% is generally considered healthy and provides genuine diversification. An overlap above 40% means you are holding almost identical stock baskets, leading to redundant expense ratios.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does investing in 10 different mutual funds reduce portfolio risk?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, holding more than 4 to 6 funds typically causes 'over-diversification' without improving returns. If multiple funds hold the same top 20 large-cap stocks, your portfolio simply mimics the broad index while charging higher active management fees.</div></details>
                 </div>
             </section>
 
@@ -948,7 +967,7 @@ International Money Transfer
 
         rows.forEach(row => {
             const type = row.querySelector('.fund-type').value;
-            const sip = parseFloat(row.querySelector('.fund-sip').value) || 0;
+            const sip = Math.max(0, parseFloat(row.querySelector('.fund-sip').value) || 0);
             funds.push({ type, sip });
             totalSIP += sip;
             counts[type] = (counts[type] || 0) + 1;
@@ -1057,19 +1076,27 @@ International Money Transfer
         setTimeout(() => { btn.textContent = originalText; }, 2000);
     }
 
-    function update() {
-        document.querySelectorAll('.fund-type, .fund-sip').forEach(el => {
-            el.addEventListener('input', calculate);
-        });
+    function resetCalculator() {
+        const rows = document.querySelectorAll('.fund-row');
+        rows.forEach((r, idx) => { if (idx >= 2) r.remove(); });
+        const rem = document.querySelectorAll('.fund-row');
+        if (rem[0]) { rem[0].querySelector('.fund-type').value = 'IDX'; rem[0].querySelector('.fund-sip').value = 10000; }
+        if (rem[1]) { rem[1].querySelector('.fund-type').value = 'LC'; rem[1].querySelector('.fund-sip').value = 5000; }
+        addBtn.disabled = false;
+        addBtn.innerText = "+ Add Another Fund (Max 4)";
         calculate();
     }
 
+    function update() {
+        calculate();
+    }
+
+    container.addEventListener('input', calculate);
+    container.addEventListener('change', calculate);
+
     window.addEventListener('DOMContentLoaded', () => {
-        update();
+        calculate();
         document.getElementById('calcBtn').addEventListener('click', calculate);
-
-
-
     });
 </script>
 </body>

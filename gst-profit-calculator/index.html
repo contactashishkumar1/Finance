@@ -420,10 +420,11 @@
                         <label for="gstRate" class="text-xs font-bold text-slate-500 uppercase block mb-2">GST Rate (%)</label>
                         <select id="gstRate" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500 transition-all bg-white cursor-pointer text-sm">
                             <option value="0">0% (Exempt)</option>
-                            <option value="5">5% (Essential)</option>
-                            <option value="12">12% (Standard)</option>
-                            <option value="18" selected>18% (Most Common)</option>
-                            <option value="28">28% (Luxury)</option>
+                            <option value="5">5% (Merit / Essential)</option>
+                            <option value="12">12% (Legacy pre-Sep 2025)</option>
+                            <option value="18" selected>18% (Standard)</option>
+                            <option value="28">28% (Legacy pre-Sep 2025)</option>
+                            <option value="40">40% (Special De-merit / Luxury)</option>
                         </select>
                     </div>
 
@@ -476,7 +477,7 @@
                             <p class="font-bold text-slate-800 text-lg" id="finalPriceDisp">₹0</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-[10px] text-slate-500 uppercase font-bold mb-1 text-pretty">Base Price (Excl. Tax)</p>
+                            <p class="text-[10px] text-slate-500 uppercase font-bold mb-1 text-pretty">Total Base Sale (Excl. Tax)</p>
                             <p class="font-bold text-slate-800 text-lg" id="basePriceDisp">₹0</p>
                         </div>
                     </div>
@@ -603,17 +604,39 @@
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the GST Profit Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Cost Price (₹)</strong> and <strong>Selling Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set GST Mode</strong> and <strong>GST Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does GST affect my profit?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">GST is not a cost for registered businesses; it is collected from the customer. However, if you are selling at an "inclusive" price, GST reduces the base income you keep, thereby lowering your net profit.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How to calculate GST profit margin?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">First, find the Base Selling Price (Price excluding tax). Then subtract the Cost Price to find Profit. Divide this Profit by the Base Selling Price to get the Margin Percentage.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is GST inclusive price?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">An inclusive price means the tax is already added to the item's cost. Formula to extract GST: (Total Price × GST Rate) / (100 + GST Rate).</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does GST reduce business net worth?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Directly, no. GST is a liability you hold on behalf of the government. However, the administrative cost of compliance and the impact on consumer pricing can indirectly affect business growth.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. Does GST directly reduce business net profit margins?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, GST is a pass-through consumption tax collected from the customer and remitted to the government. Business net profit is impacted only if input tax credit is blocked or pricing cannot absorb compliance costs.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. How does Input Tax Credit (ITC) protect profit margins?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">ITC allows you to deduct GST paid on business purchases and raw materials from the GST liability owed on sales, preventing tax cascading and preserving product profit margins.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What happens if a supplier does not file GSTR-1?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under GSTR-2B matching rules, you cannot claim ITC if your supplier fails to upload invoices in their GSTR-1, which directly blocks your cash flow and temporarily reduces operating profit.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. How does the GST Composition Scheme affect profit calculations?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Composition dealers pay a flat 1% to 6% tax on turnover without claiming ITC or charging GST to customers, which simplifies accounting but requires baking the cost into pricing.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does GST directly reduce business net profit margins?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, GST is a pass-through consumption tax collected from the customer and remitted to the government. Business net profit is impacted only if input tax credit is blocked or pricing cannot absorb compliance costs.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does Input Tax Credit (ITC) protect profit margins?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">ITC allows you to deduct GST paid on business purchases and raw materials from the GST liability owed on sales, preventing tax cascading and preserving product profit margins.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What happens if a supplier does not file GSTR-1?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Under GSTR-2B matching rules, you cannot claim ITC if your supplier fails to upload invoices in their GSTR-1, which directly blocks your cash flow and temporarily reduces operating profit.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does the GST Composition Scheme affect profit calculations?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Composition dealers pay a flat 1% to 6% tax on turnover without claiming ITC or charging GST to customers, which simplifies accounting but requires baking the cost into pricing.</div></details>
                 </div>
             </section>
 
@@ -909,14 +932,19 @@ International Money Transfer
         function formatInr(val) { const n = Number(val) || 0; return (n < 0 ? "-₹" : "₹") + (new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 }).format(Math.abs(n))); }
 
         function calculate() {
-            const cost = parseFloat(elements.costInp.value) || 0;
-            const spInput = parseFloat(elements.sellInp.value) || 0;
-            const rate = parseFloat(elements.gstRate.value) || 0;
+            const cost = Math.max(0, parseFloat(elements.costInp.value) || 0);
+            const spInput = Math.max(0, parseFloat(elements.sellInp.value) || 0);
+            const rate = Math.max(0, parseFloat(elements.gstRate.value) || 0);
             const mode = elements.gstMode.value;
-            const qty = parseFloat(elements.qtyInp.value) || 1;
+            const qty = Math.max(1, parseFloat(elements.qtyInp.value) || 1);
 
             if (spInput <= 0) {
                 elements.netProfitDisp.textContent = "₹0.00";
+                elements.gstAmtDisp.textContent = "₹0";
+                elements.marginDisp.textContent = "0%";
+                elements.finalPriceDisp.textContent = "₹0";
+                elements.basePriceDisp.textContent = "₹0";
+                elements.insightsBox.innerHTML = "<p>Enter a selling price greater than ₹0 to calculate GST and net margin.</p>";
                 return;
             }
 
@@ -943,7 +971,7 @@ International Money Transfer
             elements.gstAmtDisp.textContent = formatInr(totalGST);
             elements.marginDisp.textContent = marginPerc.toFixed(2) + "%";
             elements.finalPriceDisp.textContent = formatInr(finalPrice * qty);
-            elements.basePriceDisp.textContent = formatInr(baseSP);
+            elements.basePriceDisp.textContent = formatInr(baseSP * qty);
 
             elements.insightsBox.innerHTML = `
                 <div class="space-y-1">
@@ -1014,7 +1042,7 @@ International Money Transfer
             elements.sellInp.value = 1500;
             elements.gstMode.value = "extra";
             elements.gstRate.value = "18";
-            elements.qtyInp.value = 10;
+            elements.qtyInp.value = 1;
             calculate();
         }
 

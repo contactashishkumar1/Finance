@@ -87,7 +87,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What are the 5 variables of TVM?",
+      "name": "What are the 5 variables of TVM?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The five key variables are Present Value (PV), Future Value (FV), Interest Rate (i), Number of Periods (n), and Payment Amount (PMT). This calculator focuses on the relationship between PV, FV, Rate, and Time."
@@ -95,7 +95,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. How does inflation affect TVM?",
+      "name": "How does inflation affect TVM?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Inflation reduces the purchasing power of money over time. When calculating TVM for real-world goals, it is advisable to use an inflation-adjusted interest rate to see the \"Real\" future value."
@@ -103,7 +103,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Difference between Yearly and Monthly compounding?",
+      "name": "Difference between Yearly and Monthly compounding?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The more frequently interest is compounded, the higher the total interest earned. Monthly compounding results in a slightly higher Future Value than yearly compounding for the same interest rate."
@@ -111,7 +111,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Where is TVM used in daily life?",
+      "name": "Where is TVM used in daily life?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It is used to calculate EMI for home loans, evaluate insurance policies, decide whether to take a discount on early payment of bills, and determine how much to save today for a future retirement goal."
@@ -428,7 +428,7 @@
                     <!-- PV Input (Enabled in FV Mode) -->
                     <div class="mb-8" id="pvSection">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Present Value (₹)</label>
+                            <label for="pvInput" class="text-sm font-medium text-slate-600">Present Value (₹)</label>
                             <input type="number" inputmode="decimal" id="pvInput" value="100000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="pvRange" min="0" max="10000000" step="50000" value="100000" class="w-full py-2 cursor-pointer" aria-label="Present Value (₹) slider">
@@ -437,7 +437,7 @@
                     <!-- FV Input (Enabled in PV Mode) -->
                     <div class="mb-8 hidden" id="fvSection">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Future Value (₹)</label>
+                            <label for="fvInput" class="text-sm font-medium text-slate-600">Future Value (₹)</label>
                             <input type="number" inputmode="decimal" id="fvInput" value="250000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="fvRange" min="0" max="50000000" step="250000" value="250000" class="w-full py-2 cursor-pointer" aria-label="Future Value (₹) slider">
@@ -446,7 +446,7 @@
                     <!-- Interest Rate -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -458,7 +458,7 @@
                     <!-- Tenure -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Time Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Time Period (Years)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -613,12 +613,34 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Time Value of Money Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter What do you want to calculate?</strong> and <strong>Present Value (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Future Value (₹)</strong> and <strong>Interest Rate (% p.a)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">TVM Frequently Asked Questions</h2>
                 <div class="space-y-4" id="faqContainer">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What are the 5 variables of TVM?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What are the 5 variables of TVM?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -627,7 +649,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. How does inflation affect TVM?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How does inflation affect TVM?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -636,7 +658,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Difference between Yearly and Monthly compounding?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Difference between Yearly and Monthly compounding?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -645,17 +667,17 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. Where is TVM used in daily life?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Where is TVM used in daily life?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
                             It is used to calculate EMI for home loans, evaluate insurance policies, decide whether to take a discount on early payment of bills, and determine how much to save today for a future retirement goal.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What are the core components of the Time Value of Money (TVM) formula?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The five foundational variables of TVM are: Present Value (PV), Future Value (FV), Interest Rate per compounding period (r), Number of compounding periods (n), and Periodic Payment (PMT).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Why does compounding frequency increase the Effective Annual Rate (EAR)?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Compounding interest more frequently allows interest earned in early periods to earn its own interest sooner, resulting in a higher effective annual return.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How is TVM applied to evaluate loan amortization?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">TVM mathematics equates the present value of all future monthly EMI installments discounted at the loan interest rate to the initial principal disbursed by the bank.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What is the relationship between Discounting and Compounding?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Compounding moves money forward in time to determine future value, while Discounting brings future cash flows backward in time to determine their present value today.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the core components of the Time Value of Money (TVM) formula?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The five foundational variables of TVM are: Present Value (PV), Future Value (FV), Interest Rate per compounding period (r), Number of compounding periods (n), and Periodic Payment (PMT).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why does compounding frequency increase the Effective Annual Rate (EAR)?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Compounding interest more frequently allows interest earned in early periods to earn its own interest sooner, resulting in a higher effective annual return.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is TVM applied to evaluate loan amortization?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">TVM mathematics equates the present value of all future monthly EMI installments discounted at the loan interest rate to the initial principal disbursed by the bank.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the relationship between Discounting and Compounding?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Compounding moves money forward in time to determine future value, while Discounting brings future cash flows backward in time to determine their present value today.</div></details>
                 </div>
             </section>
 

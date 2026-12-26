@@ -391,9 +391,9 @@
 
                 <!-- Income Tax Slab Rate -->
                 <div>
-                    <label class="font-semibold text-slate-700 text-sm block mb-2">Tax Slab Rate (for 5.25% Interest)</label>
+                    <label for="slabRateSelect" class="font-semibold text-slate-700 text-sm block mb-2">Tax Slab Rate (for 5.25% Interest)</label>
                     <select id="slabRateSelect" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:ring-blue-500 focus:border-blue-500">
-                        <option value="0.30" selected>30% Tax Slab (+ Cess = 31.2%)</option>
+                        <option value="0.312" selected>30% Tax Slab (+ 4% Cess = 31.2%)</option>
                         <option value="0.20">20% Tax Slab</option>
                         <option value="0.15">15% Tax Slab</option>
                         <option value="0.10">10% Tax Slab</option>
@@ -403,7 +403,7 @@
                 <!-- Alternative Equity Return Assumption -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Alternative Equity Mutual Fund Return</label>
+                        <label for="equityCagrInput" class="font-semibold text-slate-700">Alternative Equity Mutual Fund Return</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="equityCagrInput" value="12.0" min="8" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">%</span>
@@ -422,11 +422,11 @@
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p class="text-blue-200 text-xs">54EC Bond 5-Yr Net Wealth</p>
-                            <p class="text-xl font-bold text-white mt-1" id="bondNetWealthVal">₹59,07,813</p>
+                            <p class="text-xl font-bold text-white mt-1" id="bondNetWealthVal">₹59,03,000</p>
                         </div>
                         <div>
                             <p class="text-blue-200 text-xs">Pay Tax + Equity MF 5-Yr Wealth</p>
-                            <p class="text-xl font-bold text-emerald-300 mt-1" id="equityNetWealthVal">₹70,41,847</p>
+                            <p class="text-xl font-bold text-emerald-300 mt-1" id="equityNetWealthVal">₹73,08,964</p>
                         </div>
                     </div>
                 
@@ -454,11 +454,11 @@
                     <h4 class="font-bold text-slate-800 border-b pb-2">Strategy Comparison Verdict</h4>
                     <div class="flex justify-between text-xs">
                         <span class="text-slate-600">Post-Tax Interest Income (5.25% Bond)</span>
-                        <span class="font-bold text-slate-800" id="postTaxBondIntVal">₹1,81,563 / yr</span>
+                        <span class="font-bold text-slate-800" id="postTaxBondIntVal">₹1,80,600 / yr</span>
                     </div>
                     <div class="flex justify-between text-xs border-t pt-2">
                         <span class="text-slate-600">Wealth Difference Verdict</span>
-                        <span class="font-bold text-emerald-600" id="strategyVerdictVal">Equity MF beats 54EC Bond by ₹11.34 Lakhs</span>
+                        <span class="font-bold text-emerald-600" id="strategyVerdictVal">Equity MF beats 54EC Bond by ₹14,05,964</span>
                     </div>
                 </div>
             </div>
@@ -623,6 +623,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Section 54EC Capital Gains Bond Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Real Estate LTCG Amount</strong> and <strong>54EC Bond Investment (Max ₹50L)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tax Slab Rate (for 5.25% Interest)</strong> and <strong>Alternative Equity Mutual Fund Return</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Check holding period &amp; surcharge/cess</strong> before locking a sale date or exemption reinvestment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Holding Period &amp; Asset Rule</th><th class="p-3 font-semibold">Tax Impact</th><th class="p-3 font-semibold">Key Exemption / Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Equity / Equity MF &gt; 12 mo</td><td class="p-3 font-bold text-emerald-700">12.5% LTCG (&gt; ₹1.25L)</td><td class="p-3 text-slate-700">First ₹1.25L/yr equity LTCG is exempt; STCG (≤ 12 mo) is taxed at 20%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Property / Unlisted / Gold &gt; 24 mo</td><td class="p-3 font-bold text-amber-700">12.5% LTCG</td><td class="p-3 text-slate-700">Check Sec 54 / 54EC (₹50L bond cap) / 54F deadlines before filing.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Debt MF (bought post-Apr 2023) / Crypto</td><td class="p-3 font-bold text-rose-700">Higher Tax</td><td class="p-3 text-slate-700">Debt MF taxed at slab; crypto (115BBH) is flat 30% + 1% TDS with no loss set-off.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Timing tip:</strong> Remember to add 4% Health &amp; Education Cess (and applicable surcharge) and pay advance tax if gains arise mid-year.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -910,16 +932,16 @@ International Money Transfer
         }
 
         function calculate54ec() {
-            const ltcg = parseFloat(elements.ltcgAmountInput.value) || 0;
-            let bondInvest = parseFloat(elements.bondInvestInput.value) || 0;
-            const _sr = parseFloat(elements.slabRateSelect.value); const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
-            const equityCagr = (parseFloat(elements.equityCagrInput.value) || 12) / 100;
-
-            if (bondInvest > 5000000) {
-                bondInvest = 5000000;
+            const ltcg = Math.max(0, parseFloat(elements.ltcgAmountInput.value) || 0);
+            let rawBondInvest = Math.max(0, parseFloat(elements.bondInvestInput.value) || 0);
+            if (rawBondInvest > 5000000) {
+                rawBondInvest = 5000000;
                 elements.bondInvestInput.value = 5000000;
                 elements.bondInvestRange.value = 5000000;
             }
+            const bondInvest = Math.min(ltcg, rawBondInvest);
+            const _sr = parseFloat(elements.slabRateSelect.value); const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.312;
+            const equityCagr = Math.max(0, (parseFloat(elements.equityCagrInput.value) || 12)) / 100;
 
             const ltcgTaxSaved = bondInvest * 0.125;
 

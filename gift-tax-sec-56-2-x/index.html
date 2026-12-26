@@ -404,22 +404,22 @@
                 <!-- Gift Breakdown Inputs -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monetary / Cash Gift Amount (₹)</label>
+                        <label for="cashGift" class="block text-xs font-semibold text-slate-600 mb-1.5">Monetary / Cash Gift Amount (₹)</label>
                         <input type="number" inputmode="decimal" id="cashGift" placeholder="60000" value="60000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Jewellery / Gold Gift FMV (₹)</label>
+                        <label for="jewelleryGift" class="block text-xs font-semibold text-slate-600 mb-1.5">Jewellery / Gold Gift FMV (₹)</label>
                         <input type="number" inputmode="decimal" id="jewelleryGift" placeholder="0" value="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Real Estate Property Stamp Duty Value (₹)</label>
+                        <label for="propertyGift" class="block text-xs font-semibold text-slate-600 mb-1.5">Real Estate Property Stamp Duty Value (₹)</label>
                         <input type="number" inputmode="decimal" id="propertyGift" placeholder="0" value="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate (%)</label>
+                        <label for="taxSlab" class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate (%)</label>
                         <input type="number" inputmode="decimal" id="taxSlab" placeholder="30" value="30" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -575,7 +575,29 @@
         </div>
     </div>
 </section>
-<section id="faqs" class="mb-12">
+<section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Gift Tax Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Gift Giver Relationship</strong> and <strong>Specified Relative (Tax Free)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Marriage Occasion (Tax Free)</strong> and <strong>Friend / Non-Relative</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Tax Comparison Outcome</th><th class="p-3 font-semibold">Read</th><th class="p-3 font-semibold">What to Do</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">New Regime lower or equal</td><td class="p-3 font-bold text-emerald-700">Default Best Pick</td><td class="p-3 text-slate-700">Simpler filing, fewer receipts required, lower slab rates up to ₹24L.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Old Regime saves &lt; ₹15,000/yr</td><td class="p-3 font-bold text-amber-700">Marginal Gain</td><td class="p-3 text-slate-700">Confirm all deductions (80C/80D/HRA/Sec 24) are fully documented before opting in.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Old Regime saves ₹15,000+/yr</td><td class="p-3 font-bold text-blue-700">Worth Filing Old</td><td class="p-3 text-slate-700">Keep proofs, landlord PAN (if rent &gt; ₹1L/yr), and investment receipts organized.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Check:</strong> Employer NPS (Sec 80CCD(2)) up to 14% of Basic is allowed even in the New Tax Regime for FY 2026-27.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -894,23 +916,24 @@ International Money Transfer
         [cashInput, jewelleryInput, propertyInput, slabInput].forEach(i => i.addEventListener('input', calculate));
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             cashInput.value = 60000;
             jewelleryInput.value = 0;
             propertyInput.value = 0;
             slabInput.value = 30;
             document.querySelector('input[name="giverType"][value="relative"]').checked = true;
             calculate();
-        });
+        }
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
             const giver = document.querySelector('input[name="giverType"]:checked').value;
-            const cash = parseFloat(cashInput.value) || 0;
-            const jewellery = parseFloat(jewelleryInput.value) || 0;
-            const property = parseFloat(propertyInput.value) || 0;
-            const _sr = parseFloat(slabInput.value); const slabRate = (isNaN(_sr) ? 30 : _sr) / 100;
+            const cash = Math.max(0, parseFloat(cashInput.value) || 0);
+            const jewellery = Math.max(0, parseFloat(jewelleryInput.value) || 0);
+            const property = Math.max(0, parseFloat(propertyInput.value) || 0);
+            const _sr = parseFloat(slabInput.value); const slabRate = Math.max(0, isNaN(_sr) ? 30 : _sr) / 100;
 
             const totalGift = cash + jewellery + property;
 
@@ -922,17 +945,22 @@ International Money Transfer
                 taxableVal = 0;
                 taxPayable = 0;
                 statusText = giver === 'relative' ? '100% Tax-Free (Gifts from specified relatives are exempt)' : '100% Tax-Free (Marriage occasion gifts are exempt)';
-            } else { // non-relative
-                if (totalGift <= 50000) {
-                    exemptVal = totalGift;
-                    taxableVal = 0;
+            } else { // non-relative: Sec 56(2)(x) tests cash, movable, and immovable baskets separately (> ₹50,000 each)
+                const taxCash = cash > 50000 ? cash : 0;
+                const taxMovable = jewellery > 50000 ? jewellery : 0;
+                const taxImmovable = property > 50000 ? property : 0;
+                taxableVal = taxCash + taxMovable + taxImmovable;
+                exemptVal = totalGift - taxableVal;
+                if (taxableVal === 0) {
                     taxPayable = 0;
-                    statusText = '100% Tax-Free (Total non-relative gifts ≤ ₹50,000 threshold)';
+                    statusText = '100% Tax-Free (Each category—cash, movable & property—is ≤ ₹50,000)';
                 } else {
-                    exemptVal = 0;
-                    taxableVal = totalGift; // Entire amount becomes taxable!
-                    taxPayable = taxableVal * slabRate;
-                    statusText = `Fully Taxable (@ ${slabRate*100}% slab rate because total non-relative gifts exceeded ₹50,000 threshold)`;
+                    taxPayable = taxableVal * slabRate * 1.04; // incl. 4% Health & Education Cess
+                    const parts = [];
+                    if (taxCash > 0) parts.push('cash');
+                    if (taxMovable > 0) parts.push('jewellery/movable');
+                    if (taxImmovable > 0) parts.push('property');
+                    statusText = `Taxable on ${parts.join(' + ')} (@ ${(slabRate*100).toFixed(0)}% slab + 4% cess; baskets checked separately u/s 56(2)(x))`;
                 }
             }
 

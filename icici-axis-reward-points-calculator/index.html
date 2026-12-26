@@ -440,6 +440,24 @@
 
         <!-- Educational Content (Mandatory) -->
         <article class="bg-white rounded-2xl p-6 sm:p-10 card-shadow border border-slate-200 mb-10 prose prose-slate max-w-none text-sm sm:text-base leading-relaxed space-y-5">
+            <h2 class="text-2xl font-bold text-slate-900">How to Use &amp; Maximize ICICI / Axis Reward Points</h2>
+            <ol class="list-decimal ml-5 space-y-1.5 text-slate-600 text-sm not-prose mb-5">
+                <li><strong>Pick Your Bank &amp; Card Tier:</strong> Standard ICICI cards pay ₹0.25/pt, Axis EDGE Rewards pay ₹0.20/pt, Amazon Pay ICICI auto-credits at ₹1.00/pt (no fee), and Axis Atlas Miles transfer 1:2 to partners.</li>
+                <li><strong>Enter Points Balance:</strong> Use presets or type your exact points balance shown in iMobile / Axis Open.</li>
+                <li><strong>Check Fee Toggle:</strong> Keep the ₹99 + 18% GST (₹116.82) fee checked for standard redemptions; uncheck it for Amazon Pay ICICI or fee-exempt transfers.</li>
+            </ol>
+            <div class="overflow-x-auto not-prose mb-6">
+                <table class="w-full text-left border-collapse border border-slate-200 text-xs sm:text-sm">
+                    <thead class="bg-slate-50">
+                        <tr><th class="p-3 border-b font-bold text-slate-700">Fee as % of Gross Value</th><th class="p-3 border-b font-bold text-slate-700">Example Balance (₹0.25/pt)</th><th class="p-3 border-b font-bold text-slate-700">What to Do</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-red-600">&gt; 15% Fee Drag</td><td class="p-3">Under 3,100 pts (&lt;₹775 gross)</td><td class="p-3 text-slate-600">Wait and accumulate more points unless expiring soon</td></tr>
+                        <tr><td class="p-3 font-semibold text-amber-600">5% – 15% Fee Drag</td><td class="p-3">3,100 – 9,300 pts</td><td class="p-3 text-slate-600">Redeem only once near your target voucher value</td></tr>
+                        <tr><td class="p-3 font-semibold text-emerald-700">&lt; 5% Fee Drag</td><td class="p-3">9,400+ pts (₹2,350+ gross)</td><td class="p-3 text-slate-600">Efficient batch redemption (fee impact is minimal)</td></tr>
+                    </tbody>
+                </table>
+            </div>
             <h2 class="text-2xl font-bold text-slate-900">ICICI Rewards vs Axis EDGE Rewards: Key Differences</h2>
             <p>Most core ICICI credit cards (Coral, Rubyx, Sapphiro) value <strong>1 ICICI Reward Point at ₹0.25</strong>, while Axis Bank EDGE Rewards cards value <strong>1 EDGE Reward Point at ₹0.20</strong> (so 5 EDGE points = ₹1). By contrast, Amazon Pay ICICI automatically converts points to Amazon Pay Balance at <strong>₹1.00 per point</strong> with zero redemption fee.</p>
             <h3>Worked Example</h3>
@@ -447,7 +465,25 @@
         </article>
 
         <!-- FAQs Section -->
-        <section class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-12" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your ICICI &amp; Axis Reward Points Calculator Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Payment Behavior</th><th class="p-3 font-semibold">Effective Cost</th><th class="p-3 font-semibold">Action Required</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Paying 100% Total Amount Due</td><td class="p-3 font-bold text-emerald-700">₹0 Interest</td><td class="p-3 text-slate-700">Use rewards &amp; interest-free grace period cleanly without revolving debt.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Paying Fixed Amount Above Min Due</td><td class="p-3 font-bold text-amber-700">Drains Cash Fast</td><td class="p-3 text-slate-700">Revolving card balances charge ~36%–42% APR + 18% GST — clear ASAP.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Paying Only 5% Minimum Due</td><td class="p-3 font-bold text-rose-700">Debt Trap</td><td class="p-3 text-slate-700">Compounds monthly on full balance with zero grace period — stop new spends immediately.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rule:</strong> Never treat credit card reward points or cashback as free money if you ever carry an unpaid balance past the due date.</div>
+    </section>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-12" id="faqs">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
@@ -797,7 +833,10 @@ International Money Transfer
             document.getElementById('primaryResult').textContent = '₹' + net.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.getElementById('grossVal').textContent = '₹' + gross.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.getElementById('feeVal').textContent = fee > 0 ? '-₹116.82' : '₹0.00';
-            document.getElementById('insightsBox').innerHTML = `<strong>Result:</strong> ${pts.toLocaleString('en-IN')} points × ₹${rate.toFixed(2)} = <strong>₹${gross.toLocaleString('en-IN', {maximumFractionDigits:2})}</strong> gross (net <strong>₹${net.toLocaleString('en-IN', {maximumFractionDigits:2})}</strong>).`;
+            const feeDragNote = fee > 0 && gross > 0 && (fee / gross) > 0.10
+                ? ` <span class="text-amber-600 font-semibold">Fee drag is ${((fee / gross) * 100).toFixed(1)}%—consider accumulating more points before redeeming.</span>`
+                : '';
+            document.getElementById('insightsBox').innerHTML = `<strong>Result:</strong> ${pts.toLocaleString('en-IN')} points × ₹${rate.toFixed(2)} = <strong>₹${gross.toLocaleString('en-IN', {maximumFractionDigits:2})}</strong> gross (net <strong>₹${net.toLocaleString('en-IN', {maximumFractionDigits:2})}</strong>).${feeDragNote}`;
         }
 
         function resetCalculator() {

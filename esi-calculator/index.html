@@ -641,6 +641,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ESI Contribution Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Gross Monthly Wages</strong> (or choose a quick preset if shown) to calculate instantly.</li>
+            <li><strong>Check the supporting breakdown</strong> right beside or below the primary headline number.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -926,7 +948,7 @@ International Money Transfer
         }
 
         function calculateEsi() {
-            const gross = parseFloat(elements.grossInput.value) || 0;
+            const gross = Math.max(0, parseFloat(elements.grossInput.value) || 0);
             const isPwd = elements.pwdCheck.checked;
             const wageCap = isPwd ? 25000 : 21000;
 
@@ -971,6 +993,10 @@ International Money Transfer
             
             calculateEsi();
         });
+
+        function resetCalculator() {
+            applyEsiPreset(18000, false);
+        }
 
         function applyEsiPreset(gross, isPwd) {
             elements.grossInput.value = gross;

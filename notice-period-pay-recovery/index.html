@@ -106,7 +106,7 @@
       "name": "Is 18% GST applicable on Notice Pay Recovery in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Under GST rulings by CBIC, recovery of notice pay by employer for breach of employment contract is treated as a service and attracts 18% GST unless exempted by specific employer policies."
+        "text": "No. Per CBIC Circular No. 178/10/2022-GST (Aug 3, 2022), notice pay recovered or forfeited by an employer from a resigning employee is part of the employment contract and is NOT subject to 18% GST."
       }
     },
     {
@@ -354,7 +354,7 @@
         <div class="text-center max-w-3xl mx-auto mb-10">
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Notice Period Pay Recovery <span class="text-blue-600">Calculator (2026)</span></h1>
             <p class="text-lg text-slate-600 mb-6">
-                Calculate unserved notice buyout deduction, 18% GST impact, and net Full & Final (F&F) settlement amount.
+                Calculate unserved notice buyout deduction and net Full &amp; Final (F&amp;F) settlement amount (0% GST per CBIC Circular 178/10/2022).
             </p>
         </div>
 
@@ -368,7 +368,7 @@
                 <!-- Monthly Salary for Notice Pay -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Monthly Salary (Gross or Basic)</label>
+                        <label for="monthlySalaryInput" class="font-semibold text-slate-700">Monthly Salary (Gross or Basic)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="monthlySalaryInput" value="90000" min="10000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -380,7 +380,7 @@
                 <!-- Mandatory Notice Days -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Company Notice Period</label>
+                        <label for="totalNoticeDaysInput" class="font-semibold text-slate-700">Company Notice Period</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="totalNoticeDaysInput" value="90" min="15" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Days</span>
@@ -391,7 +391,7 @@
                 <!-- Unserved Notice Days -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Unserved Notice Days (Shortfall)</label>
+                        <label for="unservedDaysInput" class="font-semibold text-slate-700">Unserved Notice Days (Shortfall)</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="unservedDaysInput" value="30" min="0" max="180" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Days</span>
@@ -400,10 +400,10 @@
                     <input type="range" id="unservedDaysRange" min="0" max="180" step="1" value="30" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Unserved Days slider">
                 </div>
 
-                <!-- Include 18% GST checkbox -->
-                <div class="flex items-center justify-between text-sm pt-2 border-t">
-                    <span class="text-slate-700 font-medium">Apply 18% GST on Notice Pay Recovery</span>
-                    <input type="checkbox" id="includeGstCheck" checked class="w-5 h-5 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer">
+                <!-- Optional 18% GST checkbox -->
+                <div class="flex items-center justify-between text-sm pt-2 border-t gap-2">
+                    <label for="includeGstCheck" class="text-slate-700 font-medium">Optional: Add 18% GST (exempt per CBIC Circular 178/10/2022)</label>
+                    <input type="checkbox" id="includeGstCheck" class="w-5 h-5 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer shrink-0">
                 </div>
             </div>
 
@@ -486,8 +486,8 @@
                         </tr>
                         <tr>
                             <td class="p-3.5 font-medium text-slate-800">Unserved Notice Recovery</td>
-                            <td class="p-3.5 text-rose-600 font-bold">Daily Rate * Unserved Days</td>
-                            <td class="p-3.5 text-rose-600 font-bold">Attracts 18% GST</td>
+                            <td class="p-3.5 text-rose-600 font-bold">Daily Rate × Unserved Days</td>
+                            <td class="p-3.5 text-emerald-700 font-bold">0% GST (Exempt — CBIC Circular 178/10/2022)</td>
                         </tr>
                         <tr>
                             <td class="p-3.5 font-medium text-slate-800">Earned Leave Adjustment</td>
@@ -503,7 +503,7 @@
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Calculating Notice Period Buyout & Recovery Deductions</h3>
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
             <li><strong>Unserved Notice Days Recovery:</strong> Per-day basic/gross salary deducted for unserved notice period days upon resignation.</li>
-            <li><strong>18% GST Penalty Risk:</strong> Under recent tax advance rulings, notice recovery deductions made by employers can attract 18% GST if treated as service breach compensation.</li>
+            <li><strong>GST Status (CBIC Circular No. 178/10/2022-GST):</strong> Notice pay recovery forfeited by an employer is <strong>NOT subject to 18% GST</strong> because it forms part of the employment contract (outside GST supply).</li>
         </ul>
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">New Employer Buyout Taxability</h3>
@@ -556,7 +556,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Under GST rulings by CBIC, recovery of notice pay by employer for breach of employment contract is treated as a service and attracts 18% GST unless exempted by specific employer policies.
+                        No. Per CBIC Circular No. 178/10/2022-GST (Aug 3, 2022), notice pay recovered or forfeited by an employer from a resigning employee is part of the employment contract and is NOT subject to 18% GST.
                     </div>
                 </details>
 
@@ -624,6 +624,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Notice Period Pay Recovery Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly Salary (Gross or Basic)</strong> and <strong>Company Notice Period</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Unserved Notice Days (Shortfall)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -904,7 +926,8 @@ International Money Transfer
             gstVal: document.getElementById('gstVal'),
             perDayVal: document.getElementById('perDayVal'),
             servedDaysDisp: document.getElementById('servedDaysDisp'),
-            netAdjustmentDisp: document.getElementById('netAdjustmentDisp')
+            netAdjustmentDisp: document.getElementById('netAdjustmentDisp'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val) {
@@ -912,9 +935,9 @@ International Money Transfer
         }
 
         function calculateNoticeRecovery() {
-            const monthlySalary = parseFloat(elements.monthlySalaryInput.value) || 0;
-            const totalNoticeDays = parseInt(elements.totalNoticeDaysInput.value) || 30;
-            let unservedDays = parseInt(elements.unservedDaysInput.value) || 0;
+            const monthlySalary = Math.max(0, parseFloat(elements.monthlySalaryInput.value) || 0);
+            const totalNoticeDays = Math.max(1, parseInt(elements.totalNoticeDaysInput.value, 10) || 30);
+            let unservedDays = Math.max(0, parseInt(elements.unservedDaysInput.value, 10) || 0);
 
             if (unservedDays > totalNoticeDays) {
                 unservedDays = totalNoticeDays;
@@ -938,6 +961,21 @@ International Money Transfer
             elements.perDayVal.textContent = formatIndian(dailyRate) + " / day";
             elements.servedDaysDisp.textContent = `${servedDays} Days Served`;
             elements.netAdjustmentDisp.textContent = "- " + formatIndian(totalRecovery);
+
+            if (elements.insightsBox) {
+                const gstNote = applyGst
+                    ? 'Note: optional 18% GST is toggled ON, though CBIC Circular 178/10/2022 exempts notice pay recovery from GST.'
+                    : '0% GST applied per CBIC Circular No. 178/10/2022-GST (Aug 3, 2022).';
+                elements.insightsBox.textContent = `${unservedDays} unserved day(s) × ${formatIndian(dailyRate)}/day = ${formatIndian(baseRecovery)} recovery. ${gstNote}`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.monthlySalaryInput.value = 90000; elements.monthlySalaryRange.value = 90000;
+            elements.totalNoticeDaysInput.value = 90;
+            elements.unservedDaysInput.value = 30; elements.unservedDaysRange.value = 30;
+            elements.includeGstCheck.checked = false;
+            calculateNoticeRecovery();
         }
 
         function setupSync(input, range) {

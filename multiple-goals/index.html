@@ -82,7 +82,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Should I have separate SIPs for each goal?",
+      "name": "Should I have separate SIPs for each goal?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, it is highly recommended. Using separate mutual fund folios for different goals (e.g., Folio A for Education, Folio B for House) helps you track progress accurately and prevents accidental withdrawals."
@@ -90,15 +90,15 @@
     },
     {
       "@type": "Question",
-      "name": "2. How much should I invest in Equity vs Debt?",
+      "name": "How much should I invest in Equity vs Debt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A general rule is '100 minus your age' for equity percentage. However, for specific goals, if the timeline is > 7 years, you can go 80% Equity. If &lt; 3 years, go 80% Debt."
+        "text": "A general rule is '100 minus your age' for equity percentage. However, for specific goals, if the timeline is > 7 years, you can go 80% Equity. If < 3 years, go 80% Debt."
       }
     },
     {
       "@type": "Question",
-      "name": "3. Does this planner account for taxes?",
+      "name": "Does this planner account for taxes?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The calculator provides pre-tax estimates. For 2026, LTCG tax on equity is 12.5% above ₹1.25 Lakh. You should target a 10-15% higher corpus to account for taxes upon withdrawal."
@@ -106,7 +106,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. What is a realistic ROI for Indian Mutual Funds?",
+      "name": "What is a realistic ROI for Indian Mutual Funds?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For planning purposes, a 12% annual return is a reasonable and conservative benchmark for diversified equity mutual funds in India over a 10+ year period."
@@ -114,7 +114,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Can I combine goals to save more?",
+      "name": "Can I combine goals to save more?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Combining goals doesn't technically save more money (as the math of compounding remains the same), but it makes the administrative part of managing mutual funds easier."
@@ -122,7 +122,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. What happens if I can't afford the required SIP?",
+      "name": "What happens if I can't afford the required SIP?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "If the required SIP is too high, start with what you can afford and use a 'Step-Up' strategy (increase SIP by 15-20% annually) or extend your goal timeline by a few years."
@@ -130,7 +130,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. How often should I review my goals?",
+      "name": "How often should I review my goals?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Review your multi-goal plan once a year. This is the time to account for salary hikes, change in life circumstances (marriage, kids), and market performance adjustments."
@@ -138,10 +138,10 @@
     },
     {
       "@type": "Question",
-      "name": "8. Are ELSS funds good for multi-goal planning?",
+      "name": "Are ELSS funds good for multi-goal planning?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ELSS funds are great for long-term goals (&gt; 5 years) because they provide tax deduction under 80C. However, they have a 3-year lock-in, so they shouldn't be used for short-term goals."
+        "text": "ELSS funds are great for long-term goals (> 5 years) and offer tax deduction under Section 80C under the Old Tax Regime only. However, they have a 3-year lock-in, so they shouldn't be used for short-term goals."
       }
     }
   ]
@@ -406,31 +406,31 @@
 
                     <div class="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-xs font-bold text-slate-500 uppercase">Goal 1: Education (₹)</label>
+                            <label for="goal1Input" class="text-xs font-bold text-slate-500 uppercase">Goal 1: Education (₹)</label>
                             <input type="number" inputmode="decimal" id="goal1Input" value="2000000" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded text-right font-bold text-blue-600">
                         </div>
                         <input type="range" id="goal1Range" min="0" max="10000000" step="50000" value="2000000" class="w-full py-1 cursor-pointer" aria-label="Goal 1: Education (₹) slider">
                         <div class="flex justify-between items-center mt-3">
-                            <label class="text-xs text-slate-500">In Years:</label>
+                            <label for="year1Input" class="text-xs text-slate-500">In Years:</label>
                             <input type="number" inputmode="numeric" id="year1Input" value="10" min="1" class="w-16 px-2 py-1 border border-slate-200 rounded text-right font-bold">
                         </div>
                     </div>
 
                     <div class="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-xs font-bold text-slate-500 uppercase">Goal 2: House (₹)</label>
+                            <label for="goal2Input" class="text-xs font-bold text-slate-500 uppercase">Goal 2: House (₹)</label>
                             <input type="number" inputmode="decimal" id="goal2Input" value="5000000" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded text-right font-bold text-blue-600">
                         </div>
                         <input type="range" id="goal2Range" min="0" max="50000000" step="100000" value="5000000" class="w-full py-1 cursor-pointer" aria-label="Goal 2: House (₹) slider">
                         <div class="flex justify-between items-center mt-3">
-                            <label class="text-xs text-slate-500">In Years:</label>
+                            <label for="year2Input" class="text-xs text-slate-500">In Years:</label>
                             <input type="number" inputmode="numeric" id="year2Input" value="15" min="1" class="w-16 px-2 py-1 border border-slate-200 rounded text-right font-bold">
                         </div>
                     </div>
 
                     <div class="mb-8 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-xs font-bold text-blue-600 uppercase">Avg. Expected ROI (%)</label>
+                            <label for="rateInput" class="text-xs font-bold text-blue-600 uppercase">Avg. Expected ROI (%)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-24 px-2 py-1 border border-blue-200 rounded text-right font-bold text-blue-700">
                         </div>
                         <input type="range" id="rateRange" min="1" max="30" step="0.1" value="12" class="w-full py-1 cursor-pointer" aria-label="Avg. Expected ROI (%) slider">
@@ -562,8 +562,8 @@
                         If you have two goals: <strong>₹20 Lakhs</strong> in 10 years and <strong>₹50 Lakhs</strong> in 15 years at <strong>12% ROI</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
                             <li>Goal 1 SIP: <strong>₹8,608</strong></li>
-                            <li>Goal 2 SIP: <strong>₹10,111</strong></li>
-                            <li>Total Monthly Investment: <strong>₹18,719</strong></li>
+                            <li>Goal 2 SIP: <strong>₹9,909</strong></li>
+                            <li>Total Monthly Investment: <strong>₹18,517</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -655,12 +655,34 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Multiple Goal Planner</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Goal 1: Education (₹)</strong> and <strong>In Years</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Goal 2: House (₹)</strong> and <strong>Avg. Expected ROI (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions (2026)</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Should I have separate SIPs for each goal?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Should I have separate SIPs for each goal?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -669,16 +691,16 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. How much should I invest in Equity vs Debt?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How much should I invest in Equity vs Debt?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            A general rule is '100 minus your age' for equity percentage. However, for specific goals, if the timeline is > 7 years, you can go 80% Equity. If &lt; 3 years, go 80% Debt.
+                            A general rule is '100 minus your age' for equity percentage. However, for specific goals, if the timeline is &gt; 7 years, you can go 80% Equity. If &lt; 3 years, go 80% Debt.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does this planner account for taxes?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does this planner account for taxes?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -687,7 +709,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. What is a realistic ROI for Indian Mutual Funds?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is a realistic ROI for Indian Mutual Funds?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -696,7 +718,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Can I combine goals to save more?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I combine goals to save more?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -705,7 +727,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. What happens if I can't afford the required SIP?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What happens if I can't afford the required SIP?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -714,7 +736,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. How often should I review my goals?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How often should I review my goals?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -723,11 +745,11 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Are ELSS funds good for multi-goal planning?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Are ELSS funds good for multi-goal planning?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
-                            ELSS funds are great for long-term goals (&gt; 5 years) because they provide tax deduction under 80C. However, they have a 3-year lock-in, so they shouldn't be used for short-term goals.
+                            ELSS funds are great for long-term goals (&gt; 5 years) and offer tax deduction under Section 80C under the Old Tax Regime only. However, they have a 3-year lock-in, so they shouldn't be used for short-term goals.
                         </div>
                     </details>
                 </div>
@@ -1024,7 +1046,8 @@ International Money Transfer
             totalInvestedMobile: document.getElementById('totalInvestedMobile'), // Total Target
             wealthGainedMobile: document.getElementById('wealthGainedMobile'), 
             projectionTable: document.getElementById('projectionTable'),
-            calcBtn: document.getElementById('calcBtn')
+            calcBtn: document.getElementById('calcBtn'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val, withDenom = true) {
@@ -1056,11 +1079,11 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const g1 = parseFloat(elements.goal1.value) || 0;
-            const y1 = parseFloat(elements.year1.value) || 0;
-            const g2 = parseFloat(elements.goal2.value) || 0;
-            const y2 = parseFloat(elements.year2.value) || 0;
-            const roi = parseFloat(elements.rate.value) || 0;
+            const g1 = Math.max(0, parseFloat(elements.goal1.value) || 0);
+            const y1 = Math.max(1, parseFloat(elements.year1.value) || 0);
+            const g2 = Math.max(0, parseFloat(elements.goal2.value) || 0);
+            const y2 = Math.max(1, parseFloat(elements.year2.value) || 0);
+            const roi = Math.max(0, parseFloat(elements.rate.value) || 0);
 
             const sip1 = calculateSipForGoal(g1, y1, roi);
             const sip2 = calculateSipForGoal(g2, y2, roi);
@@ -1068,7 +1091,7 @@ International Money Transfer
 
             const totalTarget = g1 + g2;
             const totalPrincipal = (sip1 * y1 * 12) + (sip2 * y2 * 12);
-            const wealthGained = totalTarget - totalPrincipal;
+            const wealthGained = Math.max(0, totalTarget - totalPrincipal);
 
             // Results Display
             elements.maturityValue.textContent = formatIndian(totalSip, false);
@@ -1080,11 +1103,23 @@ International Money Transfer
             elements.returnsLabel.textContent = `Returns: ₹${formatCompact(wealthGained)}`;
 
             // Bar visualization
-            const pPercent = (totalPrincipal / totalTarget) * 100 || 0;
+            const pPercent = totalTarget > 0 ? Math.min(100, (totalPrincipal / totalTarget) * 100) : 0;
             elements.investedBar.style.width = `${pPercent}%`;
             elements.returnsBar.style.width = `${100 - pPercent}%`;
 
+            if (elements.insightsBox) {
+                const gainShare = totalTarget > 0 ? (wealthGained / totalTarget) * 100 : 0;
+                elements.insightsBox.textContent = `Investing ${formatIndian(totalSip, false)}/month across both goals funds ${formatIndian(totalTarget)} total with compounding covering ${gainShare.toFixed(1)}% of your target corpus (pre-tax, assuming beginning-of-month SIPs).`;
+            }
+
             renderTable(g1, y1, sip1, g2, y2, sip2);
+        }
+
+        function resetCalculator() {
+            elements.goal1.value = 2000000; elements.goal1Ran.value = 2000000; elements.year1.value = 10;
+            elements.goal2.value = 5000000; elements.goal2Ran.value = 5000000; elements.year2.value = 15;
+            elements.rate.value = 12; elements.rateRan.value = 12;
+            updateCalculations();
         }
 
         function renderTable(g1, y1, s1, g2, y2, s2) {
@@ -1106,17 +1141,6 @@ International Money Transfer
                 `;
                 elements.projectionTable.appendChild(row);
             });
-        }
-
-        function formatIndian(val, withDenom = true) {
-            const absFormatter = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
-            const absoluteValue = absFormatter.format(val);
-            let indianDenom = "";
-            if (withDenom) {
-                if (val >= 10000000) indianDenom = ` (${(val / 10000000).toFixed(2)} Cr)`;
-                else if (val >= 100000) indianDenom = ` (${(val / 100000).toFixed(2)} L)`;
-            }
-            return "₹" + absoluteValue + indianDenom;
         }
 
         function setupSync(input, range) {

@@ -382,14 +382,14 @@
 
                 <!-- Account Capital -->
                 <div class="mb-5">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Total Trading Account Capital (₹)</label>
+                    <label for="accountCapital" class="block text-xs font-semibold text-slate-600 mb-1.5">Total Trading Account Capital (₹)</label>
                     <input type="number" inputmode="decimal" id="accountCapital" placeholder="500000" value="500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                 </div>
 
                 <!-- Risk Percentage -->
                 <div class="mb-5">
                     <div class="flex justify-between items-center mb-2">
-                        <label class="text-xs font-semibold text-slate-600">Risk per Trade (% of Capital)</label>
+                        <label for="riskPctSlider" class="text-xs font-semibold text-slate-600">Risk per Trade (% of Capital)</label>
                         <span id="riskPctDisplay" class="text-indigo-600 font-bold text-xs">1.0%</span>
                     </div>
                     <input type="range" id="riskPctSlider" min="0.25" max="5.0" step="0.25" value="1.0" class="w-full mb-1" aria-label="Risk per Trade (% of Capital) slider">
@@ -399,18 +399,18 @@
                 <!-- Entry & Stop Loss Price -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Entry Buy Price (₹)</label>
+                        <label for="entryPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Entry Buy Price (₹)</label>
                         <input type="number" inputmode="decimal" id="entryPrice" placeholder="500" value="500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Stop Loss Price (₹)</label>
+                        <label for="stopLossPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Stop Loss Price (₹)</label>
                         <input type="number" inputmode="decimal" id="stopLossPrice" placeholder="475" value="475" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <!-- Target Price (Optional for R:R) -->
                 <div class="mb-6">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Profit Price (Optional for Risk:Reward)</label>
+                    <label for="targetPrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Target Profit Price (Optional for Risk:Reward)</label>
                     <input type="number" inputmode="decimal" id="targetPrice" placeholder="550" value="550" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-indigo-400 outline-none text-sm" step="any">
                 </div>
 
@@ -441,7 +441,7 @@
                             <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                             <span>Reset</span>
                         </button>
-                        <button type="button" onclick="copyCalculationSummary()" id="copySummaryBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
+                        <button type="button" onclick="copyResults()" id="copySummaryBtn" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
                             <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                             <span id="copySummaryText">Copy Result</span>
                         </button>
@@ -464,18 +464,6 @@
                             <span id="resRrRatio" class="text-indigo-700">—</span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Copy / Print -->
-                <div class="flex gap-3">
-                    <button onclick="copyResults()" class="flex-1 flex items-center justify-center gap-2 py-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold rounded-xl transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        Copy Result
-                    </button>
-                    <button onclick="window.print()" class="flex-1 flex items-center justify-center gap-2 py-3 bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold rounded-xl transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                        Print
-                    </button>
                 </div>
             </div>
         </div>
@@ -552,7 +540,29 @@
         </section>
 
         <!-- FAQs -->
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Stock Position Size Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Trading Account Capital (₹)</strong> and <strong>Risk per Trade (% of Capital)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Entry Buy Price (₹)</strong> and <strong>Stop Loss Price (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Confirm max loss &amp; Risk:Reward</strong> before placing any order; keep per-trade risk tightly capped.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Risk / Position Metric</th><th class="p-3 font-semibold">Discipline Zone</th><th class="p-3 font-semibold">Rule of Thumb</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk per trade ≤ 1% – 2% of capital</td><td class="p-3 font-bold text-emerald-700">Disciplined</td><td class="p-3 text-slate-700">Lets you survive 10 consecutive losing trades without blowing up.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk : Reward ≥ 1 : 2</td><td class="p-3 font-bold text-blue-700">Positive Expectancy Setup</td><td class="p-3 text-slate-700">Even a 40% win rate stays profitable over time at 1:2 R:R.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk &gt; 3% or undefined short exposure</td><td class="p-3 font-bold text-rose-700">High Blow-Up Risk</td><td class="p-3 text-slate-700">Always factor in slippage, gaps, STT/brokerage, and margin spikes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Safety check:</strong> Never size a trade from margin available — size it from the maximum rupee loss you can calmly accept if your stop-loss hits.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -876,42 +886,58 @@ International Money Transfer
 
         [capitalInput, entryInput, stopLossInput, targetInput].forEach(i => i.addEventListener('input', calculate));
 
-        document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             capitalInput.value = 500000;
             riskPctSlider.value = 1.0;
-            riskPctDisplay.textContent = '1.0%';
+            riskPctDisplay.textContent = '1.00%';
             entryInput.value = 500;
             stopLossInput.value = 475;
             targetInput.value = 550;
             calculate();
-        });
+        }
+
+        document.getElementById('calculateBtn').addEventListener('click', calculate);
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
-            const capital = parseFloat(capitalInput.value) || 0;
-            const riskPct = parseFloat(riskPctSlider.value) || 1;
-            const entry = parseFloat(entryInput.value) || 0;
-            const stopLoss = parseFloat(stopLossInput.value) || 0;
-            const target = parseFloat(targetInput.value) || 0;
+            const capital = Math.max(0, parseFloat(capitalInput.value) || 0);
+            const rawRiskPct = parseFloat(riskPctSlider.value);
+            const riskPct = Math.max(0, Number.isFinite(rawRiskPct) ? rawRiskPct : 1);
+            const entry = Math.max(0, parseFloat(entryInput.value) || 0);
+            const stopLoss = Math.max(0, parseFloat(stopLossInput.value) || 0);
+            const target = Math.max(0, parseFloat(targetInput.value) || 0);
 
             const maxRiskAmt = capital * (riskPct / 100);
-            const slDistance = Math.abs(entry - stopLoss);
-
+            const insightsEl = document.getElementById('insightsBox');
+            let slDistance = 0;
             let qty = 0;
-            if (slDistance > 0) {
-                qty = Math.floor(maxRiskAmt / slDistance);
-            }
+            let positionVal = 0;
+            let profitAmt = 0;
+            let rrRatioText = '—';
+            let warningMsg = '';
 
-            const positionVal = qty * entry;
-            let profitAmt = 0, rrRatioText = '—';
-            if (target > 0 && entry > 0) {
-                const rewardDistance = Math.abs(target - entry);
-                profitAmt = qty * rewardDistance;
-                if (slDistance > 0) {
-                    const rr = rewardDistance / slDistance;
-                    rrRatioText = '1 : ' + rr.toFixed(2);
+            if (entry <= 0 || stopLoss <= 0 || entry === stopLoss) {
+                warningMsg = 'Enter valid positive Entry and Stop Loss prices (they must be different) to size your trade.';
+            } else {
+                const isBuy = stopLoss < entry;
+                slDistance = isBuy ? (entry - stopLoss) : (stopLoss - entry);
+                qty = slDistance > 0 ? Math.floor(maxRiskAmt / slDistance) : 0;
+                positionVal = qty * entry;
+
+                if (target > 0) {
+                    const targetValid = isBuy ? (target > entry) : (target < entry);
+                    if (!targetValid) {
+                        warningMsg = isBuy
+                            ? `For a Long (Buy) trade (SL below Entry), Target (₹${target}) must be above Entry (₹${entry}).`
+                            : `For a Short (Sell) trade (SL above Entry), Target (₹${target}) must be below Entry (₹${entry}).`;
+                    } else {
+                        const rewardDistance = isBuy ? (target - entry) : (entry - target);
+                        profitAmt = qty * rewardDistance;
+                        const rr = rewardDistance / slDistance;
+                        rrRatioText = '1 : ' + rr.toFixed(2);
+                    }
                 }
             }
 
@@ -920,9 +946,18 @@ International Money Transfer
             document.getElementById('resShareQty').textContent = qty.toLocaleString('en-IN') + ' Shares';
             document.getElementById('resPositionVal').textContent = 'Total Position Value: ' + fmt(positionVal) + (positionVal > capital ? ' (Exceeds cash balance)' : '');
             document.getElementById('resMaxRiskAmt').textContent = fmt(maxRiskAmt);
-            document.getElementById('resSlDistance').textContent = fmt(slDistance) + ' per share';
+            document.getElementById('resSlDistance').textContent = '₹' + slDistance.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' per share';
             document.getElementById('resPotentialProfit').textContent = profitAmt > 0 ? fmt(profitAmt) : '—';
             document.getElementById('resRrRatio').textContent = rrRatioText;
+
+            if (insightsEl) {
+                if (warningMsg) {
+                    insightsEl.innerHTML = `<span class="text-rose-700 font-semibold">⚠ ${warningMsg}</span>`;
+                } else {
+                    const dir = stopLoss < entry ? 'Long (Buy)' : 'Short (Sell)';
+                    insightsEl.innerHTML = `<strong>${dir} Setup:</strong> Risking <strong>${riskPct.toFixed(2)}%</strong> (${fmt(maxRiskAmt)}) allows <strong>${qty.toLocaleString('en-IN')} shares</strong>.${positionVal > capital ? ' Position exceeds available cash — consider margin rules or wider capital.' : ''}`;
+                }
+            }
         }
 
         function copyResults() {

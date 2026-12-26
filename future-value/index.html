@@ -455,7 +455,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Present Value (₹)</label>
+                            <label for="pvInput" class="text-sm font-medium text-slate-600">Present Value (₹)</label>
                             <input type="number" inputmode="decimal" id="pvInput" value="100000" min="1000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="pvRange" min="0" max="10000000" step="50000" value="100000" class="w-full py-2 cursor-pointer" aria-label="Present Value (₹) slider">
@@ -464,9 +464,9 @@
                     <!-- Interest Rate -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Interest Rate (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -476,9 +476,9 @@
                     <!-- Tenure -->
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Time Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Time Period (Years)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" step="1" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
                             </div>
                         </div>
@@ -701,12 +701,34 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Future Value Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Present Value (₹)</strong> and <strong>Interest Rate (% p.a)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Time Period (Years)</strong> and <strong>Compounding Frequency</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Future Value FAQs (2026)</h2>
                 <div class="space-y-4" id="faqContainer">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. What is Future Value (FV)?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is Future Value (FV)?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -715,7 +737,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. How is Future Value calculated?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How is Future Value calculated?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -724,7 +746,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does compounding frequency affect the final amount?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does compounding frequency affect the final amount?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -733,7 +755,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. What is the difference between FV and CAGR?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the difference between FV and CAGR?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -742,16 +764,16 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Is inflation considered in Future Value?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is inflation considered in Future Value?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
                             Standard FV calculations don't account for inflation. You should subtract the inflation rate from your expected return to see the "Real" Future Value.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is the difference between Future Value of a Lumpsum vs Future Value of an Annuity?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Future Value of a Lumpsum calculates what a single one-time deposit today will grow to after compound interest. Future Value of an Annuity calculates what a series of recurring equal payments (like a monthly SIP or recurring deposit) will accumulate to over time.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How does inflation affect the Real Future Value of money?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Nominal Future Value shows the gross rupee amount in the future, while Real Future Value discounts that amount by the annual inflation rate to show what that sum will actually purchase in today's purchasing power.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. How frequently can interest compound in future value formulas?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Interest can compound annually, semi-annually, quarterly, monthly, or daily. More frequent compounding intervals yield higher effective annual yields and faster corpus growth.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the difference between Future Value of a Lumpsum vs Future Value of an Annuity?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Future Value of a Lumpsum calculates what a single one-time deposit today will grow to after compound interest. Future Value of an Annuity calculates what a series of recurring equal payments (like a monthly SIP or recurring deposit) will accumulate to over time.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does inflation affect the Real Future Value of money?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Nominal Future Value shows the gross rupee amount in the future, while Real Future Value discounts that amount by the annual inflation rate to show what that sum will actually purchase in today's purchasing power.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How frequently can interest compound in future value formulas?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Interest can compound annually, semi-annually, quarterly, monthly, or daily. More frequent compounding intervals yield higher effective annual yields and faster corpus growth.</div></details>
                 </div>
             </section>
 
@@ -1078,9 +1100,9 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const PV = parseFloat(elements.pvInput.value) || 0;
-            const annualRate = parseFloat(elements.rateInput.value) || 0;
-            const t = parseFloat(elements.yearsInput.value) || 0;
+            const PV = Math.max(0, parseFloat(elements.pvInput.value) || 0);
+            const annualRate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const t = Math.max(0, Math.min(100, parseFloat(elements.yearsInput.value) || 0));
             const r = annualRate / 100;
             const n = compoundingFrequency;
 
@@ -1127,6 +1149,19 @@ International Money Transfer
                 elements.projectionTable.appendChild(row);
                 currentBalance = closingBal;
             }
+        }
+
+        function resetCalculator() {
+            elements.pvInput.value = 100000;
+            elements.pvRange.value = 100000;
+            elements.rateInput.value = 12;
+            elements.rateRange.value = 12;
+            elements.yearsInput.value = 10;
+            elements.yearsRange.value = 10;
+            compoundingFrequency = 1;
+            elements.compAnnually.classList.add('active');
+            elements.compMonthly.classList.remove('active');
+            updateCalculations();
         }
 
         function setupSync(input, range) {

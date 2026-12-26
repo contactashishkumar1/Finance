@@ -367,7 +367,7 @@
                     <input type="range" id="rateRng" min="9" max="20" step="0.1" value="11.15" class="w-full cursor-pointer" aria-label="Interest Rate (% p.a.) slider">
                 </div>
                 <div>
-                    <div class="flex justify-between mb-1.5"><label for="yrsInp" class="text-xs font-semibold text-slate-700">Tenure (Years)</label><input type="number" id="yrsInp" value="4" min="1" max="7" step="1" class="w-20 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
+                    <div class="flex justify-between mb-1.5"><label for="yrsInp" class="text-xs font-semibold text-slate-700">Tenure (Years)</label><input type="number" id="yrsInp" value="4" min="1" max="6" step="1" class="w-20 p-2 bg-slate-50 border border-slate-200 rounded-lg text-right font-bold text-sm"></div>
                     <input type="range" id="yrsRng" min="1" max="6" step="1" value="4" class="w-full cursor-pointer" aria-label="Tenure (Years) slider">
                 </div>
             </div>
@@ -419,14 +419,36 @@
         
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 space-y-2 text-xs sm:text-sm">
                 <h3 class="text-base sm:text-lg font-bold text-slate-900">SBI Personal Loan Fees, Lock-In &amp; ₹5L Tenure Comparison (@ 11.15%)</h3>
-                <p><strong>Sanction &amp; Processing Fee:</strong> SBI Xpress Credit (salary account holders) & Xpress Elite (for ₹1L+ monthly salary) — processing fee typically 1.50% (min ₹1,000, max ₹15,000 + GST; nil on select govt/defense packages).</p>
+                <p><strong>Sanction &amp; Processing Fee:</strong> SBI Xpress Credit (salary account holders) &amp; Xpress Elite (for ₹1L+ monthly salary) — processing fee typically 1.50% (min ₹1,000, max ₹15,000 + GST; nil on select govt/defense packages).</p>
                 <p><strong>Lock-In &amp; Foreclosure Penalty:</strong> 3% prepayment fee on prepaid amount if closed early, waived if closed from own funds after 2–3 years on select schemes—verify your sanction letter.</p>
                 <p><strong>₹5 Lakh Cost by Tenure (11.15%):</strong> 3 Years → ₹16,405/mo (Int: ₹90,576) | 4 Years → ₹12,959/mo (Int: ₹1,22,042) | 5 Years → ₹10,909/mo (Int: ₹1,54,519). Choosing 3 years instead of 5 years saves <strong>₹63,943</strong> in interest.</p>
             </div>
         </section>
 
         <!-- FAQs Section -->
-        <section class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-12" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the SBI Personal Loan EMI Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Loan Amount (₹)</strong> and <strong>Interest Rate (% p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Loan Cost / Tenure Check</th><th class="p-3 font-semibold">Assessment</th><th class="p-3 font-semibold">Smart Move</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">EMI ≤ 10%–15% of net pay, ≤ 4–5 yrs</td><td class="p-3 font-bold text-emerald-700">Well Sized</td><td class="p-3 text-slate-700">Keeps total interest reasonable on depreciating assets like cars.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Interest rate &gt; 11%–13% p.a.</td><td class="p-3 font-bold text-amber-700">High-Cost Debt</td><td class="p-3 text-slate-700">Avoid stretching tenure; prioritize extra cash to close this before low-yield FDs.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Processing fee + GST + pre-closure fee</td><td class="p-3 font-bold text-rose-700">Hidden Cost</td><td class="p-3 text-slate-700">Compare effective APR rather than only the advertised flat or headline rate.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Before taking a high-interest personal loan, check whether a secured alternative or smaller down payment gap lowers total outflow.</div>
+    </section>
+
+    <section class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200 mb-12" id="faqs">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
@@ -765,7 +787,7 @@ International Money Transfer
             const r = Math.max(0.1, parseFloat(document.getElementById('rateInp').value) || 0);
             const y = Math.max(1, parseInt(document.getElementById('yrsInp').value, 10) || 1);
             const emi = emiFn(p, r, y), tot = emi * y * 12, ti = tot - p;
-            const pf = p * 0.015 * 1.18;
+            const pf = p > 0 ? Math.min(15000, Math.max(1000, p * 0.015)) * 1.18 : 0;
             document.getElementById('primaryResult').textContent = fmt(emi) + '/mo';
             document.getElementById('pfVal').textContent = fmt(pf);
             document.getElementById('prinVal').textContent = fmt(p);

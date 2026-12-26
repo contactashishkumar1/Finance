@@ -126,7 +126,7 @@
       "name": "Is TDS deducted on REIT distribution payouts?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, REITs deduct 10% TDS on the taxable component (Interest and taxable Dividend) distributed to resident individual unitholders if annual payout exceeds ₹5,000."
+        "text": "Yes, under Section 194LBA, REITs/InvITs deduct 10% TDS on the taxable Interest, Rental, and taxable Dividend (from 115BAA SPVs) components paid to resident unitholders with no minimum threshold limit."
       }
     },
     {
@@ -134,7 +134,7 @@
       "name": "How are capital gains on sale of REIT units taxed in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1. Short-Term Capital Gains (STCG, held ≤36 months): Taxed at 20%. 2. Long-Term Capital Gains (LTCG, held >36 months): Taxed at 12.5% on gains exceeding ₹1.25 Lakhs per year."
+        "text": "1. Short-Term Capital Gains (STCG, held ≤12 months): Taxed at 20%. 2. Long-Term Capital Gains (LTCG, held >12 months): Taxed at 12.5% on gains exceeding ₹1.25 Lakhs per year (Budget 2024 aligned listed REIT/InvIT units with equities)."
       }
     },
     {
@@ -382,11 +382,11 @@
                 <!-- Total Investment & Annual Distribution -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Total REIT / InvIT Investment (₹)</label>
+                        <label for="totalInvestment" class="block text-xs font-semibold text-slate-600 mb-1.5">Total REIT / InvIT Investment (₹)</label>
                         <input type="number" inputmode="decimal" id="totalInvestment" placeholder="500000" value="500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Total Annual Distribution Received (₹)</label>
+                        <label for="annualDistribution" class="block text-xs font-semibold text-slate-600 mb-1.5">Total Annual Distribution Received (₹)</label>
                         <input type="number" inputmode="decimal" id="annualDistribution" placeholder="38000" value="38000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -394,15 +394,15 @@
                 <!-- Component Percentages % -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Interest Component %</label>
+                        <label for="interestPct" class="block text-xs font-semibold text-slate-600 mb-1.5">Interest Component %</label>
                         <input type="number" inputmode="decimal" id="interestPct" placeholder="45" value="45" class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Dividend Component %</label>
+                        <label for="dividendPct" class="block text-xs font-semibold text-slate-600 mb-1.5">Dividend Component %</label>
                         <input type="number" inputmode="decimal" id="dividendPct" placeholder="35" value="35" class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Debt Repayment %</label>
+                        <label for="debtRepayPct" class="block text-xs font-semibold text-slate-600 mb-1.5">Debt Repayment %</label>
                         <input type="number" inputmode="decimal" id="debtRepayPct" placeholder="20" value="20" class="w-full px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -410,7 +410,7 @@
                 <!-- Tax Slab Rate & SPV Tax Regime -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate</label>
+                        <label for="taxSlab" class="block text-xs font-semibold text-slate-600 mb-1.5">Your Income Tax Slab Rate</label>
                         <select id="taxSlab" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
                             <option value="31.2" selected>30% Slab (+ 4% Cess = 31.2%)</option>
                             <option value="20.8">20% Slab (+ 4% Cess = 20.8%)</option>
@@ -419,7 +419,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">SPV Tax Status for Dividend Component</label>
+                        <label for="spvTaxStatus" class="block text-xs font-semibold text-slate-600 mb-1.5">SPV Tax Status for Dividend Component</label>
                         <select id="spvTaxStatus" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-sky-400 outline-none text-sm">
                             <option value="taxable" selected>Taxable (SPV opted u/s 115BAA 22% rate)</option>
                             <option value="exempt">Tax-Free (SPV did NOT opt u/s 115BAA)</option>
@@ -561,7 +561,29 @@
         </section>
 
         <!-- FAQs -->
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the REIT &amp; InvIT Dividend Distribution Yield &amp; Tax Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total REIT / InvIT Investment (₹)</strong> and <strong>Total Annual Distribution Received (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Interest Component %</strong> and <strong>Dividend Component %</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -582,11 +604,11 @@
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">Is TDS deducted on REIT distribution payouts?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
-                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">Yes, REITs deduct 10% TDS on the taxable component (Interest and taxable Dividend) distributed to resident individual unitholders if annual payout exceeds ₹5,000.</div>
+                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">Yes, under Section 194LBA, REITs/InvITs deduct 10% TDS on the taxable Interest, Rental, and taxable Dividend (from 115BAA SPVs) components paid to resident unitholders with no minimum threshold limit.</div>
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">How are capital gains on sale of REIT units taxed in India?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
-                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">1. Short-Term Capital Gains (STCG, held ≤36 months): Taxed at 20%.<br>2. Long-Term Capital Gains (LTCG, held >36 months): Taxed at 12.5% on gains exceeding ₹1.25 Lakhs per year.</div>
+                    <div class="px-6 pb-5 text-slate-600 text-sm leading-relaxed">1. Short-Term Capital Gains (STCG, held ≤12 months): Taxed at 20%.<br>2. Long-Term Capital Gains (LTCG, held &gt;12 months): Taxed at 12.5% on gains exceeding ₹1.25 Lakhs per year (Budget 2024 aligned listed REIT/InvIT units with equities).</div>
                 </details>
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
                     <summary class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-slate-800">What is the typical distribution yield of Indian REITs & InvITs?<svg class="chevron w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></summary>
@@ -905,12 +927,23 @@ International Money Transfer
 
         let lastResult = {};
 
+        function resetCalculator() {
+            invInput.value = 500000;
+            distInput.value = 38000;
+            intPctInput.value = 45;
+            divPctInput.value = 35;
+            debtPctInput.value = 20;
+            slabSelect.value = "31.2";
+            spvSelect.value = "taxable";
+            calculate();
+        }
+
         function calculate() {
-            const inv = parseFloat(invInput.value) || 0;
-            const dist = parseFloat(distInput.value) || 0;
-            const intPct = parseFloat(intPctInput.value) || 0;
-            const divPct = parseFloat(divPctInput.value) || 0;
-            const debtPct = parseFloat(debtPctInput.value) || 0;
+            const inv = Math.max(0, parseFloat(invInput.value) || 0);
+            const dist = Math.max(0, parseFloat(distInput.value) || 0);
+            const intPct = Math.max(0, parseFloat(intPctInput.value) || 0);
+            const divPct = Math.max(0, parseFloat(divPctInput.value) || 0);
+            const debtPct = Math.max(0, parseFloat(debtPctInput.value) || 0);
             const _ts = parseFloat(slabSelect.value); const taxSlabPct = isNaN(_ts) ? 31.2 : _ts;
             const spvStatus = spvSelect.value;
 
@@ -942,6 +975,13 @@ International Money Transfer
             document.getElementById('resDebtRepayVal').textContent = fmt(debtRepayVal) + ' (Tax-Exempt Base)';
             document.getElementById('resTotalTax').textContent = fmt(totalTax);
             document.getElementById('resNetInHand').textContent = fmt(netInHand);
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const pctSum = intPct + divPct + debtPct;
+                const warn = Math.abs(pctSum - 100) > 0.1 ? `<span class="text-amber-700 font-bold">Warning: Component split sums to ${pctSum.toFixed(1)}% (should equal 100%). </span>` : '';
+                insightsBox.innerHTML = `<p>${warn}<strong>Post-Tax vs Pre-Tax:</strong> Tax reduces your annual cash yield from <strong>${preTaxYield.toFixed(2)}%</strong> to <strong>${postTaxYield.toFixed(2)}%</strong>. Debt repayment (${fmt(debtRepayVal)}) lowers your unit cost base up to issue price; cumulative excess above issue price is taxable u/s 56(2)(xii).</p>`;
+            }
         }
 
         function copyResults() {

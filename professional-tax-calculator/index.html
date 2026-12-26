@@ -89,7 +89,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Is Professional Tax applicable in Delhi?",
+      "name": "Is Professional Tax applicable in Delhi?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No, Professional Tax is not levied by the government of Delhi, Haryana, Punjab, Rajasthan, or Uttar Pradesh."
@@ -97,7 +97,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What is the maximum limit for Professional Tax?",
+      "name": "What is the maximum limit for Professional Tax?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "As per Article 276(2) of the Indian Constitution, the maximum limit for Professional Tax is ₹2,500 per annum."
@@ -105,7 +105,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Is Professional Tax deductible from Income Tax?",
+      "name": "Is Professional Tax deductible from Income Tax?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, under Section 16(iii) of the Income Tax Act, the Professional Tax paid during the year is allowed as a deduction from your Gross Salary."
@@ -113,7 +113,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Why is ₹300 deducted in February for Maharashtra?",
+      "name": "Why is ₹300 deducted in February for Maharashtra?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "To match the ₹2,500 annual limit, Maharashtra deducts ₹200 for 11 months and ₹300 in the last month (February)."
@@ -121,7 +121,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Are women exempted from Professional Tax in Maharashtra?",
+      "name": "Are women exempted from Professional Tax in Maharashtra?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, women earning up to ₹25,000 per month are exempted from paying Professional Tax in Maharashtra."
@@ -129,7 +129,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. Who collects Professional Tax?",
+      "name": "Who collects Professional Tax?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Professional Tax is a state-level tax collected by the Commercial Tax Department of the respective State Government."
@@ -137,7 +137,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Do freelancers pay Professional Tax?",
+      "name": "Do freelancers pay Professional Tax?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, freelancers and self-employed professionals must register and pay PT if they fall under the income slabs of a state that levies it."
@@ -145,7 +145,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Is it mandatory to deduct PT?",
+      "name": "Is it mandatory to deduct PT?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For salaried employees, it is the employer's statutory responsibility to deduct PT and remit it to the state government."
@@ -430,7 +430,7 @@
                     </h2>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Select State</label>
+                        <label for="stateSelect" class="text-xs font-medium text-slate-600 block mb-2">Select State</label>
                         <select id="stateSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="MH">Maharashtra</option>
                             <option value="KA">Karnataka</option>
@@ -445,7 +445,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Gender</label>
+                        <label for="genderSelect" class="text-xs font-medium text-slate-600 block mb-2">Gender</label>
                         <select id="genderSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="male">Male</option>
                             <option value="female">Female</option>
@@ -453,16 +453,16 @@
                     </div>
 
                     <div class="mb-6" id="monthSection">
-                        <label class="text-xs font-medium text-slate-600 block mb-2">Calculation Month</label>
+                        <label for="monthSelect" class="text-xs font-medium text-slate-600 block mb-2">Calculation Month</label>
                         <select id="monthSelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-slate-800 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="normal">Normal Month</option>
-                            <option value="february">February (For MH)</option>
+                            <option value="february">February (For MH &amp; KA)</option>
                         </select>
                     </div>
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-xs font-medium text-slate-600">Gross Monthly Salary (₹)</label>
+                            <label for="salaryInput" class="text-xs font-medium text-slate-600">Gross Monthly Salary (₹)</label>
                             <input type="number" inputmode="decimal" id="salaryInput" value="50000" min="0" class="w-24 px-2 py-1 text-sm border border-slate-200 rounded-lg text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none" step="any">
                         </div>
                         <input type="range" id="salaryRange" min="0" max="500000" step="1000" value="50000" class="w-full py-2 cursor-pointer" aria-label="Gross Monthly Salary (₹) slider">
@@ -563,15 +563,15 @@
                     </div>
                     <div class="text-sm text-slate-600 space-y-2 mb-6 text-xs sm:text-sm">
                         <p><strong>Maharashtra:</strong> ₹200/mo (₹300 in Feb). Women ≤ ₹25k/mo are exempt.</p>
-                        <p><strong>Karnataka:</strong> ₹200/mo for salaries above ₹25,000.</p>
-                        <p><strong>Telangana:</strong> ₹150/mo for ₹15k-20k, ₹200/mo for >₹20k.</p>
+                        <p><strong>Karnataka:</strong> ₹200/mo (₹300 in Feb, total ₹2,500/yr) for salaries ≥ ₹25,000.</p>
+                        <p><strong>Telangana:</strong> ₹150/mo for ₹15k-20k, ₹200/mo for &gt;₹20k.</p>
                     </div>
 
                     <h3 class="text-lg font-bold text-slate-900 mb-4" id="example">Step-by-Step Example</h3>
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed">
                         If you earn ₹50,000 in Maharashtra:
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
-                            <li>Check Slab: Salary > ₹10,000.</li>
+                            <li>Check Slab: Salary &gt; ₹10,000.</li>
                             <li>Monthly Deduction (Mar-Jan): <strong>₹200</strong></li>
                             <li>February Deduction: <strong>₹300</strong></li>
                             <li>Total Annual Tax = (₹200 × 11) + ₹300 = <strong>₹2,500</strong></li>
@@ -624,7 +624,7 @@
                 <h3 class="text-xl font-bold text-slate-900 mt-8 mb-4">Benefits of Section 16(iii) Deduction</h3>
                 <ul class="list-disc ml-5 text-slate-600 text-sm mb-6 space-y-2">
                     <li>100% of the PT paid during the financial year can be deducted from your taxable salary.</li>
-                    <li>This reduces your overall income tax liability regardless of whether you choose the Old or New Tax Regime.</li>
+                    <li>This reduces your taxable salary under the <strong>Old Tax Regime only</strong> (not allowed under the New Tax Regime u/s 115BAC).</li>
                 </ul>
 
                 <h3 class="text-xl font-bold text-slate-900 mt-8 mb-4">Limitations and Important Notes</h3>
@@ -654,12 +654,30 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your Professional Tax Calculator (State-wise) 2026 Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Is Professional Tax applicable in Delhi?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is Professional Tax applicable in Delhi?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -668,7 +686,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. What is the maximum limit for Professional Tax?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the maximum limit for Professional Tax?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -677,7 +695,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Is Professional Tax deductible from Income Tax?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is Professional Tax deductible from Income Tax?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -686,7 +704,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. Why is ₹300 deducted in February for Maharashtra?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Why is ₹300 deducted in February for Maharashtra?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -695,7 +713,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Are women exempted from Professional Tax in Maharashtra?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Are women exempted from Professional Tax in Maharashtra?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -704,7 +722,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. Who collects Professional Tax?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Who collects Professional Tax?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -713,7 +731,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Do freelancers pay Professional Tax?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Do freelancers pay Professional Tax?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -722,7 +740,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Is it mandatory to deduct PT?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is it mandatory to deduct PT?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1029,7 +1047,7 @@ International Money Transfer
         syncInputs(elements.salaryInput, elements.salaryRange);
 
         function updateUI() {
-            if (elements.stateSelect.value === 'MH') {
+            if (elements.stateSelect.value === 'MH' || elements.stateSelect.value === 'KA') {
                 elements.monthSection.style.display = 'block';
             } else {
                 elements.monthSection.style.display = 'none';
@@ -1049,7 +1067,7 @@ International Money Transfer
                     }
                     break;
                 case 'KA':
-                    if (salary >= 25000) return 200;
+                    if (salary >= 25000) return month === 'february' ? 300 : 200;
                     break;
                 case 'TS':
                     if (salary > 15000 && salary <= 20000) return 150;
@@ -1092,18 +1110,25 @@ International Money Transfer
                 const stateName = elements.stateSelect.options[elements.stateSelect.selectedIndex].text;
                 const gender = elements.genderSelect.value;
                 const month = elements.monthSelect.value;
-                const salary = parseFloat(elements.salaryInput.value) || 0;
+                const salary = Math.max(0, parseFloat(elements.salaryInput.value) || 0);
 
                 const pt = getPT(state, salary, gender, month);
                 let annual = pt * 12;
-                if(state === 'MH' && pt > 0 && salary > 10000) {
-                    annual = 2500; 
+                if ((state === 'MH' && pt > 0 && salary > 10000) || (state === 'KA' && salary >= 25000)) {
+                    annual = 2500;
                 }
 
                 elements.selStateMobile.innerText = stateName.split(' ')[0];
                 elements.resPT.innerText = `₹${formatIndian(pt)}`;
                 elements.resGross.innerText = `₹${formatIndian(salary)}`;
                 elements.resAnnual.innerText = `₹${formatIndian(annual)}`;
+
+                const insightsEl = document.getElementById('insightsBox');
+                if (insightsEl) {
+                    insightsEl.innerHTML = pt > 0
+                        ? `<strong>Tax Summary (${stateName}):</strong> Monthly deduction is <strong>₹${formatIndian(pt)}</strong> (${annual === 2500 && (state === 'MH' || state === 'KA') ? '₹200 × 11 + ₹300 in Feb = ' : ''}<strong>₹${formatIndian(annual)}/yr</strong>). Deductible u/s 16(iii) under <strong>Old Tax Regime only</strong>.`
+                        : `<strong>Nil Professional Tax:</strong> At ₹${formatIndian(salary)}/mo in ${stateName}, no PT is deducted.`;
+                }
 
                 let pPT = 0;
                 if(salary > 0) {
@@ -1118,6 +1143,16 @@ International Money Transfer
                 elements.loadingOverlay.classList.remove('flex');
               }
             }, 300);
+        }
+
+        function resetCalculator() {
+            elements.stateSelect.value = 'MH';
+            elements.genderSelect.value = 'male';
+            elements.monthSelect.value = 'normal';
+            elements.salaryInput.value = 50000;
+            elements.salaryRange.value = 50000;
+            updateUI();
+            calculate();
         }
 
         elements.calcBtn.addEventListener('click', calculate);

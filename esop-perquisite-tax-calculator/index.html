@@ -366,23 +366,23 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">ESOP Grant & Exercise Details</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Number of Vested ESOP Options to Exercise</label>
-                    <input type="number" inputmode="decimal" id="optionsCountInput" value="5000" min="100" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                    <label for="optionsCountInput" class="font-semibold text-slate-700 text-xs block mb-1">Number of Vested ESOP Options to Exercise</label>
+                    <input type="number" inputmode="decimal" id="optionsCountInput" value="5000" min="0" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Strike / Exercise Price (₹)</label>
-                        <input type="number" inputmode="decimal" id="strikePriceInput" value="10" min="1" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <label for="strikePriceInput" class="font-semibold text-slate-700 block mb-1">Strike / Exercise Price (₹)</label>
+                        <input type="number" inputmode="decimal" id="strikePriceInput" value="10" min="0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Fair Market Value (FMV) (₹)</label>
-                        <input type="number" inputmode="decimal" id="fmvInput" value="250" min="10" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
+                        <label for="fmvInput" class="font-semibold text-slate-700 block mb-1">Fair Market Value (FMV) (₹)</label>
+                        <input type="number" inputmode="decimal" id="fmvInput" value="250" min="0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Your Salary Income Tax Slab Rate (%)</label>
+                    <label for="slabRateSelect" class="font-semibold text-slate-700 text-xs block mb-1">Your Salary Income Tax Slab Rate (%)</label>
                     <select id="slabRateSelect" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                         <option value="0.30" selected>30% Slab (+ Cess = 31.2%)</option>
                         <option value="0.20">20% Slab</option>
@@ -469,7 +469,7 @@
                         <tr>
                             <td class="p-3.5 font-bold text-blue-600">Stage 2: Sale/Exit Date</td>
                             <td class="p-3.5 text-slate-800">Capital Gain = Sale Price - FMV at Exercise</td>
-                            <td class="p-3.5 text-emerald-600 font-bold">Capital Gains (12.5% LTCG / 20% STCG)</td>
+                            <td class="p-3.5 text-emerald-600 font-bold">Capital Gains (12.5% LTCG / 20% listed or slab unlisted STCG)</td>
                         </tr>
                     </tbody>
                 </table>
@@ -608,7 +608,29 @@
         </div>
     </div>
 </section>
-<div id="arthcalculatorLinkingHub" data-prerendered="true">
+<section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the ESOP Perquisite Tax Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Number of Vested ESOP Options to Exercise</strong> and <strong>Strike / Exercise Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Fair Market Value (FMV) (₹)</strong> and <strong>Your Salary Income Tax Slab Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Equity Outcome Check</th><th class="p-3 font-semibold">What to Watch</th><th class="p-3 font-semibold">Key Question to Ask</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Post-dilution stake vs vesting</td><td class="p-3 font-bold text-emerald-700">Real Ownership %</td><td class="p-3 text-slate-700">Always model 1–2 future funding rounds (typically 15%–25% dilution each).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Exercise price vs FMV (ESOP tax)</td><td class="p-3 font-bold text-amber-700">Perquisite Tax Risk</td><td class="p-3 text-slate-700">In India, (FMV − Exercise Price) is taxed as salary perquisite at exercise.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Liquidation preference / exit multiple</td><td class="p-3 font-bold text-rose-700">Paper vs Cash Value</td><td class="p-3 text-slate-700">Treat illiquid startup equity conservatively when planning household expenses.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Reminder:</strong> Confirm your vesting schedule, cliff period, and post-termination exercise window before signing an offer.</div>
+    </section>
+
+    <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-5 gap-2 text-left">
@@ -893,9 +915,9 @@ International Money Transfer
         }
 
         function calculateEsopPerquisite() {
-            const count = parseFloat(elements.optionsCountInput.value) || 0;
-            const strike = parseFloat(elements.strikePriceInput.value) || 0;
-            const fmv = parseFloat(elements.fmvInput.value) || 0;
+            const count = Math.max(0, parseFloat(elements.optionsCountInput.value) || 0);
+            const strike = Math.max(0, parseFloat(elements.strikePriceInput.value) || 0);
+            const fmv = Math.max(0, parseFloat(elements.fmvInput.value) || 0);
             const _sr = parseFloat(elements.slabRateSelect.value);
             const slabRate = Number.isFinite(_sr) ? Math.max(0, _sr) : 0.30;
             const effectiveSlab = slabRate * 1.04; // 4% cess
@@ -911,6 +933,14 @@ International Money Transfer
             elements.strikePayableVal.textContent = formatIndian(strikePayable);
             elements.perquisiteValueVal.textContent = formatIndian(perquisiteValue);
             elements.totalFmvVal.textContent = formatIndian(totalFmv);
+        }
+
+        function resetCalculator() {
+            elements.optionsCountInput.value = 5000;
+            elements.strikePriceInput.value = 10;
+            elements.fmvInput.value = 250;
+            elements.slabRateSelect.value = "0.30";
+            calculateEsopPerquisite();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

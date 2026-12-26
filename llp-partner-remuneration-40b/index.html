@@ -382,17 +382,17 @@
                 <!-- Financial Inputs -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Firm's Book Profit Before Remuneration (₹)</label>
+                        <label for="bookProfit" class="block text-xs font-semibold text-slate-600 mb-1.5">Firm's Book Profit Before Remuneration (₹)</label>
                         <input type="number" inputmode="decimal" id="bookProfit" placeholder="1500000" value="1500000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Actual Remuneration Proposed (₹)</label>
+                        <label for="actualRemuneration" class="block text-xs font-semibold text-slate-600 mb-1.5">Actual Remuneration Proposed (₹)</label>
                         <input type="number" inputmode="decimal" id="actualRemuneration" placeholder="1000000" value="1000000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
 
                 <div class="mb-6">
-                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Number of Active Working Partners</label>
+                    <label for="partnerCount" class="block text-xs font-semibold text-slate-600 mb-1.5">Number of Active Working Partners</label>
                     <input type="number" inputmode="decimal" id="partnerCount" placeholder="2" value="2" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                 </div>
 
@@ -438,7 +438,7 @@
                 <div class="bg-white rounded-2xl card-shadow border border-slate-100 p-6">
                     <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider mb-4">Sec 40(b) Statutory Breakdown</h3>
                     <div class="space-y-3 text-sm">
-                        <div class="flex justify-between text-slate-600"><span>Slab 1 (First ₹3L @ 90% / ₹1.5L)</span><span id="resSlab1" class="font-bold text-slate-800">—</span></div>
+                        <div class="flex justify-between text-slate-600"><span>Slab 1 (First ₹6L @ 90% / min ₹3L)</span><span id="resSlab1" class="font-bold text-slate-800">—</span></div>
                         <div class="flex justify-between text-slate-600"><span>Slab 2 (Balance Profit @ 60%)</span><span id="resSlab2" class="font-bold text-slate-800">—</span></div>
                         <div class="flex justify-between text-slate-600"><span>Tax Deductible Salary</span><span id="resAllowedRem" class="font-bold text-emerald-600">—</span></div>
                         <div class="border-t border-slate-100 pt-3 flex justify-between font-bold text-slate-800 text-base">
@@ -530,7 +530,29 @@
         </section>
 
         <!-- FAQs -->
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Section 40(b) LLP Partner Remuneration Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Firm&#x27;s Book Profit Before Remuneration (₹)</strong> and <strong>Actual Remuneration Proposed (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Number of Active Working Partners</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -847,19 +869,20 @@ International Money Transfer
         [profitInput, remInput, partnerInput].forEach(i => i.addEventListener('input', calculate));
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             profitInput.value = 1500000;
             remInput.value = 1000000;
             partnerInput.value = 2;
             calculate();
-        });
+        }
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
             const bp = parseFloat(profitInput.value) || 0;
-            const actualRem = parseFloat(remInput.value) || 0;
-            const partners = Math.max(1, parseInt(partnerInput.value) || 1);
+            const actualRem = Math.max(0, parseFloat(remInput.value) || 0);
+            const partners = Math.max(1, parseInt(partnerInput.value, 10) || 1);
 
             let slab1 = 0;
             let slab2 = 0;
@@ -875,6 +898,7 @@ International Money Transfer
 
             const maxRemuneration = slab1 + slab2;
             const allowedRem = Math.min(actualRem, maxRemuneration);
+            const disallowed = Math.max(0, actualRem - maxRemuneration);
             const netTaxableProfit = Math.max(0, bp - allowedRem);
             const perPartnerShare = allowedRem / partners;
 
@@ -886,10 +910,17 @@ International Money Transfer
             document.getElementById('resSlab2').textContent = fmt(slab2);
             document.getElementById('resAllowedRem').textContent = fmt(allowedRem);
             document.getElementById('resPerPartnerShare').textContent = fmt(perPartnerShare) + ' / partner';
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                insightsBox.innerHTML = disallowed > 0
+                    ? `<strong>Watchout:</strong> Proposed salary exceeds Sec 40(b) cap by <strong>${fmt(disallowed)}</strong>—this excess is disallowed at the firm level (taxed @ 30% + cess).`
+                    : `<strong>Sec 40(b) Insight:</strong> Full <strong>${fmt(allowedRem)}</strong> is deductible (FY 2024-25 / AY 2025-26+ limits: ₹6L / ₹3L slab). Headroom left: <strong>${fmt(maxRemuneration - allowedRem)}</strong>.`;
+            }
         }
 
         function copyResults() {
-            if (!lastResult.bp) return;
+            if (lastResult.maxRemuneration === undefined) return;
             const r = lastResult;
             const text = `Section 40(b) Remuneration Result (ArthCalculator.in)\nBook Profit: ${fmt(r.bp)}\nMax Statutory Remuneration Limit: ${fmt(r.maxRemuneration)}\nTax Deductible Salary: ${fmt(r.allowedRem)}\nFirm Taxable Profit: ${fmt(r.netTaxableProfit)}`;
             navigator.clipboard.writeText(text).then(() => { if (window.ArthUI && window.ArthUI.toast) window.ArthUI.toast('Copied!', "success"); });

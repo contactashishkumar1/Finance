@@ -368,7 +368,7 @@
                 <!-- Monthly Contribution -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Monthly Contribution (Each)</label>
+                        <label for="monthlyInput" class="font-semibold text-slate-700">Monthly Contribution (Each)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="10000" min="1000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -380,7 +380,7 @@
                 <!-- Investment Horizon Years -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Investment Horizon</label>
+                        <label for="yearsInput" class="font-semibold text-slate-700">Investment Horizon</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="yearsInput" value="20" min="5" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
@@ -392,15 +392,15 @@
                 <!-- Rate Assumptions -->
                 <div class="grid grid-cols-3 gap-3 text-xs border-t pt-4">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">NPS (10.5%)</label>
+                        <label for="npsRateInput" class="font-semibold text-slate-700 block mb-1">NPS Return (%)</label>
                         <input type="number" inputmode="decimal" id="npsRateInput" value="10.5" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">EPF (8.25%)</label>
+                        <label for="epfRateInput" class="font-semibold text-slate-700 block mb-1">EPF Return (%)</label>
                         <input type="number" inputmode="decimal" id="epfRateInput" value="8.25" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">PPF (7.10%)</label>
+                        <label for="ppfRateInput" class="font-semibold text-slate-700 block mb-1">PPF Return (%)</label>
                         <input type="number" inputmode="decimal" id="ppfRateInput" value="7.10" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold text-center">
                     </div>
                 </div>
@@ -627,6 +627,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the NPS vs EPF vs PPF Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly Contribution (Each)</strong> and <strong>Investment Horizon</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set NPS Return (%)</strong> and <strong>EPF Return (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Your Income Tax Slab</th><th class="p-3 font-semibold">Post-Tax Real Return</th><th class="p-3 font-semibold">Practical Takeaway</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">0% – 10% slab</td><td class="p-3 font-bold text-emerald-700">Best Fixed-Income Fit</td><td class="p-3 text-slate-700">Keeps most of the nominal interest; ideal for safety &amp; regular income.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">20% slab</td><td class="p-3 font-bold text-amber-700">Moderate Inflation Drag</td><td class="p-3 text-slate-700">Use for short goals (≤ 3 yrs) and emergency reserves.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">30% slab</td><td class="p-3 font-bold text-rose-700">Low Post-Tax Yield</td><td class="p-3 text-slate-700">Compare against PPF (tax-free) or arbitrage funds (equity taxation) for longer parking.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Bank FD/RD interest is taxed yearly on accrual at your slab rate. Check bank TDS thresholds before locking large deposits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -906,7 +928,8 @@ International Money Transfer
             npsCorpusVal: document.getElementById('npsCorpusVal'),
             epfCorpusVal: document.getElementById('epfCorpusVal'),
             ppfCorpusVal: document.getElementById('ppfCorpusVal'),
-            totalInvestedDisp: document.getElementById('totalInvestedDisp')
+            totalInvestedDisp: document.getElementById('totalInvestedDisp'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val) {
@@ -922,12 +945,12 @@ International Money Transfer
         }
 
         function calculate3Way() {
-            const monthly = parseFloat(elements.monthlyInput.value) || 0;
-            const years = parseInt(elements.yearsInput.value) || 1;
+            const monthly = Math.max(0, parseFloat(elements.monthlyInput.value) || 0);
+            const years = Math.max(1, parseInt(elements.yearsInput.value, 10) || 1);
             
-            const _nr = parseFloat(elements.npsRateInput.value); const npsRate = isNaN(_nr) ? 10.5 : _nr;
-            const _er = parseFloat(elements.epfRateInput.value); const epfRate = isNaN(_er) ? 8.25 : _er;
-            const _pr = parseFloat(elements.ppfRateInput.value); const ppfRate = isNaN(_pr) ? 7.10 : _pr;
+            const _nr = parseFloat(elements.npsRateInput.value); const npsRate = isNaN(_nr) ? 10.5 : Math.max(0, _nr);
+            const _er = parseFloat(elements.epfRateInput.value); const epfRate = isNaN(_er) ? 8.25 : Math.max(0, _er);
+            const _pr = parseFloat(elements.ppfRateInput.value); const ppfRate = isNaN(_pr) ? 7.10 : Math.max(0, _pr);
 
             const totalInvested = monthly * 12 * years;
 
@@ -939,6 +962,21 @@ International Money Transfer
             elements.epfCorpusVal.textContent = formatIndian(epfCorpus);
             elements.ppfCorpusVal.textContent = formatIndian(ppfCorpus);
             elements.totalInvestedDisp.textContent = formatIndian(totalInvested);
+
+            if (elements.insightsBox) {
+                const capNote = monthly * 12 > 150000 ? ' Note: PPF has a statutory ₹1.5L/yr deposit cap (shown uncapped for apples-to-apples comparison).' : '';
+                const epfTaxNote = monthly * 12 > 250000 ? ' EPF employee interest above ₹2.5L/yr is taxable.' : '';
+                elements.insightsBox.textContent = `Pre-tax corpus difference (NPS − PPF): ${formatIndian(npsCorpus - ppfCorpus)}. Sec 80C & 80CCD(1B) deductions apply under the Old Tax Regime only.${capNote}${epfTaxNote}`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.monthlyInput.value = 10000; elements.monthlyRange.value = 10000;
+            elements.yearsInput.value = 20; elements.yearsRange.value = 20;
+            elements.npsRateInput.value = 10.5;
+            elements.epfRateInput.value = 8.25;
+            elements.ppfRateInput.value = 7.10;
+            calculate3Way();
         }
 
         function setupSync(input, range) {

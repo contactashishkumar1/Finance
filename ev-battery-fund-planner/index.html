@@ -434,7 +434,7 @@
                             <div class="text-2xl font-bold text-amber-800" id="costToday">₹0</div>
                         </div>
                         <div class="p-5 border border-blue-100 rounded-2xl bg-blue-50/50">
-                            <h4 class="text-blue-700 text-[10px] font-bold uppercase tracking-wider mb-1">Future Cost (2034)</h4>
+                            <h4 class="text-blue-700 text-[10px] font-bold uppercase tracking-wider mb-1" id="costFutureLabel">Future Cost (2034)</h4>
                             <div class="text-2xl font-bold text-blue-800" id="costFuture">₹0</div>
                         </div>
                     </div>
@@ -483,9 +483,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -553,7 +550,29 @@
                 </p>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the EV Battery Replacement Fund Planner</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Battery Size (kWh)</strong> and <strong>Replacement in (Years)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Cost Today (₹/kWh)</strong> and <strong>Tech Deflation (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Payback / Usage Check</th><th class="p-3 font-semibold">Outcome</th><th class="p-3 font-semibold">Practical Tip</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Payback under 4 – 5 years</td><td class="p-3 font-bold text-emerald-700">Strong Financial Win</td><td class="p-3 text-slate-700">High daily usage or electricity tariff makes the switch pay back fast.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Payback 5 – 8 years</td><td class="p-3 font-bold text-amber-700">Moderate Benefit</td><td class="p-3 text-slate-700">Check battery warranty, maintenance, net-metering rules, and subsidy eligibility.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Payback over 8 – 10 years</td><td class="p-3 font-bold text-rose-700">Low Utilization</td><td class="p-3 text-slate-700">Low monthly km or low bill means upfront capex takes too long to recover.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Re-check PM Surya Ghar rooftop subsidy caps, state EV incentives, and real-world range/generation (not brochure claims).</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">EV Battery Fund FAQs</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How much will a battery cost in 2030?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Due to massive scaling in India, battery pack prices are dropping by 5-8% annually. A 40kWh pack costing ₹6L in 2026 is projected to cost ~₹4.2L by 2030.</div></details>
@@ -561,9 +580,9 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Can I upgrade my battery later?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">In 2026, some modular platforms allow upgrading to higher density cells during replacement, potentially increasing your car's range by 20-30% in the future.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Does fast charging reduce life?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Frequent use of DC fast chargers (more than twice a week) can accelerate degradation by 2-4%. Slow AC charging at home remains the best for longevity.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is 'State of Health' (SoH)?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">SoH is a percentage of the remaining capacity. A new battery is 100%. When SoH drops to 70-75%, manufacturers recommend replacement for EV use.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is the typical lifespan and degradation rate of an EV battery in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Modern lithium iron phosphate (LFP) and nickel manganese cobalt (NMC) EV batteries typically retain 75% to 80% capacity after 8 to 10 years (or 1,60,000 km) under normal charging conditions.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How much does an EV battery replacement cost in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Currently, an EV traction battery costs approximately ₹15,000 to ₹20,000 per kWh. For a 30 to 40 kWh passenger EV, battery replacement costs between ₹4.5 Lakhs and ₹7 Lakhs, though pack prices decline 6-8% annually.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. How does DC fast charging affect battery degradation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Frequent DC ultra-fast charging produces high thermal stress, which accelerates battery wear. Automakers recommend AC slow charging for daily home use and reserving DC fast chargers for highway travel.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the typical lifespan and degradation rate of an EV battery in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Modern lithium iron phosphate (LFP) and nickel manganese cobalt (NMC) EV batteries typically retain 75% to 80% capacity after 8 to 10 years (or 1,60,000 km) under normal charging conditions.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How much does an EV battery replacement cost in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Currently, an EV traction battery costs approximately ₹15,000 to ₹20,000 per kWh. For a 30 to 40 kWh passenger EV, battery replacement costs between ₹4.5 Lakhs and ₹7 Lakhs, though pack prices decline 6-8% annually.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does DC fast charging affect battery degradation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Frequent DC ultra-fast charging produces high thermal stress, which accelerates battery wear. Automakers recommend AC slow charging for daily home use and reserving DC fast chargers for highway travel.</div></details>
                 </div>
             </section>
 
@@ -875,11 +894,13 @@ International Money Transfer
     }
 
     function calculate() {
-        const size = parseFloat(elements.batteryInput.value) || 0;
-        const years = parseFloat(elements.yearsInput.value) || 1;
-        const currentUnitCost = parseFloat(elements.unitCostInput.value) || 0;
-        const deflation = parseFloat(elements.deflationInput.value) || 0;
-        const sipRate = parseFloat(elements.sipReturnInput.value) || 0;
+        const size = Math.max(0, parseFloat(elements.batteryInput.value) || 0);
+        const years = Math.max(1, parseFloat(elements.yearsInput.value) || 1);
+        const currentUnitCost = Math.max(0, parseFloat(elements.unitCostInput.value) || 0);
+        const deflation = Math.min(99, Math.max(0, parseFloat(elements.deflationInput.value) || 0));
+        const sipRate = Math.max(0, parseFloat(elements.sipReturnInput.value) || 0);
+        const futureLbl = document.getElementById('costFutureLabel');
+        if (futureLbl) futureLbl.textContent = `Future Cost (${2026 + Math.round(years)})`;
 
         // 1. Calculate Future Cost
         const futureUnitCost = currentUnitCost * Math.pow(1 - deflation / 100, years);
@@ -956,6 +977,15 @@ International Money Transfer
         const orig = btn.innerHTML;
         btn.innerHTML = "✅ Fund Plan Copied";
         setTimeout(() => { btn.innerHTML = orig; }, 2000);
+    }
+
+    function resetCalculator() {
+        elements.batteryInput.value = 40; elements.batteryRange.value = 40;
+        elements.yearsInput.value = 8; elements.yearsRange.value = 8;
+        elements.unitCostInput.value = 15000;
+        elements.deflationInput.value = 5;
+        elements.sipReturnInput.value = 12;
+        calculate();
     }
 
     function setupSync(input, range) {

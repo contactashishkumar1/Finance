@@ -380,7 +380,7 @@
                 <!-- Interest Rate -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Annual Interest Rate</label>
+                        <label for="rateInput" class="font-semibold text-slate-700">Annual Interest Rate</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="rateInput" value="8.5" min="6" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -392,7 +392,7 @@
                 <!-- Total Tenure Years -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Total Loan Tenure</label>
+                        <label for="tenureYearsInput" class="font-semibold text-slate-700">Total Loan Tenure</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="tenureYearsInput" value="15" min="5" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Years</span>
@@ -404,7 +404,7 @@
                 <!-- Step-Down Rate % per phase -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">EMI Step-Down Reduction (Every 5 Yrs)</label>
+                        <label for="stepPctInput" class="font-semibold text-slate-700">EMI Step-Down Reduction (Every 5 Yrs)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="stepPctInput" value="15" min="5" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -510,7 +510,7 @@
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">How Step-Down EMI Loans Work</h3>
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
             <li><strong>Higher Initial EMI, Decreasing Over Time:</strong> Starts with high EMIs during peak earning years and systematically steps down monthly payments in later years.</li>
-            <li><strong>Massive Interest Savings:</strong> Accelerated principal repayment in early years slashes total 20-year compound interest by 25-30%.</li>
+            <li><strong>Meaningful Interest Savings:</strong> Accelerated principal repayment in early years can materially reduce total compound interest depending on your step-down percentage and tenure.</li>
         </ul>
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Ideal Borrower Profiles for Step-Down Financing</h3>
@@ -631,6 +631,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Step-Down EMI Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Sanctioned Loan</strong> and <strong>Annual Interest Rate</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Total Loan Tenure</strong> and <strong>EMI Step-Down Reduction (Every 5 Yrs)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -927,18 +949,18 @@ International Money Transfer
         }
 
         function calculateStepDown() {
-            const P = parseFloat(elements.principalInput.value) || 0;
-            const rate = parseFloat(elements.rateInput.value) || 0;
-            const years = parseInt(elements.tenureYearsInput.value) || 15;
+            const P = Math.max(0, parseFloat(elements.principalInput.value) || 0);
+            const rate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const years = Math.max(1, parseInt(elements.tenureYearsInput.value) || 15);
             const rawStep = parseFloat(elements.stepPctInput.value);
-            const stepPct = (isNaN(rawStep) ? 15 : rawStep) / 100;
+            const stepPct = Math.max(0, Math.min(0.5, (isNaN(rawStep) ? 15 : rawStep) / 100));
 
             const months = years * 12;
             const flatEmi = calculateFlatEmi(P, rate, months);
             const flatTotalOutflow = flatEmi * months;
             const flatTotalInterest = flatTotalOutflow - P;
 
-            // Phase 1 EMI is roughly flatEmi * 1.15 to accelerate early principal payback
+            // Phase 1 EMI starts higher by stepPct to accelerate early principal payback
             const phase1Emi = flatEmi * (1 + stepPct);
             const phase2Emi = phase1Emi * (1 - stepPct);
             const phase3Emi = phase2Emi * (1 - stepPct);
@@ -946,6 +968,7 @@ International Money Transfer
             // Calculate total step-down interest by simulating 5-yr blocks
             let balance = P;
             let totalStepInterest = 0;
+            let payoffMonth = null;
             const r = rate / 12 / 100;
 
             for (let m = 1; m <= months; m++) {
@@ -962,7 +985,11 @@ International Money Transfer
                 
                 totalStepInterest += interest;
                 balance -= principal;
-                if (balance <= 0) break;
+                if (balance <= 0.01) {
+                    balance = 0;
+                    payoffMonth = m;
+                    break;
+                }
             }
 
             const interestSaved = Math.max(0, flatTotalInterest - totalStepInterest);
@@ -972,7 +999,21 @@ International Money Transfer
             elements.phase3EmiVal.textContent = formatIndian(phase3Emi);
             elements.flatEmiVal.textContent = formatIndian(flatEmi);
             elements.stepTotalInterestVal.textContent = formatIndian(totalStepInterest);
-            elements.interestSavingsVal.textContent = formatIndian(interestSaved);
+            elements.interestSavingsVal.textContent = balance > 1 ? 'Incomplete' : formatIndian(interestSaved);
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                if (P <= 0) {
+                    insightsEl.innerHTML = 'Enter a positive loan amount to generate your step-down EMI schedule.';
+                } else if (balance > 1) {
+                    insightsEl.innerHTML = `<strong>Warning:</strong> With a ${(stepPct * 100).toFixed(0)}% step-down, EMIs drop too low in later years and leave an unpaid balance of <strong>${formatIndian(balance)}</strong> after ${years} years. Lower the step-down percentage to clear the loan on time.`;
+                } else if (payoffMonth !== null && payoffMonth < months) {
+                    const yrsSaved = ((months - payoffMonth) / 12).toFixed(1);
+                    insightsEl.innerHTML = `<strong>Early Payoff:</strong> Loan clears in <strong>Month ${payoffMonth}</strong> (${(payoffMonth / 12).toFixed(1)} yrs) — <strong>${yrsSaved} years early</strong>, saving <strong>${formatIndian(interestSaved)}</strong> vs a flat EMI loan.`;
+                } else {
+                    insightsEl.innerHTML = `Loan clears right at the end of <strong>${years} years</strong>, saving <strong>${formatIndian(interestSaved)}</strong> in interest compared to a flat EMI.`;
+                }
+            }
         }
 
         function setupSync(input, range) {

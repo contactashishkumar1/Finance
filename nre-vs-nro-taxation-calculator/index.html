@@ -366,23 +366,23 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">Deposit & Country Settings</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Fixed Deposit Amount (₹)</label>
+                    <label for="depositInput" class="font-semibold text-slate-700 text-xs block mb-1">Fixed Deposit Amount (₹)</label>
                     <input type="number" inputmode="decimal" id="depositInput" value="1000000" min="100000" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">FD Interest Rate (% p.a.)</label>
+                        <label for="rateInput" class="font-semibold text-slate-700 block mb-1">FD Interest Rate (% p.a.)</label>
                         <input type="number" inputmode="decimal" id="rateInput" value="7.25" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Deposit Tenure (Years)</label>
+                        <label for="tenureInput" class="font-semibold text-slate-700 block mb-1">Deposit Tenure (Years)</label>
                         <input type="number" inputmode="numeric" id="tenureInput" value="3" min="1" step="1" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Account Type</label>
+                    <label for="accountTypeSelect" class="font-semibold text-slate-700 text-xs block mb-1">Account Type</label>
                     <select id="accountTypeSelect" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                         <option value="NRE">NRE Account (100% Tax-Free in India)</option>
                         <option value="NRO" selected>NRO Account (30% TDS / DTAA Applicable)</option>
@@ -390,11 +390,11 @@
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">DTAA Tax Treaty Country (for NRO)</label>
+                    <label for="dtaaCountrySelect" class="font-semibold text-slate-700 text-xs block mb-1">DTAA Tax Treaty Country (for NRO)</label>
                     <select id="dtaaCountrySelect" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
-                        <option value="0.15">USA / UK / Singapore / Canada (15% DTAA Rate)</option>
+                        <option value="0.15">USA / UK / Singapore / Canada / Australia (15% DTAA Rate)</option>
                         <option value="0.125">UAE / Gulf Countries (12.5% DTAA Rate)</option>
-                        <option value="0.10">Germany / Australia (10% DTAA Rate)</option>
+                        <option value="0.10">Germany (10% DTAA Rate)</option>
                         <option value="0.312" selected>No DTAA Submitted (Standard 30% + Cess = 31.2%)</option>
                     </select>
                 </div>
@@ -405,16 +405,16 @@
                 
                 <div class="bg-blue-600 text-white rounded-2xl p-6 md:p-8 card-shadow lg:sticky lg:top-6">
                     <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-2">Net Post-Tax Maturity Amount</p>
-                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="netMaturityVal">₹11,60,540</h3>
+                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="netMaturityVal">₹11,65,496</h3>
                     
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
                             <p class="text-blue-200 text-xs">Total Gross Interest</p>
-                            <p class="text-xl font-bold text-white mt-1" id="grossInterestVal">₹2,33,438</p>
+                            <p class="text-xl font-bold text-white mt-1" id="grossInterestVal">₹2,40,547</p>
                         </div>
                         <div>
                             <p class="text-blue-200 text-xs">Total TDS Tax Deducted</p>
-                            <p class="text-xl font-bold text-emerald-300 mt-1" id="tdsDeductedVal">₹72,898</p>
+                            <p class="text-xl font-bold text-emerald-300 mt-1" id="tdsDeductedVal">₹75,051</p>
                         </div>
                     </div>
                 
@@ -442,11 +442,11 @@
                     <h4 class="font-bold text-slate-800 border-b pb-2">Effective Yield Comparison</h4>
                     <div class="flex justify-between text-xs">
                         <span class="text-slate-600">Effective Annualized Post-Tax Yield</span>
-                        <span class="font-bold text-slate-800" id="effectiveYieldVal">5.0% p.a.</span>
+                        <span class="font-bold text-slate-800" id="effectiveYieldVal">5.24% p.a.</span>
                     </div>
                     <div class="flex justify-between text-xs border-t pt-2">
                         <span class="text-slate-600">Repatriability Status</span>
-                        <span class="font-bold text-emerald-600" id="repatriationStatusVal">100% Freely Repatriable</span>
+                        <span class="font-bold text-blue-600" id="repatriationStatusVal">USD 1 Million / Financial Year</span>
                     </div>
                 </div>
             </div>
@@ -617,6 +617,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the NRE vs NRO Account Tax Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Fixed Deposit Amount (₹)</strong> and <strong>FD Interest Rate (% p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Deposit Tenure (Years)</strong> and <strong>Account Type</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Cross-Border Cost Check</th><th class="p-3 font-semibold">What to Inspect</th><th class="p-3 font-semibold">Why It Matters</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Bank FX markup (1.5% – 3.5%)</td><td class="p-3 font-bold text-rose-700">Hidden Fee</td><td class="p-3 text-slate-700">Compare the bank rate against mid-market FX — small % gaps cost thousands on large transfers.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">LRS TCS threshold (₹10L/yr)*</td><td class="p-3 font-bold text-amber-700">Refundable / Adjustable</td><td class="p-3 text-slate-700">TCS isn't an extra tax — claim credit against advance tax or ITR refund.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">DTAA / NRE vs NRO tax</td><td class="p-3 font-bold text-emerald-700">Double-Tax Relief</td><td class="p-3 text-slate-700">Keep Form 67 / TRC proofs ready when claiming foreign tax credits.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Verify latest rules:</strong> Cross-border remittance TCS limits and DTAA documentation requirements depend on the transfer purpose (education, medical, investment, travel).</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -895,7 +917,8 @@ International Money Transfer
             grossInterestVal: document.getElementById('grossInterestVal'),
             tdsDeductedVal: document.getElementById('tdsDeductedVal'),
             effectiveYieldVal: document.getElementById('effectiveYieldVal'),
-            repatriationStatusVal: document.getElementById('repatriationStatusVal')
+            repatriationStatusVal: document.getElementById('repatriationStatusVal'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val) {
@@ -903,11 +926,11 @@ International Money Transfer
         }
 
         function calculateNreNro() {
-            const deposit = parseFloat(elements.depositInput.value) || 0;
-            const r = (parseFloat(elements.rateInput.value) || 0) / 100;
-            const n = parseFloat(elements.tenureInput.value) || 1;
+            const deposit = Math.max(0, parseFloat(elements.depositInput.value) || 0);
+            const r = Math.max(0, parseFloat(elements.rateInput.value) || 0) / 100;
+            const n = Math.max(1, parseFloat(elements.tenureInput.value) || 1);
             const accType = elements.accountTypeSelect.value;
-            const dtaaRate = parseFloat(elements.dtaaCountrySelect.value) || 0;
+            const dtaaRate = Math.max(0, parseFloat(elements.dtaaCountrySelect.value) || 0);
 
             // Quarterly compounding FD interest formula: A = P * (1 + r/4)^(4n)
             const grossMaturity = deposit * Math.pow(1 + r/4, 4 * n);
@@ -920,9 +943,8 @@ International Money Transfer
 
             const tdsDeducted = grossInterest * tdsRate;
             const netMaturity = grossMaturity - tdsDeducted;
-            const netInterest = grossInterest - tdsDeducted;
-            
-            const effectiveYield = (deposit > 0 && n > 0) ? (netInterest / (deposit * n)) * 100 : 0;
+            // True annualized post-tax yield (CAGR)
+            const effectiveYield = (deposit > 0 && n > 0) ? (Math.pow(netMaturity / deposit, 1 / n) - 1) * 100 : 0;
 
             elements.netMaturityVal.textContent = formatIndian(netMaturity);
             elements.grossInterestVal.textContent = formatIndian(grossInterest);
@@ -932,10 +954,29 @@ International Money Transfer
             if (accType === "NRE") {
                 elements.repatriationStatusVal.textContent = "100% Freely Repatriable (Zero Tax)";
                 elements.repatriationStatusVal.className = "font-bold text-emerald-600";
+                if (elements.insightsBox) {
+                    elements.insightsBox.textContent = `NRE FD interest is 100% tax-free in India (Sec 10(4)(ii)), giving an effective ${effectiveYield.toFixed(2)}% p.a. CAGR after quarterly compounding. Check taxability in your country of residence.`;
+                }
             } else {
                 elements.repatriationStatusVal.textContent = "USD 1 Million / Financial Year";
                 elements.repatriationStatusVal.className = "font-bold text-blue-600";
+                if (elements.insightsBox) {
+                    const maxTds = grossInterest * 0.312;
+                    const saved = Math.max(0, maxTds - tdsDeducted);
+                    elements.insightsBox.textContent = saved > 0
+                        ? `With TRC & Form 10F, DTAA cuts TDS from 31.2% to ${(tdsRate * 100).toFixed(1)}%, saving ${formatIndian(saved)} in tax deducted at source (effective CAGR: ${effectiveYield.toFixed(2)}% p.a.).`
+                        : `Without DTAA TRC/Form 10F, NRO FD faces 31.2% TDS (30% + 4% cess; higher surcharge if applicable), lowering post-tax CAGR to ${effectiveYield.toFixed(2)}% p.a.`;
+                }
             }
+        }
+
+        function resetCalculator() {
+            elements.depositInput.value = 1000000;
+            elements.rateInput.value = 7.25;
+            elements.tenureInput.value = 3;
+            elements.accountTypeSelect.value = 'NRO';
+            elements.dtaaCountrySelect.value = '0.312';
+            calculateNreNro();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

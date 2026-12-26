@@ -394,7 +394,7 @@
                     <!-- Delay Period -->
                     <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
                         <div class="flex justify-between mb-2">
-                            <label class="font-bold text-rose-800">I will delay starting by...</label>
+                            <label for="delayInput" class="font-bold text-rose-800">I will delay starting by...</label>
                             <div class="relative">
                                 <input type="number" inputmode="numeric" id="delayInput" value="3" min="1" step="1" class="w-24 text-right bg-white border border-rose-300 text-rose-900 text-sm rounded-lg focus:ring-rose-500 focus:border-rose-500 block p-2 pr-8 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-rose-500 font-medium text-xs">Yrs</span>
@@ -407,7 +407,7 @@
                         <!-- Tenure -->
                         <div>
                             <div class="flex justify-between mb-2">
-                                <label class="text-sm font-semibold text-slate-700">Total Goal Time</label>
+                                <label for="yearsInput" class="text-sm font-semibold text-slate-700">Total Goal Time</label>
                             </div>
                             <div class="relative">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="20" min="5" step="1" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
@@ -419,7 +419,7 @@
                         <!-- Expected Return -->
                         <div>
                             <div class="flex justify-between mb-2">
-                                <label class="text-sm font-semibold text-slate-700">Expected Return</label>
+                                <label for="rateInput" class="text-sm font-semibold text-slate-700">Expected Return</label>
                             </div>
                             <div class="relative">
                                 <input type="number" inputmode="decimal" id="rateInput" value="12" min="5" step="any" class="w-full text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
@@ -502,7 +502,7 @@
                 <li><strong>Rahul</strong> delays and starts investing ₹10,000/month at age 35. He invests non-stop for 25 years until he is 60.</li>
             </ul>
             <p>
-                Assuming a 12% return, Arjun (who invested a total of ₹12 Lakhs) will end up with <strong>nearly double the wealth</strong> of Rahul (who invested ₹30 Lakhs). That is the brutal cost of delay.
+                Assuming a 12% return, Arjun (who invested a total of ₹12 Lakhs) will end up with <strong>more than double the wealth</strong> of Rahul (who invested ₹30 Lakhs). That is the brutal cost of delay.
             </p>
 
             <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">The Solution</h3>
@@ -642,6 +642,28 @@
 </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the SIP Cost of Delay Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly SIP Amount</strong> and <strong>I will delay starting by...</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Total Goal Time</strong> and <strong>Expected Return</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">

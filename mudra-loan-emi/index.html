@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mudra Loan EMI Calculator 2026: Shishu & Tarun</title>
-    <meta name="description" content="Calculate Mudra Loan EMI and repayment schedules under PMMY (Shishu up to ₹50K, Kishore up to ₹5L, Tarun up to ₹10L) for small business owners.">
+    <meta name="description" content="Calculate Mudra Loan EMI and repayment under PMMY (Shishu ≤₹50K, Kishore ≤₹5L, Tarun ≤₹10L, Tarun Plus ≤₹20L) for small business owners in India.">
     <meta name="robots" content="index, follow">
     <meta name="author" content="ArthCalculator">
     <meta name="last-modified" content="2026-08-28">
@@ -87,10 +87,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What are the 3 categories of Mudra Loans?",
+      "name": "What are the categories of Mudra Loans?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1. Shishu: Loans up to ₹50,000. 2. Kishore: Loans from ₹50,001 to ₹5 Lakhs. 3. Tarun: Loans from ₹5 Lakhs to ₹10 Lakhs (extended up to ₹20 Lakhs for eligible units)."
+        "text": "PMMY has 4 categories: 1. Shishu (up to ₹50,000), 2. Kishore (₹50,001 to ₹5 Lakhs), 3. Tarun (₹5 Lakhs to ₹10 Lakhs), and 4. Tarun Plus (₹10 Lakhs to ₹20 Lakhs, effective Oct 24, 2024 for entrepreneurs who successfully repaid a prior Tarun loan)."
       }
     },
     {
@@ -354,7 +354,7 @@
         <div class="text-center max-w-3xl mx-auto mb-10">
             <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Mudra Loan EMI <span class="text-blue-600">Calculator (2026)</span></h1>
             <p class="text-lg text-slate-600 mb-6">
-                Calculate monthly EMI for PMMY Shishu, Kishore, and Tarun micro-business loans in India.
+                Calculate monthly EMI for PMMY Shishu, Kishore, Tarun, and Tarun Plus micro-business loans in India.
             </p>
         </div>
 
@@ -367,21 +367,22 @@
 
                 <!-- Category Selector -->
                 <div>
-                    <label class="font-semibold text-slate-700 text-sm block mb-2">Mudra Scheme Category</label>
-                    <div class="grid grid-cols-3 gap-2" id="categoryGroup">
-                        <button class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn active bg-blue-600 text-white" data-cat="shishu">Shishu (≤₹50k)</button>
-                        <button class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn bg-slate-50 text-slate-700" data-cat="kishore">Kishore (≤₹5L)</button>
-                        <button class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn bg-slate-50 text-slate-700" data-cat="tarun">Tarun (≤₹10L)</button>
+                    <span class="font-semibold text-slate-700 text-sm block mb-2">Mudra Scheme Category</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="categoryGroup">
+                        <button type="button" class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn active bg-blue-600 text-white" data-cat="shishu">Shishu (≤₹50k)</button>
+                        <button type="button" class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn bg-slate-50 text-slate-700" data-cat="kishore">Kishore (≤₹5L)</button>
+                        <button type="button" class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn bg-slate-50 text-slate-700" data-cat="tarun">Tarun (≤₹10L)</button>
+                        <button type="button" class="py-2 text-xs font-bold rounded-lg border border-slate-200 cat-btn bg-slate-50 text-slate-700" data-cat="tarunplus">Tarun+ (≤₹20L)</button>
                     </div>
                 </div>
 
                 <!-- Loan Amount -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Mudra Loan Amount</label>
+                        <label for="principalInput" class="font-semibold text-slate-700">Mudra Loan Amount</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
-                            <input type="number" inputmode="decimal" id="principalInput" value="50000" min="10000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
+                            <input type="number" inputmode="decimal" id="principalInput" value="50000" min="10000" max="50000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
                         </div>
                     </div>
                     <input type="range" id="principalRange" min="10000" max="50000" step="1000" value="50000" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer" aria-label="Principal slider">
@@ -390,7 +391,7 @@
                 <!-- Interest Rate -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Interest Rate (p.a.)</label>
+                        <label for="rateInput" class="font-semibold text-slate-700">Interest Rate (p.a.)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="rateInput" value="9.5" min="7" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -402,7 +403,7 @@
                 <!-- Repayment Tenure -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Repayment Tenure</label>
+                        <label for="tenureMonthsInput" class="font-semibold text-slate-700">Repayment Tenure</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="tenureMonthsInput" value="36" min="12" max="60" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Months</span>
@@ -500,17 +501,23 @@
                             <td class="p-3.5 font-semibold text-slate-800">₹5 Lakhs to ₹10 Lakhs</td>
                             <td class="p-3.5 text-slate-600">Established business expansion</td>
                         </tr>
+                        <tr>
+                            <td class="p-3.5 font-bold text-blue-600">Tarun Plus</td>
+                            <td class="p-3.5 font-semibold text-slate-800">₹10 Lakhs to ₹20 Lakhs</td>
+                            <td class="p-3.5 text-slate-600">Eligible repeat borrowers who repaid a prior Tarun loan (eff. Oct 24, 2024)</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
 
             
             
-        <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">PMMY Mudra Loan Categories (Shishu, Kishore, Tarun)</h3>
+        <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">PMMY Mudra Loan Categories (Shishu, Kishore, Tarun &amp; Tarun Plus)</h3>
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
             <li><strong>Shishu:</strong> Collateral-free micro loans up to ₹50,000 for small vendors and startups.</li>
-            <li><strong>Kishore:</strong> Business expansion loans from ₹50,000 up to ₹5 Lakhs.</li>
-            <li><strong>Tarun:</strong> Scale-up business loans from ₹5 Lakhs up to ₹10 Lakhs (and expanded ₹20L under 2026 scheme).</li>
+            <li><strong>Kishore:</strong> Business expansion loans from ₹50,001 up to ₹5 Lakhs.</li>
+            <li><strong>Tarun:</strong> Scale-up business loans from ₹5 Lakhs up to ₹10 Lakhs.</li>
+            <li><strong>Tarun Plus:</strong> Enhanced category from ₹10 Lakhs up to ₹20 Lakhs (operationalized October 24, 2024) for entrepreneurs who have previously availed and successfully repaid loans under Tarun.</li>
         </ul>
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">No Collateral Security Requirement</h3>
@@ -533,13 +540,13 @@
             <div class="space-y-4 max-w-4xl mx-auto">
                 <details class="group bg-white border border-slate-200 rounded-xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
                     <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-5 text-slate-900 font-semibold text-lg hover:text-blue-600 transition-colors">
-                        What are the 3 categories of Mudra Loans?
+                        What are the categories of Mudra Loans?
                         <svg class="h-5 w-5 shrink-0 transition duration-300 group-open:-rotate-180 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        1. Shishu: Loans up to ₹50,000. 2. Kishore: Loans from ₹50,001 to ₹5 Lakhs. 3. Tarun: Loans from ₹5 Lakhs to ₹10 Lakhs (extended up to ₹20 Lakhs for eligible units).
+                        PMMY has 4 categories: 1. Shishu (up to ₹50,000), 2. Kishore (₹50,001 to ₹5 Lakhs), 3. Tarun (₹5 Lakhs to ₹10 Lakhs), and 4. Tarun Plus (₹10 Lakhs to ₹20 Lakhs, effective Oct 24, 2024 for entrepreneurs who successfully repaid a prior Tarun loan).
                     </div>
                 </details>
 
@@ -631,6 +638,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Mudra Loan EMI Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Mudra Loan Amount</strong> and <strong>Interest Rate (p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Repayment Tenure</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Loan Cost / Tenure Check</th><th class="p-3 font-semibold">Assessment</th><th class="p-3 font-semibold">Smart Move</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">EMI ≤ 10%–15% of net pay, ≤ 4–5 yrs</td><td class="p-3 font-bold text-emerald-700">Well Sized</td><td class="p-3 text-slate-700">Keeps total interest reasonable on depreciating assets like cars.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Interest rate &gt; 11%–13% p.a.</td><td class="p-3 font-bold text-amber-700">High-Cost Debt</td><td class="p-3 text-slate-700">Avoid stretching tenure; prioritize extra cash to close this before low-yield FDs.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Processing fee + GST + pre-closure fee</td><td class="p-3 font-bold text-rose-700">Hidden Cost</td><td class="p-3 text-slate-700">Compare effective APR rather than only the advertised flat or headline rate.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Before taking a high-interest personal loan, check whether a secured alternative or smaller down payment gap lowers total outflow.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -911,51 +940,43 @@ International Money Transfer
             totalPrincipalVal: document.getElementById('totalPrincipalVal'),
             totalInterestVal: document.getElementById('totalInterestVal'),
             processingFeeDisp: document.getElementById('processingFeeDisp'),
-            totalOutflowDisp: document.getElementById('totalOutflowDisp')
+            totalOutflowDisp: document.getElementById('totalOutflowDisp'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         let activeCat = 'shishu';
 
+        function applyCategory(cat, resetAmount = true) {
+            activeCat = cat;
+            elements.catBtns.forEach(b => {
+                const isActive = b.dataset.cat === cat;
+                b.classList.toggle('active', isActive);
+                b.classList.toggle('bg-blue-600', isActive);
+                b.classList.toggle('text-white', isActive);
+                b.classList.toggle('bg-slate-50', !isActive);
+                b.classList.toggle('text-slate-700', !isActive);
+            });
+            const cfg = {
+                shishu: { max: 50000, step: 1000, def: 50000 },
+                kishore: { max: 500000, step: 5000, def: 250000 },
+                tarun: { max: 1000000, step: 10000, def: 750000 },
+                tarunplus: { max: 2000000, step: 25000, def: 1500000 }
+            }[cat] || { max: 50000, step: 1000, def: 50000 };
+            elements.principalInput.max = cfg.max;
+            elements.principalRange.max = cfg.max;
+            elements.principalRange.step = cfg.step;
+            elements.principalRange.dataset.origMax = cfg.max;
+            elements.principalRange.dataset.origStep = cfg.step;
+            if (resetAmount) {
+                elements.principalInput.value = cfg.def;
+                elements.principalRange.value = cfg.def;
+            }
+        }
+
         elements.catBtns.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                elements.catBtns.forEach(b => {
-                    b.classList.remove('active', 'bg-blue-600', 'text-white');
-                    b.classList.add('bg-slate-50', 'text-slate-700');
-                });
-                e.target.classList.remove('bg-slate-50', 'text-slate-700');
-                e.target.classList.add('active', 'bg-blue-600', 'text-white');
-                
-                activeCat = e.target.dataset.cat;
-                
-                if (activeCat === 'shishu') {
-                    elements.principalInput.max = 50000;
-                    elements.principalRange.max = 50000;
-                    elements.principalRange.step = 1000;
-                    elements.principalRange.dataset.origMax = 50000;
-                    elements.principalRange.dataset.origStep = 1000;
-                    elements.principalInput.value = 50000;
-                    elements.principalRange.value = 50000;
-                    elements.processingFeeDisp.textContent = "Zero (Nil)";
-                } else if (activeCat === 'kishore') {
-                    elements.principalInput.max = 500000;
-                    elements.principalRange.max = 500000;
-                    elements.principalRange.step = 5000;
-                    elements.principalRange.dataset.origMax = 500000;
-                    elements.principalRange.dataset.origStep = 5000;
-                    elements.principalInput.value = 250000;
-                    elements.principalRange.value = 250000;
-                    elements.processingFeeDisp.textContent = "0.5% (Approx ₹1,250)";
-                } else if (activeCat === 'tarun') {
-                    elements.principalInput.max = 1000000;
-                    elements.principalRange.max = 1000000;
-                    elements.principalRange.step = 10000;
-                    elements.principalRange.dataset.origMax = 1000000;
-                    elements.principalRange.dataset.origStep = 10000;
-                    elements.principalInput.value = 750000;
-                    elements.principalRange.value = 750000;
-                    elements.processingFeeDisp.textContent = "0.5% (Approx ₹3,750)";
-                }
-                
+                const target = e.currentTarget;
+                applyCategory(target.dataset.cat, true);
                 calculateMudraEmi();
             });
         });
@@ -965,9 +986,9 @@ International Money Transfer
         }
 
         function calculateMudraEmi() {
-            const P = parseFloat(elements.principalInput.value) || 0;
-            const rate = parseFloat(elements.rateInput.value) || 0;
-            const months = parseInt(elements.tenureMonthsInput.value) || 12;
+            const P = Math.max(0, parseFloat(elements.principalInput.value) || 0);
+            const rate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const months = Math.max(1, parseInt(elements.tenureMonthsInput.value, 10) || 12);
 
             let emi = 0;
             let totalInterest = 0;
@@ -981,10 +1002,33 @@ International Money Transfer
                 totalInterest = 0;
             }
 
+            if (activeCat === 'shishu') {
+                elements.processingFeeDisp.textContent = "Zero (Nil)";
+            } else {
+                elements.processingFeeDisp.textContent = `0.5% (Approx ${formatIndian(P * 0.005)})`;
+            }
+
             elements.monthlyEmiVal.textContent = formatIndian(emi);
             elements.totalPrincipalVal.textContent = formatIndian(P);
             elements.totalInterestVal.textContent = formatIndian(totalInterest);
             elements.totalOutflowDisp.textContent = formatIndian(P + totalInterest);
+
+            if (elements.insightsBox) {
+                const intPct = P > 0 ? (totalInterest / P) * 100 : 0;
+                const catNote = activeCat === 'tarunplus'
+                    ? 'Tarun Plus (₹10L–₹20L, eff. Oct 24, 2024) requires a clean repayment record on a prior Tarun loan.'
+                    : 'Zero third-party collateral required under PMMY credit guarantee coverage.';
+                elements.insightsBox.textContent = `At ${rate.toFixed(2)}% p.a. over ${months} months, total interest is ${formatIndian(totalInterest)} (${intPct.toFixed(1)}% of principal). ${catNote}`;
+            }
+        }
+
+        function resetCalculator() {
+            applyCategory('shishu', true);
+            elements.rateInput.value = 9.5;
+            elements.rateRange.value = 9.5;
+            elements.tenureMonthsInput.value = 36;
+            elements.tenureMonthsRange.value = 36;
+            calculateMudraEmi();
         }
 
         function setupSync(input, range) {

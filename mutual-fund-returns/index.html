@@ -87,7 +87,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Are mutual fund returns guaranteed?",
+      "name": "Are mutual fund returns guaranteed?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No, mutual fund returns are subject to market risks. While equity funds historically outperform other assets over long periods, they can fluctuate in the short term."
@@ -95,7 +95,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. How is this different from a Fixed Deposit?",
+      "name": "How is this different from a Fixed Deposit?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Fixed Deposits offer a guaranteed interest rate set by the bank. Mutual funds invest in market-linked assets like stocks or bonds, offering higher potential returns but with price volatility."
@@ -103,7 +103,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Does inflation impact my mutual fund returns?",
+      "name": "Does inflation impact my mutual fund returns?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. While your investment grows, its purchasing power decreases due to inflation. You should ideally subtract the inflation rate from your ROI to find the 'Real Rate of Return'."
@@ -111,7 +111,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. What is the minimum SIP amount in 2026?",
+      "name": "What is the minimum SIP amount in 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Most mutual fund schemes in India allow you to start a SIP with as little as ₹500 per month, making it accessible for everyone."
@@ -119,7 +119,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Should I stop my SIP during a market crash?",
+      "name": "Should I stop my SIP during a market crash?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Actually, a market crash is the best time to continue or even increase your SIP. This is when you buy more units at lower prices, which improves returns when prices recover."
@@ -127,7 +127,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. What is 'direct' vs 'regular' mutual fund?",
+      "name": "What is 'direct' vs 'regular' mutual fund?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Direct plans have lower expense ratios because no commission is paid to an agent. Over 20 years, a direct plan can result in 10-15% higher wealth compared to a regular plan."
@@ -135,7 +135,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Can I withdraw my money anytime?",
+      "name": "Can I withdraw my money anytime?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Open-ended funds allow withdrawal anytime, usually credited in 1-3 working days. ELSS (Tax saving) funds have a mandatory 3-year lock-in. Some funds charge an 'Exit Load' if withdrawn within 1 year."
@@ -143,7 +143,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Does this calculator support Step-up SIP?",
+      "name": "Does this calculator support Step-up SIP?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This specific tool calculates for fixed SIPs. If you want to increase your SIP annually, please use our dedicated Step-up SIP Calculator for more complex projections."
@@ -380,7 +380,7 @@
                 <div class="max-w-3xl">
                     <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-tight">Mutual Fund Return Calculator India (2026) – Wealth Projection Planner</h1>
                     <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">
-                        Project your mutual fund maturity value for SIP or Lumpsum investments. Estimate potential returns, understand compounding power, and plan your financial goals for 2026 with high accuracy.
+                        Project your monthly SIP mutual fund maturity value. Estimate potential returns, understand compounding power, and plan your financial goals for 2026. For one-time investments, use our <a href="/lumpsum/" class="text-blue-600 hover:underline">Lumpsum Calculator</a>.
                     </p>
                     
                     <div class="flex flex-wrap gap-4 mt-6 justify-center md:justify-start">
@@ -414,7 +414,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Monthly SIP Amount (₹)</label>
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Monthly SIP Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="10000" min="500" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="monthlyRange" min="500" max="1000000" step="500" value="10000" class="w-full py-2 cursor-pointer" aria-label="Monthly SIP Amount (₹) slider">
@@ -422,7 +422,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected Return Rate (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected Return Rate (% p.a)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -433,7 +433,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Time Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Time Period (Years)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -571,8 +571,8 @@
                         If you start a monthly SIP of <strong>₹10,000</strong> for <strong>15 years</strong> at an expected <strong>12% p.a.</strong> return:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
                             <li>Total Invested: <strong>₹18,00,000</strong></li>
-                            <li>Wealth Gained: <strong>₹32,45,761</strong></li>
-                            <li>Total Maturity: <strong>₹50,45,761</strong></li>
+                            <li>Wealth Gained: <strong>₹32,45,760</strong></li>
+                            <li>Total Maturity: <strong>₹50,45,760</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -604,7 +604,7 @@
             </section>
 
             <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">The compounding</h2>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">The Power of Compounding</h2>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
                     See how your wealth speeds up noticeably when you stay invested longer. (Based on ₹10,000 Monthly SIP @ 12%)
                 </p>
@@ -631,7 +631,7 @@
                             <tr>
                                 <td class="p-4 border-b font-medium text-slate-600">30 Years</td>
                                 <td class="p-4 border-b">₹36 Lakhs</td>
-                                <td class="p-4 border-b text-emerald-600 font-bold">₹3.52 Crores</td>
+                                <td class="p-4 border-b text-emerald-600 font-bold">₹3.53 Crores</td>
                             </tr>
                         </tbody>
                     </table>
@@ -646,24 +646,46 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
                         <h4 class="text-emerald-400 font-bold mb-2">Long Term Capital Gains (LTCG)</h4>
-                        <p class="text-xs text-slate-400 mb-3 text-pretty">Applicable for equity funds held for > 1 year. Gains above ₹1.25 Lakh per year are taxed at 12.5%.</p>
+                        <p class="text-xs text-slate-400 mb-3 text-pretty">Applicable for equity funds held for &gt; 1 year. Gains above ₹1.25 Lakh per year are taxed at 12.5%.</p>
                         <p class="text-lg font-bold text-white">Tax rate: 12.5%</p>
                     </div>
                     <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
                         <h4 class="text-blue-400 font-bold mb-2">Short Term Capital Gains (STCG)</h4>
-                        <p class="text-xs text-slate-400 mb-3 text-pretty">Applicable for equity funds held for < 1 year. These gains are taxed at 20% regardless of your income slab.</p>
+                        <p class="text-xs text-slate-400 mb-3 text-pretty">Applicable for equity funds held for &lt; 1 year. These gains are taxed at 20% regardless of your income slab.</p>
                         <p class="text-lg font-bold text-white">Tax rate: 20%</p>
                     </div>
                 </div>
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Mutual Fund Return Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly SIP Amount (₹)</strong> and <strong>Expected Return Rate (% p.a)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Time Period (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Are mutual fund returns guaranteed?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Are mutual fund returns guaranteed?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -672,7 +694,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. How is this different from a Fixed Deposit?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How is this different from a Fixed Deposit?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -681,7 +703,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does inflation impact my mutual fund returns?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does inflation impact my mutual fund returns?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -690,7 +712,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. What is the minimum SIP amount in 2026?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the minimum SIP amount in 2026?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -699,7 +721,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Should I stop my SIP during a market crash?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Should I stop my SIP during a market crash?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -708,7 +730,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. What is 'direct' vs 'regular' mutual fund?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is 'direct' vs 'regular' mutual fund?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -717,7 +739,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Can I withdraw my money anytime?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I withdraw my money anytime?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -726,7 +748,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Does this calculator support Step-up SIP?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does this calculator support Step-up SIP?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1022,7 +1044,8 @@ International Money Transfer
             totalInvestedMobile: document.getElementById('totalInvestedMobile'), 
             wealthGainedMobile: document.getElementById('wealthGainedMobile'), 
             projectionTable: document.getElementById('projectionTable'),
-            calcBtn: document.getElementById('calcBtn')
+            calcBtn: document.getElementById('calcBtn'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val, withDenom = true) {
@@ -1045,9 +1068,9 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const monthlySip = parseFloat(elements.monthlyInput.value) || 0;
-            const annualRate = parseFloat(elements.rateInput.value) || 0;
-            const years = parseFloat(elements.yearsInput.value) || 0;
+            const monthlySip = Math.max(0, parseFloat(elements.monthlyInput.value) || 0);
+            const annualRate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const years = Math.max(0, parseFloat(elements.yearsInput.value) || 0);
             
             const i = (annualRate / 12) / 100; // monthly rate
             const n = years * 12; // total months
@@ -1061,7 +1084,7 @@ International Money Transfer
             }
 
             const totalInvested = monthlySip * n;
-            const estimatedReturns = maturityValue - totalInvested;
+            const estimatedReturns = Math.max(0, maturityValue - totalInvested);
 
             // Results Display
             elements.maturityValue.textContent = formatIndian(Math.round(maturityValue));
@@ -1074,10 +1097,15 @@ International Money Transfer
             elements.wealthGainedMobile.textContent = formatIndian(estimatedReturns);
 
             // Bar visualization
-            const principalPercent = (totalInvested / maturityValue) * 100 || 0;
-            const interestPercent = (estimatedReturns / maturityValue) * 100 || 0;
+            const principalPercent = maturityValue > 0 ? (totalInvested / maturityValue) * 100 : 0;
+            const interestPercent = maturityValue > 0 ? (estimatedReturns / maturityValue) * 100 : 0;
             elements.investedBar.style.width = `${principalPercent}%`;
             elements.returnsBar.style.width = `${interestPercent}%`;
+
+            if (elements.insightsBox) {
+                const multiple = totalInvested > 0 ? (maturityValue / totalInvested) : 0;
+                elements.insightsBox.textContent = `Your ${formatIndian(monthlySip, false)}/mo SIP grows to ${multiple.toFixed(2)}× total invested (${formatIndian(totalInvested)} → ${formatIndian(Math.round(maturityValue))}) pre-tax. Equity LTCG above ₹1.25L/yr is taxed at 12.5%.`;
+            }
 
             renderTable(monthlySip, i, years);
             if (window.ArthPro) {
@@ -1127,6 +1155,13 @@ International Money Transfer
         function setupSync(input, range) {
             input.addEventListener('input', () => { range.value = input.value; updateCalculations(); });
             range.addEventListener('input', () => { input.value = range.value; updateCalculations(); });
+        }
+
+        function resetCalculator() {
+            elements.monthlyInput.value = 10000; elements.monthlyRange.value = 10000;
+            elements.rateInput.value = 12; elements.rateRange.value = 12;
+            elements.yearsInput.value = 10; elements.yearsRange.value = 10;
+            updateCalculations();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

@@ -87,7 +87,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. How are rolling returns different from CAGR?",
+      "name": "How are rolling returns different from CAGR?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "CAGR is a single point-to-point calculation. Rolling Returns are a series of many CAGR calculations over time. While a fund might have a 12% CAGR, its rolling returns might have ranged from -5% to +35% during that same period."
@@ -95,7 +95,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What is a 'rolling window'?",
+      "name": "What is a 'rolling window'?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "A window is the duration for which return is calculated. Common windows are 3 years, 5 years, or 7 years. Each window moves forward one day at a time, \"rolling\" through history."
@@ -103,7 +103,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Does a high rolling return mean low risk?",
+      "name": "Does a high rolling return mean low risk?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Not necessarily. A high average rolling return is good, but you should also look at the 'Minimum' return in the rolling period. A fund with a 15% average but a -10% minimum is riskier than one with 12% average and a +2% minimum."
@@ -111,7 +111,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Why does the rolling return range narrow over time?",
+      "name": "Why does the rolling return range narrow over time?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This is due to the \"law of large numbers.\" In the short term, random market shocks dominate returns. Over the long term (10+ years), the underlying earnings growth of companies becomes the primary driver, which is more stable."
@@ -119,7 +119,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Should I use rolling returns for debt funds?",
+      "name": "Should I use rolling returns for debt funds?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. It is very useful for dynamic bond funds to see if the manager's interest rate calls are actually adding value over a 3-year rolling period compared to simple FDs."
@@ -127,7 +127,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. What is 'outperformance consistency'?",
+      "name": "What is 'outperformance consistency'?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This is the percentage of rolling periods where the fund beat its benchmark. A consistency score above 70% is considered excellent for an active manager."
@@ -135,7 +135,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Can I calculate rolling returns for stocks?",
+      "name": "Can I calculate rolling returns for stocks?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. It is a great way to evaluate if a blue-chip stock is a reliable compounding machine or a volatile cyclical bet."
@@ -143,7 +143,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Is tax included in rolling returns?",
+      "name": "Is tax included in rolling returns?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No, rolling returns are usually reported on a pre-tax basis. In India, for equity funds, you should manually account for the 12.5% LTCG tax on gains above ₹1.25 Lakh."
@@ -414,7 +414,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected Annual Return (%)</label>
+                            <label for="returnInput" class="text-sm font-medium text-slate-600">Expected Annual Return (%)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="12" min="1" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="returnRange" min="1" max="100" step="0.5" value="12" class="w-full py-2 cursor-pointer" aria-label="Expected Annual Return (%) slider">
@@ -422,7 +422,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Portfolio Volatility (Std Dev %)</label>
+                            <label for="volInput" class="text-sm font-medium text-slate-600">Portfolio Volatility (Std Dev %)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="volInput" value="15" min="1" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -433,7 +433,7 @@
 
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Rolling Window (Years)</label>
+                            <label for="windowInput" class="text-sm font-medium text-slate-600">Rolling Window (Years)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="windowInput" value="3" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -653,12 +653,30 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Read &amp; Analyze Your Rolling Returns Calculator India (2026) Result</h2>
+        
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. How are rolling returns different from CAGR?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How are rolling returns different from CAGR?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -667,7 +685,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. What is a 'rolling window'?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is a 'rolling window'?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -676,7 +694,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does a high rolling return mean low risk?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does a high rolling return mean low risk?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -685,7 +703,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. Why does the rolling return range narrow over time?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Why does the rolling return range narrow over time?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -694,7 +712,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Should I use rolling returns for debt funds?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Should I use rolling returns for debt funds?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -703,7 +721,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. What is 'outperformance consistency'?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is 'outperformance consistency'?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -712,7 +730,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Can I calculate rolling returns for stocks?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I calculate rolling returns for stocks?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -721,7 +739,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Is tax included in rolling returns?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is tax included in rolling returns?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1022,6 +1040,7 @@ International Money Transfer
 
         // Simplified Gaussian CDF for probability of negative return
         function normalCDF(x, mean, std) {
+            if (std <= 0) return x >= mean ? 1 : 0;
             return 0.5 * (1 + erf((x - mean) / (std * Math.sqrt(2))));
         }
 

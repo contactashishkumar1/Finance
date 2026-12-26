@@ -393,7 +393,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Current Savings (<a href="/lumpsum/" class="underline font-bold">Lumpsum</a> ₹)</label>
+                            <label for="lumpsumIn" class="text-sm font-medium text-slate-600 text-pretty">Current Savings (<a href="/lumpsum/" class="underline font-bold">Lumpsum</a> ₹)</label>
                             <input type="number" inputmode="decimal" id="lumpsumIn" value="500000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="lumpsumRan" min="0" max="50000000" step="10000" value="500000" class="w-full py-2 cursor-pointer" aria-label="Current Savings ( Lumpsum ₹) slider">
@@ -401,7 +401,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600 text-pretty">Monthly <a href="/sip/" class="underline font-bold">SIP</a> (₹)</label>
+                            <label for="monthlyIn" class="text-sm font-medium text-slate-600 text-pretty">Monthly <a href="/sip/" class="underline font-bold">SIP</a> (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyIn" value="25000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all text-pretty">
                         </div>
                         <input type="range" id="monthlyRan" min="0" max="1000000" step="500" value="25000" class="w-full py-2 cursor-pointer" aria-label="Monthly SIP (₹) slider">
@@ -409,7 +409,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
+                            <label for="rateIn" class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
                             <div class="relative w-full sm:w-28 text-pretty">
                                 <input type="number" inputmode="decimal" id="rateIn" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -420,7 +420,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Duration (Years)</label>
+                            <label for="yearsIn" class="text-sm font-medium text-slate-600">Duration (Years)</label>
                             <div class="relative w-full sm:w-28 text-pretty">
                                 <input type="number" inputmode="numeric" id="yearsIn" value="15" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none text-pretty text-pretty">Yr</span>
@@ -431,7 +431,7 @@
 
                     <div class="mb-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                            <label class="text-xs font-bold text-blue-600 uppercase">Avg. <a href="/inflation/" class="underline font-bold">Inflation</a> (% p.a)</label>
+                            <label for="inflationIn" class="text-xs font-bold text-blue-600 uppercase">Avg. <a href="/inflation/" class="underline font-bold">Inflation</a> (% p.a)</label>
                             <input type="number" inputmode="decimal" id="inflationIn" value="6" step="any" class="w-full sm:w-32 px-3 py-1 border border-blue-200 rounded-lg text-left sm:text-right font-bold text-blue-700 focus:outline-none">
                         </div>
                         <p class="text-[10px] text-blue-400 mt-2 italic">Calculates the "Real Value" of your future corpus.</p>
@@ -463,14 +463,14 @@
                         <div class="w-full text-pretty">
                             <h2 class="text-slate-400 text-xs sm:text-sm font-medium uppercase tracking-wider text-pretty">Estimated Nominal Corpus</h2>
                             <div class="mt-1">
-                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="nominalValue">₹1,26,45,782</span>
+                                <span class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight block break-words" id="nominalValue">₹1,56,12,301</span>
                             </div>
                         </div>
                         <div class="flex items-center bg-slate-50 px-4 py-2 rounded-xl border border-slate-100 whitespace-nowrap text-pretty">
                              <div class="h-8 w-1 bg-blue-500 rounded-full mr-3 text-pretty"></div>
                              <div>
                                 <p class="text-[10px] text-slate-500 uppercase font-bold text-pretty">Real Value Today</p>
-                                <p class="font-bold text-slate-800 text-sm" id="realValue">₹52,76,341</p>
+                                <p class="font-bold text-slate-800 text-sm" id="realValue">₹65,14,468</p>
                              </div>
                         </div>
                     </div>
@@ -561,7 +561,7 @@
                         <p><strong>i:</strong> Monthly ROI Rate (Annual / 12 / 100). Measure growth with the <a href="/compound-interest/" class="underline font-bold text-blue-600">Compound Interest</a> formula.</p>
                     </div>
 
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example text-pretty text-pretty text-pretty">Example Wealth Calculation</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="example">Example Wealth Calculation</h3>
                     <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-sm text-slate-700 leading-relaxed text-pretty text-pretty text-pretty">
                         If you have <strong>₹5 Lakhs</strong> today and save <strong>₹25,000</strong> monthly for <strong>15 years</strong> at <strong>12% ROI</strong>:<br>
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
@@ -588,7 +588,29 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Wealth Projection Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Savings ( Lumpsum ₹)</strong> and <strong>Monthly SIP (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected ROI (% p.a)</strong> and <strong>Duration (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty text-pretty">Wealth Projection Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a Wealth Projection Calculator?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty">It is a financial tool that estimates the future value of your current savings and future monthly contributions based on a chosen rate of return and time period.</div></details>

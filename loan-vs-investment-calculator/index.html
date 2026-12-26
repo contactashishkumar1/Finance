@@ -379,7 +379,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
+                            <label for="loanInput" class="text-sm font-medium text-slate-600">Loan Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="loanInput" value="2000000" min="100000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="loanRange" min="100000" max="10000000" step="50000" value="2000000" class="w-full py-2 cursor-pointer" aria-label="Loan Amount (₹) slider">
@@ -387,25 +387,25 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Interest Rate (%)</label>
+                            <label for="loanRateInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">Interest Rate (%)</label>
                             <input type="number" inputmode="decimal" id="loanRateInput" value="9" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Tenure (Years)</label>
+                            <label for="tenureInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">Tenure (Years)</label>
                             <input type="number" inputmode="numeric" id="tenureInput" value="15" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Monthly Surplus (₹)</label>
+                            <label for="surplusInput" class="text-sm font-medium text-slate-600">Monthly Surplus (₹)</label>
                             <input type="number" inputmode="decimal" id="surplusInput" value="10000" min="1000" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="surplusRange" min="1000" max="100000" step="1000" value="10000" class="w-full py-2 cursor-pointer" aria-label="Monthly Surplus (₹) slider">
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Expected Return (%)</label>
+                        <label for="returnRateInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">Expected Return (%)</label>
                         <input type="number" inputmode="decimal" id="returnRateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                     </div>
 
@@ -473,9 +473,6 @@
                         Copy Breakdown Result
                     </button>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -557,7 +554,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Loan vs Investment Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Loan Amount (₹)</strong> and <strong>Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> and <strong>Monthly Surplus (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
@@ -609,7 +628,7 @@
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">A combination of partial prepayment and long-term investing often provides the best balance of debt reduction and wealth creation.</div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Should I prepay my home loan or invest in mutual fund SIPs?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If your expected investment return (e.g. 12-14% CAGR in equity) safely exceeds your post-tax loan interest rate (e.g. 8.5% minus tax benefits), investing generally yields higher long-term wealth, though clearing debt gives a guaranteed, risk-free return.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Should I prepay my home loan or invest in mutual fund SIPs?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If your expected investment return (e.g. 12-14% CAGR in equity) safely exceeds your post-tax loan interest rate (e.g. 8.5% minus tax benefits), investing generally yields higher long-term wealth, though clearing debt gives a guaranteed, risk-free return.</div></details>
                 </div>
             </section>
 
@@ -916,12 +935,12 @@ International Money Transfer
         }
 
         function calculate() {
-            const P = parseFloat(elements.loanInput.value) || 0;
-            const loanRatePct = parseFloat(elements.loanRateInput.value) || 0;
+            const P = Math.max(0, parseFloat(elements.loanInput.value) || 0);
+            const loanRatePct = Math.max(0, parseFloat(elements.loanRateInput.value) || 0);
             const r_loan = (loanRatePct / 100) / 12;
-            const n_loan = Math.max(0, (parseFloat(elements.tenureInput.value) || 0) * 12);
-            const surplus = parseFloat(elements.surplusInput.value) || 0;
-            const returnRatePct = parseFloat(elements.returnRateInput.value) || 0;
+            const n_loan = Math.min(600, Math.max(0, (parseFloat(elements.tenureInput.value) || 0) * 12));
+            const surplus = Math.max(0, parseFloat(elements.surplusInput.value) || 0);
+            const returnRatePct = Math.max(0, parseFloat(elements.returnRateInput.value) || 0);
             const r_inv = (returnRatePct / 100) / 12;
 
             // Base Loan Calculation
@@ -1037,7 +1056,7 @@ International Money Transfer
 
 
         async function copyResults() {
-            const tableText = `Trade Analysis:\nType: ${elements.tradeType?.value || 'N/A'}\nNet P&L: ${elements.netProfitDisp?.innerText || 'N/A'}\nTotal Charges: ${elements.totalChargesDisp?.innerText || 'N/A'}\nBreak-even: ${elements.breakEvenDisp?.innerText || 'N/A'}`;
+            const tableText = `Loan vs Investment Analysis (ArthCalculator.in)\nVerdict: ${elements.verdictTitle.innerText}\n${elements.verdictDesc.innerText}\nPrepay Interest Saved: ${elements.interestSaved.innerText} (New Tenure: ${elements.newTenure.innerText})\nInvestment (SIP) Corpus: ${elements.investFv.innerText}`;
             try {
                 await navigator.clipboard.writeText(tableText);
                 const originalText = "Copy Breakdown Result";

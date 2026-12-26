@@ -382,11 +382,11 @@
                 <!-- Target Take Home & Overheads -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Annual Take-Home Income (₹)</label>
+                        <label for="targetIncome" class="block text-xs font-semibold text-slate-600 mb-1.5">Target Annual Take-Home Income (₹)</label>
                         <input type="number" inputmode="decimal" id="targetIncome" placeholder="1200000" value="1200000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Annual Business Expenses (₹)</label>
+                        <label for="annualOverheads" class="block text-xs font-semibold text-slate-600 mb-1.5">Annual Business Expenses (₹)</label>
                         <input type="number" inputmode="decimal" id="annualOverheads" placeholder="150000" value="150000" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Laptop, software, co-working, health insurance</p>
                     </div>
@@ -395,11 +395,11 @@
                 <!-- Work Hours & Billable Ratio -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Weekly Working Hours Target</label>
+                        <label for="weeklyHours" class="block text-xs font-semibold text-slate-600 mb-1.5">Weekly Working Hours Target</label>
                         <input type="number" inputmode="decimal" id="weeklyHours" placeholder="40" value="40" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Billable Time % (Client Work)</label>
+                        <label for="billablePct" class="block text-xs font-semibold text-slate-600 mb-1.5">Billable Time % (Client Work)</label>
                         <input type="number" inputmode="decimal" id="billablePct" placeholder="60" value="60" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Rest 40% is proposals, admin & breaks</p>
                     </div>
@@ -408,11 +408,11 @@
                 <!-- Annual Paid Vacation Weeks & Tax Provision -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Vacation / Sick Weeks per Year</label>
+                        <label for="vacationWeeks" class="block text-xs font-semibold text-slate-600 mb-1.5">Vacation / Sick Weeks per Year</label>
                         <input type="number" inputmode="decimal" id="vacationWeeks" placeholder="4" value="4" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Estimated Tax Provision (% of Net)</label>
+                        <label for="taxPct" class="block text-xs font-semibold text-slate-600 mb-1.5">Estimated Tax Provision (% of Net)</label>
                         <input type="number" inputmode="decimal" id="taxPct" placeholder="10" value="10" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-purple-400 outline-none text-sm" step="any">
                         <p class="text-[10px] text-slate-400 mt-1">Under Sec 44ADA presumptive tax</p>
                     </div>
@@ -551,7 +551,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Freelance Rate &amp; Project Quote Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Target Annual Take-Home Income (₹)</strong> and <strong>Annual Business Expenses (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Weekly Working Hours Target</strong> and <strong>Billable Time % (Client Work)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -871,7 +893,7 @@ International Money Transfer
         [incomeInput, overheadsInput, hoursInput, billablePctInput, vacationInput, taxPctInput].forEach(i => i.addEventListener('input', calculate));
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             incomeInput.value = 1200000;
             overheadsInput.value = 150000;
             hoursInput.value = 40;
@@ -879,17 +901,18 @@ International Money Transfer
             vacationInput.value = 4;
             taxPctInput.value = 10;
             calculate();
-        });
+        }
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
-            const netIncomeTarget = parseFloat(incomeInput.value) || 0;
-            const overheads = parseFloat(overheadsInput.value) || 0;
-            const weeklyHours = parseFloat(hoursInput.value) || 40;
-            const billablePct = (parseFloat(billablePctInput.value) || 60) / 100;
+            const netIncomeTarget = Math.max(0, parseFloat(incomeInput.value) || 0);
+            const overheads = Math.max(0, parseFloat(overheadsInput.value) || 0);
+            const _wh = parseFloat(hoursInput.value); const weeklyHours = Math.max(0, isNaN(_wh) ? 40 : _wh);
+            const _bp = parseFloat(billablePctInput.value); const billablePct = Math.max(0, Math.min(100, isNaN(_bp) ? 60 : _bp)) / 100;
             const _vw = parseInt(vacationInput.value); const vacationWeeks = isNaN(_vw) ? 4 : Math.max(0, Math.min(51, _vw));
-            const _tp = parseFloat(taxPctInput.value); const taxPct = (isNaN(_tp) ? 10 : _tp) / 100;
+            const _tp = parseFloat(taxPctInput.value); const taxPct = Math.max(0, Math.min(90, isNaN(_tp) ? 10 : _tp)) / 100;
 
             const workWeeks = Math.max(1, 52 - vacationWeeks);
             const totalWorkHours = workWeeks * weeklyHours;
@@ -906,7 +929,7 @@ International Money Transfer
             lastResult = { netIncomeTarget, overheads, grossRevenueNeeded, billableHours, hourlyRate, usdRate, dailyRate, project40hQuote };
 
             document.getElementById('resHourlyRate').textContent = fmt(hourlyRate) + ' / hr';
-            document.getElementById('resUsdRate').textContent = 'Equivalent to $' + (Math.round(usdRate * 10) / 10) + ' / hour';
+            document.getElementById('resUsdRate').textContent = 'Equivalent to $' + (Math.round(usdRate * 10) / 10) + ' / hour (at ~₹85/USD)';
             document.getElementById('resGrossTarget').textContent = fmt(grossRevenueNeeded);
             document.getElementById('resBillableHours').textContent = Math.round(billableHours).toLocaleString('en-IN') + ' hrs / yr';
             document.getElementById('resDailyRate').textContent = fmt(dailyRate) + ' / day';

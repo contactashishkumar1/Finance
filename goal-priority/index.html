@@ -415,7 +415,7 @@
                     <!-- Goal 1: Critical (e.g. Retirement) -->
                     <div class="mb-8 p-4 bg-red-50/50 rounded-xl border border-red-100">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-xs font-bold text-red-600 uppercase flex items-center">
+                            <label for="goal1Input" class="text-xs font-bold text-red-600 uppercase flex items-center">
                                 <span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
                                 Priority 1: Critical (₹)
                             </label>
@@ -423,7 +423,7 @@
                         </div>
                         <input type="range" id="goal1Range" min="0" max="50000000" step="100000" value="5000000" class="w-full py-1 cursor-pointer" aria-label="Priority 1: Critical (₹) slider">
                         <div class="flex justify-between items-center mt-3">
-                            <label class="text-xs text-slate-500">Timeline (Years):</label>
+                            <label for="year1Input" class="text-xs text-slate-500">Timeline (Years):</label>
                             <input type="number" inputmode="numeric" id="year1Input" value="20" min="1" class="w-16 px-2 py-1 border border-slate-200 rounded text-right font-bold">
                         </div>
                     </div>
@@ -431,7 +431,7 @@
                     <!-- Goal 2: Essential (e.g. Education) -->
                     <div class="mb-8 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-xs font-bold text-blue-600 uppercase flex items-center">
+                            <label for="goal2Input" class="text-xs font-bold text-blue-600 uppercase flex items-center">
                                 <span class="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
                                 Priority 2: Essential (₹)
                             </label>
@@ -439,7 +439,7 @@
                         </div>
                         <input type="range" id="goal2Range" min="0" max="20000000" step="50000" value="2000000" class="w-full py-1 cursor-pointer" aria-label="Priority 2: Essential (₹) slider">
                         <div class="flex justify-between items-center mt-3">
-                            <label class="text-xs text-slate-500">Timeline (Years):</label>
+                            <label for="year2Input" class="text-xs text-slate-500">Timeline (Years):</label>
                             <input type="number" inputmode="numeric" id="year2Input" value="10" min="1" class="w-16 px-2 py-1 border border-slate-200 rounded text-right font-bold">
                         </div>
                     </div>
@@ -447,7 +447,7 @@
                     <!-- Goal 3: Desirable (e.g. Travel/Car) -->
                     <div class="mb-8 p-4 bg-emerald-50/50 rounded-xl border border-emerald-100">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-xs font-bold text-emerald-600 uppercase flex items-center">
+                            <label for="goal3Input" class="text-xs font-bold text-emerald-600 uppercase flex items-center">
                                 <span class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></span>
                                 Priority 3: Desirable (₹)
                             </label>
@@ -455,7 +455,7 @@
                         </div>
                         <input type="range" id="goal3Range" min="0" max="10000000" step="25000" value="1000000" class="w-full py-1 cursor-pointer" aria-label="Priority 3: Desirable (₹) slider">
                         <div class="flex justify-between items-center mt-3">
-                            <label class="text-xs text-slate-500">Timeline (Years):</label>
+                            <label for="year3Input" class="text-xs text-slate-500">Timeline (Years):</label>
                             <input type="number" inputmode="numeric" id="year3Input" value="5" min="1" class="w-16 px-2 py-1 border border-slate-200 rounded text-right font-bold">
                         </div>
                     </div>
@@ -463,9 +463,9 @@
                     <!-- ROI Setup -->
                     <div class="mb-6">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected ROI (% p.a)</label>
                             <div class="relative w-full sm:w-28">
-                                <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
+                                <input type="number" inputmode="decimal" id="rateInput" value="12" step="any" class="w-full px-3 pr-7 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
                             </div>
                         </div>
@@ -706,12 +706,34 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Goal Priority Planner</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Priority 1: Critical (₹)</strong> and <strong>Timeline (Years)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Priority 2: Essential (₹)</strong> and <strong>Priority 3: Desirable (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Priority Planner Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Should I prioritize a house or retirement?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Should I prioritize a house or retirement?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -720,7 +742,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. How many goals can I plan at once?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How many goals can I plan at once?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -729,7 +751,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does this planner factor in inflation?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does this planner factor in inflation?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -738,7 +760,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. What if I can't meet the required SIP?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What if I can't meet the required SIP?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -747,7 +769,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Should short-term goals be in equity?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Should short-term goals be in equity?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -756,7 +778,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. How often should I re-prioritize?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How often should I re-prioritize?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -765,7 +787,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. Can I reach my goals faster?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can I reach my goals faster?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -774,7 +796,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Is tax accounted for in this planner?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is tax accounted for in this planner?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1081,8 +1103,9 @@ International Money Transfer
 
         function calculateSip(fv, years, roi) {
             if (fv <= 0 || years <= 0) return 0;
-            const i = (roi / 12) / 100;
             const n = years * 12;
+            if (roi <= 0) return fv / n;
+            const i = (roi / 12) / 100;
             return fv / (((Math.pow(1 + i, n) - 1) / i) * (1 + i));
         }
 
@@ -1102,18 +1125,24 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const roi = parseFloat(elements.rate.value) || 0;
+            const roi = Math.max(0, parseFloat(elements.rate.value) || 0);
+            const g1v = Math.max(0, parseFloat(elements.g1.value) || 0);
+            const g2v = Math.max(0, parseFloat(elements.g2.value) || 0);
+            const g3v = Math.max(0, parseFloat(elements.g3.value) || 0);
+            const y1v = Math.max(1, parseFloat(elements.y1.value) || 1);
+            const y2v = Math.max(1, parseFloat(elements.y2.value) || 1);
+            const y3v = Math.max(1, parseFloat(elements.y3.value) || 1);
             
-            const s1 = calculateSip(parseFloat(elements.g1.value), parseFloat(elements.y1.value), roi);
-            const s2 = calculateSip(parseFloat(elements.g2.value), parseFloat(elements.y2.value), roi);
-            const s3 = calculateSip(parseFloat(elements.g3.value), parseFloat(elements.y3.value), roi);
+            const s1 = calculateSip(g1v, y1v, roi);
+            const s2 = calculateSip(g2v, y2v, roi);
+            const s3 = calculateSip(g3v, y3v, roi);
             
             const totalSip = s1 + s2 + s3;
-            const totalGoal = parseFloat(elements.g1.value) + parseFloat(elements.g2.value) + parseFloat(elements.g3.value);
+            const totalGoal = g1v + g2v + g3v;
 
             // UI Text
             elements.result.textContent = formatIndian(totalSip, false);
-            elements.mobileP1.textContent = formatIndian(parseFloat(elements.g1.value));
+            elements.mobileP1.textContent = formatIndian(g1v);
             elements.mobileTotal.textContent = formatIndian(totalGoal);
             
             elements.status.textContent = totalSip > 50000 ? "Aggressive Strategy" : "Moderate Strategy";
@@ -1138,9 +1167,9 @@ International Money Transfer
         function renderTable(s1, s2, s3) {
             elements.table.innerHTML = '';
             const goals = [
-                { tier: 'Critical (P1)', target: parseFloat(elements.g1.value), horizon: parseFloat(elements.y1.value), sip: s1, color: 'text-red-600' },
-                { tier: 'Essential (P2)', target: parseFloat(elements.g2.value), horizon: parseFloat(elements.y2.value), sip: s2, color: 'text-blue-600' },
-                { tier: 'Desirable (P3)', target: parseFloat(elements.g3.value), horizon: parseFloat(elements.y3.value), sip: s3, color: 'text-emerald-600' }
+                { tier: 'Critical (P1)', target: Math.max(0, parseFloat(elements.g1.value) || 0), horizon: Math.max(1, parseFloat(elements.y1.value) || 1), sip: s1, color: 'text-red-600' },
+                { tier: 'Essential (P2)', target: Math.max(0, parseFloat(elements.g2.value) || 0), horizon: Math.max(1, parseFloat(elements.y2.value) || 1), sip: s2, color: 'text-blue-600' },
+                { tier: 'Desirable (P3)', target: Math.max(0, parseFloat(elements.g3.value) || 0), horizon: Math.max(1, parseFloat(elements.y3.value) || 1), sip: s3, color: 'text-emerald-600' }
             ];
 
             goals.forEach(goal => {
@@ -1154,6 +1183,14 @@ International Money Transfer
                 `;
                 elements.table.appendChild(row);
             });
+        }
+
+        function resetCalculator() {
+            elements.g1.value = 5000000; elements.g1Ran.value = 5000000; elements.y1.value = 20;
+            elements.g2.value = 2000000; elements.g2Ran.value = 2000000; elements.y2.value = 10;
+            elements.g3.value = 1000000; elements.g3Ran.value = 1000000; elements.y3.value = 5;
+            elements.rate.value = 12; elements.rateRan.value = 12;
+            updateCalculations();
         }
 
         function setupSync(input, range) {

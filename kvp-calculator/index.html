@@ -154,10 +154,6 @@
 </script>
 
     <link rel="stylesheet" href="/css/style.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
         .gradient-text { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; }
@@ -389,7 +385,7 @@
                     <!-- Total Investment -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Total Investment Amount</label>
+                            <label for="investmentInput" class="font-semibold text-slate-700">Total Investment Amount</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                                 <input type="number" inputmode="decimal" id="investmentInput" value="100000" min="1000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -405,7 +401,7 @@
                     <!-- Interest Rate -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Annual Interest Rate (%)</label>
+                            <label for="rateInput" class="font-semibold text-slate-700">Annual Interest Rate (%)</label>
                             <div class="relative">
                                 <input type="number" inputmode="decimal" id="rateInput" value="7.5" min="1" step="any" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -633,6 +629,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Kisan Vikas Patra KVP Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Investment Amount</strong> and <strong>Annual Interest Rate (%)</strong> with your exact figures (currency: ₹).</li>
+            <li><strong>Review the breakdown card &amp; table</strong> that update automatically as you adjust each field.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Your Income Tax Slab</th><th class="p-3 font-semibold">Post-Tax Real Return</th><th class="p-3 font-semibold">Practical Takeaway</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">0% – 10% slab</td><td class="p-3 font-bold text-emerald-700">Best Fixed-Income Fit</td><td class="p-3 text-slate-700">Keeps most of the nominal interest; ideal for safety &amp; regular income.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">20% slab</td><td class="p-3 font-bold text-amber-700">Moderate Inflation Drag</td><td class="p-3 text-slate-700">Use for short goals (≤ 3 yrs) and emergency reserves.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">30% slab</td><td class="p-3 font-bold text-rose-700">Low Post-Tax Yield</td><td class="p-3 text-slate-700">Compare against PPF (tax-free) or arbitrage funds (equity taxation) for longer parking.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Bank FD/RD interest is taxed yearly on accrual at your slab rate. Check bank TDS thresholds before locking large deposits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -924,16 +942,16 @@ International Money Transfer
         }
 
         function calculateKVP() {
-            let principal = parseFloat(elements.invInput.value) || 0;
+            let principal = Math.max(0, parseFloat(elements.invInput.value) || 0);
             let rate = parseFloat(elements.rateInput.value) || 0;
             
             // Constrain minimum visually for safety
-            if(principal < 1000) principal = 1000;
-            if(rate <= 0) rate = 0.1; // Prevent infinity
+            if (principal > 0 && principal < 1000) principal = 1000;
+            if (rate <= 0) rate = 0.1; // Prevent infinity
 
-            // Math logic to find months to double
+            // Math logic to find months to double (round matches official 115 months at 7.5% p.a.)
             const yearsToDouble = Math.log(2) / Math.log(1 + (rate / 100));
-            const totalMonths = Math.ceil(yearsToDouble * 12);
+            const totalMonths = Math.round(yearsToDouble * 12);
             
             const displayYears = Math.floor(totalMonths / 12);
             const displayMonths = totalMonths % 12;
@@ -948,6 +966,21 @@ International Money Transfer
 
             elements.principalVal.textContent = formatIndian(principal);
             elements.maturityVal.textContent = formatIndian(principal * 2);
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const postTax30 = principal + principal * (1 - 0.312);
+                insightsBox.innerHTML = `<strong>KVP Summary:</strong> At <strong>${rate}% p.a.</strong>, <strong>${formatIndian(principal)}</strong> doubles to <strong>${formatIndian(principal * 2)}</strong> in <strong>${totalMonths} months</strong>. Interest (<strong>${formatIndian(principal)}</strong>) has no 80C deduction and is taxable at slab (approx. <strong>${formatIndian(postTax30)}</strong> post-tax at 30% + 4% cess; no TDS deducted).`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.invInput.value = 100000;
+            elements.invRange.max = 5000000;
+            elements.invRange.value = 100000;
+            elements.rateInput.value = 7.5;
+            elements.rateRange.value = 7.5;
+            calculateKVP();
         }
 
         function applyExample(amount) {
@@ -975,13 +1008,7 @@ International Money Transfer
             setupSync(elements.invInput, elements.invRange, true);
             setupSync(elements.rateInput, elements.rateRange, true);
             
-            elements.resetBtn.addEventListener('click', () => {
-                elements.invInput.value = 100000;
-                elements.invRange.value = 100000;
-                elements.rateInput.value = 7.5;
-                elements.rateRange.value = 7.5;
-                calculateKVP();
-            });
+            elements.resetBtn.addEventListener('click', resetCalculator);
             
             elements.invInput.addEventListener('blur', () => {
                 let val = parseFloat(elements.invInput.value) || 0;

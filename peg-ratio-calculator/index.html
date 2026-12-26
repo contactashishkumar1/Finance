@@ -368,7 +368,7 @@
                 <!-- Current P/E Ratio -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Price to Earnings (P/E) Ratio</label>
+                        <label for="peInput" class="font-semibold text-slate-700">Price to Earnings (P/E) Ratio</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="peInput" value="24.0" min="1" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">x</span>
@@ -380,7 +380,7 @@
                 <!-- Expected EPS Growth Rate (%) -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Expected EPS Growth Rate (p.a.)</label>
+                        <label for="growthInput" class="font-semibold text-slate-700">Expected EPS Growth Rate (p.a.)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="growthInput" value="30.0" min="1" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">%</span>
@@ -392,7 +392,7 @@
                 <!-- Dividend Yield (%) (Optional) -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Annual Dividend Yield (%)</label>
+                        <label for="divYieldInput" class="font-semibold text-slate-700">Annual Dividend Yield (%)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="divYieldInput" value="1.5" min="0" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">%</span>
@@ -415,7 +415,7 @@
                         </div>
                         <div>
                             <p class="text-blue-200 text-xs">Valuation Status</p>
-                            <p class="text-xl font-bold text-emerald-300 mt-1" id="valuationStatusVal">UNDERVALUED (< 1.0)</p>
+                            <p class="text-xl font-bold text-emerald-300 mt-1" id="valuationStatusVal">UNDERVALUED (&lt; 1.0)</p>
                         </div>
                     </div>
                 
@@ -467,17 +467,17 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 bg-white">
                         <tr>
-                            <td class="p-3.5 font-bold text-emerald-600">< 1.0</td>
+                            <td class="p-3.5 font-bold text-emerald-600">&lt; 1.0</td>
                             <td class="p-3.5 font-semibold text-emerald-600">Undervalued (Bargain Growth)</td>
                             <td class="p-3.5 text-slate-700">Growth rate exceeds P/E multiple; prime GARP candidate</td>
                         </tr>
                         <tr>
-                            <td class="p-3.5 font-bold text-blue-600">1.0 = 1.0</td>
+                            <td class="p-3.5 font-bold text-blue-600">1.0 – 1.5</td>
                             <td class="p-3.5 font-semibold text-slate-800">Fairly Valued</td>
-                            <td class="p-3.5 text-slate-700">Stock price accurately reflects expected EPS growth rate</td>
+                            <td class="p-3.5 text-slate-700">Stock price broadly reflects expected EPS growth rate</td>
                         </tr>
                         <tr>
-                            <td class="p-3.5 font-bold text-rose-600">> 1.5</td>
+                            <td class="p-3.5 font-bold text-rose-600">&gt; 1.5</td>
                             <td class="p-3.5 font-semibold text-rose-600">Overvalued</td>
                             <td class="p-3.5 text-rose-600 font-bold">P/E ratio is too high relative to realistic EPS growth</td>
                         </tr>
@@ -489,9 +489,9 @@
             
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">Price/Earnings-to-Growth (PEG) Valuation Rules</h3>
         <ul class="list-disc pl-5 space-y-2 text-slate-700 text-sm">
-            <li><strong>Undervalued (PEG < 1.0):</strong> Stock P/E ratio is lower than its expected annual EPS growth rate (Peter Lynch GARP bargain).</li>
-            <li><strong>Fairly Valued (PEG = 1.0):</strong> Stock price accurately reflects earnings growth prospects.</li>
-            <li><strong>Overvalued (PEG > 1.5):</strong> P/E multiple is excessively inflated relative to realistic EPS growth.</li>
+            <li><strong>Undervalued (PEG &lt; 1.0):</strong> Stock P/E ratio is lower than its expected annual EPS growth rate (Peter Lynch GARP bargain).</li>
+            <li><strong>Fairly Valued (PEG 1.0–1.5):</strong> Stock price broadly reflects earnings growth prospects.</li>
+            <li><strong>Overvalued (PEG &gt; 1.5):</strong> P/E multiple is excessively inflated relative to realistic EPS growth.</li>
         </ul>
 
         <h3 class="text-xl font-bold text-slate-800 mt-8 mb-3">GARP (Growth At A Reasonable Price) Strategy</h3>
@@ -612,6 +612,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the PEG Ratio Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Price to Earnings (P/E) Ratio</strong> and <strong>Expected EPS Growth Rate (p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Annual Dividend Yield (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Relative Benchmark Read</th><th class="p-3 font-semibold">Signal</th><th class="p-3 font-semibold">Don't Analyze Alone</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Stronger than 5-yr avg &amp; peers</td><td class="p-3 font-bold text-emerald-700">Healthy Quality / Return</td><td class="p-3 text-slate-700">Confirm growth is driven by cash flows, not just rising leverage.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">In line with sector median</td><td class="p-3 font-bold text-amber-700">Fair / Neutral</td><td class="p-3 text-slate-700">Check balance-sheet debt, consistency, and earnings durability.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Weaker than peers or negative</td><td class="p-3 font-bold text-rose-700">Caution / Value Trap Risk</td><td class="p-3 text-slate-700">Verify whether it's a one-off cyclical dip or structural deterioration.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Compare ratios only within the <em>same</em> sector (e.g., banks vs banks, IT vs IT) — capital-heavy sectors naturally carry different medians.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -893,12 +915,24 @@ International Money Transfer
         };
 
         function calculatePeg() {
-            const pe = parseFloat(elements.peInput.value) || 1;
-            const growth = parseFloat(elements.growthInput.value) || 1;
-            const divYield = parseFloat(elements.divYieldInput.value) || 0;
+            const pe = Math.max(0, parseFloat(elements.peInput.value) || 0);
+            const growth = parseFloat(elements.growthInput.value) || 0;
+            const divYield = Math.max(0, parseFloat(elements.divYieldInput.value) || 0);
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (growth <= 0) {
+                elements.pegVal.textContent = "N/A";
+                elements.pegyVal.textContent = (growth + divYield) > 0 ? (pe / (growth + divYield)).toFixed(2) : "N/A";
+                elements.valuationStatusVal.textContent = "Growth Must Be > 0%";
+                elements.valuationStatusVal.className = "text-xl font-bold text-amber-300";
+                elements.garpRatingDisp.textContent = "Enter positive EPS growth";
+                elements.garpRatingDisp.className = "font-bold text-amber-600";
+                if (insightsEl) insightsEl.innerHTML = `PEG is undefined when expected EPS growth is zero or negative. Use P/B, EV/Sales, or normalized earnings instead.`;
+                return;
+            }
 
             const peg = pe / growth;
-            const pegy = pe / (growth + divYield);
+            const pegy = (growth + divYield) > 0 ? pe / (growth + divYield) : 0;
 
             elements.pegVal.textContent = peg.toFixed(2);
             elements.pegyVal.textContent = pegy.toFixed(2);
@@ -908,17 +942,29 @@ International Money Transfer
                 elements.valuationStatusVal.className = "text-xl font-bold text-emerald-300";
                 elements.garpRatingDisp.textContent = "Attractive Growth Buy (Peter Lynch GARP)";
                 elements.garpRatingDisp.className = "font-bold text-emerald-600";
-            } else if (peg <= 1.2) {
-                elements.valuationStatusVal.textContent = "FAIRLY VALUED (~ 1.0)";
+                if (insightsEl) insightsEl.innerHTML = `<strong>GARP Bargain:</strong> At P/E ${pe}x and ${growth}% EPS growth, PEG is <strong>${peg.toFixed(2)}</strong> (PEGY <strong>${pegy.toFixed(2)}</strong> including ${divYield}% dividend yield). Verify that growth is sustainable and not from a one-time base effect.`;
+            } else if (peg <= 1.5) {
+                elements.valuationStatusVal.textContent = "FAIRLY VALUED (1.0–1.5)";
                 elements.valuationStatusVal.className = "text-xl font-bold text-white";
                 elements.garpRatingDisp.textContent = "Fair Valuation Target";
                 elements.garpRatingDisp.className = "font-bold text-blue-600";
+                if (insightsEl) insightsEl.innerHTML = `<strong>Reasonably Priced:</strong> PEG of <strong>${peg.toFixed(2)}</strong> (PEGY <strong>${pegy.toFixed(2)}</strong>) implies the market is pricing in the ${growth}% EPS growth fairly.`;
             } else {
-                elements.valuationStatusVal.textContent = "OVERVALUED (> 1.2)";
+                elements.valuationStatusVal.textContent = "OVERVALUED (> 1.5)";
                 elements.valuationStatusVal.className = "text-xl font-bold text-rose-300";
                 elements.garpRatingDisp.textContent = "Expensive relative to EPS Growth";
                 elements.garpRatingDisp.className = "font-bold text-rose-600";
+                if (insightsEl) insightsEl.innerHTML = `<strong>Rich Valuation:</strong> PEG of <strong>${peg.toFixed(2)}</strong> (PEGY <strong>${pegy.toFixed(2)}</strong>) sits above 1.5. Either EPS growth must accelerate above ${(pe / 1.5).toFixed(1)}% p.a. or the P/E multiple faces compression risk.`;
             }
+        }
+
+        function resetCalculator() {
+            elements.peInput.value = 24.0;
+            elements.peRange.value = 24.0;
+            elements.growthInput.value = 30.0;
+            elements.growthRange.value = 30.0;
+            elements.divYieldInput.value = 1.5;
+            calculatePeg();
         }
 
         function setupSync(input, range) {

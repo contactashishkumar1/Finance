@@ -363,12 +363,12 @@
             
             <!-- Inputs -->
             <div class="lg:col-span-6 bg-white rounded-2xl p-6 md:p-8 card-shadow border border-slate-100 space-y-6">
-                <h2 class="text-xl font-bold text-slate-800 border-b pb-3">Portfolio Portfolio</h2>
+                <h2 class="text-xl font-bold text-slate-800 border-b pb-3">Portfolio Details</h2>
 
                 <!-- Equity Mutual Fund Value -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Equity Mutual Funds Value (50% LTV)</label>
+                        <label for="equityInput" class="font-semibold text-slate-700">Equity Mutual Funds Value (50% LTV)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="equityInput" value="1000000" min="0" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -380,7 +380,7 @@
                 <!-- Debt Mutual Fund Value -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Debt Mutual Funds Value (80% LTV)</label>
+                        <label for="debtInput" class="font-semibold text-slate-700">Debt Mutual Funds Value (80% LTV)</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="debtInput" value="500000" min="0" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -392,7 +392,7 @@
                 <!-- Loan Amount Utilized -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Amount You Wish to Withdraw</label>
+                        <label for="utilizedInput" class="font-semibold text-slate-700">Amount You Wish to Withdraw</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="utilizedInput" value="400000" min="10000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -404,7 +404,7 @@
                 <!-- Interest Rate -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Overdraft Interest Rate (p.a.)</label>
+                        <label for="rateInput" class="font-semibold text-slate-700">Overdraft Interest Rate (p.a.)</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="rateInput" value="10.5" min="8" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -631,6 +631,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Loan Against Mutual Funds Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Equity Mutual Funds Value (50% LTV)</strong> and <strong>Debt Mutual Funds Value (80% LTV)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Amount You Wish to Withdraw</strong> and <strong>Overdraft Interest Rate (p.a.)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -921,8 +943,8 @@ International Money Transfer
         }
 
         function calculateLamf() {
-            const equityVal = parseFloat(elements.equityInput.value) || 0;
-            const debtVal = parseFloat(elements.debtInput.value) || 0;
+            const equityVal = Math.max(0, parseFloat(elements.equityInput.value) || 0);
+            const debtVal = Math.max(0, parseFloat(elements.debtInput.value) || 0);
             
             const totalPortfolio = equityVal + debtVal;
             const maxLimit = (equityVal * 0.50) + (debtVal * 0.80);
@@ -934,7 +956,7 @@ International Money Transfer
             elements.utilizedRange.max = effectiveMax;
             elements.utilizedInput.max = effectiveMax;
 
-            const rate = parseFloat(elements.rateInput.value) || 0;
+            const rate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
             const monthlyInterest = (utilized * (rate / 100)) / 12;
             const unutilized = Math.max(0, maxLimit - utilized);
             const blendedLtv = totalPortfolio > 0 ? ((maxLimit / totalPortfolio) * 100).toFixed(1) : 0;
@@ -946,6 +968,22 @@ International Money Transfer
             elements.utilizedDisp.textContent = formatIndian(utilized);
             elements.unutilizedDisp.textContent = formatIndian(unutilized);
             elements.monthlyInterestDisp.textContent = formatIndian(monthlyInterest) + " / mo";
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const capNote = rawUtilized > maxLimit ? ` (Capped at your ${formatIndian(maxLimit)} LTV limit.)` : '';
+                const eqShare = totalPortfolio > 0 ? (equityVal / totalPortfolio) * 100 : 0;
+                const marginNote = eqShare >= 60 ? ' Keep a 15–20% buffer against market drops to avoid margin calls.' : '';
+                insightsBox.innerHTML = `<strong>Overdraft Note:</strong> Interest of <strong>${formatIndian(monthlyInterest)}/mo</strong> applies <em>only</em> on the <strong>${formatIndian(utilized)}</strong> withdrawn (daily reducing basis).${capNote}${marginNote}`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.equityInput.value = 1000000; elements.equityRange.value = 1000000;
+            elements.debtInput.value = 500000; elements.debtRange.value = 500000;
+            elements.utilizedInput.value = 400000; elements.utilizedRange.value = 400000;
+            elements.rateInput.value = 10.5; elements.rateRange.value = 10.5;
+            calculateLamf();
         }
 
         function setupSync(input, range) {

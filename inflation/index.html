@@ -89,7 +89,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What inflation rate should I assume for India?",
+      "name": "What inflation rate should I assume for India?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Historically, 6% is a safe average for long-term planning. For medical or education, assume 8-10%."
@@ -97,7 +97,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What is the \"Rule of 72\" in inflation?",
+      "name": "What is the \"Rule of 72\" in inflation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Divide 72 by the inflation rate. At 6% inflation, costs double every 12 years (72/6)."
@@ -105,7 +105,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. How accurate are inflation calculators?",
+      "name": "How accurate are inflation calculators?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "They are mathematically exact based on your inputs. However, actual market inflation varies year-on-year."
@@ -113,7 +113,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Is CAGR better than FD to beat inflation?",
+      "name": "Is CAGR better than FD to beat inflation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Equity CAGR (12-15%) usually beats inflation easily, whereas FDs (7%) barely provide any real growth after tax."
@@ -121,7 +121,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. What is lifestyle inflation?",
+      "name": "What is lifestyle inflation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This occurs when your spending increases as your income grows, often faster than the actual inflation rate."
@@ -129,7 +129,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. Why does the RBI raise interest rates when inflation is high?",
+      "name": "Why does the RBI raise interest rates when inflation is high?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Higher rates reduce the money supply and demand, which helps cool down rising prices."
@@ -137,7 +137,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. Does inflation affect my EMI?",
+      "name": "Does inflation affect my EMI?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Indirectly, yes. High inflation leads to repo rate hikes, which increases floating-rate loan EMIs."
@@ -145,7 +145,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. What is \"Purchasing Power\"?",
+      "name": "What is \"Purchasing Power\"?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It is the amount of goods or services that one unit of currency can buy. It falls as inflation rises."
@@ -153,7 +153,7 @@
     },
     {
       "@type": "Question",
-      "name": "9. Is zero inflation good?",
+      "name": "Is zero inflation good?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Generally, moderate inflation (4-6%) is considered healthy for an economy as it encourages spending and investment."
@@ -161,7 +161,7 @@
     },
     {
       "@type": "Question",
-      "name": "10. Can I calculate inflation for a single month?",
+      "name": "Can I calculate inflation for a single month?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes, set the years to 1 in our tool to see the annual impact, or divide the rate by 12 for a rough monthly estimate."
@@ -412,7 +412,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Amount Today (₹)</label>
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Amount Today (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="100000" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all" step="any">
                         </div>
                         <input type="range" id="monthlyRange" min="0" max="10000000" step="50000" value="100000" class="w-full" aria-label="Amount Today (₹) slider">
@@ -420,7 +420,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Inflation Rate (%)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Inflation Rate (%)</label>
                             <input type="number" inputmode="decimal" id="rateInput" value="6" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="rateRange" min="1" max="20" step="0.1" value="6" class="w-full" aria-label="Inflation Rate (%) slider">
@@ -433,7 +433,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Period (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="10" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="50" value="10" class="w-full" aria-label="Period (Years) slider">
@@ -569,8 +569,8 @@
                 <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4">
                     <p>In financial planning, the "Nominal Return" is what your bank or broker tells you. The "Real Return" is what you actually keep after accounting for inflation.</p>
                     <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
-                        <p class="font-bold text-blue-900">Formula: Real Return = Nominal Return - Inflation Rate</p>
-                        <p class="mt-2 text-blue-800"><strong>Example:</strong> If your portfolio delivers a 12% return and inflation is 6%, your real return is 6%. If you invest in a safe instrument giving 5.5% while inflation is 6%, your real return is <strong>-0.5% (wealth destruction)</strong>.</p>
+                        <p class="font-bold text-blue-900">Exact (Fisher) Formula: Real Return = [(1 + Nominal) ÷ (1 + Inflation)] − 1</p>
+                        <p class="mt-2 text-blue-800"><strong>Example:</strong> At 12% nominal return and 6% inflation, your exact real return is <strong>5.66%</strong> (approx. 6%). If your portfolio yields 5.5% while inflation is 6%, your real return is <strong>−0.47% (purchasing-power loss)</strong>.</p>
                     </div>
                     <p>Use our <a href="/xirr/" class="text-blue-600 underline">XIRR Calculator</a> to find your precise nominal returns and then subtract the inflation rate found here to get your real growth.</p>
                 </div>
@@ -634,19 +634,41 @@
         </div>
     </div>
 </section>
-<section class="max-w-4xl mx-auto py-10" id="faqs">
+<section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Inflation Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Amount Today (₹)</strong> and <strong>Inflation Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Period (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">1. What inflation rate should I assume for India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Historically, 6% is a safe average for long-term planning. For medical or education, assume 8-10%.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">2. What is the "Rule of 72" in inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Divide 72 by the inflation rate. At 6% inflation, costs double every 12 years (72/6).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">3. How accurate are inflation calculators?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">They are mathematically exact based on your inputs. However, actual market inflation varies year-on-year.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">4. Is CAGR better than FD to beat inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Equity <a href="/cagr/" class="text-blue-600 underline">CAGR</a> (12-15%) usually beats inflation easily, whereas FDs (7%) barely provide any real growth after tax.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">5. What is lifestyle inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">This occurs when your spending increases as your income grows, often faster than the actual inflation rate.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">6. Why does the RBI raise interest rates when inflation is high?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Higher rates reduce the money supply and demand, which helps cool down rising prices.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">7. Does inflation affect my EMI?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Indirectly, yes. High inflation leads to repo rate hikes, which increases floating-rate <a href="/emi/" class="text-blue-600 underline">loan EMIs</a>.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">8. What is "Purchasing Power"?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">It is the amount of goods or services that one unit of currency can buy. It falls as inflation rises.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">9. Is zero inflation good?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Generally, moderate inflation (4-6%) is considered healthy for an economy as it encourages spending and investment.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">10. Can I calculate inflation for a single month?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Yes, set the years to 1 in our tool to see the annual impact, or divide the rate by 12 for a rough monthly estimate.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What inflation rate should I assume for India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Historically, 6% is a safe average for long-term planning. For medical or education, assume 8-10%.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the "Rule of 72" in inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Divide 72 by the inflation rate. At 6% inflation, costs double every 12 years (72/6).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">How accurate are inflation calculators?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">They are mathematically exact based on your inputs. However, actual market inflation varies year-on-year.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Is CAGR better than FD to beat inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Equity <a href="/cagr/" class="text-blue-600 underline">CAGR</a> (12-15%) usually beats inflation easily, whereas FDs (7%) barely provide any real growth after tax.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is lifestyle inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">This occurs when your spending increases as your income grows, often faster than the actual inflation rate.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Why does the RBI raise interest rates when inflation is high?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Higher rates reduce the money supply and demand, which helps cool down rising prices.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Does inflation affect my EMI?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Indirectly, yes. High inflation leads to repo rate hikes, which increases floating-rate <a href="/emi/" class="text-blue-600 underline">loan EMIs</a>.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is "Purchasing Power"?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">It is the amount of goods or services that one unit of currency can buy. It falls as inflation rises.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Is zero inflation good?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Generally, moderate inflation (4-6%) is considered healthy for an economy as it encourages spending and investment.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Can I calculate inflation for a single month?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Yes, set the years to 1 in our tool to see the annual impact, or divide the rate by 12 for a rough monthly estimate.</div></details>
                 </div>
             </section>
 
@@ -953,10 +975,14 @@ International Money Transfer
 
         function setRate(rate) { elements.rateInput.value = rate; elements.rateRange.value = rate; updateCalculations(); }
 
+        function resetCalculator() {
+            applyExample(100000, 6, 10);
+        }
+
         function updateCalculations() {
-            const PV = parseFloat(elements.amountInput.value) || 0;
-            const r = (parseFloat(elements.rateInput.value) || 0) / 100;
-            const n = parseFloat(elements.yearsInput.value) || 0;
+            const PV = Math.max(0, parseFloat(elements.amountInput.value) || 0);
+            const r = Math.max(0, parseFloat(elements.rateInput.value) || 0) / 100;
+            const n = Math.min(100, Math.max(0, Math.round(parseFloat(elements.yearsInput.value) || 0)));
 
             const FV = PV * Math.pow(1 + r, n);
             const ppVal = PV / Math.pow(1 + r, n);
@@ -965,12 +991,12 @@ International Money Transfer
             elements.investedLabel.textContent = "Today: " + formatCompact(PV);
             elements.returnsLabel.textContent = "Future Cost: " + formatCompact(FV);
 
-            const basePerc = (PV / (FV || 1)) * 100;
+            const basePerc = FV > 0 ? Math.min(100, (PV / FV) * 100) : 100;
             elements.investedBar.style.width = basePerc + "%";
             elements.returnsBar.style.width = (100 - basePerc) + "%";
 
             elements.insightsBox.innerHTML = `
-                <p>💡 <strong>Insight:</strong> ${formatInr(PV)} today will require <strong>${formatInr(FV)}</strong> after ${n} years at ${elements.rateInput.value}% inflation.</p>
+                <p>💡 <strong>Insight:</strong> ${formatInr(PV)} today will require <strong>${formatInr(FV)}</strong> after ${n} years at ${(r * 100).toFixed(1).replace(/\.0$/, '')}% inflation.</p>
                 <p class="mt-2 text-red-600 font-medium">⚠️ Purchasing Power: Your current savings will only buy what <strong>${formatInr(ppVal)}</strong> buys today.</p>
             `;
 
@@ -990,7 +1016,7 @@ International Money Transfer
 
         function renderChart(pv, rate, years) {
             const chartEl = document.getElementById('inflationChart');
-            if(!chartEl) return;
+            if(!chartEl || typeof Chart === 'undefined') return;
             const ctx = chartEl.getContext('2d');
             const labels = []; const fvData = []; const ppData = [];
             for (let y = 0; y <= years; y++) {
@@ -1031,11 +1057,16 @@ International Money Transfer
             setupSync(elements.rateInput, elements.rateRange);
             setupSync(elements.yearsInput, elements.yearsRange);
             elements.calcBtn.addEventListener('click', updateCalculations);
-            
-            // Wait for Chart.js to be available if defer is used
+
+            // Compute numbers immediately so UI works even if Chart.js CDN is slow/offline
+            updateCalculations();
+            let chartTries = 0;
             const checkChart = setInterval(() => {
+                chartTries++;
                 if (typeof Chart !== 'undefined') {
                     updateCalculations();
+                    clearInterval(checkChart);
+                } else if (chartTries >= 50) {
                     clearInterval(checkChart);
                 }
             }, 100);

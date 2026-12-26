@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surrender LIC/ULIP vs Paid-Up vs Continue Calculator</title>
-    <meta name="description" content="Compare surrendering an old LIC/ULIP policy vs keeping it paid-up vs continuing premiums. Includes IRDAI Oct 2024 SSV rule, paid-up formula &amp; exact remaining IRR.">
+    <meta name="description" content="Compare surrendering an old LIC/ULIP vs paid-up vs continuing premiums. Includes IRDAI Oct 2024 SSV rule, paid-up formula &amp; remaining IRR.">
     <meta name="author" content="ArthCalculator">
     <meta name="last-modified" content="2026-12-21">
     <meta name="robots" content="index, follow">
@@ -21,7 +21,7 @@
     <link rel="apple-touch-icon" href="/favicon.png">
 
     <meta property="og:title" content="Surrender LIC/ULIP vs Paid-Up vs Continue Calculator">
-    <meta property="og:description" content="Compare surrendering an old LIC/ULIP policy vs keeping it paid-up vs continuing premiums. Includes IRDAI Oct 2024 SSV rule, paid-up formula &amp; exact remaining IRR.">
+    <meta property="og:description" content="Compare surrendering an old LIC/ULIP vs paid-up vs continuing premiums. Includes IRDAI Oct 2024 SSV rule, paid-up formula &amp; remaining IRR.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/surrender-policy-vs-paid-up-decision/">
     <meta property="og:site_name" content="ArthCalculator">
@@ -29,7 +29,7 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Surrender LIC/ULIP vs Paid-Up vs Continue Calculator">
-    <meta name="twitter:description" content="Compare surrendering an old LIC/ULIP policy vs keeping it paid-up vs continuing premiums. Includes IRDAI Oct 2024 SSV rule, paid-up formula &amp; exact remaining IRR.">
+    <meta name="twitter:description" content="Compare surrendering an old LIC/ULIP vs paid-up vs continuing premiums. Includes IRDAI Oct 2024 SSV rule, paid-up formula &amp; remaining IRR.">
     <meta name="twitter:image" content="https://arthcalculator.in/og/mutual-funds.jpg">
     <meta name="twitter:site" content="@ArthCalculator">
 
@@ -383,7 +383,29 @@
         </article>
 
         <!-- FAQs -->
-        <section id="faqs" class="space-y-4">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Surrender Policy vs Paid-Up vs Continue Paying</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Policy Type</strong> and <strong>Basic Sum Assured (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Annual Premium (₹)</strong> and <strong>Total Premium Terms (Yrs)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Compare the winning gap</strong> in the chart and table below, then test one assumption at a time (rate, return, or horizon).</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Net Wealth / Cost Gap</th><th class="p-3 font-semibold">Decision Signal</th><th class="p-3 font-semibold">What to Do Next</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap under 5% (close call)</td><td class="p-3 font-bold text-amber-700">Virtual Tie</td><td class="p-3 text-slate-700">Pick the option with higher liquidity, lower paperwork, or lower stress.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap of 5% – 15%</td><td class="p-3 font-bold text-blue-700">Meaningful Edge</td><td class="p-3 text-slate-700">Stress-test your return or rate assumption by ±2% before committing.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Gap above 15%</td><td class="p-3 font-bold text-emerald-700">Clear Winner</td><td class="p-3 text-slate-700">Verify lock-in, tax treatment, and upfront cash requirements, then act.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Change one assumption at a time (e.g., expected return or tenure) to check how sensitive the winning option is.</div>
+    </section>
+
+    <section id="faqs" class="space-y-4">
             <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
             <div class="space-y-3">
                 <details class="group bg-white border border-slate-200 rounded-xl overflow-hidden">
@@ -828,8 +850,11 @@ International Money Transfer
 
             const nPremLeft = Math.min(remainYrs, Math.max(0, Math.round(totalPPT - paidYrs)));
             const paidRatio = Math.min(1, paidYrs / totalPPT);
+            const ulipInLockIn = policyType === "ulip" && paidYrs < 5;
             const paidUpMat = policyType === "ulip"
-                ? SV * Math.pow(1 + 0.04, remainYrs)
+                ? (ulipInLockIn
+                    ? SV * Math.pow(1 + 0.04, remainYrs)
+                    : SV * Math.pow(1 + Math.max(0, r - 0.015), remainYrs))
                 : SA * paidRatio + bonus;
 
             // Path 1: Continue Paying
@@ -885,11 +910,11 @@ International Money Transfer
             const irrPuTxt = isFinite(irrContVsPu) ? `${(irrContVsPu * 100).toFixed(2)}%` : "N/A";
 
             document.getElementById("decisionVerdictTitle").textContent = `${best.label} wins by ${ArthDecision.formatINR(lead, { compact: true })}`;
-            document.getElementById("decisionVerdictSub").textContent = `Keeping this policy earns ${isFinite(irrContVsSurr) && irrContVsSurr < r ? "only " : ""}${irrTxt} p.a. incremental IRR over the next ${remainYrs} yrs vs surrendering today (and ${irrPuTxt} vs making it paid-up).${paidYrs === 1 ? " Under IRDAI Oct 2024 rules, eligible traditional plans now pay SSV after 1 completed year." : ""}`;
+            document.getElementById("decisionVerdictSub").textContent = `Keeping this policy earns ${isFinite(irrContVsSurr) && irrContVsSurr < r ? "only " : ""}${irrTxt} p.a. incremental IRR over the next ${remainYrs} yrs vs surrendering today (and ${irrPuTxt} vs making it paid-up).${policyType === "ulip" ? (ulipInLockIn ? " ULIP inside 5-yr lock-in moves to the Discontinued Policy Fund (~4% min)." : " After the 5-yr lock-in, a paid-up ULIP stays invested in your fund (modeled here at expected return minus ~1.5% charges).") : ""}${paidYrs === 1 && policyType !== "ulip" ? " Under IRDAI Oct 2024 rules, eligible traditional plans now pay SSV after 1 completed year." : ""}`;
 
             document.getElementById("decisionMetrics").innerHTML = `
                 <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Continue IRR (Remaining)</p><p class="text-lg font-extrabold ${isFinite(irrContVsSurr) && irrContVsSurr < r ? 'text-rose-600' : 'text-emerald-700'}">${irrTxt}</p></div>
-                <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">${policyType === 'ulip' ? 'ULIP Disc. Value @4%' : 'Paid-Up Maturity'}</p><p class="text-lg font-extrabold text-indigo-700">${ArthDecision.formatINR(paidUpMat, { compact: true })}</p></div>
+                <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">${policyType === 'ulip' ? (ulipInLockIn ? 'ULIP Disc. Value @4%' : 'ULIP Paid-Up (net ~1.5% chg)') : 'Paid-Up Maturity'}</p><p class="text-lg font-extrabold text-indigo-700">${ArthDecision.formatINR(paidUpMat, { compact: true })}</p></div>
                 <div class="bg-white/80 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Best Net Corpus</p><p class="text-lg font-extrabold text-blue-700">${ArthDecision.formatINR(best.val, { compact: true })}</p></div>
             `;
 

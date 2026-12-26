@@ -94,7 +94,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Does property value always appreciate?",
+      "name": "Does property value always appreciate?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. While the long-term trend in India is positive, property values can stagnate or decrease due to oversupply, economic downturns, or local issues."
@@ -102,7 +102,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. How is 'Yield' different from 'Appreciation'?",
+      "name": "How is 'Yield' different from 'Appreciation'?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Appreciation is market price growth, while yield is rental income. Total real estate return = Appreciation + Rental Yield."
@@ -110,7 +110,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Does land appreciate faster than apartments?",
+      "name": "Does land appreciate faster than apartments?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Generally, yes. Land is finite, while buildings depreciate. Apartment appreciation primarily comes from the \"Undivided Share of Land\" (UDS)."
@@ -118,7 +118,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Should I include registration costs in my calculation?",
+      "name": "Should I include registration costs in my calculation?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Registration adds 5-8% to the price in India. To find your true real estate ROI, you must calculate from this higher total acquisition base."
@@ -126,7 +126,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. What is the average ROI of real estate in India?",
+      "name": "What is the average ROI of real estate in India?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "On a nationwide basis, 6-9% is the CAGR for residential real estate. High-demand commercial or select urban land can provide 12-18% ROI."
@@ -153,7 +153,7 @@
       "name": "What are the transaction costs when buying and selling property in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Buying incurs 5% to 7% stamp duty and registration fees, plus 1% to 2% brokerage. Selling incurs capital gains tax (12.5% LTCG without indexation post-Budget 2024/2025) and agent commissions."
+        "text": "Buying incurs 5% to 7% stamp duty and registration fees, plus 1% to 2% brokerage. Selling incurs capital gains tax (12.5% LTCG without indexation post-Budget 2024; resident individuals/HUFs who acquired land/building before July 23, 2024 retain the option to pay 20% with indexation). and agent commissions."
       }
     }
   ]
@@ -401,7 +401,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Purchase Price (₹)</label>
+                            <label for="purchaseInput" class="text-sm font-medium text-slate-600">Purchase Price (₹)</label>
                             <input type="number" inputmode="decimal" id="purchaseInput" value="5000000" min="100000" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="purchaseRange" min="100000" max="50000000" step="100000" value="5000000" class="w-full py-2 cursor-pointer" aria-label="Purchase Price (₹) slider">
@@ -409,7 +409,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Expected Growth (% p.a)</label>
+                            <label for="rateInput" class="text-sm font-medium text-slate-600">Expected Growth (% p.a)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="decimal" id="rateInput" value="8" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">%</span>
@@ -420,7 +420,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Investment Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Investment Period (Years)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="10" min="1" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -431,7 +431,7 @@
 
                     <div class="mb-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                            <label class="text-xs font-bold text-blue-600 uppercase">Incidental Costs (%)</label>
+                            <label for="incidentalIn" class="text-xs font-bold text-blue-600 uppercase">Incidental Costs (%)</label>
                             <input type="number" inputmode="decimal" id="incidentalIn" value="7" step="any" class="w-full sm:w-32 px-3 py-1 border border-blue-200 rounded-lg text-left sm:text-right font-bold text-blue-700 focus:outline-none">
                         </div>
                         <p class="text-[10px] text-blue-400 mt-2 italic text-pretty">Includes stamp duty, registration fees, and initial legal costs.</p>
@@ -720,17 +720,39 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto text-pretty text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Property Appreciation Calculator India (2026)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Purchase Price (₹)</strong> and <strong>Expected Growth (% p.a)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Investment Period (Years)</strong> and <strong>Incidental Costs (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto text-pretty text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">1. Does property value always appreciate?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">No. While the long-term trend in India is positive, property values can stagnate or decrease due to oversupply, economic downturns, or local issues.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">2. How is 'Yield' different from 'Appreciation'?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Appreciation is market price growth, while yield is rental income. Total real estate return = Appreciation + Rental Yield.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">3. Does land appreciate faster than apartments?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Generally, yes. Land is finite, while buildings depreciate. Apartment appreciation primarily comes from the "Undivided Share of Land" (UDS).</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">4. Should I include registration costs in my calculation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Yes. Registration adds 5-8% to the price in India. To find your true real estate ROI, you must calculate from this higher total acquisition base.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">5. What is the average ROI of real estate in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">On a nationwide basis, 6-9% is the CAGR for residential real estate. High-demand commercial or select urban land can provide 12-18% ROI.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. What is a realistic annual property appreciation rate in major Indian metros?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Residential real estate in tier-1 Indian cities (Mumbai, Bengaluru, NCR, Pune) historically appreciates at 6% to 9% CAGR over 10-year horizons, with prime infrastructure corridors outperforming.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How does rental yield add to total real estate returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Total real estate ROI equals annual capital appreciation plus gross rental yield. In India, residential rental yield averages 2.5% to 3.5%, while commercial real estate yields 7% to 9%.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What are the transaction costs when buying and selling property in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Buying incurs 5% to 7% stamp duty and registration fees, plus 1% to 2% brokerage. Selling incurs capital gains tax (12.5% LTCG without indexation post-Budget 2024/2025) and agent commissions.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does property value always appreciate?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">No. While the long-term trend in India is positive, property values can stagnate or decrease due to oversupply, economic downturns, or local issues.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How is 'Yield' different from 'Appreciation'?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Appreciation is market price growth, while yield is rental income. Total real estate return = Appreciation + Rental Yield.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does land appreciate faster than apartments?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Generally, yes. Land is finite, while buildings depreciate. Apartment appreciation primarily comes from the "Undivided Share of Land" (UDS).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Should I include registration costs in my calculation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Yes. Registration adds 5-8% to the price in India. To find your true real estate ROI, you must calculate from this higher total acquisition base.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the average ROI of real estate in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">On a nationwide basis, 6-9% is the CAGR for residential real estate. High-demand commercial or select urban land can provide 12-18% ROI.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is a realistic annual property appreciation rate in major Indian metros?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Residential real estate in tier-1 Indian cities (Mumbai, Bengaluru, NCR, Pune) historically appreciates at 6% to 9% CAGR over 10-year horizons, with prime infrastructure corridors outperforming.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does rental yield add to total real estate returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Total real estate ROI equals annual capital appreciation plus gross rental yield. In India, residential rental yield averages 2.5% to 3.5%, while commercial real estate yields 7% to 9%.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the transaction costs when buying and selling property in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Buying incurs 5% to 7% stamp duty and registration fees, plus 1% to 2% brokerage. Selling incurs capital gains tax (12.5% LTCG without indexation post-Budget 2024; resident individuals/HUFs who acquired land/building before July 23, 2024 retain the option to pay 20% with indexation). and agent commissions.</div></details>
                 </div>
             </section>
         </div>
@@ -1044,14 +1066,15 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const purchasePrice = parseFloat(elements.purchaseIn.value) || 0;
-            const growthRate = parseFloat(elements.rateIn.value) || 0;
-            const years = parseFloat(elements.yearsIn.value) || 0;
-            const incidentalPct = parseFloat(elements.incidentalIn.value) || 0;
+            const purchasePrice = Math.max(0, parseFloat(elements.purchaseIn.value) || 0);
+            const growthRate = Math.max(-99, parseFloat(elements.rateIn.value) || 0);
+            const years = Math.max(0, parseFloat(elements.yearsIn.value) || 0);
+            const incidentalPct = Math.max(0, parseFloat(elements.incidentalIn.value) || 0);
 
-            const acquisitionCost = purchasePrice * (1 + incidentalPct/100);
-            
-            const futureValue = acquisitionCost * Math.pow(1 + (growthRate / 100), years);
+            const acquisitionCost = purchasePrice * (1 + incidentalPct / 100);
+
+            // Compound appreciation on base property value; closing costs are sunk and reduce net gain
+            const futureValue = purchasePrice * Math.pow(1 + (growthRate / 100), years);
             const totalAppreciation = futureValue - acquisitionCost;
             const multiplier = acquisitionCost > 0 ? (futureValue / acquisitionCost) : 0;
             const growthPerc = acquisitionCost > 0 ? (totalAppreciation / acquisitionCost) * 100 : 0;
@@ -1066,12 +1089,18 @@ International Money Transfer
             elements.totalInvestedMobile.textContent = formatIndian(acquisitionCost);
             elements.wealthGainedMobile.textContent = formatIndian(totalAppreciation);
 
-            const costPercent = (acquisitionCost / (futureValue || 1)) * 100 || 0;
-            const appreciationPercent = 100 - costPercent;
+            const costPercent = futureValue > 0 ? Math.max(0, Math.min(100, (acquisitionCost / futureValue) * 100)) : 100;
+            const appreciationPercent = Math.max(0, 100 - costPercent);
             elements.investedBar.style.width = `${costPercent}%`;
             elements.returnsBar.style.width = `${appreciationPercent}%`;
 
-            renderTable(acquisitionCost, growthRate, years);
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox && !insightsBox.querySelector('#insightsPerc')) {
+                const netCagr = (acquisitionCost > 0 && years > 0 && futureValue > 0) ? (Math.pow(futureValue / acquisitionCost, 1 / years) - 1) * 100 : 0;
+                insightsBox.innerHTML = `<p><strong>All-In Cost Note:</strong> Appreciation compounds on the base property value (<strong>${formatIndian(purchasePrice)}</strong>), while <strong>${incidentalPct.toFixed(1)}%</strong> stamp duty &amp; registration (<strong>${formatIndian(acquisitionCost - purchasePrice)}</strong>) are sunk costs. Your net annualized ROI after closing costs is <strong>${netCagr.toFixed(2)}% p.a.</strong> (pre-tax &amp; excluding rental yield).</p>`;
+            }
+
+            renderTable(purchasePrice, growthRate, years);
         }
 
         function renderTable(startCost, rate, totalYears) {
@@ -1109,6 +1138,17 @@ International Money Transfer
         function setupSync(input, range) {
             input.addEventListener('input', () => { range.value = input.value; updateCalculations(); });
             range.addEventListener('input', () => { input.value = range.value; updateCalculations(); });
+        }
+
+        function resetCalculator() {
+            elements.purchaseIn.value = 5000000;
+            elements.purchaseRan.value = 5000000;
+            elements.rateIn.value = 8;
+            elements.rateRan.value = 8;
+            elements.yearsIn.value = 10;
+            elements.yearsRan.value = 10;
+            elements.incidentalIn.value = 7;
+            updateCalculations();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

@@ -366,22 +366,22 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">F&O Trading Summary Figures</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Sum of Absolute Profits (₹)</label>
+                    <label for="absProfitInput" class="font-semibold text-slate-700 text-xs block mb-1">Sum of Absolute Profits (₹)</label>
                     <input type="number" inputmode="decimal" id="absProfitInput" value="1200000" min="0" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Sum of Absolute Losses (₹)</label>
+                    <label for="absLossInput" class="font-semibold text-slate-700 text-xs block mb-1">Sum of Absolute Losses (₹)</label>
                     <input type="number" inputmode="decimal" id="absLossInput" value="800000" min="0" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Total Option Premium Received on Sales (₹)</label>
+                    <label for="optPremiumInput" class="font-semibold text-slate-700 text-xs block mb-1">Option Sale Premium Not in P&amp;L (₹) <span class="text-slate-400 font-normal">(enter 0 if using broker P&amp;L)</span></label>
                     <input type="number" inputmode="decimal" id="optPremiumInput" value="500000" min="0" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Total Deductible Trading Expenses (Brokerage/STT/GST) (₹)</label>
+                    <label for="expensesInput" class="font-semibold text-slate-700 text-xs block mb-1">Total Deductible Trading Expenses (Brokerage/STT/GST) (₹)</label>
                     <input type="number" inputmode="decimal" id="expensesInput" value="150000" min="0" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
             </div>
@@ -574,7 +574,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Under revised ICAI guidelines, the premium received on the sale of options is added to the turnover computation.
+                        Under ICAI's revised Guidance Note, option sale premium is part of turnover — <strong>but must NOT be added separately</strong> if it is already factored into the net profit/loss of each trade on your broker's P&amp;L statement (to avoid double counting).
                     </div>
                 </details>
 
@@ -594,6 +594,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the F&amp;O Tax Audit Turnover Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Sum of Absolute Profits (₹)</strong> and <strong>Sum of Absolute Losses (₹)</strong> with your exact figures (currency: ₹).</li>
+            <li><strong>Review the breakdown card &amp; table</strong> that update automatically as you adjust each field.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -880,10 +902,10 @@ International Money Transfer
         }
 
         function calculateFoTurnover() {
-            const absProfit = parseFloat(elements.absProfitInput.value) || 0;
-            const absLoss = parseFloat(elements.absLossInput.value) || 0;
-            const optPremium = parseFloat(elements.optPremiumInput.value) || 0;
-            const expenses = parseFloat(elements.expensesInput.value) || 0;
+            const absProfit = Math.max(0, parseFloat(elements.absProfitInput.value) || 0);
+            const absLoss = Math.max(0, parseFloat(elements.absLossInput.value) || 0);
+            const optPremium = Math.max(0, parseFloat(elements.optPremiumInput.value) || 0);
+            const expenses = Math.max(0, parseFloat(elements.expensesInput.value) || 0);
 
             const turnover = absProfit + absLoss + optPremium;
             const netProfit = absProfit - absLoss - expenses;
@@ -917,6 +939,14 @@ International Money Transfer
                 elements.auditStatusVal.textContent = "NOT REQUIRED (Exempt)";
                 elements.auditStatusVal.className = "text-xl font-bold text-emerald-300 mt-1";
             }
+        }
+
+        function resetCalculator() {
+            elements.absProfitInput.value = 1200000;
+            elements.absLossInput.value = 800000;
+            elements.optPremiumInput.value = 500000;
+            elements.expensesInput.value = 150000;
+            calculateFoTurnover();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

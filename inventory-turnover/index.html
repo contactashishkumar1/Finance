@@ -82,7 +82,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Why use COGS instead of Sales in the formula?",
+      "name": "Why use COGS instead of Sales in the formula?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Sales include a markup/profit, whereas inventory is recorded at cost. Using Sales would artificially inflate the ratio. COGS provides an \"apple-to-apple\" comparison with inventory costs."
@@ -90,7 +90,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. What causes a very low turnover ratio?",
+      "name": "What causes a very low turnover ratio?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Common causes include poor sales performance, over-ordering stock, seasonal demand drops, or holding \"obsolete\" stock that is no longer in demand but still on the books."
@@ -98,7 +98,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Can a turnover ratio be too high?",
+      "name": "Can a turnover ratio be too high?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. If the ratio is significantly higher than industry averages, it might mean you are losing sales because items are frequently out of stock, or you are incurring high shipping costs due to too many small restocks."
@@ -106,7 +106,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. How often should I calculate this ratio?",
+      "name": "How often should I calculate this ratio?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Monthly or quarterly tracking is ideal for active businesses. This helps you spot trends early—if the ratio is declining month-on-month, it's a signal to investigate your purchasing or sales strategy."
@@ -114,7 +114,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Does this tool help with working capital management?",
+      "name": "Does this tool help with working capital management?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Directly. Efficient inventory management is the biggest lever to free up cash. A faster turnover means you get your money back from stock more quickly to pay other liabilities."
@@ -122,7 +122,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. How is \"Average Inventory\" determined for seasonal businesses?",
+      "name": "How is \"Average Inventory\" determined for seasonal businesses?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "For seasonal businesses, taking just opening and closing stock for the year can be misleading. It is better to average the inventory levels at the end of each month (12 data points) for a more accurate result."
@@ -130,7 +130,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. What is 'Stock Velocity'?",
+      "name": "What is 'Stock Velocity'?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Stock velocity is another term for inventory turnover. It highlights the \"speed\" at which items move through your system—from the loading dock to the customer's hands."
@@ -138,7 +138,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Does the calculator account for sales tax or GST?",
+      "name": "Does the calculator account for sales tax or GST?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Internal business metrics like inventory turnover should always be calculated using values Net of GST. GST is a pass-through tax and should not be included in your inventory costs or COGS for efficiency analysis."
@@ -406,7 +406,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Cost of Goods Sold (₹)</label>
+                            <label for="cogsInput" class="text-sm font-medium text-slate-600">Cost of Goods Sold (₹)</label>
                             <input type="number" inputmode="decimal" id="cogsInput" value="1200000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="cogsRange" min="10000" max="10000000" step="10000" value="1200000" class="w-full py-2 cursor-pointer" aria-label="Cost of Goods Sold (₹) slider">
@@ -414,7 +414,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Average Inventory (₹)</label>
+                            <label for="avgInvInput" class="text-sm font-medium text-slate-600">Average Inventory (₹)</label>
                             <input type="number" inputmode="decimal" id="avgInvInput" value="200000" min="1" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="avgInvRange" min="10000" max="2000000" step="10000" value="200000" class="w-full py-2 cursor-pointer" aria-label="Average Inventory (₹) slider">
@@ -424,12 +424,12 @@
                         <label class="text-xs font-bold text-blue-600 uppercase mb-4 block">Calculate Avg. Inventory (Optional)</label>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] text-slate-400 uppercase block mb-1">Opening Stock (₹)</label>
-                                <input type="number" inputmode="decimal" id="openingStock" placeholder="0" class="w-full px-2 py-1 border border-slate-200 rounded text-sm focus:outline-none" step="any">
+                                <label for="openingStock" class="text-[10px] text-slate-400 uppercase block mb-1">Opening Stock (₹)</label>
+                                <input type="number" inputmode="decimal" id="openingStock" min="0" placeholder="0" class="w-full px-2 py-1 border border-slate-200 rounded text-sm focus:outline-none" step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] text-slate-400 uppercase block mb-1">Closing Stock (₹)</label>
-                                <input type="number" inputmode="decimal" id="closingStock" placeholder="0" class="w-full px-2 py-1 border border-slate-200 rounded text-sm focus:outline-none" step="any">
+                                <label for="closingStock" class="text-[10px] text-slate-400 uppercase block mb-1">Closing Stock (₹)</label>
+                                <input type="number" inputmode="decimal" id="closingStock" min="0" placeholder="0" class="w-full px-2 py-1 border border-slate-200 rounded text-sm focus:outline-none" step="any">
                             </div>
                         </div>
                         <button type="button" id="applyAvgBtn" class="mt-3 w-full py-1 text-[10px] font-bold text-blue-700 bg-blue-100 rounded hover:bg-blue-200 transition-all uppercase">Use Calculated Average</button>
@@ -672,12 +672,34 @@
                 </ul>
             </section>
 
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Inventory Turnover Calculator India (2026)</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Cost of Goods Sold (₹)</strong> and <strong>Average Inventory (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Calculate Avg. Inventory (Optional)</strong> and <strong>Opening Stock (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Inventory Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Why use COGS instead of Sales in the formula?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Why use COGS instead of Sales in the formula?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -686,7 +708,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. What causes a very low turnover ratio?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What causes a very low turnover ratio?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -695,15 +717,16 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Can a turnover ratio be too high?</span>
-                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></summary>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can a turnover ratio be too high?</span>
+                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
                             Yes. If the ratio is significantly higher than industry averages, it might mean you are losing sales because items are frequently out of stock, or you are incurring high shipping costs due to too many small restocks.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. How often should I calculate this ratio?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How often should I calculate this ratio?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -712,7 +735,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Does this tool help with working capital management?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does this tool help with working capital management?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -721,7 +744,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. How is "Average Inventory" determined for seasonal businesses?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How is "Average Inventory" determined for seasonal businesses?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -730,7 +753,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. What is 'Stock Velocity'?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is 'Stock Velocity'?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -739,7 +762,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Does the calculator account for sales tax or GST?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does the calculator account for sales tax or GST?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1048,8 +1071,17 @@ International Money Transfer
         }
 
         function updateCalculations() {
-            const cogs = parseFloat(elements.cogsIn.value) || 0;
-            const avgInv = parseFloat(elements.avgInvIn.value) || 1;
+            const cogs = Math.max(0, parseFloat(elements.cogsIn.value) || 0);
+            const avgInv = Math.max(0, parseFloat(elements.avgInvIn.value) || 0);
+
+            if (avgInv <= 0) {
+                elements.ratioDisp.textContent = "—";
+                elements.turnsDisp.textContent = "N/A";
+                elements.dsiCard.textContent = "—";
+                elements.statusCard.textContent = "Enter Avg Inventory > 0";
+                elements.table.innerHTML = "";
+                return;
+            }
 
             const ratio = cogs / avgInv;
             const dsi = ratio > 0 ? (365 / ratio) : 0;
@@ -1073,18 +1105,24 @@ International Money Transfer
             elements.velLab.textContent = `Turns: ${ratio.toFixed(1)}x`;
             elements.dsiLab.textContent = `Time: ${Math.round(dsi)} Days`;
 
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                insightsEl.innerHTML = ratio > 0
+                    ? `<strong>Working Capital View:</strong> You turn stock <strong>${ratio.toFixed(2)}×/yr</strong> (every <strong>${dsi.toFixed(1)} days</strong>). Use values <strong>net of GST</strong> for accurate COGS vs inventory tracking.`
+                    : `<strong>Zero COGS:</strong> Enter a positive COGS value to measure stock velocity and Days Sales of Inventory.`;
+            }
+
             renderTable(cogs, avgInv);
         }
 
         function renderTable(cogs, currentAvg) {
             elements.table.innerHTML = '';
-            // Inventory variations: 50%, 75%, 100%, 125%, 150%, 200%
             const factors = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0];
             
             factors.forEach(f => {
                 const testInv = currentAvg * f;
                 const testRatio = cogs / testInv;
-                const testDSI = 365 / testRatio;
+                const testDSI = testRatio > 0 ? (365 / testRatio) : 0;
                 const isCurrent = Math.abs(f - 1.0) < 0.01;
                 
                 let rating = "Optimal";
@@ -1097,11 +1135,18 @@ International Money Transfer
                 row.innerHTML = `
                     <td class="px-3 py-3 border-b border-slate-100 font-medium text-slate-700">₹${Math.round(testInv/1000)}k</td>
                     <td class="px-3 py-3 border-b border-slate-100 text-right text-slate-600">${testRatio.toFixed(2)}</td>
-                    <td class="px-3 py-3 border-b border-slate-100 text-right text-indigo-600 font-bold">${testDSI.toFixed(0)} d</td>
+                    <td class="px-3 py-3 border-b border-slate-100 text-right text-indigo-600 font-bold">${testRatio > 0 ? testDSI.toFixed(0) + ' d' : '—'}</td>
                     <td class="px-3 py-3 border-b border-slate-100 text-right font-black ${colorClass}">${rating}</td>
                 `;
                 elements.table.appendChild(row);
             });
+        }
+
+        function resetCalculator() {
+            elements.cogsIn.value = 1200000; elements.cogsRan.value = 1200000;
+            elements.avgInvIn.value = 200000; elements.avgInvRan.value = 200000;
+            elements.openingIn.value = ''; elements.closingIn.value = '';
+            updateCalculations();
         }
 
         function setupSync(input, range) {
@@ -1114,8 +1159,8 @@ International Money Transfer
             setupSync(elements.avgInvIn, elements.avgInvRan);
             
             elements.applyBtn.addEventListener('click', () => {
-                const op = parseFloat(elements.openingIn.value) || 0;
-                const cl = parseFloat(elements.closingIn.value) || 0;
+                const op = Math.max(0, parseFloat(elements.openingIn.value) || 0);
+                const cl = Math.max(0, parseFloat(elements.closingIn.value) || 0);
                 const calculatedAvg = (op + cl) / 2;
                 if (calculatedAvg > 0) {
                     elements.avgInvIn.value = calculatedAvg;

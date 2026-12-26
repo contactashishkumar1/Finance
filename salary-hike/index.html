@@ -394,7 +394,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Current Monthly Salary (₹)</label>
+                            <label for="salaryInput" class="text-sm font-medium text-slate-600">Current Monthly Salary (₹)</label>
                             <input type="number" inputmode="decimal" id="salaryInput" value="50000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="salaryRange" min="5000" max="1000000" step="1000" value="50000" class="w-full" aria-label="Current Monthly Salary (₹) slider">
@@ -402,7 +402,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Expected Hike (%)</label>
+                            <label for="hikeInput" class="text-sm font-medium text-slate-600">Expected Hike (%)</label>
                             <input type="number" inputmode="decimal" id="hikeInput" value="10" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="hikeRange" min="0" max="100" step="0.5" value="10" class="w-full" aria-label="Expected Hike (%) slider">
@@ -410,7 +410,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Optional Bonus Increase (Annual ₹)</label>
+                            <label for="bonusInput" class="text-sm font-medium text-slate-600">Optional Bonus Increase (Annual ₹)</label>
                             <input type="number" inputmode="decimal" id="bonusInput" value="0" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="bonusRange" min="0" max="1000000" step="1000" value="0" class="w-full" aria-label="Optional Bonus Increase (Annual ₹) slider">
@@ -421,11 +421,11 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-blue-600 p-5 rounded-2xl text-white shadow-lg shadow-blue-200">
-                        <p class="text-blue-100 text-[10px] font-medium uppercase mb-1">Total Invested</p>
+                        <p class="text-blue-100 text-[10px] font-medium uppercase mb-1">Old Annual CTC</p>
                         <h3 id="totalInvestedMobile" class="text-lg font-bold leading-tight">₹0</h3>
                     </div>
                     <div class="bg-emerald-600 p-5 rounded-2xl text-white shadow-lg shadow-emerald-200">
-                        <p class="text-emerald-100 text-[10px] font-medium uppercase mb-1">Wealth Gained</p>
+                        <p class="text-emerald-100 text-[10px] font-medium uppercase mb-1">New Annual CTC</p>
                         <h3 id="wealthGainedMobile" class="text-lg font-bold leading-tight">₹0</h3>
                     </div>
                 </div>
@@ -591,26 +591,49 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 text-slate-600">
-                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">₹8,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">20% Hike</td><td class="px-4 py-3">₹9,60,000</td><td class="px-4 py-3">₹58,500</td><td class="px-4 py-3 font-semibold text-emerald-700">₹69,200</td><td class="px-4 py-3 font-bold text-emerald-700">+ 18.3%</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">₹15,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">25% Hike</td><td class="px-4 py-3">₹18,75,000</td><td class="px-4 py-3">₹1,02,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹1,23,500</td><td class="px-4 py-3 font-bold text-emerald-700">+ 21.1%</td></tr>
-                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">₹25,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">30% Hike</td><td class="px-4 py-3">₹32,50,000</td><td class="px-4 py-3">₹1,58,000</td><td class="px-4 py-3 font-semibold text-emerald-700">₹1,97,000</td><td class="px-4 py-3 font-bold text-emerald-700">+ 24.7%</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">₹8,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">20% Hike</td><td class="px-4 py-3">₹9,60,000</td><td class="px-4 py-3">₹62,867</td><td class="px-4 py-3 font-semibold text-emerald-700">₹76,200</td><td class="px-4 py-3 font-bold text-emerald-700">+ 21.2%</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">₹15,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">25% Hike</td><td class="px-4 py-3">₹18,75,000</td><td class="px-4 py-3">₹1,13,356</td><td class="px-4 py-3 font-semibold text-emerald-700">₹1,38,958</td><td class="px-4 py-3 font-bold text-emerald-700">+ 22.6%</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-4 py-3 font-medium text-slate-800">₹25,00,000</td><td class="px-4 py-3 font-semibold text-blue-700">30% Hike</td><td class="px-4 py-3">₹32,50,000</td><td class="px-4 py-3">₹1,78,445</td><td class="px-4 py-3 font-semibold text-emerald-700">₹2,21,445</td><td class="px-4 py-3 font-bold text-emerald-700">+ 24.1%</td></tr>
                     </tbody>
                 </table>
             </div>
+            <p class="text-[11px] text-slate-500 mt-1">Illustrative FY 2025-26 / 2026-27 New Tax Regime estimates (₹75,000 standard deduction, Section 87A rebate up to ₹12L taxable income, 4% cess, ₹1,800/mo EPF each side, ₹200/mo PT).</p>
         </div>
     
 
-        <section class="max-w-4xl mx-auto py-10" id="faqs">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Salary Hike Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Monthly Salary (₹)</strong> and <strong>Expected Hike (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Optional Bonus Increase (Annual ₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Component</th><th class="p-3 font-semibold">Impact on Cash Flow</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Fixed Pay &amp; Allowances</td><td class="p-3 font-bold text-emerald-700">Immediate Monthly Cash</td><td class="p-3 text-slate-700">Match figures directly against your latest payslip Annexure.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Statutory Deductions (PF / ESI / PT)</td><td class="p-3 font-bold text-amber-700">Mandatory Withholding</td><td class="p-3 text-slate-700">Check wage ceiling rules (EPF ₹15k optional cap; ESI ₹21k gross threshold).</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax / One-Time Payouts</td><td class="p-3 font-bold text-blue-700">Regime Dependent</td><td class="p-3 text-slate-700">Compare FY 2026-27 New Regime vs Old Regime before locking declarations.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Always review annual post-tax cash together with locked retiral benefits (EPF/NPS/gratuity) before accepting or negotiating.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the average salary hike in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Historically, average hikes range from 8.5% to 10.5%. High-growth sectors like IT often see higher numbers.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Is salary hike calculated on CTC or basic salary?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">In most Indian companies, the percentage hike is applied to the Total CTC. However, the exact breakdown of components may change.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is a good salary hike after promotion?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">A promotion commanding higher responsibilities usually attracts a hike between 20% and 40%, depending on the level and industry standards.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Does inflation affect salary hikes?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs border-t">Yes. If your hike is 6% but <a href="/inflation/" class="underline">inflation</a> is also 6%, your real purchasing power hasn't changed.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. How much of my salary hike will actually reach my bank account after taxes?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Your net increment depends on your marginal tax slab. If your existing salary already puts you in the 30% tax bracket, approximately 31.2% (including cess) of your salary increment goes to tax, leaving ~68.8% in hand.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. How should I allocate a salary hike to build long-term wealth?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Apply the 50/50 rule: allocate 50% of your net monthly increment toward upgrading your lifestyle or discretionary savings, and direct the other 50% immediately into increasing your monthly mutual fund SIPs.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Does a salary hike push my entire income into a higher tax bracket?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, India follows a progressive tax system. Only the portion of your income that falls into the higher bracket is taxed at the higher rate; your baseline income continues to be taxed at the lower progressive slab rates.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. How does a salary hike impact employer EPF and Gratuity contributions?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Because statutory EPF and Gratuity are calculated as percentages of Basic Salary, a hike in Basic Salary automatically increases employer retirement contributions, compounding your long-term retirement corpus.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How much of my salary hike will actually reach my bank account after taxes?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Your net increment depends on your marginal tax slab. If your existing salary already puts you in the 30% tax bracket, approximately 31.2% (including cess) of your salary increment goes to tax, leaving ~68.8% in hand.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How should I allocate a salary hike to build long-term wealth?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Apply the 50/50 rule: allocate 50% of your net monthly increment toward upgrading your lifestyle or discretionary savings, and direct the other 50% immediately into increasing your monthly mutual fund SIPs.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does a salary hike push my entire income into a higher tax bracket?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, India follows a progressive tax system. Only the portion of your income that falls into the higher bracket is taxed at the higher rate; your baseline income continues to be taxed at the lower progressive slab rates.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does a salary hike impact employer EPF and Gratuity contributions?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Because statutory EPF and Gratuity are calculated as percentages of Basic Salary, a hike in Basic Salary automatically increases employer retirement contributions, compounding your long-term retirement corpus.</div></details>
                 </div>
             </section>
 
@@ -903,6 +926,8 @@ International Money Transfer
             newBar: document.getElementById('newBar'),
             oldLabel: document.getElementById('oldLabel'),
             newLabel: document.getElementById('newLabel'),
+            oldAnnualCard: document.getElementById('totalInvestedMobile'),
+            newAnnualCard: document.getElementById('wealthGainedMobile'),
             insightsBox: document.getElementById('insightsBox'),
             calcBtn: document.getElementById('calcBtn')
         };
@@ -927,10 +952,12 @@ International Money Transfer
             elements.newSalaryDisp.textContent = formatInr(newSalaryMonthly);
             elements.annualIncreaseDisp.textContent = formatInr(annualIncrease);
             elements.percGrowthDisp.textContent = percGrowth.toFixed(1) + "%";
+            if (elements.oldAnnualCard) elements.oldAnnualCard.textContent = formatInr(totalAnnualOld);
+            if (elements.newAnnualCard) elements.newAnnualCard.textContent = formatInr(totalAnnualNew);
             elements.oldLabel.textContent = "Old: " + formatCompact(oldSalary);
             elements.newLabel.textContent = "New: " + formatCompact(newSalaryMonthly);
 
-            const oldPortion = (oldSalary / (newSalaryMonthly || 1)) * 100;
+            const oldPortion = newSalaryMonthly > 0 ? Math.max(0, Math.min(100, (oldSalary / newSalaryMonthly) * 100)) : 0;
             elements.oldBar.style.width = oldPortion + "%";
             elements.newBar.style.width = (100 - oldPortion) + "%";
 

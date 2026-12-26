@@ -373,7 +373,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Annual Gross Income / CTC (₹)</label>
+                            <label for="grossIncome" class="text-sm font-medium text-slate-600">Annual Gross Income / CTC (₹)</label>
                             <input type="number" inputmode="decimal" id="grossIncome" value="3000000" min="0" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="grossRange" min="500000" max="7500000" step="50000" value="3000000" class="w-full py-2 cursor-pointer text-pretty" aria-label="Annual Gross Income / CTC (₹) slider">
@@ -381,7 +381,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Cash Receipts in Freelance Turnover (₹)</label>
+                        <label for="cashReceipts" class="text-sm font-medium text-slate-600 block mb-2">Cash Receipts in Freelance Turnover (₹)</label>
                         <input type="number" inputmode="decimal" id="cashReceipts" value="0" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         <p id="adaEligibility" class="text-[10px] text-slate-400 mt-1">₹75L eligibility requires cash receipts of 5% or less.</p>
                     </div>
@@ -390,11 +390,11 @@
                         <h3 class="text-xs font-bold text-blue-600 uppercase tracking-wider">Salaried Components</h3>
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Standard Deduction (₹)</label>
+                                <label for="stdDed" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Standard Deduction (₹)</label>
                                 <input type="number" inputmode="decimal" id="stdDed" value="75000" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold bg-slate-50" readonly step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Prof. Tax (Annual ₹)</label>
+                                <label for="profTax" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Prof. Tax (Annual ₹)</label>
                                 <input type="number" inputmode="decimal" id="profTax" value="2500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-pretty" step="any">
                             </div>
                         </div>
@@ -579,7 +579,29 @@
                 </p>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Freelancer vs. Salaried Comparison Calculator (Sec</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Annual Gross Income / CTC (₹)</strong> and <strong>Cash Receipts in Freelance Turnover (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Standard Deduction (₹)</strong> and <strong>Prof. Tax (Annual ₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Freelance Taxation FAQs</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty">
@@ -627,9 +649,9 @@
                             ITR-4 (Sugam) is the specific form for Section 44ADA. You simply need to enter your gross turnover, and the system automatically calculates the 50% profit. You don't need to maintain a balance sheet or profit & loss statement.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Can freelancers opt for the Presumptive Taxation Scheme under Section 44ADA?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, specified professionals (software developers, designers, consultants, doctors, lawyers) with annual receipts up to ₹75 Lakhs (if 95%+ digital) can declare 50% of gross receipts as taxable profit and avoid maintaining detailed books of accounts.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What expenses can freelancers claim that salaried employees cannot?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Freelancers can deduct business expenses like client dinner meetings, home office rent, high-speed internet, equipment depreciation (laptops, cameras), software subscriptions, and travel expenses directly against revenue.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Do freelancers need to pay Advance Tax in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, if a freelancer's estimated net tax liability exceeds ₹10,000 in a financial year, advance tax is mandatory. Under Section 44ADA, the entire advance tax can be paid in a single installment on or before March 15.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can freelancers opt for the Presumptive Taxation Scheme under Section 44ADA?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, specified professionals (software developers, designers, consultants, doctors, lawyers) with annual receipts up to ₹75 Lakhs (if 95%+ digital) can declare 50% of gross receipts as taxable profit and avoid maintaining detailed books of accounts.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What expenses can freelancers claim that salaried employees cannot?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Freelancers can deduct business expenses like client dinner meetings, home office rent, high-speed internet, equipment depreciation (laptops, cameras), software subscriptions, and travel expenses directly against revenue.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Do freelancers need to pay Advance Tax in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, if a freelancer's estimated net tax liability exceeds ₹10,000 in a financial year, advance tax is mandatory. Under Section 44ADA, the entire advance tax can be paid in a single installment on or before March 15.</div></details>
                 </div>
             </section>
         </div>
@@ -957,9 +979,9 @@ International Money Transfer
     }
 
     function calculate() {
-        const gross = parseFloat(elements.grossIncome.value) || 0;
-        const pt = parseFloat(elements.profTax.value) || 0;
-        const cashReceipts = parseFloat(document.getElementById('cashReceipts').value) || 0;
+        const gross = Math.max(0, parseFloat(elements.grossIncome.value) || 0);
+        const pt = Math.max(0, parseFloat(elements.profTax.value) || 0);
+        const cashReceipts = Math.max(0, parseFloat(document.getElementById('cashReceipts').value) || 0);
         const eligibleLimit = cashReceipts <= gross * 0.05 ? 7500000 : 5000000;
         const adaEligible = gross <= eligibleLimit;
         const eligibility = document.getElementById('adaEligibility');
@@ -968,8 +990,8 @@ International Money Transfer
             : `Not eligible for 44ADA: your applicable limit is ₹${eligibleLimit / 100000}L. Freelance figures are not shown.`;
         eligibility.className = adaEligible ? 'text-[10px] text-emerald-600 mt-1' : 'text-[10px] text-rose-600 mt-1 font-semibold';
 
-        // 1. Salaried Calculation
-        const salTaxable = Math.max(0, gross - 75000 - pt); // Std Ded + PT
+        // 1. Salaried Calculation (New Regime Sec 115BAC: PT u/s 16(iii) is NOT deductible)
+        const salTaxable = Math.max(0, gross - 75000); // Std Ded only
         const salTax = calculateNewRegimeTax(salTaxable);
         const salNet = gross - salTax - pt;
 
@@ -1009,7 +1031,7 @@ International Money Transfer
         const rows = [
             ["Annual Turnover / CTC", formatINR(gross), formatINR(gross)],
             ["Standard Deduction", formatINR(75000), "₹0"],
-            ["Professional Tax (PT)", formatINR(pt), "₹0"],
+            ["Professional Tax (PT — not deductible in New Regime)", formatINR(pt), "₹0"],
             ["Presumptive Expense (50%)", "₹0", adaEligible ? formatINR(gross * 0.5) : "Not eligible"],
             ["Net Taxable Income", formatINR(salTaxable), adaEligible ? formatINR(freeTaxable) : "—"],
             ["Income Tax (Cess Incl.)", formatINR(salTax), adaEligible ? formatINR(freeTax) : "—"],
@@ -1033,6 +1055,14 @@ International Money Transfer
         } else {
             elements.verdictText.textContent = `At this income level, the tax benefit is marginal. Consider staying salaried for perks like EPF and Group Insurance.`;
         }
+    }
+
+    function resetCalculator() {
+        elements.grossIncome.value = 3000000;
+        elements.grossRange.value = 3000000;
+        elements.profTax.value = 2500;
+        document.getElementById('cashReceipts').value = 0;
+        calculate();
     }
 
     function setupSync(input, range) {

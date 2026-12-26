@@ -106,7 +106,7 @@
       "name": "What margin is required to sell Nifty or BankNifty options?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "SEBI peak margin rules require roughly ₹1.2 Lakhs to ₹1.5 Lakhs per naked lot of Nifty or BankNifty options, which can be hedged down to ₹35,000 using Iron Condor or Credit Spread strategies."
+        "text": "SEBI peak margin rules require roughly ₹2.0 Lakhs to ₹2.3 Lakhs per naked lot of Nifty or BankNifty options (after ₹15L+ contract sizing), which can be hedged down to ₹50,000–₹80,000 using Iron Condor or Credit Spread strategies."
       }
     },
     {
@@ -114,7 +114,7 @@
       "name": "What are the STT charges on option selling?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Securities Transaction Tax (STT) is levied at 0.0625% on the option premium when selling option contracts on Indian exchanges."
+        "text": "Under Union Budget 2026 (eff. April 1, 2026), Securities Transaction Tax (STT) is levied at 0.15% on the option premium when selling option contracts on Indian exchanges (and 0.15% on intrinsic value upon exercise)."
       }
     },
     {
@@ -366,28 +366,28 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">Trade Parameters</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Blocked Exchange Margin (₹)</label>
+                    <label for="marginInput" class="font-semibold text-slate-700 text-xs block mb-1">Blocked Exchange Margin (₹)</label>
                     <input type="number" inputmode="decimal" id="marginInput" value="150000" min="10000" step="any" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Gross Premium Collected (₹)</label>
+                        <label for="premiumInput" class="font-semibold text-slate-700 block mb-1">Gross Premium Collected (₹)</label>
                         <input type="number" inputmode="decimal" id="premiumInput" value="4500" min="100" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Holding Period (Days to Expiry)</label>
+                        <label for="dteInput" class="font-semibold text-slate-700 block mb-1">Holding Period (Days to Expiry)</label>
                         <input type="number" inputmode="numeric" id="dteInput" value="7" min="1" step="1" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Brokerage & Taxes per Trade (₹)</label>
+                        <label for="chargesInput" class="font-semibold text-slate-700 block mb-1">Brokerage & Taxes per Trade (₹)</label>
                         <input type="number" inputmode="decimal" id="chargesInput" value="120" min="0" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Target Premium Decay %</label>
+                        <label for="decayTargetInput" class="font-semibold text-slate-700 block mb-1">Target Premium Decay %</label>
                         <input type="number" inputmode="decimal" id="decayTargetInput" value="80" min="10" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
@@ -398,7 +398,7 @@
                 
                 <div class="bg-blue-600 text-white rounded-2xl p-6 md:p-8 card-shadow lg:sticky lg:top-6">
                     <p class="text-blue-100 text-xs font-bold uppercase tracking-wider mb-2">Annualized Return on Capital (ROC)</p>
-                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="annualizedRocVal">120.4% p.a.</h3>
+                    <h3 class="text-4xl md:text-5xl font-black mb-4" id="annualizedRocVal">121.0% p.a.</h3>
                     
                     <div class="border-t border-blue-500/50 pt-4 grid grid-cols-2 gap-4 text-sm">
                         <div>
@@ -439,7 +439,7 @@
                     </div>
                     <div class="flex justify-between text-xs border-t pt-2">
                         <span class="text-slate-600">Effective STT + Exchange Drag</span>
-                        <span class="font-bold text-blue-600" id="chargesDragVal">₹120 (3.3% of gross profit)</span>
+                        <span class="font-bold text-blue-600" id="chargesDragVal">₹120 (2.7% of gross premium)</span>
                     </div>
                 </div>
             </div>
@@ -537,7 +537,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        SEBI peak margin rules require roughly ₹1.2 Lakhs to ₹1.5 Lakhs per naked lot of Nifty or BankNifty options, which can be hedged down to ₹35,000 using Iron Condor or Credit Spread strategies.
+                        SEBI peak margin rules require roughly ₹2.0 Lakhs to ₹2.3 Lakhs per naked lot of Nifty or BankNifty options (after ₹15L+ contract sizing), which can be hedged down to ₹50,000–₹80,000 using Iron Condor or Credit Spread strategies.
                     </div>
                 </details>
 
@@ -549,7 +549,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Securities Transaction Tax (STT) is levied at 0.0625% on the option premium when selling option contracts on Indian exchanges.
+                        Under Union Budget 2026 (eff. April 1, 2026), Securities Transaction Tax (STT) is levied at 0.15% on the option premium when selling option contracts on Indian exchanges (and 0.15% on intrinsic value upon exercise).
                     </div>
                 </details>
 
@@ -605,6 +605,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Option Selling Margin &amp; ROI Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Blocked Exchange Margin (₹)</strong> and <strong>Gross Premium Collected (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Holding Period (Days to Expiry)</strong> and <strong>Brokerage &amp; Taxes per Trade (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Confirm max loss &amp; Risk:Reward</strong> before placing any order; keep per-trade risk tightly capped.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Risk / Position Metric</th><th class="p-3 font-semibold">Discipline Zone</th><th class="p-3 font-semibold">Rule of Thumb</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk per trade ≤ 1% – 2% of capital</td><td class="p-3 font-bold text-emerald-700">Disciplined</td><td class="p-3 text-slate-700">Lets you survive 10 consecutive losing trades without blowing up.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk : Reward ≥ 1 : 2</td><td class="p-3 font-bold text-blue-700">Positive Expectancy Setup</td><td class="p-3 text-slate-700">Even a 40% win rate stays profitable over time at 1:2 R:R.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Risk &gt; 3% or undefined short exposure</td><td class="p-3 font-bold text-rose-700">High Blow-Up Risk</td><td class="p-3 text-slate-700">Always factor in slippage, gaps, STT/brokerage, and margin spikes.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Safety check:</strong> Never size a trade from margin available — size it from the maximum rupee loss you can calmly accept if your stop-loss hits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -883,7 +905,8 @@ International Money Transfer
             netProfitVal: document.getElementById('netProfitVal'),
             tradeRomVal: document.getElementById('tradeRomVal'),
             dailyRateVal: document.getElementById('dailyRateVal'),
-            chargesDragVal: document.getElementById('chargesDragVal')
+            chargesDragVal: document.getElementById('chargesDragVal'),
+            insightsBox: document.getElementById('insightsBox')
         };
 
         function formatIndian(val) {
@@ -891,16 +914,17 @@ International Money Transfer
         }
 
         function calculateOptionRoi() {
-            const margin = parseFloat(elements.marginInput.value) || 1;
-            const grossPremium = parseFloat(elements.premiumInput.value) || 0;
-            const dte = parseFloat(elements.dteInput.value) || 1;
-            const charges = parseFloat(elements.chargesInput.value) || 0;
-            const decayPct = (parseFloat(elements.decayTargetInput.value) || 80) / 100;
+            const margin = Math.max(0, parseFloat(elements.marginInput.value) || 0);
+            const grossPremium = Math.max(0, parseFloat(elements.premiumInput.value) || 0);
+            const dte = Math.max(1, parseFloat(elements.dteInput.value) || 1);
+            const charges = Math.max(0, parseFloat(elements.chargesInput.value) || 0);
+            const _dp = parseFloat(elements.decayTargetInput.value);
+            const decayPct = Math.min(100, Math.max(0, Number.isFinite(_dp) ? _dp : 80)) / 100;
 
             const targetDecayedProfit = grossPremium * decayPct;
             const netProfit = targetDecayedProfit - charges;
 
-            const tradeRom = (netProfit / margin) * 100;
+            const tradeRom = margin > 0 ? (netProfit / margin) * 100 : 0;
             const dailyRate = tradeRom / dte;
             const annualizedRoc = tradeRom * (365 / dte);
 
@@ -911,6 +935,19 @@ International Money Transfer
             
             const dragPct = grossPremium > 0 ? (charges / grossPremium) * 100 : 0;
             elements.chargesDragVal.textContent = `${formatIndian(charges)} (${dragPct.toFixed(1)}% of gross premium)`;
+
+            if (elements.insightsBox) {
+                elements.insightsBox.textContent = `Pre-tax estimate (F&O profits taxed at slab rate as business income). Note Budget 2026 STT on option sells is 0.15% (eff. Apr 1, 2026); actual annualized ROC varies if trades incur stop-losses.`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.marginInput.value = 150000;
+            elements.premiumInput.value = 4500;
+            elements.dteInput.value = 7;
+            elements.chargesInput.value = 120;
+            elements.decayTargetInput.value = 80;
+            calculateOptionRoi();
         }
 
         window.addEventListener('DOMContentLoaded', () => {

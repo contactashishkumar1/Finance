@@ -122,7 +122,7 @@
       "name": "Do senior citizens get tax benefits on FD interest?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, under Section 80TTB, senior citizens (aged 60 and above) can claim a tax deduction of up to ₹50,000 in a financial year on interest earned from deposits (including FDs and Savings accounts)."
+        "text": "Yes, under Section 80TTB (Old Tax Regime only), senior citizens (aged 60 and above) can claim a tax deduction of up to ₹50,000 in a financial year on interest earned from deposits (including FDs and Savings accounts)."
       }
     },
     {
@@ -381,7 +381,7 @@
                     <!-- Deposit Amount -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Total Deposit Amount</label>
+                            <label for="principalInput" class="font-semibold text-slate-700">Total Deposit Amount</label>
                             <div class="relative">
                                 <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                                 <input type="number" inputmode="decimal" id="principalInput" value="500000" min="10000" step="any" class="w-32 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block p-2 pl-7 font-bold">
@@ -393,7 +393,7 @@
                     <!-- Interest Rate -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Bank Interest Rate (%)</label>
+                            <label for="rateInput" class="font-semibold text-slate-700">Bank Interest Rate (%)</label>
                             <div class="relative">
                                 <input type="number" inputmode="decimal" id="rateInput" value="7.0" min="3" step="any" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block p-2 pr-7 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -405,7 +405,7 @@
                     <!-- Tenure -->
                     <div>
                         <div class="flex justify-between mb-2">
-                            <label class="font-semibold text-slate-700">Tenure (Years)</label>
+                            <label for="yearsInput" class="font-semibold text-slate-700">Tenure (Years)</label>
                             <div class="relative">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="3" min="1" step="1" class="w-24 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-red-500 focus:border-red-500 block p-2 pr-8 font-bold">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
@@ -430,7 +430,7 @@
                             <input type="checkbox" id="seniorCitizenCheck" class="w-5 h-5 text-red-600 border-gray-300 rounded focus:ring-red-500">
                             <div>
                                 <span class="text-sm font-semibold text-slate-800 block">I am a Senior Citizen (60+ yrs)</span>
-                                <span class="text-xs text-slate-500">Applies Section 80TTB (₹50k tax-free limit)</span>
+                                <span class="text-xs text-slate-500">Applies Section 80TTB (₹50k/yr, Old Regime only)</span>
                             </div>
                         </label>
                     </div>
@@ -610,7 +610,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        Yes, under Section 80TTB, senior citizens (aged 60 and above) can claim a tax deduction of up to ₹50,000 in a financial year on interest earned from deposits (including FDs and Savings accounts).
+                        Yes, under Section 80TTB (Old Tax Regime only), senior citizens (aged 60 and above) can claim a tax deduction of up to ₹50,000 in a financial year on interest earned from deposits (including FDs and Savings accounts).
                     </div>
                 </details>
 
@@ -653,6 +653,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Post-Tax Fixed Deposit FD Return Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Total Deposit Amount</strong> and <strong>Bank Interest Rate (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> and <strong>Applicable Income Tax Slab</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Your Income Tax Slab</th><th class="p-3 font-semibold">Post-Tax Real Return</th><th class="p-3 font-semibold">Practical Takeaway</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">0% – 10% slab</td><td class="p-3 font-bold text-emerald-700">Best Fixed-Income Fit</td><td class="p-3 text-slate-700">Keeps most of the nominal interest; ideal for safety &amp; regular income.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">20% slab</td><td class="p-3 font-bold text-amber-700">Moderate Inflation Drag</td><td class="p-3 text-slate-700">Use for short goals (≤ 3 yrs) and emergency reserves.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">30% slab</td><td class="p-3 font-bold text-rose-700">Low Post-Tax Yield</td><td class="p-3 text-slate-700">Compare against PPF (tax-free) or arbitrage funds (equity taxation) for longer parking.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Remember:</strong> Bank FD/RD interest is taxed yearly on accrual at your slab rate. Check bank TDS thresholds before locking large deposits.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -951,9 +973,9 @@ International Money Transfer
         }
 
         function calculateReturns() {
-            let principal = parseFloat(elements.prinInput.value) || 0;
-            let rate = parseFloat(elements.rateInput.value) || 0;
-            let years = parseInt(elements.yearsInput.value) || 0;
+            let principal = Math.max(0, parseFloat(elements.prinInput.value) || 0);
+            let rate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            let years = Math.max(0, parseInt(elements.yearsInput.value) || 0);
             
             // Indian FDs typically compound quarterly
             const compoundingFreq = 4; 
@@ -998,6 +1020,25 @@ International Money Transfer
             
             elements.taxableIntVal.textContent = formatIndian(taxableInterest);
             elements.taxPayableVal.textContent = "- " + formatIndian(taxPayable);
+
+            const insightsEl = document.getElementById('insightsBox');
+            if (insightsEl) {
+                const effTxt = (!isFinite(effectiveRate) || isNaN(effectiveRate)) ? "0.00" : effectiveRate.toFixed(2);
+                insightsEl.innerHTML = `<strong>Real Take-Home Yield:</strong> At the ${currentTaxSlab}% slab (excl. 4% cess), your ${rate.toFixed(1)}% FD yields <strong>${effTxt}% p.a.</strong> post-tax (${formatIndian(postTaxInterest)} net). ${isSenior ? 'Note: Sec 80TTB (₹50K/yr) applies under Old Tax Regime only.' : 'Compare against inflation (typically ~5%–6%) to check real purchasing power.'}`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.prinInput.value = 500000;
+            elements.prinRange.value = 500000;
+            elements.rateInput.value = 7.0;
+            elements.rateRange.value = 7.0;
+            elements.yearsInput.value = 3;
+            elements.yearsRange.value = 3;
+            elements.seniorCheck.checked = false;
+            currentTaxSlab = 30;
+            elements.taxBtns.forEach(b => b.classList.toggle('active', parseInt(b.dataset.tax) === 30));
+            calculateReturns();
         }
 
         elements.taxBtns.forEach(btn => {

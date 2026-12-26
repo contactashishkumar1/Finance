@@ -64,7 +64,7 @@
       "name": "What is the GST rate for Gold in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The current GST rate for gold is 3%. Also, making charges usually attract a 5% GST."
+        "text": "Gold and gold jewellery sold by a jeweller attract a flat 3% GST on the combined invoice value (gold metal + making charges + wastage + stones). A 5% GST applies only to standalone job-work making charges billed separately on customer-supplied gold."
       }
     },
     {
@@ -386,7 +386,7 @@
                 <div class="max-w-3xl">
                     <h1 class="text-xl sm:text-3xl md:text-4xl font-bold gradient-text leading-[1.2] pb-2">GST Calculator India – Add or Remove GST Instantly</h1>
                     <p class="text-slate-500 text-xs sm:text-base mt-3 leading-relaxed">
-                        Calculate the Goods and Services Tax (GST) for any product or service in India. Our tool helps you accurately determine the tax amount and total price based on the official 5%, 12%, 18%, and 28% tax slabs.
+                        Calculate the Goods and Services Tax (GST) for any product or service in India. Supports the rationalized <strong>GST 2.0 core slabs (5%, 18%, 40%)</strong> eff. September 22, 2025, plus gold (3%) and legacy 12% / 28% rates.
                     </p>
                 </div>
                 <div class="hidden md:block mt-4 md:mt-0">
@@ -416,19 +416,21 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label id="amountLabel" class="text-sm font-medium text-slate-600">Initial Amount (₹)</label>
+                            <label for="amountInput" id="amountLabel" class="text-sm font-medium text-slate-600">Initial Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="amountInput" value="10000" min="1" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="amountRange" min="0" max="1000000" step="5000" value="10000" class="w-full py-2 cursor-pointer" aria-label="Initial Amount (₹) slider">
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-3">GST Rate (%)</label>
+                        <label for="rateSelect" class="text-sm font-medium text-slate-600 block mb-3">GST Rate (%)</label>
                         <select id="rateSelect" class="w-full px-3 py-3 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all appearance-none bg-white">
-                            <option value="5">5% (Essential items)</option>
-                            <option value="12">12% (Standard items)</option>
-                            <option value="18" selected>18% (Most goods & services)</option>
-                            <option value="28">28% (Luxury items)</option>
+                            <option value="3">3% (Gold &amp; precious metals)</option>
+                            <option value="5">5% (Merit / essential items)</option>
+                            <option value="12">12% (Legacy pre-Sep 2025)</option>
+                            <option value="18" selected>18% (Standard goods &amp; services)</option>
+                            <option value="28">28% (Legacy pre-Sep 2025)</option>
+                            <option value="40">40% (Special de-merit / luxury)</option>
                         </select>
                     </div>
 
@@ -528,10 +530,11 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td class="p-4 border-b font-semibold">5%</td><td class="p-4 border-b">Essential items like sugar, spices, tea, and life-saving drugs.</td></tr>
-                                <tr><td class="p-4 border-b font-semibold">12%</td><td class="p-4 border-b">Processed foods, mobile phones, and certain business services.</td></tr>
-                                <tr><td class="p-4 border-b font-semibold">18%</td><td class="p-4 border-b">Most services, IT products, soaps, and industrial goods.</td></tr>
-                                <tr><td class="p-4 border-b font-semibold">28%</td><td class="p-4 border-b">Luxury vehicles, tobacco, cement, and high-end electronics.</td></tr>
+                                <tr><td class="p-4 border-b font-semibold">0% (Nil / Exempt)</td><td class="p-4 border-b">Fresh food, unbranded grains, and (eff. Sep 22, 2025) individual life &amp; health insurance policies.</td></tr>
+                                <tr><td class="p-4 border-b font-semibold">3%</td><td class="p-4 border-b">Gold, silver, and composite gold jewellery sales.</td></tr>
+                                <tr><td class="p-4 border-b font-semibold">5% (Merit)</td><td class="p-4 border-b">Essential &amp; mass-consumption items, soaps, packaged foods, tractors, standard medicines.</td></tr>
+                                <tr><td class="p-4 border-b font-semibold">18% (Standard)</td><td class="p-4 border-b">Most services, IT products, cement, ACs, TVs, small cars, and bikes up to 350cc.</td></tr>
+                                <tr><td class="p-4 border-b font-semibold">40% (Special)</td><td class="p-4 border-b">Select luxury/de-merit goods (replaced most old 28% + cess rates eff. Sep 22, 2025).</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -553,7 +556,29 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read Your GST Calculation</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Choose Add GST (Exclusive)</strong> when pricing an invoice from a base amount, or <strong>Remove GST (Inclusive)</strong> when splitting GST out of a final bill.</li>
+            <li><strong>Pick the applicable GST slab</strong> (5%, 12%, 18%, or 28%) and note the equal 50/50 split into CGST + SGST for intra-state sales (or full IGST for inter-state).</li>
+            <li><strong>Always check the Base (Pre-GST) amount:</strong> when removing 18% GST from ₹118, the GST is ₹18 (not 18% of ₹118 = ₹21.24).</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">GST Slab</th><th class="p-3 font-semibold">Common Examples</th><th class="p-3 font-semibold">CGST + SGST (Intra-State)</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">5%</td><td class="p-3 text-slate-700">Essentials, packaged food, rail/air economy</td><td class="p-3 text-slate-700">2.5% + 2.5%</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">12% / 18%</td><td class="p-3 text-slate-700">Standard services, SaaS, electronics, consulting</td><td class="p-3 text-slate-700">6% + 6% / 9% + 9%</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">28%</td><td class="p-3 text-slate-700">Luxury goods, cars, ACs (+ cess where applicable)</td><td class="p-3 text-slate-700">14% + 14%</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Business tip:</strong> If you collect GST on B2B services, check whether your client can claim Input Tax Credit (ITC) — always quote base fee + GST separately on proposals.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">GST Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
@@ -589,7 +614,7 @@
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">
-                            The current GST rate for gold is 3%. However, when purchasing gold jewellery, you must also pay a 5% GST on the making charges.
+                            Gold and gold jewellery sold by a jeweller attract a flat 3% GST on the combined invoice value (gold metal + making charges + wastage + stones). A 5% GST applies only to standalone job-work making charges billed separately on customer-supplied gold.
                         </div>
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white">
@@ -619,7 +644,7 @@
                             You can verify any GSTIN (GST Identification Number) through the official GST Portal (services.gst.gov.in) using the 'Search Taxpayer' feature.
                         </div>
                     </details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can a registered taxpayer claim Input Tax Credit (ITC) on all business expenses?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, ITC can only be claimed on goods and services used for business operations, and Section 17(5) specifically blocks ITC on food and beverages, personal motor vehicles, and employee personal insurance unless mandated by law.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can a registered taxpayer claim Input Tax Credit (ITC) on all business expenses?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">No, ITC can only be claimed on goods and services used for business operations, and Section 17(5) specifically blocks ITC on food and beverages, personal motor vehicles, and employee personal insurance unless mandated by law.</div></details>
                 </div>
             </section>
         </div>
@@ -917,8 +942,8 @@ International Money Transfer
         }
 
         function updateUI() {
-            const amount = parseFloat(elements.amountInput.value) || 0;
-            const rate = parseFloat(elements.rateSelect.value) || 0;
+            const amount = Math.max(0, parseFloat(elements.amountInput.value) || 0);
+            const rate = Math.max(0, parseFloat(elements.rateSelect.value) || 0);
             
             let basePrice, gstAmount, finalTotal;
 
@@ -975,6 +1000,16 @@ International Money Transfer
             elements.addBtn.className = "flex-1 py-2 text-sm font-bold rounded-lg mode-toggle text-slate-500 hover:text-slate-700";
             updateUI();
         });
+
+        function resetCalculator() {
+            mode = 'add';
+            elements.amountInput.value = 10000;
+            elements.amountRange.value = 10000;
+            elements.rateSelect.value = '18';
+            elements.addBtn.className = "flex-1 py-2 text-sm font-bold rounded-lg mode-toggle bg-white text-blue-600 shadow-sm";
+            elements.removeBtn.className = "flex-1 py-2 text-sm font-bold rounded-lg mode-toggle text-slate-500 hover:text-slate-700";
+            updateUI();
+        }
 
         // Init
         window.onload = updateUI;

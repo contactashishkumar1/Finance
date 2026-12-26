@@ -190,7 +190,7 @@
       "@id": "https://arthcalculator.in/sip-vs-fd/#webpage",
       "url": "https://arthcalculator.in/sip-vs-fd/",
       "name": "SIP vs FD Calculator India – Mutual Fund vs Fixed Deposit",
-      "description": "Compare monthly Equity SIP returns vs Bank Fixed Deposit (FD) in India. Instant presets for ₹5k–₹25k/mo over 5–15 yrs with inflation &amp; tax insight.",
+      "description": "Compare monthly Equity SIP returns vs Bank Fixed Deposit (FD) in India. Instant presets for ₹5k–₹25k/mo over 5–15 yrs with inflation & tax insight.",
       "inLanguage": "en-IN",
       "isPartOf": {
         "@type": "WebSite",
@@ -204,7 +204,7 @@
     {
       "@type": "HowTo",
       "name": "How to Use the SIP vs FD Calculator",
-      "description": "Compare monthly Equity SIP returns vs Bank Fixed Deposit (FD) in India. Instant presets for ₹5k–₹25k/mo over 5–15 yrs with inflation &amp; tax insight.",
+      "description": "Compare monthly Equity SIP returns vs Bank Fixed Deposit (FD) in India. Instant presets for ₹5k–₹25k/mo over 5–15 yrs with inflation & tax insight.",
       "step": [
         {
           "@type": "HowToStep",
@@ -398,7 +398,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Monthly Investment (₹)</label>
+                            <label for="monthlyInput" class="text-sm font-medium text-slate-600">Monthly Investment (₹)</label>
                             <input type="number" inputmode="decimal" id="monthlyInput" value="5000" min="500" step="any" class="w-full sm:w-36 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="monthlyRange" min="500" max="100000" step="500" value="5000" class="w-full py-2 cursor-pointer" aria-label="Monthly Investment (₹) slider">
@@ -406,7 +406,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Duration (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Duration (Years)</label>
                             <div class="relative w-full sm:w-28">
                                 <input type="number" inputmode="numeric" id="yearsInput" value="10" step="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                                 <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">Yr</span>
@@ -417,11 +417,11 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Expected SIP Return (%)</label>
+                            <label for="sipRateInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">Expected SIP Return (%)</label>
                             <input type="number" inputmode="decimal" id="sipRateInput" value="12" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <div>
-                            <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">FD Interest Rate (%)</label>
+                            <label for="fdRateInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">FD Interest Rate (%)</label>
                             <input type="number" inputmode="decimal" id="fdRateInput" value="7" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                     </div>
@@ -441,7 +441,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="text-xs font-medium text-slate-500 uppercase mb-2 block">Inflation Rate (Optional %)</label>
+                        <label for="inflationInput" class="text-xs font-medium text-slate-500 uppercase mb-2 block">Inflation Rate (Optional %)</label>
                         <input type="number" inputmode="decimal" id="inflationInput" value="6" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                     </div>
 
@@ -553,9 +553,6 @@
                         </div>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Next Logical Step -->
                     <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
                         <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Next Logical Step for Investors</p>
@@ -600,8 +597,8 @@
                         <ul class="list-disc ml-5 mt-2 space-y-1 text-xs sm:text-sm font-medium">
                             <li>Total Investment: <strong>₹6,00,000</strong></li>
                             <li>SIP Value (12%): <strong>₹11,61,695</strong></li>
-                            <li>FD Value (7%): <strong>₹8,68,916</strong></li>
-                            <li>Difference: <strong>₹2,92,779</strong> (SIP wins)</li>
+                            <li>FD Value (7%): <strong>₹8,96,398</strong></li>
+                            <li>Difference: <strong>₹2,65,298</strong> (SIP wins)</li>
                         </ul>
                     </div>
                 </div>
@@ -627,7 +624,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the SIP vs FD Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly Investment (₹)</strong> and <strong>Duration (Years)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected SIP Return (%)</strong> and <strong>FD Interest Rate (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Investment Horizon</th><th class="p-3 font-semibold">Recommended Mix</th><th class="p-3 font-semibold">How to Read Your Output</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 3 years</td><td class="p-3 font-bold text-amber-700">Debt / Arbitrage / FD</td><td class="p-3 text-slate-700">Avoid equity volatility for near-term goals; prioritize capital safety.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">3 – 7 years</td><td class="p-3 font-bold text-blue-700">Hybrid / Balanced</td><td class="p-3 text-slate-700">Use conservative 8%–10% return assumptions and check inflation impact.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">7+ years</td><td class="p-3 font-bold text-emerald-700">Index / Flexi-Cap Equity</td><td class="p-3 text-slate-700">10%–12% long-term assumption is realistic; step up SIP yearly as income grows.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tax note:</strong> Equity mutual fund LTCG above ₹1.25L/yr is taxed at 12.5%. Compare nominal maturity against inflation-adjusted value.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">SIP vs FD which is better?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">SIP is better for long-term growth (5+ years) due to compounding. FD is superior for emergency savings and capital safety.</div></details>
@@ -637,7 +656,7 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">Which beats inflation?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Equity SIPs have a better track record of providing "Alpha" (returns above inflation), while FD returns often barely cover inflation after tax.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">SIP for beginners?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Index Fund SIPs are excellent for beginners as they provide diversified exposure to India's top 50 companies with low costs.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">FD safety vs SIP growth?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">If your goal is protecting capital for a need next year, use FD. If your goal is retirement 15 years away, use SIP.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Is SIP riskier than a bank Fixed Deposit?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, mutual fund SIPs invest in market-linked equities and carry short-term price volatility, whereas bank FDs offer guaranteed returns insured up to ₹5 Lakhs by DICGC. Over 7+ years, equity SIPs historically outperform FDs significantly after inflation and taxes.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is SIP riskier than a bank Fixed Deposit?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, mutual fund SIPs invest in market-linked equities and carry short-term price volatility, whereas bank FDs offer guaranteed returns insured up to ₹5 Lakhs by DICGC. Over 7+ years, equity SIPs historically outperform FDs significantly after inflation and taxes.</div></details>
                 </div>
             </section>
 
@@ -998,7 +1017,7 @@ International Money Transfer
         elements.wealthDiff.textContent = formatINR(diff);
         
         if (fv_sip > fv_fd) {
-            elements.winNotice.textContent = `SIP outperforms FD by ${((fv_sip/fv_fd - 1)*100).toFixed(1)}%`;
+            elements.winNotice.textContent = fv_fd > 0 ? (fv_sip >= fv_fd ? `SIP outperforms FD by ${((fv_sip/fv_fd - 1)*100).toFixed(1)}%` : `FD outperforms SIP by ${((fv_fd/Math.max(1, fv_sip) - 1)*100).toFixed(1)}%`) : 'Compare SIP vs FD';
         } else if (fv_fd > fv_sip) {
             elements.winNotice.textContent = `FD outperforms SIP by ${((fv_fd/fv_sip - 1)*100).toFixed(1)}%`;
         } else {
@@ -1023,7 +1042,7 @@ International Money Transfer
             fv_real_sip = monthly * ((Math.pow(1 + r_real, n_sip) - 1) / r_real) * (1 + r_real);
         }
 
-        let insight = `SIP outperforms FD by <strong>${formatINR(diff)}</strong> over ${years} years due to the compounding frequency and market potential. `;
+        let insight = fv_sip >= fv_fd ? `SIP outperforms FD by <strong>${formatINR(diff)}</strong> over ${years} years due to higher compounding returns. ` : `FD outperforms SIP by <strong>${formatINR(diff)}</strong> over ${years} years at the entered rates. `;
         if (inflation > 0) {
             insight += `Adjusted for ${inflation}% inflation, your SIP's purchasing power will be equivalent to <strong>${formatINR(fv_real_sip)}</strong> in today's value.`;
         }

@@ -368,7 +368,7 @@
                 <!-- Outstanding Principal -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Outstanding Loan Amount</label>
+                        <label for="principalInput" class="font-semibold text-slate-700">Outstanding Loan Amount</label>
                         <div class="relative">
                             <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">₹</span>
                             <input type="number" inputmode="decimal" id="principalInput" value="2000000" min="100000" step="any" class="w-36 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pl-7 font-bold">
@@ -380,7 +380,7 @@
                 <!-- Interest Rate -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Annual Interest Rate</label>
+                        <label for="rateInput" class="font-semibold text-slate-700">Annual Interest Rate</label>
                         <div class="relative">
                             <input type="number" inputmode="decimal" id="rateInput" value="9.0" min="5" step="any" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-7 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium">%</span>
@@ -392,7 +392,7 @@
                 <!-- Moratorium Duration -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Moratorium Duration</label>
+                        <label for="moratoriumMonthsInput" class="font-semibold text-slate-700">Moratorium Duration</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="moratoriumMonthsInput" value="6" min="1" max="36" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-10 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Months</span>
@@ -404,7 +404,7 @@
                 <!-- Remaining Tenure After Moratorium -->
                 <div>
                     <div class="flex justify-between mb-2">
-                        <label class="font-semibold text-slate-700">Remaining Loan Tenure</label>
+                        <label for="tenureYearsInput" class="font-semibold text-slate-700">Remaining Loan Tenure</label>
                         <div class="relative">
                             <input type="number" inputmode="numeric" id="tenureYearsInput" value="15" min="1" step="1" class="w-28 text-right bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2 pr-8 font-bold">
                             <span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 font-medium text-xs">Yrs</span>
@@ -633,6 +633,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Moratorium Interest Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Outstanding Loan Amount</strong> and <strong>Annual Interest Rate</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Moratorium Duration</strong> and <strong>Remaining Loan Tenure</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read total interest vs principal</strong> — not just the monthly EMI — and check affordability against take-home pay.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">EMI % of Monthly Take-Home</th><th class="p-3 font-semibold">Risk Zone</th><th class="p-3 font-semibold">Practical Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Under 35%</td><td class="p-3 font-bold text-emerald-700">Comfortable</td><td class="p-3 text-slate-700">Leaves healthy space for SIPs, emergencies, and occasional prepayments.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">35% – 45%</td><td class="p-3 font-bold text-amber-700">Tight</td><td class="p-3 text-slate-700">Keep a 6-month EMI buffer in liquid funds to absorb floating rate hikes.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Over 45%</td><td class="p-3 font-bold text-rose-700">Stretched</td><td class="p-3 text-slate-700">Raise down payment, lower loan amount, or compare refinance savings.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Rate check:</strong> On floating-rate home loans, making just 1 extra EMI per year cuts significant tenure and total interest.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -930,10 +952,10 @@ International Money Transfer
         }
 
         function calculateMoratorium() {
-            const P = parseFloat(elements.principalInput.value) || 0;
-            const rate = parseFloat(elements.rateInput.value) || 0;
-            const mMonths = parseInt(elements.moratoriumMonthsInput.value) || 0;
-            const tenureYears = parseInt(elements.tenureYearsInput.value) || 0;
+            const P = Math.max(0, parseFloat(elements.principalInput.value) || 0);
+            const rate = Math.max(0, parseFloat(elements.rateInput.value) || 0);
+            const mMonths = Math.min(60, Math.max(0, parseInt(elements.moratoriumMonthsInput.value, 10) || 0));
+            const tenureYears = Math.min(50, Math.max(1, parseInt(elements.tenureYearsInput.value, 10) || 1));
 
             const r_monthly = rate / 12 / 100;
             
@@ -945,6 +967,7 @@ International Money Transfer
             const origEmiVal = calculateEmi(P, rate, totalMonths);
             const newEmiVal = calculateEmi(newP, rate, totalMonths);
             const extraEmiVal = Math.max(0, newEmiVal - origEmiVal);
+            const extraTotalOutgo = extraEmiVal * totalMonths;
 
             elements.accruedInterest.textContent = formatIndian(accrued);
             elements.origPrincipal.textContent = formatIndian(P);
@@ -953,6 +976,19 @@ International Money Transfer
             elements.origEmi.textContent = formatIndian(origEmiVal);
             elements.newEmi.textContent = formatIndian(newEmiVal);
             elements.extraEmi.textContent = formatIndian(extraEmiVal);
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                insightsBox.innerHTML = `<strong>Moratorium Cost:</strong> Deferring EMIs for <strong>${mMonths} month${mMonths === 1 ? '' : 's'}</strong> adds <strong>${formatIndian(accrued)}</strong> to principal. Over ${tenureYears} yrs, total extra repayment climbs to <strong>${formatIndian(extraTotalOutgo)}</strong> (compounding on interest!).`;
+            }
+        }
+
+        function resetCalculator() {
+            elements.principalInput.value = 2000000; elements.principalRange.value = 2000000;
+            elements.rateInput.value = 9.0; elements.rateRange.value = 9.0;
+            elements.moratoriumMonthsInput.value = 6; elements.moratoriumMonthsRange.value = 6;
+            elements.tenureYearsInput.value = 15; elements.tenureYearsRange.value = 15;
+            calculateMoratorium();
         }
 
         function setupSync(input, range) {

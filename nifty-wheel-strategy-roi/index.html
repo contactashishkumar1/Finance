@@ -382,11 +382,11 @@
                 <!-- Strike & Lot Size -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Target Stock / Index Strike Price (₹)</label>
+                        <label for="strikePrice" class="block text-xs font-semibold text-slate-600 mb-1.5">Target Stock / Index Strike Price (₹)</label>
                         <input type="number" inputmode="decimal" id="strikePrice" placeholder="2500" value="2500" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Number of Shares)</label>
+                        <label for="lotSize" class="block text-xs font-semibold text-slate-600 mb-1.5">Lot Size (Number of Shares)</label>
                         <input type="number" inputmode="decimal" id="lotSize" placeholder="250" value="250" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -394,11 +394,11 @@
                 <!-- Monthly Premiums Collected -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Put Premium Collected per Share (₹)</label>
+                        <label for="putPremium" class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Put Premium Collected per Share (₹)</label>
                         <input type="number" inputmode="decimal" id="putPremium" placeholder="45" value="45" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Call Premium Collected per Share (₹)</label>
+                        <label for="callPremium" class="block text-xs font-semibold text-slate-600 mb-1.5">Monthly Call Premium Collected per Share (₹)</label>
                         <input type="number" inputmode="decimal" id="callPremium" placeholder="40" value="40" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-bold focus:ring-2 focus:ring-emerald-400 outline-none text-sm" step="any">
                     </div>
                 </div>
@@ -477,7 +477,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                 <div class="bg-white rounded-2xl border border-slate-100 card-shadow p-6">
                     <h3 class="font-bold text-emerald-800 mb-3 text-base">Phase 1: Cash-Secured Put (CSP)</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">Sell an OTM Put option on a stock you'd love to own at a discount. If the stock stays above your strike, you collect the premium tax-free and repeat Phase 1 next month.</p>
+                    <p class="text-slate-600 text-sm leading-relaxed">Sell an OTM Put option on a stock you'd love to own at a discount. If the stock stays above your strike, you keep 100% of the premium (taxed as non-speculative business income in ITR-3 at your slab rate, net of F&amp;O charges/STT) and repeat Phase 1 next month.</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-100 card-shadow p-6">
                     <h3 class="font-bold text-emerald-800 mb-3 text-base">Phase 2: Covered Call (CC)</h3>
@@ -537,7 +537,29 @@
         </div>
     
 
-        <section id="faqs" class="mb-12">
+        <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Option Wheel Strategy (CSP + Covered Call) ROI</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Target Stock / Index Strike Price (₹)</strong> and <strong>Lot Size (Number of Shares)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Monthly Put Premium Collected per Share (₹)</strong> and <strong>Monthly Call Premium Collected per Share (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section id="faqs" class="mb-12">
             <h2 class="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
             <div class="space-y-3 max-w-3xl mx-auto">
                 <details class="bg-white rounded-2xl border border-slate-100 card-shadow group">
@@ -855,21 +877,23 @@ International Money Transfer
         [strikeInput, lotInput, putInput, callInput].forEach(i => i.addEventListener('input', calculate));
 
         document.getElementById('calculateBtn').addEventListener('click', calculate);
-        document.getElementById('resetBtn').addEventListener('click', () => {
+        function resetCalculator() {
             strikeInput.value = 2500;
             lotInput.value = 250;
             putInput.value = 45;
             callInput.value = 40;
             calculate();
-        });
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', resetCalculator);
 
         let lastResult = {};
 
         function calculate() {
-            const strike = parseFloat(strikeInput.value) || 0;
-            const lot = parseFloat(lotInput.value) || 0;
-            const putPrem = parseFloat(putInput.value) || 0;
-            const callPrem = parseFloat(callInput.value) || 0;
+            const strike = Math.max(0, parseFloat(strikeInput.value) || 0);
+            const lot = Math.max(0, parseFloat(lotInput.value) || 0);
+            const putPrem = Math.max(0, parseFloat(putInput.value) || 0);
+            const callPrem = Math.max(0, parseFloat(callInput.value) || 0);
 
             const capitalRequired = strike * lot;
             const putIncome = putPrem * lot;
@@ -888,6 +912,11 @@ International Money Transfer
             document.getElementById('resCallIncome').textContent = fmt(callIncome);
             document.getElementById('resEffectiveCost').textContent = '₹' + Math.round(effectiveCost) + ' / share';
             document.getElementById('resAnnualCash').textContent = fmt(annualCash);
+
+            const ib = document.getElementById('insightsBox');
+            if (ib) {
+                ib.textContent = `Assumes alternating CSP & Covered Call months (pre-tax & pre-charges). F&O premiums are taxed as non-speculative business income (ITR-3, slab rate); Budget 2026 STT on option sells is 0.15% (eff. Apr 1, 2026).`;
+            }
         }
 
         function copyResults() {

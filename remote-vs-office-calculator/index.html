@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" href="/favicon.png">
     
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Remote Work vs. Office Work Savings Calculator (2026) – ArthCalculator">
+    <meta property="og:title" content="Remote vs Office Work Savings Calculator: WFH ROI Calculator">
     <meta property="og:description" content="Calculate your true cost of work. Compare commute, food, and wardrobe expenses against WFH utilities and reclaim your time.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arthcalculator.in/remote-vs-office-calculator/">
@@ -375,7 +375,7 @@
                     </h2>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Monthly In-Hand Salary (₹)</label>
+                        <label for="salaryInput" class="text-sm font-medium text-slate-600 block mb-2">Monthly In-Hand Salary (₹)</label>
                         <input type="number" inputmode="decimal" id="salaryInput" value="150000" min="0" step="any" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-bold text-blue-600 focus:ring-2 focus:ring-blue-500 outline-none">
                         <p class="text-[10px] text-slate-400 mt-2 italic">Used to calculate the value of your commute time.</p>
                     </div>
@@ -383,33 +383,33 @@
                     <div class="space-y-4 mb-8">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Round Trip Distance (km)</label>
+                                <label for="commuteDist" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Round Trip Distance (km)</label>
                                 <input type="number" inputmode="decimal" id="commuteDist" value="30" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Transport Mode</label>
+                                <label for="transportMode" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Transport Mode</label>
                                 <select id="transportMode" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold bg-white outline-none">
                                     <option value="petrol">Petrol Car (₹105/L)</option>
                                     <option value="ev">Electric Vehicle (₹1.5/km)</option>
                                     <option value="public">Public (Bus/Metro)</option>
-                                    <option value="cab">Cab / Uber (₹20/km)</option>
+                                    <option value="cab">Cab / Uber (₹22/km)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Parking & Tolls (Mo ₹)</label>
+                                <label for="parkingTolls" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Parking & Tolls (Mo ₹)</label>
                                 <input type="number" inputmode="decimal" id="parkingTolls" value="2500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Daily Food/Coffee (₹)</label>
+                                <label for="dailyFood" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Daily Food/Coffee (₹)</label>
                                 <input type="number" inputmode="decimal" id="dailyFood" value="300" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
 
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Annual Wardrobe & Laundry (₹)</label>
+                            <label for="annualWardrobe" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Annual Wardrobe & Laundry (₹)</label>
                             <input type="number" inputmode="decimal" id="annualWardrobe" value="25000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         </div>
                     </div>
@@ -422,16 +422,16 @@
                     <div class="space-y-4 mb-6">
                         <div class="grid grid-cols-2 gap-4">
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Extra Electricity/AC (Mo ₹)</label>
+                                <label for="remoteElec" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Extra Electricity/AC (Mo ₹)</label>
                                 <input type="number" inputmode="decimal" id="remoteElec" value="1500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                             <div>
-                                <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Internet Upgrade (Mo ₹)</label>
+                                <label for="remoteInternet" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Internet Upgrade (Mo ₹)</label>
                                 <input type="number" inputmode="decimal" id="remoteInternet" value="500" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             </div>
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Home Office Setup (One-time ₹)</label>
+                            <label for="officeSetup" class="text-[10px] font-bold text-slate-500 uppercase block mb-1 text-pretty">Home Office Setup (One-time ₹)</label>
                             <input type="number" inputmode="decimal" id="officeSetup" value="12000" min="0" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                             <p class="text-[9px] text-slate-400 mt-1 italic">Amortized over 12 months for calculation.</p>
                         </div>
@@ -543,9 +543,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -616,17 +613,39 @@
                 </p>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Remote vs. Office Work Savings Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Monthly In-Hand Salary (₹)</strong> and <strong>Round Trip Distance (km)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Transport Mode</strong> and <strong>Parking &amp; Tolls (Mo ₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Savings Rate / Buffer Check</th><th class="p-3 font-semibold">Health Zone</th><th class="p-3 font-semibold">Next Step</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings ≥ 25%–30% + 6-mo emergency fund</td><td class="p-3 font-bold text-emerald-700">Strong Financial Base</td><td class="p-3 text-slate-700">Automate SIPs on salary day before discretionary spending.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings 10% – 24%</td><td class="p-3 font-bold text-amber-700">Building Momentum</td><td class="p-3 text-slate-700">Audit top 3 recurring costs (rent, EMIs, dining/subscriptions) for quick wins.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Savings &lt; 10% or high-interest debt</td><td class="p-3 font-bold text-rose-700">Fragile Cash Flow</td><td class="p-3 text-slate-700">Pause non-essential goals until a 3-month starter buffer is built and card debt is cleared.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Track progress quarterly — raising savings rate by even 5% compounds far more reliably than chasing 1% extra market return.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 text-pretty text-pretty" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Workplace Economics FAQs</h2>
                 <div class="space-y-4 text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">How much can a software engineer save by working remotely?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">On average, a professional in a Tier-1 city (Bangalore/Mumbai) saves between ₹15,000 to ₹35,000 monthly by eliminating fuel, outside meals, and overpriced city rent.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the 'Opportunity Cost' of commuting?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">It is the value of your time if you had spent it working or upskilling. If your hourly rate is ₹1,000 and you commute 2 hours, your daily opportunity cost is ₹2,000.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I claim HRA if I work from home?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Yes, provided you pay rent to a landlord (or parents) and have a valid rental agreement. Working from your hometown doesn't disqualify you from HRA claims.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does WFH increase the electricity bill significantly?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">Yes, mostly due to AC usage. In 2026, home electricity costs can rise by ₹1,500 to ₹3,000 monthly for WFH setups, but this is still 80% cheaper than fuel and maintenance costs.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What are the hidden financial savings of working remotely from home?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Beyond fuel and transit fares, remote work eliminates daily cafe lunches, work wardrobes, professional dry cleaning, vehicle wear and depreciation, and parking fees, typically saving ₹15,000 to ₹35,000 per month.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Can I claim tax deductions on home office expenses in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Salaried employees receive a flat standard deduction (₹75,000 under New Regime) and cannot claim additional home internet or electricity bills unless reimbursed by the employer. Freelancers and business owners, however, can deduct home office expenses under Section 37.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. How does commute time reduction translate into economic value?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Saving 2 hours of daily traffic commuting frees up 500 hours annually—equivalent to over 20 full days. This time can be invested in physical health, family, upskilling, or freelance side income.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Does relocating to a Tier-2 city while working remotely impact HRA tax exemption?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, under the Old Tax Regime, HRA exemption is 50% of Basic Salary for metro cities (Delhi, Mumbai, Kolkata, Chennai) and 40% for all other non-metro cities, slightly reducing maximum HRA tax deduction.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the hidden financial savings of working remotely from home?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Beyond fuel and transit fares, remote work eliminates daily cafe lunches, work wardrobes, professional dry cleaning, vehicle wear and depreciation, and parking fees, typically saving ₹15,000 to ₹35,000 per month.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can I claim tax deductions on home office expenses in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Salaried employees receive a flat standard deduction (₹75,000 under New Regime) and cannot claim additional home internet or electricity bills unless reimbursed by the employer. Freelancers and business owners, however, can deduct home office expenses under Section 37.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does commute time reduction translate into economic value?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Saving 2 hours of daily traffic commuting frees up 500 hours annually—equivalent to over 20 full days. This time can be invested in physical health, family, upskilling, or freelance side income.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Does relocating to a Tier-2 city while working remotely impact HRA tax exemption?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, under the Old Tax Regime, HRA exemption is 50% of Basic Salary for metro cities (Delhi, Mumbai, Kolkata, Chennai) and 40% for all other non-metro cities, slightly reducing maximum HRA tax deduction.</div></details>
                 </div>
             </section>
         </div>
@@ -925,16 +944,16 @@ International Money Transfer
     }
 
     function calculate() {
-        const salary = parseFloat(elements.salary.value) || 0;
-        const dist = parseFloat(elements.commuteDist.value) || 0;
+        const salary = Math.max(0, parseFloat(elements.salary.value) || 0);
+        const dist = Math.max(0, parseFloat(elements.commuteDist.value) || 0);
         const mode = elements.transportMode.value;
-        const parking = parseFloat(elements.parkingTolls.value) || 0;
-        const food = parseFloat(elements.dailyFood.value) || 0;
-        const wardrobe = parseFloat(elements.annualWardrobe.value) || 0;
+        const parking = Math.max(0, parseFloat(elements.parkingTolls.value) || 0);
+        const food = Math.max(0, parseFloat(elements.dailyFood.value) || 0);
+        const wardrobe = Math.max(0, parseFloat(elements.annualWardrobe.value) || 0);
         
-        const elec = parseFloat(elements.remoteElec.value) || 0;
-        const net = parseFloat(elements.remoteInternet.value) || 0;
-        const setup = parseFloat(elements.officeSetup.value) || 0;
+        const elec = Math.max(0, parseFloat(elements.remoteElec.value) || 0);
+        const net = Math.max(0, parseFloat(elements.remoteInternet.value) || 0);
+        const setup = Math.max(0, parseFloat(elements.officeSetup.value) || 0);
 
         // 2026 Benchmarks
         const workDays = 22;
@@ -1012,8 +1031,21 @@ International Money Transfer
         } else {
             insight = `Your current structure is balanced. The WFH benefit is mostly in <strong>Quality of Life</strong> and reclaimed family time rather than massive cash savings.`;
         }
-        elements.insightText.innerHTML = insight;
+        elements.insightText.innerHTML = `${insight}<div class="mt-2 pt-2 border-t border-blue-200"><strong>Pure Cash vs Time Value:</strong> Monthly cash savings (before valuing commute time) are <strong>${formatINR(cashSavingsMonthly)}/mo</strong> (${formatINR(cashSavingsMonthly * 12)}/yr). Commute speed assumed: 20 km/hr (22 working days/mo); 10Y SIP uses cash savings only.</div>`;
         elements.savingsVerdict.textContent = `Switching to remote creates ${formatINR(annualNetBenefit)} in annual lifestyle value.`;
+    }
+
+    function resetCalculator() {
+        elements.salary.value = 150000;
+        elements.commuteDist.value = 30;
+        elements.transportMode.value = 'petrol';
+        elements.parkingTolls.value = 2500;
+        elements.dailyFood.value = 300;
+        elements.annualWardrobe.value = 25000;
+        elements.remoteElec.value = 1500;
+        elements.remoteInternet.value = 500;
+        elements.officeSetup.value = 12000;
+        calculate();
     }
 
     function copyWfhCase() {

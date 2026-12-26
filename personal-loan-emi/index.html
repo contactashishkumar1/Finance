@@ -580,7 +580,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Personal Loan EMI Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Loan Amount (₹)</strong> and <strong>Interest Rate (% p.a.)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Tenure (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Loan Cost / Tenure Check</th><th class="p-3 font-semibold">Assessment</th><th class="p-3 font-semibold">Smart Move</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">EMI ≤ 10%–15% of net pay, ≤ 4–5 yrs</td><td class="p-3 font-bold text-emerald-700">Well Sized</td><td class="p-3 text-slate-700">Keeps total interest reasonable on depreciating assets like cars.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Interest rate &gt; 11%–13% p.a.</td><td class="p-3 font-bold text-amber-700">High-Cost Debt</td><td class="p-3 text-slate-700">Avoid stretching tenure; prioritize extra cash to close this before low-yield FDs.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Processing fee + GST + pre-closure fee</td><td class="p-3 font-bold text-rose-700">Hidden Cost</td><td class="p-3 text-slate-700">Compare effective APR rather than only the advertised flat or headline rate.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Before taking a high-interest personal loan, check whether a secured alternative or smaller down payment gap lowers total outflow.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the difference between personal and home loans?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" loading="lazy"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Personal loans are unsecured (no collateral) and have higher interest rates. Home loans are secured by the property and offer much lower rates along with tax benefits.</div></details>
@@ -900,9 +922,9 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function calculate() {
-            const P = parseFloat(elements.loanInp.value) || 0;
-            const annualRate = parseFloat(elements.rateInp.value) || 0;
-            const years = parseFloat(elements.tenureInp.value) || 0;
+            const P = Math.max(0, parseFloat(elements.loanInp.value) || 0);
+            const annualRate = Math.max(0, parseFloat(elements.rateInp.value) || 0);
+            const years = Math.max(0, parseFloat(elements.tenureInp.value) || 0);
 
             const r = annualRate / 12 / 100;
             const n = years * 12;
@@ -944,7 +966,7 @@ International Money Transfer
                 elements.insightsBox.innerHTML = `✅ <strong>Strategy:</strong> To reach your debt-free goal faster, try paying just ₹2,000 extra per month. It can reduce your tenure significantly. Try our <a href="/loan-prepayment/" class="underline font-bold">Prepayment Tool</a>.`;
             }
 
-            renderAmortization(P, r, emi);
+            renderAmortization(P, r, emi, n);
             if (window.ArthPro) {
                 const yrLabels = [], yrPrin = [], yrInt = [];
                 let bal = P, yp = 0, yi = 0;
@@ -966,10 +988,12 @@ International Money Transfer
             }
         }
 
-        function renderAmortization(principal, monthlyRate, emi) {
+        function renderAmortization(principal, monthlyRate, emi, totalMonths) {
             elements.amortBody.innerHTML = '';
             let balance = principal;
-            for (let i = 1; i <= 12; i++) {
+            const rows = Math.min(12, Math.max(0, Math.round(totalMonths || 0)));
+            if (principal <= 0 || rows === 0) return;
+            for (let i = 1; i <= rows; i++) {
                 const interest = balance * monthlyRate;
                 const paidPrincipal = emi - interest;
                 balance -= paidPrincipal;

@@ -90,7 +90,7 @@
       "name": "How are REIT distributions taxed in India?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "REIT payouts are split into 4 components under Section 115UA: Dividend (exempt if SPV opted for Sec 115BAA), Interest (taxable at unitholder slab rate), Rental Income (taxable at slab rate), and Repayment of Debt (taxable as Other Sources if cumulative repayment exceeds issue price)."
+        "text": "REIT payouts are split into 4 components under Section 115UA: Dividend (exempt if SPV did NOT opt for Sec 115BAA), Interest (taxable at unitholder slab rate), Rental Income (taxable at slab rate), and Repayment of Debt (taxable as Other Sources if cumulative repayment exceeds issue price)."
       }
     },
     {
@@ -111,7 +111,7 @@
     },
     {
       "@type": "Question",
-      "name": "What is the new Repayment of Capital tax rule introduced in Finance Act 2026?",
+      "name": "What is the Repayment of Capital tax rule introduced in Finance Act 2023?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Repayment of debt/capital distributions exceeding the original issue price of the REIT unit are taxed as 'Income from Other Sources' under Section 56(2)(xii)."
@@ -366,34 +366,34 @@
                 <h2 class="text-xl font-bold text-slate-800 border-b pb-3">REIT Holding & Distribution Breakup</h2>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Number of REIT Units Owned</label>
+                    <label for="unitsInput" class="font-semibold text-slate-700 text-xs block mb-1">Number of REIT Units Owned</label>
                     <input type="number" inputmode="decimal" id="unitsInput" value="1000" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold" step="any">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Dividend Per Unit (₹)</label>
+                        <label for="divPerUnitInput" class="font-semibold text-slate-700 block mb-1">Dividend Per Unit (₹)</label>
                         <input type="number" inputmode="decimal" id="divPerUnitInput" value="1.50" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Interest Per Unit (₹)</label>
+                        <label for="intPerUnitInput" class="font-semibold text-slate-700 block mb-1">Interest Per Unit (₹)</label>
                         <input type="number" inputmode="decimal" id="intPerUnitInput" value="2.80" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs">
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Rental Income Per Unit (₹)</label>
+                        <label for="rentPerUnitInput" class="font-semibold text-slate-700 block mb-1">Rental Income Per Unit (₹)</label>
                         <input type="number" inputmode="decimal" id="rentPerUnitInput" value="0.50" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                     <div>
-                        <label class="font-semibold text-slate-700 block mb-1">Capital Repayment (₹)</label>
+                        <label for="repayPerUnitInput" class="font-semibold text-slate-700 block mb-1">Capital Repayment (₹)</label>
                         <input type="number" inputmode="decimal" id="repayPerUnitInput" value="0.70" step="any" class="w-full p-2 bg-slate-50 border rounded-lg font-bold">
                     </div>
                 </div>
 
                 <div>
-                    <label class="font-semibold text-slate-700 text-xs block mb-1">Your Income Tax Slab Rate (%)</label>
+                    <label for="taxSlabSelect" class="font-semibold text-slate-700 text-xs block mb-1">Your Income Tax Slab Rate (%)</label>
                     <select id="taxSlabSelect" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
                         <option value="0">0% (Income below basic exemption)</option>
                         <option value="5">5% Slab</option>
@@ -533,9 +533,9 @@
             <table class="w-full text-xs sm:text-sm border-collapse text-left">
                 <thead class="bg-slate-50 border-b border-slate-200 text-slate-700"><tr><th class="p-3 font-semibold">Payout Component</th><th class="p-3 font-semibold">Tax Treatment for Resident Investor</th></tr></thead>
                 <tbody class="divide-y divide-slate-100 text-slate-600">
-                    <tr><td class="p-3 font-medium text-slate-900">Interest Income</td><td class="p-3">Taxed at your income tax slab rate (5% TDS by REIT)</td></tr>
+                    <tr><td class="p-3 font-medium text-slate-900">Interest Income</td><td class="p-3">Taxed at your income tax slab rate (10% TDS for residents u/s 194LBA; 5% for non-residents)</td></tr>
                     <tr><td class="p-3 font-medium text-slate-900">Dividend Income</td><td class="p-3">Exempt if SPV stayed in old regime; taxed at slab if SPV opted for lower corporate tax (Sec 115BAA)</td></tr>
-                    <tr><td class="p-3 font-medium text-slate-900">Repayment of Debt / Capital</td><td class="p-3">Reduces your acquisition cost; excess above cost taxed as Capital Gain (12.5% LTCG if > 12 months)</td></tr>
+                    <tr><td class="p-3 font-medium text-slate-900">Repayment of Debt / Capital</td><td class="p-3">Reduces cost of acquisition up to issue price; cumulative excess above issue price taxed as Income from Other Sources u/s 56(2)(xii)</td></tr>
                 </tbody>
             </table>
         </div>
@@ -551,7 +551,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        REIT payouts are split into 4 components under Section 115UA: Dividend (exempt if SPV opted for Sec 115BAA), Interest (taxable at unitholder slab rate), Rental Income (taxable at slab rate), and Repayment of Debt (taxable as Other Sources if cumulative repayment exceeds issue price).
+                        REIT payouts are split into 4 components under Section 115UA: Dividend (exempt if SPV did NOT opt for Sec 115BAA), Interest (taxable at unitholder slab rate), Rental Income (taxable at slab rate), and Repayment of Debt (taxable as Other Sources if cumulative repayment exceeds issue price).
                     </div>
                 </details>
 
@@ -581,7 +581,7 @@
 
                 <details class="group bg-white border border-slate-200 rounded-xl shadow-sm [&_summary::-webkit-details-marker]:hidden">
                     <summary class="flex cursor-pointer items-center justify-between gap-1.5 p-5 text-slate-900 font-semibold text-lg hover:text-blue-600 transition-colors">
-                        What is the new Repayment of Capital tax rule introduced in Finance Act 2026?
+                        What is the Repayment of Capital tax rule introduced in Finance Act 2023?
                         <svg class="h-5 w-5 shrink-0 transition duration-300 group-open:-rotate-180 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -599,7 +599,7 @@
                         </svg>
                     </summary>
                     <div class="px-5 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2">
-                        STCG (held ≤ 12 months) is taxed at 20%. LTCG (held > 12 months) is taxed at 12.5% on gains exceeding ₹1.25 Lakhs per financial year.
+                        STCG (held ≤ 12 months) is taxed at 20%. LTCG (held &gt; 12 months) is taxed at 12.5% on gains exceeding ₹1.25 Lakhs per financial year.
                     </div>
                 </details>
 
@@ -643,6 +643,28 @@
     </main>
 
     <!-- Global JS Hooks for Linking & Search -->
+    <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the REIT &amp; InvIT Tax Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Number of REIT Units Owned</strong> and <strong>Dividend Per Unit (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Interest Per Unit (₹)</strong> and <strong>Rental Income Per Unit (₹)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Metric Benchmark (India)</th><th class="p-3 font-semibold">Investor Read</th><th class="p-3 font-semibold">Smart Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Gross rental yield 2.5% – 4% (residential)</td><td class="p-3 font-bold text-amber-700">Normal Metro Range</td><td class="p-3 text-slate-700">Subtract maintenance, property tax, and vacancy to find true net yield.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Commercial yield 6% – 9%+</td><td class="p-3 font-bold text-emerald-700">Income-Focused</td><td class="p-3 text-slate-700">Higher yield, but check tenant quality, lock-in, and downtime risk.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Net return &lt; FD/loan cost</td><td class="p-3 font-bold text-rose-700">Betting on Appreciation</td><td class="p-3 text-slate-700">Compare net IRR against passive equity index funds or REITs before locking capital.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Cash buffer:</strong> Always include stamp duty, registration, interiors, and 1–2 months of expected vacancy per year in your total investment base.</div>
+    </section>
+
     <div id="arthcalculatorLinkingHub" data-prerendered="true">
 <!-- @linkinghub:start -->
 <section class="bg-white p-5 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm mb-8 relative overflow-hidden max-w-6xl mx-auto">
@@ -930,13 +952,23 @@ International Money Transfer
             return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
         }
 
+        function resetCalculator() {
+            elements.unitsInput.value = 1000;
+            elements.divPerUnitInput.value = 1.50;
+            elements.intPerUnitInput.value = 2.80;
+            elements.rentPerUnitInput.value = 0.50;
+            elements.repayPerUnitInput.value = 0.70;
+            elements.taxSlabSelect.value = "30";
+            calculateReitTax();
+        }
+
         function calculateReitTax() {
-            const units = parseFloat(elements.unitsInput.value) || 0;
-            const divPU = parseFloat(elements.divPerUnitInput.value) || 0;
-            const intPU = parseFloat(elements.intPerUnitInput.value) || 0;
-            const rentPU = parseFloat(elements.rentPerUnitInput.value) || 0;
-            const repayPU = parseFloat(elements.repayPerUnitInput.value) || 0;
-            const slabRate = (parseFloat(elements.taxSlabSelect.value) || 0) / 100;
+            const units = Math.max(0, parseFloat(elements.unitsInput.value) || 0);
+            const divPU = Math.max(0, parseFloat(elements.divPerUnitInput.value) || 0);
+            const intPU = Math.max(0, parseFloat(elements.intPerUnitInput.value) || 0);
+            const rentPU = Math.max(0, parseFloat(elements.rentPerUnitInput.value) || 0);
+            const repayPU = Math.max(0, parseFloat(elements.repayPerUnitInput.value) || 0);
+            const slabRate = Math.max(0, parseFloat(elements.taxSlabSelect.value) || 0) / 100;
 
             const totalDiv = units * divPU;
             const totalInt = units * intPU;
@@ -960,6 +992,12 @@ International Money Transfer
             elements.exemptDivVal.textContent = formatIndian(totalDiv) + " (100% Tax-Free)";
             elements.taxableIntVal.textContent = formatIndian(taxableComponent) + " (Taxed @ " + (slabRate*100) + "%)";
             elements.tdsDeductedVal.textContent = formatIndian(tdsDeducted);
+
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                const effRate = grossPayout > 0 ? (totalTaxSlab / grossPayout) * 100 : 0;
+                insightsBox.innerHTML = `<p><strong>Effective Tax Drag: ${effRate.toFixed(1)}%</strong> (excludes 4% Health &amp; Education Cess &amp; surcharge). Model assumes Dividend is from a non-115BAA SPV (exempt) and cumulative debt repayment (${formatIndian(totalRepay)}) has not yet exceeded unit issue price u/s 56(2)(xii). Adjust TDS credit (${formatIndian(tdsDeducted)}) against final ITR liability.</p>`;
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {

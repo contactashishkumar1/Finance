@@ -202,26 +202,32 @@
     },
     {
       "@type": "HowTo",
-      "name": "How to Use the Home Loan Balance Transfer (HLBT) Savings Tool Calculator",
-      "description": "Calculate net interest savings when transferring your existing housing loan to a lower interest rate bank in India after processing fees.",
+      "name": "How to Use the Home Loan Balance Transfer (HLBT) Calculator",
+      "description": "Compare your existing home loan rate against a new lender's offer after processing fees, legal costs, and MODT stamp duty.",
       "step": [
         {
           "@type": "HowToStep",
           "position": 1,
-          "name": "Enter Financial Inputs",
-          "text": "Enter your amounts, rates, and duration values into the Home Loan Balance Transfer (HLBT) Savings Tool Calculator input fields."
+          "name": "Enter Remaining Principal & Tenure",
+          "text": "Input your current outstanding balance (from your latest loan statement) and remaining repayment years."
         },
         {
           "@type": "HowToStep",
           "position": 2,
-          "name": "Review Instant Results",
-          "text": "View the automatically computed headline result, summary breakdown, and financial insights."
+          "name": "Add Current vs New Interest Rate",
+          "text": "Enter your current bank's ROI and the proposed lender's floating rate offer."
         },
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "Copy, Print, or Reset",
-          "text": "Use the Copy Result, Print, or Reset actions to compare scenarios and save your calculation."
+          "name": "Include All Switching Fees",
+          "text": "Add processing fees, legal/technical valuation charges, and state MODT stamp duty."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Check Net Savings & Break-Even Month",
+          "text": "Review net interest saved over the remaining tenure and how many months it takes to recover switching costs."
         }
       ]
     }
@@ -373,19 +379,19 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Outstanding Principal (₹)</label>
-                            <input type="number" inputmode="decimal" id="principalInput" value="5000000" min="100000" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-blue-600">
+                            <label for="principalInput" class="text-sm font-medium text-slate-600">Outstanding Principal (₹)</label>
+                            <input type="number" inputmode="decimal" id="principalInput" value="5000000" min="0" step="any" class="w-24 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-blue-600">
                         </div>
                         <input type="range" id="principalRange" min="500000" max="25000000" step="100000" value="5000000" class="w-full py-2 cursor-pointer" aria-label="Outstanding Principal (₹) slider">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Current Rate (%)</label>
-                            <input type="number" inputmode="decimal" id="currentRate" value="9.25" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
+                            <label for="currentRate" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Current Rate (%)</label>
+                            <input type="number" inputmode="decimal" id="currentRate" value="9.25" min="0" step="any" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Remaining (Yrs)</label>
+                            <label for="tenureInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Remaining (Yrs)</label>
                             <input type="number" inputmode="numeric" id="tenureInput" value="15" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold">
                         </div>
                     </div>
@@ -397,12 +403,12 @@
 
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">New Rate (%)</label>
-                            <input type="number" inputmode="decimal" id="newRate" value="8.50" step="any" class="w-full px-3 py-2 border border-emerald-200 bg-emerald-50/30 rounded-lg text-sm font-bold text-emerald-700">
+                            <label for="newRate" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">New Rate (%)</label>
+                            <input type="number" inputmode="decimal" id="newRate" value="8.50" min="0" step="any" class="w-full px-3 py-2 border border-emerald-200 bg-emerald-50/30 rounded-lg text-sm font-bold text-emerald-700">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Other Fees (₹)</label>
-                            <input type="number" inputmode="decimal" id="feesInput" value="15000" step="any" class="w-full px-3 py-2 border border-rose-200 bg-rose-50/30 rounded-lg text-sm font-bold text-rose-700">
+                            <label for="feesInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Other Fees (₹)</label>
+                            <input type="number" inputmode="decimal" id="feesInput" value="15000" min="0" step="any" class="w-full px-3 py-2 border border-rose-200 bg-rose-50/30 rounded-lg text-sm font-bold text-rose-700">
                         </div>
                     </div>
 
@@ -495,9 +501,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -516,13 +519,29 @@
                 </div>
 
                 <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow text-pretty text-pretty">
-                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">Refinancing Logic</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4" id="formula">How to Use &amp; Read Your Break-Even</h3>
                     <div class="formula-box text-blue-800 text-center mb-6 text-sm">
-                        Net Savings = (Int_Curr - Int_New) - Transfer_Fees
+                        Net Savings = (Int_Curr − Int_New) − Transfer_Fees
                     </div>
-                    <div class="text-sm text-slate-600 space-y-3">
-                        <p><strong>Total Interest:</strong> Calculated based on the outstanding principal amortized over the remaining years.</p>
-                        <p><strong>Break-even Month:</strong> The point in time where the cumulative EMI reduction equals the upfront cost of the transfer.</p>
+                    <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+                        <li><strong>Enter your remaining principal &amp; tenure</strong> from your latest bank statement.</li>
+                        <li><strong>Compare current vs offered rate</strong> and add realistic processing, legal, and MODT stamp duty fees.</li>
+                        <li><strong>Ask your current bank to match first:</strong> Many banks lower your spread for a ₹2,500–₹5,000 conversion fee, avoiding transfer paperwork altogether.</li>
+                    </ol>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl mb-5">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                                <tr><th class="p-3 font-semibold">Break-Even Time</th><th class="p-3 font-semibold">Verdict</th><th class="p-3 font-semibold">Best Move</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr><td class="p-3 font-semibold">Under 12 months</td><td class="p-3 font-bold text-emerald-700">Strong Switch</td><td class="p-3">Proceed with transfer (or ask existing bank to match).</td></tr>
+                                <tr><td class="p-3 font-semibold">12 – 24 months</td><td class="p-3 font-bold text-amber-600">Marginal</td><td class="p-3">Worthwhile only if you will keep the loan 4+ more years.</td></tr>
+                                <tr><td class="p-3 font-semibold">Over 24 months</td><td class="p-3 font-bold text-red-600">Usually Stay</td><td class="p-3">Transfer costs eat too much of the savings; focus on prepayments instead.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-sm text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <strong>Worked Example (₹50L balance, 15 yrs left, 9.25% → 8.50%, ₹15k fees):</strong> EMI drops from <strong>₹51,460</strong> to <strong>₹49,237</strong> (₹2,223/mo saved). Net lifetime saving = <strong>₹3.85 Lakh</strong> after fees; break-even in <strong>7 months</strong>.
                     </div>
                 </div>
             </div>
@@ -598,8 +617,8 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Can I transfer with an existing EMI bounce?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">It is difficult. Most banks require a clean repayment track record for the last 12-24 months. An EMI bounce severely impacts your creditworthiness for a balance transfer.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What are MODT charges in 2026?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty">Memorandum of Deposit of Title Deeds (MODT) is a legal document where you agree to pledge your property documents to the bank. Stamp duty on MODT varies by state (e.g., 0.2% in MH) and is a mandatory cost during transfer.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Does a balance transfer affect my Credit Score?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Opening a new loan account and closing the old one may cause a minor temporary dip in your credit score, but a lower EMI usually helps improve your credit profile in the long run.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What interest rate difference makes a home loan balance transfer worthwhile?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A rate reduction of 0.50% (50 basis points) or more usually makes a balance transfer mathematically profitable, provided you have at least 7 to 10 years of loan tenure remaining to offset processing fees and stamp duty.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What are the common costs involved in transferring a home loan to a new bank?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Typical costs include the new lender's processing fee (0.25% to 0.5% of loan amount), property valuation and legal search charges (₹5,000 to ₹15,000), and state MODT (Memorandum of Deposit of Title Deed) stamp duty.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What interest rate difference makes a home loan balance transfer worthwhile?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A rate reduction of 0.50% (50 basis points) or more usually makes a balance transfer mathematically profitable, provided you have at least 7 to 10 years of loan tenure remaining to offset processing fees and stamp duty.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the common costs involved in transferring a home loan to a new bank?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Typical costs include the new lender's processing fee (0.25% to 0.5% of loan amount), property valuation and legal search charges (₹5,000 to ₹15,000), and state MODT (Memorandum of Deposit of Title Deed) stamp duty.</div></details>
                 </div>
             </section>
         </div>
@@ -903,11 +922,11 @@ International Money Transfer
     }
 
     function calculate() {
-        const p = parseFloat(elements.principalInput.value) || 0;
-        const cRate = parseFloat(elements.currentRate.value) || 0;
-        const nYears = parseFloat(elements.tenureInput.value) || 1;
-        const nRate = parseFloat(elements.newRate.value) || 0;
-        const fees = parseFloat(elements.feesInput.value) || 0;
+        const p = Math.max(0, parseFloat(elements.principalInput.value) || 0);
+        const cRate = Math.max(0, parseFloat(elements.currentRate.value) || 0);
+        const nYears = Math.max(0.5, parseFloat(elements.tenureInput.value) || 1);
+        const nRate = Math.max(0, parseFloat(elements.newRate.value) || 0);
+        const fees = Math.max(0, parseFloat(elements.feesInput.value) || 0);
 
         // Current Loan
         const currentEmi = calculateEMI(p, cRate, nYears);
@@ -976,6 +995,16 @@ International Money Transfer
     function setupSync(input, range) {
         input.addEventListener('input', () => { range.value = input.value; calculate(); });
         range.addEventListener('input', () => { input.value = range.value; calculate(); });
+    }
+
+    function resetCalculator() {
+        elements.principalInput.value = '5000000';
+        elements.principalRange.value = '5000000';
+        elements.currentRate.value = '9.25';
+        elements.tenureInput.value = '15';
+        elements.newRate.value = '8.50';
+        elements.feesInput.value = '15000';
+        calculate();
     }
 
     window.addEventListener('DOMContentLoaded', () => {

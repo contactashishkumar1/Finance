@@ -93,7 +93,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. When should TDS be deposited with the government?",
+      "name": "When should TDS be deposited with the government?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Generally, TDS must be deposited by the 7th of the following month. For the month of March, the deadline is extended to April 30th."
@@ -101,15 +101,15 @@
     },
     {
       "@type": "Question",
-      "name": "2. What is the limit for TDS on Rent u/s 194I?",
+      "name": "What is the limit for TDS on Rent u/s 194I?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The annual threshold for rent on land and building is ₹2.40 Lakhs. If the total rent paid to an individual in a financial year exceeds this, 10% TDS applies."
+        "text": "The annual threshold for rent on land and building is ₹2.40 Lakhs/yr (raised to ₹6,00,000/yr / ₹50,000/mo eff. Apr 1, 2025). If the total rent paid to an individual in a financial year exceeds this, 10% TDS applies."
       }
     },
     {
       "@type": "Question",
-      "name": "3. Can I avoid TDS by submitting Form 15G/15H?",
+      "name": "Can I avoid TDS by submitting Form 15G/15H?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. If your total annual income is below the taxable limit, you can submit Form 15G (individuals) or 15H (senior citizens) to the bank or deductor to prevent TDS on interest."
@@ -117,7 +117,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Is TDS applicable on GST component?",
+      "name": "Is TDS applicable on GST component?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "As per CBDT circulars, TDS should be deducted on the base value of the invoice, excluding the GST component (if shown separately)."
@@ -125,7 +125,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. How can I check if my TDS has been deposited?",
+      "name": "How can I check if my TDS has been deposited?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "You can download your Form 26AS or the Annual Information Statement (AIS) from the Income Tax e-filing portal to verify all tax credits linked to your PAN."
@@ -389,25 +389,25 @@
                     </h2>
 
                     <div class="mb-8 text-pretty">
-                        <label class="text-xs font-bold text-slate-400 uppercase block mb-3">Payment Category (Section)</label>
+                        <label for="categorySelect" class="text-xs font-bold text-slate-400 uppercase block mb-3">Payment Category (Section)</label>
                         <select id="categorySelect" class="w-full px-3 py-2 border border-slate-200 rounded-lg font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all bg-white text-slate-700">
-                            <option value="194I_Rent_Land" data-rate="10" data-threshold="240000">194I: Rent (Land/Building) - 10%</option>
-                            <option value="194I_Rent_Plant" data-rate="2" data-threshold="240000">194I: Rent (Plant/Machinery) - 2%</option>
+                            <option value="194I_Rent_Land" data-rate="10" data-threshold="600000">194I: Rent (Land/Building) - 10%</option>
+                            <option value="194I_Rent_Plant" data-rate="2" data-threshold="600000">194I: Rent (Plant/Machinery) - 2%</option>
                             <option value="194IB_Rent_Ind" data-rate="2" data-threshold="50000">194-IB: Rent by Individual/HUF (>₹50k/mo) - 2%</option>
-                            <option value="194J_Professional" data-rate="10" data-threshold="30000" selected>194J: Professional Fees - 10%</option>
-                            <option value="194J_Technical" data-rate="2" data-threshold="30000">194J: Technical Services - 2%</option>
-                            <option value="194H_Commission" data-rate="2" data-threshold="15000">194H: Commission / Brokerage - 2%</option>
+                            <option value="194J_Professional" data-rate="10" data-threshold="50000" selected>194J: Professional Fees - 10%</option>
+                            <option value="194J_Technical" data-rate="2" data-threshold="50000">194J: Technical Services - 2%</option>
+                            <option value="194H_Commission" data-rate="2" data-threshold="20000">194H: Commission / Brokerage - 2%</option>
                             <option value="194M_Contractor" data-rate="2" data-threshold="5000000">194M: Contractor / Commission by Ind/HUF - 2%</option>
-                            <option value="194C_Contractor_Ind" data-rate="1" data-threshold="30000">194C: Contractor (Individual/HUF) - 1%</option>
-                            <option value="194C_Contractor_Oth" data-rate="2" data-threshold="30000">194C: Contractor (Others) - 2%</option>
-                            <option value="194A_Interest" data-rate="10" data-threshold="40000">194A: Interest (Other than Bank) - 10%</option>
+                            <option value="194C_Contractor_Ind" data-rate="1" data-threshold="50000">194C: Contractor (Individual/HUF) - 1%</option>
+                            <option value="194C_Contractor_Oth" data-rate="2" data-threshold="50000">194C: Contractor (Others) - 2%</option>
+                            <option value="194A_Interest" data-rate="10" data-threshold="10000">194A: Interest (Other than Bank) - 10%</option>
                             <option value="194Q_Purchase" data-rate="0.1" data-threshold="5000000">194Q: Purchase of Goods - 0.1%</option>
                         </select>
                     </div>
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Total Payment Amount (₹)</label>
+                            <label for="amountInput" class="text-sm font-medium text-slate-600">Total Payment Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="amountInput" value="100000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="amountRange" min="0" max="2000000" step="1000" value="100000" class="w-full py-2 cursor-pointer text-pretty" aria-label="Total Payment Amount (₹) slider">
@@ -551,7 +551,7 @@
         <section class="bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 card-shadow text-pretty mb-12">
             <h2 class="text-2xl font-bold text-slate-900 mb-6">When is TDS Applicable?</h2>
             <div class="prose prose-slate max-w-none text-slate-600 text-sm sm:text-base leading-relaxed space-y-4 text-pretty">
-                <p>TDS is applicable when a payment made in a single transaction or a financial year exceeds the specified <strong>exemption threshold</strong>. For example, if you pay more than ₹30,000 to a software developer, Section 194J requires you to deduct TDS at 2% or 10%.</p>
+                <p>TDS is applicable when a payment made in a single transaction or a financial year exceeds the specified <strong>exemption threshold</strong>. For example, if you pay more than ₹50,000 to a software developer, Section 194J requires you to deduct TDS at 2% or 10%.</p>
                 <p>Ensure you check your <a href="/income-tax/" class="text-blue-600 underline">Income Tax slabs</a> and <a href="/advance-tax/" class="text-blue-600 underline">Advance Tax due dates</a>, as TDS is a form of prepayment that can be adjusted against your final tax bill. For high-value transactions like <a href="/capital-gains-tax/" class="text-blue-600 underline">Capital Gains</a> or <a href="/tax-loss-harvesting/" class="text-blue-600 underline">tax-loss harvesting</a>, TDS compliance becomes even more critical for corporate and individual payers.</p>
             </div>
         </section>
@@ -589,21 +589,43 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the TDS Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Payment Category (Section)</strong> and <strong>Total Payment Amount (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Is PAN Available?</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Compliance Threshold</th><th class="p-3 font-semibold">Rule Summary</th><th class="p-3 font-semibold">What to Watch</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Digital vs Cash receipts</td><td class="p-3 font-bold text-emerald-700">Lower Presumptive / Higher Limit</td><td class="p-3 text-slate-700">44AD/44ADA allow higher limits when cash receipts stay ≤ 5%.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">GST ₹20L / ₹40L turnover</td><td class="p-3 font-bold text-amber-700">Registration Trigger</td><td class="p-3 text-slate-700">Services typically register at ₹20L (lower in special-category states); export via LUT.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Tax payable ≥ ₹10,000 after TDS</td><td class="p-3 font-bold text-rose-700">Advance Tax Applies</td><td class="p-3 text-slate-700">Pay quarterly (or 100% by 15 Mar for 44AD/44ADA) to avoid Sec 234B/234C interest.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Keep business bank accounts separate from personal spending — it makes ITC, TDS reconciliation, and ITR filing effortless.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center uppercase tracking-wider text-pretty">TDS Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">1. When should TDS be deposited with the government?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Generally, TDS must be deposited by the 7th of the following month. For the month of March, the deadline is extended to April 30th.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">When should TDS be deposited with the government?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Generally, TDS must be deposited by the 7th of the following month. For the month of March, the deadline is extended to April 30th.</div></details>
                     
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">2. What is the limit for TDS on Rent u/s 194I?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">The annual threshold for rent on land and building is ₹2.40 Lakhs. If the total rent paid to an individual in a financial year exceeds this, 10% TDS applies.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">What is the limit for TDS on Rent u/s 194I?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">The annual threshold for rent on land and building is ₹2.40 Lakhs/yr (raised to ₹6,00,000/yr / ₹50,000/mo eff. Apr 1, 2025). If the total rent paid to an individual in a financial year exceeds this, 10% TDS applies.</div></details>
                     
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">3. Can I avoid TDS by submitting Form 15G/15H?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. If your total annual income is below the taxable limit, you can submit Form 15G (individuals) or 15H (senior citizens) to the bank or deductor to prevent TDS on interest.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">Can I avoid TDS by submitting Form 15G/15H?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">Yes. If your total annual income is below the taxable limit, you can submit Form 15G (individuals) or 15H (senior citizens) to the bank or deductor to prevent TDS on interest.</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty">4. Is TDS applicable on GST component?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">As per CBDT circulars, TDS should be deducted on the base value of the invoice, excluding the GST component (if shown separately).</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm text-pretty">Is TDS applicable on GST component?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">As per CBDT circulars, TDS should be deducted on the base value of the invoice, excluding the GST component (if shown separately).</div></details>
 
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">5. How can I check if my TDS has been deposited?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">You can download your Form 26AS or the Annual Information Statement (AIS) from the Income Tax e-filing portal to verify all tax credits linked to your PAN.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. How can I verify if my deductor deposited the TDS to the government?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">You can verify TDS credits by checking Form 26AS or your Annual Information Statement (AIS) on the official Income Tax portal (eportal.incometax.gov.in) using your PAN.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. What happens if TDS is deducted but not reflected in Form 26AS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If TDS is missing from Form 26AS, your employer or deductor likely filed an incorrect TDS return or quoted an erroneous PAN. Request a revised Form 27Q/24Q/26Q from the deductor to rectify the credit.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. Can senior citizens avoid TDS on bank fixed deposit interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, senior citizens (aged 60+) whose total estimated income is below the taxable threshold can submit Form 15H at the beginning of each financial year to request zero TDS on interest income under Section 194A.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm">How can I check if my TDS has been deposited?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50">You can download your Form 26AS or the Annual Information Statement (AIS) from the Income Tax e-filing portal to verify all tax credits linked to your PAN.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How can I verify if my deductor deposited the TDS to the government?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">You can verify TDS credits by checking Form 26AS or your Annual Information Statement (AIS) on the official Income Tax portal (eportal.incometax.gov.in) using your PAN.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What happens if TDS is deducted but not reflected in Form 26AS?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If TDS is missing from Form 26AS, your employer or deductor likely filed an incorrect TDS return or quoted an erroneous PAN. Request a revised Form 27Q/24Q/26Q from the deductor to rectify the credit.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can senior citizens avoid TDS on bank fixed deposit interest?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Yes, senior citizens (aged 60+) whose total estimated income is below the taxable threshold can submit Form 15H at the beginning of each financial year to request zero TDS on interest income under Section 194A.</div></details>
                 </div>
             </section>
 

@@ -373,7 +373,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Current Monthly Bill (₹)</label>
+                            <label for="billInput" class="text-sm font-medium text-slate-600">Current Monthly Bill (₹)</label>
                             <input type="number" inputmode="decimal" id="billInput" value="4500" min="500" class="w-20 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-emerald-600" step="any">
                         </div>
                         <input type="range" id="billRange" min="500" max="25000" step="100" value="4500" class="w-full py-2 cursor-pointer" aria-label="Current Monthly Bill (₹) slider">
@@ -381,7 +381,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Monthly Driving (KM)</label>
+                            <label for="distanceInput" class="text-sm font-medium text-slate-600">Monthly Driving (KM)</label>
                             <input type="number" inputmode="decimal" id="distanceInput" value="1500" min="100" class="w-20 px-2 py-1 border border-slate-200 rounded-lg text-right font-bold text-blue-600" step="any">
                         </div>
                         <input type="range" id="distanceRange" min="500" max="5000" step="100" value="1500" class="w-full py-2 cursor-pointer" aria-label="Monthly Driving (KM) slider">
@@ -389,19 +389,19 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Petrol Mileage (KM/L)</label>
+                            <label for="mileageInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Petrol Mileage (KM/L)</label>
                             <input type="number" inputmode="decimal" id="mileageInput" value="15" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Solar Plant Size (kW)</label>
+                            <label for="solarInput" class="text-[10px] font-bold text-slate-500 uppercase block mb-1">Solar Plant Size (kW)</label>
                             <input type="number" inputmode="decimal" id="solarInput" value="5" min="1" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm font-semibold" step="any">
                         </div>
                     </div>
 
                     <div class="mb-8">
-                        <label class="text-sm font-medium text-slate-600 block mb-2">Combined Solar + EV Investment (₹)</label>
+                        <label for="investInput" class="text-sm font-medium text-slate-600 block mb-2">Combined Solar + EV Investment (₹)</label>
                         <input type="number" inputmode="decimal" id="investInput" value="1650000" step="any" class="w-full px-4 py-3 border border-slate-200 rounded-xl font-extrabold text-indigo-600 focus:ring-2 focus:ring-indigo-500 outline-none bg-indigo-50/30">
-                        <p class="text-[10px] text-slate-400 mt-2">Example: ₹15L (EV) + ₹1.5L (5kW Solar Post-Subsidy).</p>
+                        <p class="text-[10px] text-slate-400 mt-2">Example: ₹12L (EV) + ₹2.5L (5kW Solar Post-Subsidy) = ₹14.5L.</p>
                     </div>
 
                     <button type="button" id="calcBtn" class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-100 flex items-center justify-center gap-2">
@@ -485,9 +485,6 @@
                         </button>
                     </div>
                 
-                    <!-- Smart Financial Insights Box -->
-                    <div id="insightsBox" class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 leading-relaxed mb-4 text-pretty"></div>
-
                     <!-- Action Utilities Bar -->
                     <div class="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100 no-print">
                         <button type="button" onclick="resetCalculator()" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition-colors">
@@ -568,7 +565,29 @@
                 </div>
             </section>
 
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Solar + EV Home Ecosystem ROI Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Current Monthly Bill (₹)</strong> and <strong>Monthly Driving (KM)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Petrol Mileage (KM/L)</strong> and <strong>Solar Plant Size (kW)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Payback / Usage Check</th><th class="p-3 font-semibold">Outcome</th><th class="p-3 font-semibold">Practical Tip</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Payback under 4 – 5 years</td><td class="p-3 font-bold text-emerald-700">Strong Financial Win</td><td class="p-3 text-slate-700">High daily usage or electricity tariff makes the switch pay back fast.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Payback 5 – 8 years</td><td class="p-3 font-bold text-amber-700">Moderate Benefit</td><td class="p-3 text-slate-700">Check battery warranty, maintenance, net-metering rules, and subsidy eligibility.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Payback over 8 – 10 years</td><td class="p-3 font-bold text-rose-700">Low Utilization</td><td class="p-3 text-slate-700">Low monthly km or low bill means upfront capex takes too long to recover.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Re-check PM Surya Ghar rooftop subsidy caps, state EV incentives, and real-world range/generation (not brochure claims).</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions</h2>
                 <div class="space-y-4 text-pretty text-pretty text-pretty">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">Does a 3kW Solar plant provide enough power for an EV?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">It's borderline. A 3kW plant generates ~12 units/day. If your house consumes 8 units, you only have 4 units left for the EV, which is about 20-25 KM of range. For heavy drivers, 5kW is the recommended minimum.</div></details>
@@ -576,9 +595,9 @@
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">What is the total investment for 5kW Solar + Budget EV?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">In 2026, a budget EV costs ~₹10L-₹12L and a high-efficiency 5kW DCR solar plant costs ~₹2.5L after subsidy. Expect a combined upfront cost of ₹13L to ₹15L.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty text-pretty">What is the ROI of an EV if I don't have Solar?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Without solar, an EV still has a strong ROI due to lower fuel costs (₹1.5 vs ₹8 per KM), but the payback period extends by 1-2 years because you're still paying the Discom.</div></details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty text-pretty"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How does the 'PM Surya Ghar' subsidy impact ROI?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50 text-pretty text-pretty">The ₹78,000 subsidy cuts rooftop solar upfront cost by roughly 30%, moving the combined break-even point forward by at least 6 to 8 months.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. How many solar panels are needed to charge an electric car daily?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A typical electric car traveling 40 km daily consumes around 5 to 6 kWh of electricity. A 1.5 kW to 2 kW rooftop solar setup generates roughly 6 to 8 kWh per day, comfortably powering daily EV commutes.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Is it better to charge an EV directly from solar or use a home battery?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Charging during peak daylight hours directly uses solar generation without battery conversion losses. If charging overnight, a hybrid inverter paired with a lithium storage battery or net-metering grid credits is necessary.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. What are the emissions savings from pairing rooftop solar with an EV?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Charging an EV with coal-heavy grid electricity reduces emissions by ~30% compared to petrol, but charging with rooftop solar produces zero operational tailpipe and generation emissions, saving over 2 tonnes of CO2 annually.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How many solar panels are needed to charge an electric car daily?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">A typical electric car traveling 40 km daily consumes around 5 to 6 kWh of electricity. A 1.5 kW to 2 kW rooftop solar setup generates roughly 6 to 8 kWh per day, comfortably powering daily EV commutes.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Is it better to charge an EV directly from solar or use a home battery?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Charging during peak daylight hours directly uses solar generation without battery conversion losses. If charging overnight, a hybrid inverter paired with a lithium storage battery or net-metering grid credits is necessary.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What are the emissions savings from pairing rooftop solar with an EV?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Charging an EV with coal-heavy grid electricity reduces emissions by ~30% compared to petrol, but charging with rooftop solar produces zero operational tailpipe and generation emissions, saving over 2 tonnes of CO2 annually.</div></details>
                 </div>
             </section>
 
@@ -897,47 +916,56 @@ International Money Transfer
     };
 
     function formatINR(val) {
-        if (val >= 10000000) return "₹" + (val / 10000000).toFixed(2) + " Cr";
-        if (val >= 100000) return "₹" + (val / 100000).toFixed(2) + " L";
-        return "₹" + new Intl.NumberFormat('en-IN').format(Math.round(val));
+        const sign = val < 0 ? "-" : "";
+        const abs = Math.abs(val);
+        if (abs >= 10000000) return sign + "₹" + (abs / 10000000).toFixed(2) + " Cr";
+        if (abs >= 100000) return sign + "₹" + (abs / 100000).toFixed(2) + " L";
+        return sign + "₹" + new Intl.NumberFormat('en-IN').format(Math.round(abs));
     }
 
     function calculate() {
-        const bill = parseFloat(elements.billInput.value) || 0;
-        const km = parseFloat(elements.distanceInput.value) || 0;
-        const mileage = parseFloat(elements.mileageInput.value) || 1;
-        const solarKw = parseFloat(elements.solarInput.value) || 1;
-        const totalInvest = parseFloat(elements.investInput.value) || 1;
+        const bill = Math.max(0, parseFloat(elements.billInput.value) || 0);
+        const km = Math.max(0, parseFloat(elements.distanceInput.value) || 0);
+        const rawMileage = parseFloat(elements.mileageInput.value);
+        const mileage = Math.max(0.1, Number.isFinite(rawMileage) && rawMileage > 0 ? rawMileage : 15);
+        const rawSolarKw = parseFloat(elements.solarInput.value);
+        const solarKw = Math.max(0, Number.isFinite(rawSolarKw) ? rawSolarKw : 0);
+        const rawInvest = parseFloat(elements.investInput.value);
+        const totalInvest = Math.max(0, Number.isFinite(rawInvest) ? rawInvest : 0);
 
-        // 1. Operational Savings
-        // Petrol cost saved (Avg 2026 petrol price: ₹105)
-        const petrolCostSavedMo = (km / mileage) * 105;
-        // Elec bill saved (assumes solar covers house bill if sized correctly)
-        const billSavedMo = bill;
-        const totalSavingsMo = petrolCostSavedMo + billSavedMo;
-        
-        // 2. Profit & Payback (10-Year Horizon)
-        // Factors in 5% bill inflation and 7% petrol inflation
-        let totalSavings10Yr = 0;
-        let currentBill = bill * 12;
-        let currentFuel = petrolCostSavedMo * 12;
-        
-        for (let i = 1; i <= 10; i++) {
-            totalSavings10Yr += (currentBill + currentFuel);
-            currentBill *= 1.05;
-            currentFuel *= 1.07;
-        }
-
-        const netProfit = totalSavings10Yr - totalInvest;
-        const paybackYrs = totalSavingsMo > 0 ? totalInvest / (totalSavingsMo * 12) : 0;
-
-        // 3. Grid Independence Score
+        // 1. Grid Independence Score
         // Avg daily home load: 1kW solar yields 4 units.
         // Monthly generation = solarKw * 4 * 30.
         // Needs = (Bill / 8.5) + (KM / 6) [Avg units for EV]
         const monthlyGen = solarKw * 4 * 30;
         const monthlyUsage = (bill / 8.5) + (km / 6);
-        const independence = Math.min(100, Math.round((monthlyGen / (monthlyUsage || 1)) * 100));
+        const independence = monthlyUsage > 0 ? Math.min(100, Math.round((monthlyGen / monthlyUsage) * 100)) : (monthlyGen > 0 ? 100 : 0);
+        const solarCoverageRatio = independence / 100;
+
+        // 2. Operational Savings (electricity offset capped by solar coverage ratio)
+        // Petrol cost saved (Avg 2026 petrol price: ₹105)
+        const petrolCostSavedMo = km > 0 ? (km / mileage) * 105 : 0;
+        const billSavedMo = bill * solarCoverageRatio;
+        const totalSavingsMo = petrolCostSavedMo + billSavedMo;
+        
+        // 3. Profit & Payback (10-Year Horizon)
+        // Factors in 5% bill inflation, 7% petrol inflation, and 15% maintenance offset
+        let totalBillSaved10Yr = 0;
+        let totalFuelSaved10Yr = 0;
+        let currentBill = billSavedMo * 12;
+        let currentFuel = petrolCostSavedMo * 12;
+        
+        for (let i = 1; i <= 10; i++) {
+            totalBillSaved10Yr += currentBill;
+            totalFuelSaved10Yr += currentFuel;
+            currentBill *= 1.05;
+            currentFuel *= 1.07;
+        }
+
+        const totalSavings10Yr = totalBillSaved10Yr + totalFuelSaved10Yr;
+        const maintenanceOffset10Yr = totalInvest * 0.15;
+        const netProfit = totalSavings10Yr - maintenanceOffset10Yr - totalInvest;
+        const paybackYrs = totalSavingsMo > 0 ? totalInvest / (totalSavingsMo * 12) : 0;
 
         // UI Updates
         elements.totalProfitDisplay.textContent = formatINR(netProfit);
@@ -957,11 +985,12 @@ International Money Transfer
 
         // Table
         const rows = [
-            ["House Electricity Savings", formatINR(billSavedMo * 120)],
-            ["Petrol Displacement Savings", formatINR(petrolCostSavedMo * 120)],
-            ["Tax/Maintenance Offset (Est)", "- " + formatINR(totalInvest * 0.15)],
-            ["Total Ecosystem Income", "<strong>" + formatINR(totalSavings10Yr) + "</strong>"],
-            ["Net Profit (ROI After Cost)", "<strong>" + formatINR(netProfit) + "</strong>"]
+            ["House Electricity Savings (10-Yr, 5% infl.)", formatINR(totalBillSaved10Yr)],
+            ["Petrol Displacement Savings (10-Yr, 7% infl.)", formatINR(totalFuelSaved10Yr)],
+            ["Total Ecosystem Savings (Gross)", "<strong>" + formatINR(totalSavings10Yr) + "</strong>"],
+            ["Maintenance / Offset (15% of CapEx)", "- " + formatINR(maintenanceOffset10Yr)],
+            ["Upfront Investment (CapEx)", "- " + formatINR(totalInvest)],
+            ["Net Profit (10-Yr After Cost & Maint.)", "<strong>" + formatINR(netProfit) + "</strong>"]
         ];
 
         elements.breakdownTable.innerHTML = rows.map(r => `

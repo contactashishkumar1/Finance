@@ -86,7 +86,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. What is the Real Rate of Return?",
+      "name": "What is the Real Rate of Return?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The real rate of return is the net profit or loss you earn on an investment after adjusting for inflation. It represents the increase or decrease in your actual purchasing power over time."
@@ -94,7 +94,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. Real Return vs Nominal Return: What is the difference?",
+      "name": "Real Return vs Nominal Return: What is the difference?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Nominal return is the literal percentage gain (e.g., 10%). Real return accounts for the fact that prices for goods also rose (e.g., 6% inflation). Your real growth is roughly the difference between the two."
@@ -102,7 +102,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. How is inflation-adjusted return calculated?",
+      "name": "How is inflation-adjusted return calculated?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "The precise formula is: ((1 + Nominal Rate) / (1 + Inflation Rate)) - 1. For example, if you earn 12% and inflation is 6%, the real return is roughly 5.66%, not just 6%."
@@ -110,7 +110,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. Can real return be negative?",
+      "name": "Can real return be negative?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. If inflation is higher than your investment return, your real return is negative. This is common in savings accounts or short-term deposits when inflation spikes."
@@ -393,7 +393,7 @@
 
                     <div class="mb-8">
                         <div class="flex justify-between items-center mb-3">
-                            <label id="investmentLabel" class="text-sm font-medium text-slate-600">Lumpsum Amount (₹)</label>
+                            <label id="investmentLabel" for="investmentInput" class="text-sm font-medium text-slate-600">Lumpsum Amount (₹)</label>
                             <input type="number" inputmode="decimal" id="investmentInput" value="1000000" step="any" class="w-32 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all text-pretty">
                         </div>
                         <input type="range" id="investmentRange" min="0" max="10000000" step="50000" value="1000000" class="w-full" aria-label="Lumpsum Amount (₹) slider">
@@ -401,7 +401,7 @@
 
                     <div class="mb-8 text-pretty">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Expected Nominal Return (%)</label>
+                            <label for="returnInput" class="text-sm font-medium text-slate-600">Expected Nominal Return (%)</label>
                             <input type="number" inputmode="decimal" id="returnInput" value="12" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all text-pretty">
                         </div>
                         <input type="range" id="returnRange" min="1" max="25" step="0.1" value="12" class="w-full" aria-label="Expected Nominal Return (%) slider">
@@ -409,7 +409,7 @@
 
                     <div class="mb-8 text-pretty text-pretty">
                         <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-medium text-slate-600">Expected Inflation (%)</label>
+                            <label for="inflationInput" class="text-sm font-medium text-slate-600">Expected Inflation (%)</label>
                             <input type="number" inputmode="decimal" id="inflationInput" value="6" step="any" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all text-pretty">
                         </div>
                         <input type="range" id="inflationRange" min="1" max="15" step="0.1" value="6" class="w-full" aria-label="Expected Inflation (%) slider">
@@ -417,7 +417,7 @@
 
                     <div class="mb-6">
                         <div class="flex justify-between items-center mb-3 text-pretty">
-                            <label class="text-sm font-medium text-slate-600">Period (Years)</label>
+                            <label for="yearsInput" class="text-sm font-medium text-slate-600">Period (Years)</label>
                             <input type="number" inputmode="numeric" id="yearsInput" value="10" step="1" class="w-24 px-3 py-2 border rounded-lg text-right font-bold focus:ring-2 focus:ring-blue-500 transition-all">
                         </div>
                         <input type="range" id="yearsRange" min="1" max="40" step="1" value="10" class="w-full" aria-label="Period (Years) slider">
@@ -586,17 +586,39 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto py-10" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Real Return Calculator</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Lumpsum Amount (₹)</strong> and <strong>Expected Nominal Return (%)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Expected Inflation (%)</strong> and <strong>Period (Years)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Annualized Return (vs Inflation)</th><th class="p-3 font-semibold">Real-World Read</th><th class="p-3 font-semibold">Next Check</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Below 6% (nominal)</td><td class="p-3 font-bold text-rose-700">Trails Inflation</td><td class="p-3 text-slate-700">Fine for short-term liquidity, weak for 5+ yr wealth building after tax.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">6% – 10%</td><td class="p-3 font-bold text-amber-700">Beats Inflation Modestly</td><td class="p-3 text-slate-700">Typical for debt, gold, or conservative hybrid portfolios.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Above 10% – 12%+</td><td class="p-3 font-bold text-emerald-700">Strong Wealth Creator</td><td class="p-3 text-slate-700">Verify over 3–5+ years — short time windows can distort annualized rates.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Formula check:</strong> Use CAGR for a single start-to-end lump sum; use <a href='/xirr/' class='text-blue-700 underline font-semibold'>XIRR</a> when cash flows happen on multiple dates.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center text-pretty">Frequently Asked Questions (Real Return)</h2>
                 <div class="space-y-4 text-pretty">
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">1. What is the Real Rate of Return?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 leading-relaxed text-pretty text-pretty">The real rate of return is the net profit or loss you earn on an investment after adjusting for inflation. It represents the increase or decrease in your actual purchasing power over time.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">2. Real Return vs Nominal Return: What is the difference?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Nominal return is the literal percentage gain (e.g., 10%). Real return accounts for the fact that prices for goods also rose (e.g., 6% inflation). Your real growth is roughly the difference between the two.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">3. How is inflation-adjusted return calculated?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty">The precise formula is: ((1 + Nominal Rate) / (1 + Inflation Rate)) - 1. For example, if you earn 12% and inflation is 6%, the real return is roughly 5.66%, not just 6%.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">4. Can real return be negative?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Yes. If inflation is higher than your investment return, your real return is negative. This is common in savings accounts or short-term deposits when inflation spikes.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">5. What is the exact Fisher equation used to calculate Real Rate of Return?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The Fisher equation is: (1 + Nominal Return) / (1 + Inflation Rate) - 1. For small numbers, a quick approximation is Nominal Return minus Inflation Rate, but the exact formula provides accurate compounding results.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">6. Why do bank fixed deposits often generate negative real returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If an FD offers 7% interest and your marginal tax bracket is 30%, your post-tax nominal return is 4.9%. If retail CPI inflation is 5.5%, your real post-tax return is -0.6%, eroding your real purchasing power.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">7. Which investment asset classes have historically beaten inflation in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Over 10+ year periods in India, Equity Mutual Funds (12-14% CAGR) and Real Estate (8-10% CAGR) have consistently delivered positive real returns of 4% to 7% above CPI inflation.</div></details>
-                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">8. How does inflation affect retired individuals living on fixed annuity income?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Fixed annuities do not adjust for inflation. If you receive a flat ₹50,000 monthly pension, 6% annual inflation will cut its real purchasing power in half in approximately 12 years.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the Real Rate of Return?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 leading-relaxed text-pretty text-pretty">The real rate of return is the net profit or loss you earn on an investment after adjusting for inflation. It represents the increase or decrease in your actual purchasing power over time.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base">Real Return vs Nominal Return: What is the difference?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty">Nominal return is the literal percentage gain (e.g., 10%). Real return accounts for the fact that prices for goods also rose (e.g., 6% inflation). Your real growth is roughly the difference between the two.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors text-pretty"><span class="font-semibold text-slate-800 text-sm sm:text-base text-pretty">How is inflation-adjusted return calculated?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty text-pretty">The precise formula is: ((1 + Nominal Rate) / (1 + Inflation Rate)) - 1. For example, if you earn 12% and inflation is 6%, the real return is roughly 5.66%, not just 6%.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white text-pretty shadow-sm"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Can real return be negative?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm border-t border-slate-50 text-pretty text-pretty">Yes. If inflation is higher than your investment return, your real return is negative. This is common in savings accounts or short-term deposits when inflation spikes.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">What is the exact Fisher equation used to calculate Real Rate of Return?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">The Fisher equation is: (1 + Nominal Return) / (1 + Inflation Rate) - 1. For small numbers, a quick approximation is Nominal Return minus Inflation Rate, but the exact formula provides accurate compounding results.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Why do bank fixed deposits often generate negative real returns?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">If an FD offers 7% interest and your marginal tax bracket is 30%, your post-tax nominal return is 4.9%. If retail CPI inflation is 5.5%, your real post-tax return is -0.6%, eroding your real purchasing power.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">Which investment asset classes have historically beaten inflation in India?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Over 10+ year periods in India, Equity Mutual Funds (12-14% CAGR) and Real Estate (8-10% CAGR) have consistently delivered positive real returns of 4% to 7% above CPI inflation.</div></details>
+                    <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white"><summary class="flex justify-between items-center p-5 cursor-pointer hover:bg-slate-50 transition-colors"><span class="font-semibold text-slate-800 text-sm sm:text-base">How does inflation affect retired individuals living on fixed annuity income?</span><svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg></summary><div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">Fixed annuities do not adjust for inflation. If you receive a flat ₹50,000 monthly pension, 6% annual inflation will cut its real purchasing power in half in approximately 12 years.</div></details>
                 </div>
             </section>
 
@@ -930,10 +952,10 @@ International Money Transfer
         function formatCompact(val) { return new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(val); }
 
         function updateCalculations() {
-            const P = parseFloat(elements.investInput.value) || 0;
-            const rNominalAnnual = (parseFloat(elements.returnInput.value) || 0) / 100;
-            const rInflationAnnual = (parseFloat(elements.inflationInput.value) || 0) / 100;
-            const years = parseFloat(elements.yearsInput.value) || 0;
+            const P = Math.max(0, parseFloat(elements.investInput.value) || 0);
+            const rNominalAnnual = Math.max(-0.99, (parseFloat(elements.returnInput.value) || 0) / 100);
+            const rInflationAnnual = Math.max(-0.99, (parseFloat(elements.inflationInput.value) || 0) / 100);
+            const years = Math.max(0, parseFloat(elements.yearsInput.value) || 0);
 
             let nominalFV = 0;
 
@@ -978,6 +1000,16 @@ International Money Transfer
                 `;
                 elements.insightsBox.className = "bg-red-50 p-4 rounded-xl border border-red-100 text-sm text-red-800 leading-relaxed mb-4";
             }
+        }
+
+        function resetCalculator() {
+            elements.returnInput.value = 12;
+            elements.returnRange.value = 12;
+            elements.inflationInput.value = 6;
+            elements.inflationRange.value = 6;
+            elements.yearsInput.value = 10;
+            elements.yearsRange.value = 10;
+            setMode('lumpsum');
         }
 
         function setupSync(i, r) {

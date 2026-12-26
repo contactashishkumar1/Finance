@@ -457,7 +457,28 @@
                     <tbody class="divide-y divide-slate-100">
                         <tr><td class="p-3 font-semibold text-slate-800">Delivery: 100 Shares @ ₹1,000 → ₹1,050</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹290.56</td><td class="p-3 text-right">₹2.91/sh</td></tr>
                         <tr><td class="p-3 font-semibold text-slate-800">Intraday: 500 Shares @ ₹1,000 → ₹1,010</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹224.61</td><td class="p-3 text-right">₹0.45/sh</td></tr>
-                        <tr><td class="p-3 font-semibold text-slate-800">Nifty Options: 150 Qty @ ₹120 → ₹145</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹86.68</td><td class="p-3 text-right">₹0.58/unit</td></tr>
+                        <tr><td class="p-3 font-semibold text-slate-800">Nifty Options: 150 Qty @ ₹120 → ₹145</td><td class="p-3 text-right font-semibold">₹40.00</td><td class="p-3 text-right font-bold text-blue-700">₹97.68</td><td class="p-3 text-right">₹0.65/unit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-2">How to Use This Calculator</h3>
+            <ol>
+                <li><strong>Choose your segment:</strong> Pick Intraday, Delivery, Options, or Futures (or click a preset button above).</li>
+                <li><strong>Enter Buy Price, Sell Price, and Quantity:</strong> For F&amp;O, enter total quantity (lot size × number of lots).</li>
+                <li><strong>Adjust DP charge if needed:</strong> Applies once per scrip per day on delivery sell orders (default ₹15.93 incl. GST).</li>
+            </ol>
+
+            <h3 class="text-lg font-bold text-slate-800 mt-6 mb-3">How to Read Your Breakeven &amp; Total Charges</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl not-prose mb-6">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
+                        <tr><th class="p-3 font-semibold">Total Charges vs Gross Profit</th><th class="p-3 font-semibold">What It Means</th><th class="p-3 font-semibold">Practical Check</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr><td class="p-3 font-semibold text-emerald-700">Under 10%</td><td class="p-3">Healthy trade size</td><td class="p-3">Fixed ₹40 round-trip brokerage and taxes barely dent returns.</td></tr>
+                        <tr><td class="p-3 font-semibold text-amber-600">10% – 30%</td><td class="p-3">Moderate fee drag</td><td class="p-3">Common on tight intraday scalps or small option lots; widen target or check lot size.</td></tr>
+                        <tr><td class="p-3 font-semibold text-red-600">Over 30%</td><td class="p-3">High fee drag</td><td class="p-3">Flat ₹20/order on tiny delivery orders eats profits; consider combining orders or checking zero-delivery brokers.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -807,10 +828,10 @@ International Money Transfer
         function applyPreset(seg, b, s, q) { segSel.value = seg; buyInp.value = b; sellInp.value = s; qtyInp.value = q; calculate(); }
         function calculate() {
             const seg = segSel.value;
-            const buy = parseFloat(buyInp.value) || 0, sell = parseFloat(sellInp.value) || 0, qty = parseFloat(qtyInp.value) || 0;
+            const buy = Math.max(0, parseFloat(buyInp.value) || 0), sell = Math.max(0, parseFloat(sellInp.value) || 0), qty = Math.max(0, parseFloat(qtyInp.value) || 0);
             const bv = buy * qty, sv = sell * qty, turn = bv + sv;
             let bBuy = 0, bSell = 0, stt = 0, exch = 0, stamp = 0;
-            const dp = seg === 'delivery' && sv > 0 ? (parseFloat(dpInp.value) || 0) : 0;
+            const dp = seg === 'delivery' && sv > 0 ? Math.max(0, parseFloat(dpInp.value) || 0) : 0;
 
             if (seg === 'delivery') {
                 bBuy = bv > 0 ? (20.0 === 0 ? 0 : Math.min(20.0, Math.max(20.0, bv * 0.001))) : 0;

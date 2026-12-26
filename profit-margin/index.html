@@ -87,7 +87,7 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "1. Is a 20% margin considered good for a business?",
+      "name": "Is a 20% margin considered good for a business?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "It depends on the industry. For a grocery store, a 20% margin is fantastic. For a software company, it's quite low. Generally, a net profit margin of 10-15% across all industries is considered healthy."
@@ -95,7 +95,7 @@
     },
     {
       "@type": "Question",
-      "name": "2. Why is my margin percentage always lower than my markup?",
+      "name": "Why is my margin percentage always lower than my markup?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This is a mathematical rule. Margin is calculated against the higher value (Revenue), while Markup is calculated against the lower value (Cost). Therefore, the markup percentage will always be higher than the margin percentage."
@@ -103,7 +103,7 @@
     },
     {
       "@type": "Question",
-      "name": "3. Does Profit Margin include GST?",
+      "name": "Does Profit Margin include GST?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "GST is a pass-through tax. When calculating internal margins, you should always use figures Net of GST. Exclude the GST you collect from customers and the input tax credit you claim to see your true business profit."
@@ -111,7 +111,7 @@
     },
     {
       "@type": "Question",
-      "name": "4. What is the difference between Gross Margin and Net Margin?",
+      "name": "What is the difference between Gross Margin and Net Margin?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Gross margin only considers the direct cost of the product. Net margin subtracts everything else—rent, salaries, marketing, taxes, and interest. Net margin is your \"take-home\" profit."
@@ -119,7 +119,7 @@
     },
     {
       "@type": "Question",
-      "name": "5. Can profit margin be over 100%?",
+      "name": "Can profit margin be over 100%?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "No. Margin is a part of the total revenue. You cannot have a profit that is larger than the total amount you collected. However, Markup can be 200%, 500%, or even 1000%."
@@ -127,7 +127,7 @@
     },
     {
       "@type": "Question",
-      "name": "6. How does high inflation affect my margins?",
+      "name": "How does high inflation affect my margins?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Inflation increases your cost price. If you don't increase your selling price proportionally, your profit margin will shrink. This is called \"Margin Compression.\""
@@ -135,7 +135,7 @@
     },
     {
       "@type": "Question",
-      "name": "7. What is 'Margin of Safety' in business?",
+      "name": "What is 'Margin of Safety' in business?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "In business, this is the amount by which sales can drop before the company starts losing money. A higher profit margin provides a much larger margin of safety."
@@ -143,7 +143,7 @@
     },
     {
       "@type": "Question",
-      "name": "8. Should I focus on Margin or Volume?",
+      "name": "Should I focus on Margin or Volume?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "This is the classic business dilemma. Luxury brands focus on high margins and low volume. Supermarkets focus on low margins and high volume. Most successful small businesses aim for a balance—moderate volume with a healthy 20-30% margin."
@@ -423,7 +423,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Cost Price (₹)</label>
+                            <label for="costInput" class="text-sm font-medium text-slate-600">Cost Price (₹)</label>
                             <input type="number" inputmode="decimal" id="costInput" value="1000" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="costRange" min="0" max="100000" step="500" value="1000" class="w-full py-2 cursor-pointer" aria-label="Cost Price (₹) slider">
@@ -431,7 +431,7 @@
 
                     <div class="mb-8">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-2">
-                            <label class="text-sm font-medium text-slate-600">Revenue / Selling Price (₹)</label>
+                            <label for="revenueInput" class="text-sm font-medium text-slate-600">Revenue / Selling Price (₹)</label>
                             <input type="number" inputmode="decimal" id="revenueInput" value="1500" min="0" step="any" class="w-full sm:w-32 px-3 py-2 border border-slate-200 rounded-lg text-left sm:text-right font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-none transition-all">
                         </div>
                         <input type="range" id="revenueRange" min="0" max="150000" step="500" value="1500" class="w-full py-2 cursor-pointer" aria-label="Revenue / Selling Price (₹) slider">
@@ -441,7 +441,7 @@
 
                     <div class="mb-6 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
                         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                            <label class="text-xs font-bold text-blue-600 uppercase">Operating Expenses (%)</label>
+                            <label for="opexInput" class="text-xs font-bold text-blue-600 uppercase">Operating Expenses (%)</label>
                             <input type="number" inputmode="decimal" id="opexInput" value="5" min="0" step="any" class="w-full sm:w-32 px-3 py-1 border border-blue-200 rounded-lg text-left sm:text-right font-bold text-blue-700 focus:outline-none">
                         </div>
                         <p class="text-[10px] text-blue-400 mt-2 italic">Marketing, shipping, and storage costs.</p>
@@ -691,12 +691,34 @@
             </section>
 
             <!-- FAQ Section -->
-            <section class="max-w-4xl mx-auto" id="faqs">
+            <section id="how-to-use-read" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 card-shadow max-w-6xl mx-auto my-8 text-pretty">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">How to Use &amp; Read the Profit Margin Calculator India</h2>
+        <ol class="list-decimal ml-5 text-sm text-slate-600 space-y-1.5 mb-5">
+            <li><strong>Enter Cost Price (₹)</strong> and <strong>Revenue / Selling Price (₹)</strong> using your latest statement, quote, or realistic estimate.</li>
+            <li><strong>Set Operating Expenses (%)</strong> to match your actual timeline, tax slab, or terms.</li>
+            <li><strong>Read the benchmark table below</strong> to judge whether your number looks healthy, borderline, or needs adjustment.</li>
+        </ol>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                    <tr><th class="p-3 font-semibold">Business Health Check</th><th class="p-3 font-semibold">Zone</th><th class="p-3 font-semibold">Next Action</th></tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    <tr><td class="p-3 font-semibold text-slate-800">Healthy buffer above benchmark</td><td class="p-3 font-bold text-emerald-700">Financially Resilient</td><td class="p-3 text-slate-700">Strong runway, debt coverage, or unit economics to reinvest safely.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Near break-even / 1.0× threshold</td><td class="p-3 font-bold text-amber-700">Watch Closely</td><td class="p-3 text-slate-700">Monitor receivable days, fixed costs, and pricing margin tightly.</td></tr>
+                    <tr><td class="p-3 font-semibold text-slate-800">Below threshold or negative</td><td class="p-3 font-bold text-rose-700">Cash / Margin Strain</td><td class="p-3 text-slate-700">Cut burn, renegotiate vendor terms, or raise margin before scaling spend.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-4 p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-xs sm:text-sm text-blue-900 leading-relaxed"><strong>Tip:</strong> Check trends over 3–4 consecutive quarters rather than reacting to a single seasonal month.</div>
+    </section>
+
+    <section class="max-w-4xl mx-auto" id="faqs">
                 <h2 class="text-2xl font-bold text-slate-900 mb-8 text-center">Profit Margin Frequently Asked Questions</h2>
                 <div class="space-y-4">
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">1. Is a 20% margin considered good for a business?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Is a 20% margin considered good for a business?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -705,7 +727,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">2. Why is my margin percentage always lower than my markup?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Why is my margin percentage always lower than my markup?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -714,7 +736,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">3. Does Profit Margin include GST?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Does Profit Margin include GST?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -723,7 +745,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">4. What is the difference between Gross Margin and Net Margin?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is the difference between Gross Margin and Net Margin?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -732,7 +754,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">5. Can profit margin be over 100%?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Can profit margin be over 100%?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -741,7 +763,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">6. How does high inflation affect my margins?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">How does high inflation affect my margins?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -750,7 +772,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">7. What is 'Margin of Safety' in business?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">What is 'Margin of Safety' in business?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -759,7 +781,7 @@
                     </details>
                     <details class="group border border-slate-100 rounded-xl overflow-hidden card-shadow bg-white transition-all hover:shadow-md">
                         <summary class="flex justify-between items-center p-5 cursor-pointer list-none hover:bg-slate-50 transition-colors">
-                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">8. Should I focus on Margin or Volume?</span>
+                            <span class="font-semibold text-slate-800 pr-4 text-sm sm:text-base">Should I focus on Margin or Volume?</span>
                             <svg class="w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"></path></svg>
                         </summary>
                         <div class="p-5 pt-0 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-50">
@@ -1098,6 +1120,14 @@ International Money Transfer
             elements.profitLab.textContent = `Profit: ${profitPctForBar.toFixed(2)}%`;
             elements.costLab.textContent = `Cost: ${costPctForBar.toFixed(2)}%`;
 
+            const opexCost = revenue * (opexPercent / 100);
+            const netProfit = grossProfit - opexCost;
+            const netMargin = revenue > 0 ? (netProfit / revenue) * 100 : 0;
+            const insightsBox = document.getElementById('insightsBox');
+            if (insightsBox) {
+                insightsBox.innerHTML = `<p><strong>After Operating Expenses (${opexPercent.toFixed(1)}% = ${formatIndian(opexCost)}):</strong> Estimated <strong>Net Profit</strong> is <strong>${formatIndian(netProfit)}</strong> (<strong>${netMargin.toFixed(2)}% net margin</strong>). Gross Margin shows pricing power; Net Margin reflects take-home operating profit before income tax &amp; interest.</p>`;
+            }
+
             renderTable(cost, revenue);
         }
 
@@ -1140,6 +1170,10 @@ International Money Transfer
             elements.calcBtn.addEventListener('click', updateCalculations);
             updateCalculations();
         });
+
+        function resetCalculator() {
+            applyMarginPreset(1000, 1500, 5);
+        }
 
         function applyMarginPreset(cost, rev, opex) {
             elements.costIn.value = cost;
