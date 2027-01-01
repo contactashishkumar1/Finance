@@ -539,6 +539,22 @@
                         </span>
                     </div>
                 </a>
+                <a href="/reinvest-bonus-allocation-decision/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
+                    <div class="flex items-start gap-2.5 w-full">
+                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">💵</span>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Annual Bonus / Windfall Allocator (Debt vs Invest)</h4>
+                        </div>
+                    </div>
+                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                            Calculate Now
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </span>
+                    </div>
+                </a>
                 <a href="/car-purchase/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
                     <div class="flex items-start gap-2.5 w-full">
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🚗</span>
@@ -608,22 +624,6 @@
                         <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🛡️</span>
                         <div class="flex-1 min-w-0">
                             <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Emergency Fund Planner</h4>
-                        </div>
-                    </div>
-                    <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span class="text-[11px] font-bold text-blue-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                            Calculate Now
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                            </svg>
-                        </span>
-                    </div>
-                </a>
-                <a href="/financial-goal-planner/" class="group p-4 bg-slate-50/70 hover:bg-white border border-slate-200/90 hover:border-blue-400 rounded-xl hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-h-[92px] items-start text-left">
-                    <div class="flex items-start gap-2.5 w-full">
-                        <span class="text-xl inline-block mt-0.5 group-hover:scale-110 transition-transform duration-200">🎯</span>
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-bold text-slate-800 text-xs sm:text-sm group-hover:text-blue-600 transition-colors duration-150 leading-snug line-clamp-2">Financial Goal Planner</h4>
                         </div>
                     </div>
                     <div class="w-full pt-2 mt-2 border-t border-slate-100 flex items-center justify-between">
@@ -764,6 +764,8 @@ International Money Transfer
         let lastSummary = "";
 
         function calc() {
+            const delivType = document.getElementById("delivType").value;
+            const delivLabel = delivType === "csec" ? "C-Section" : "Normal Delivery";
             const hosp = Number(document.getElementById("hospCost").value) || 0;
             const cov = Number(document.getElementById("matCover").value) || 0;
             const oopDeliv = Math.max(0, hosp - cov);
@@ -786,7 +788,7 @@ International Money Transfer
             const readyCash = oopDeliv + gear + vax + (ess / 2);
 
             document.getElementById("decisionVerdictTitle").textContent = `Plan ${ArthDecision.formatINR(total, {compact:true})} over 5 years (${ArthDecision.formatINR(avgMo)}/mo avg)`;
-            document.getElementById("decisionVerdictSub").textContent = `Keep ${ArthDecision.formatINR(readyCash, {compact:true})} liquid before delivery (covers out-of-pocket hospital bill, Year-1 vaccines, baby gear & 6 months of essentials).`;
+            document.getElementById("decisionVerdictSub").textContent = `Keep ${ArthDecision.formatINR(readyCash, {compact:true})} liquid before delivery (${delivLabel} plan — covers out-of-pocket hospital bill, Year-1 vaccines, baby gear & 6 months of essentials).`;
             document.getElementById("decisionMetrics").innerHTML = `
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">5-Year Total Budget</p><p class="text-lg font-extrabold text-blue-700">${ArthDecision.formatINR(total, {compact:true})}</p></div>
                 <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="text-[11px] text-slate-500">Pre-Birth Cash Buffer</p><p class="text-lg font-extrabold text-emerald-700">${ArthDecision.formatINR(readyCash, {compact:true})}</p></div>
@@ -796,13 +798,25 @@ International Money Transfer
                 { label: "Childcare (Nanny / Daycare, Yrs 1–4)", value: care4, winner: care4 >= Math.max(birth, ess5, pre3) && care4 > 0, tone: "blue", note: `${((care4/Math.max(1,total))*100).toFixed(0)}% of 5-yr cost` },
                 { label: "Essentials (Diapers, Formula, Clothes)", value: ess5, tone: "indigo", note: `${((ess5/Math.max(1,total))*100).toFixed(0)}% of 5-yr cost` },
                 { label: "Preschool Fees (Yrs 3–5)", value: pre3, tone: "amber", note: `${((pre3/Math.max(1,total))*100).toFixed(0)}% of 5-yr cost` },
-                { label: "Birth, Vaccines, Gear & Leave Gap", value: birth, tone: "rose", note: `${((birth/Math.max(1,total))*100).toFixed(0)}% of 5-yr cost` }
+                { label: `Birth (${delivLabel}), Vaccines, Gear & Leave Gap`, value: birth, tone: "rose", note: `${((birth/Math.max(1,total))*100).toFixed(0)}% of 5-yr cost` }
             ]);
-            const rows = [["Birth Out-of-Pocket + Setup + Vaccines", birth], ["5-Yr Essentials (Inflation-Adjusted)", ess5], ["4-Yr Nanny / Daycare", care4], ["3-Yr Preschool (Yrs 3–5)", pre3]];
+            const rows = [[`Birth Out-of-Pocket (${delivLabel}) + Setup + Vaccines`, birth], ["5-Yr Essentials (Inflation-Adjusted)", ess5], ["4-Yr Nanny / Daycare", care4], ["3-Yr Preschool (Yrs 3–5)", pre3]];
             document.getElementById("decisionBreakdownBody").innerHTML = rows.map(([n,v]) =>
                 `<tr><td class="p-3 font-medium text-slate-900">${n}</td><td class="p-3 text-right">${ArthDecision.formatINR(v)}</td><td class="p-3 text-right">${((v/Math.max(1,total))*100).toFixed(1)}%</td></tr>`
             ).join("") + `<tr class="bg-slate-50 font-bold text-slate-900"><td class="p-3">Total 5-Year Baby Cost</td><td class="p-3 text-right text-blue-700">${ArthDecision.formatINR(total)}</td><td class="p-3 text-right">100%</td></tr>`;
-            lastSummary = `5-year baby budget: ${ArthDecision.formatINR(total, {compact:true})} (keep ${ArthDecision.formatINR(readyCash, {compact:true})} cash ready pre-birth).`;
+            lastSummary = `5-year baby budget (${delivLabel}): ${ArthDecision.formatINR(total, {compact:true})} (keep ${ArthDecision.formatINR(readyCash, {compact:true})} cash ready pre-birth).`;
+        }
+        const delivEl = document.getElementById("delivType");
+        if (delivEl) {
+            delivEl.addEventListener("change", () => {
+                const hospEl = document.getElementById("hospCost");
+                if (hospEl) {
+                    const curr = Number(hospEl.value) || 0;
+                    if (delivEl.value === "csec" && curr > 0 && curr < 100000) hospEl.value = 140000;
+                    else if (delivEl.value === "normal" && curr >= 120000) hospEl.value = 85000;
+                }
+                calc();
+            });
         }
         ArthDecision.bindDecisionTool({ slug: "baby-planning-5-year-cost-india", title: "Baby Planning 5-Yr Cost Planner", inputIds: ids, defaults: presets[1].values, presets, presetContainerId: "decisionPresets", savedContainerId: "decisionSavedList", onCalculate: calc, getSummary: () => lastSummary });
     
